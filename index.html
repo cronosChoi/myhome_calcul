@@ -646,15 +646,7 @@ body > main { padding-top: 16px !important; }
     }
 
     function tradeUnit(item, mode, other, otherMode) {
-      const base = getEffectiveUnitPrice(item, mode);
-      const ticket = '동화 나라 깜짝 티켓';
-      const cropRates = {'밀':1.1,'딸기':1,'토마토':0.9,'당근':0.8,'감자':0.7,'솜':1,'옥수수':0.6,'사탕수수':0.5,'포도':0.4,'라벤더':0.3,'양배추':0.2,'바닐라':0.1};
-      if (other && item.name === ticket) {
-        const rate = other.category === '광산' ? 1 : cropRates[other.name];
-        if (rate !== undefined) return getEffectiveUnitPrice(other, otherMode) * rate;
-      }
-      if (other && other.name === ticket) return base;
-      return base;
+      return getEffectiveUnitPrice(item, mode);
     }
     function formatBundle(count) {
       const bundles = Math.floor(count / 99);
