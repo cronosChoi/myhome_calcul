@@ -1,0 +1,764 @@
+[
+  {
+    "name": "밀",
+    "category": "농작물",
+    "normal": 0.005,
+    "high": 0.0084,
+    "icon": "🌾",
+    "bg": "#f9eed2",
+    "border": "#e2cf9e",
+    "image": "./myhome_material_icons/item_001.png"
+  },
+  {
+    "name": "딸기",
+    "category": "농작물",
+    "normal": 0.015,
+    "high": 0.0252,
+    "icon": "🍓",
+    "bg": "#fde2e6",
+    "border": "#f2b8c2",
+    "image": "./myhome_material_icons/item_002.png"
+  },
+  {
+    "name": "토마토",
+    "category": "농작물",
+    "normal": 0.03,
+    "high": 0.05,
+    "icon": "🍅",
+    "bg": "#fce2db",
+    "border": "#f0b7a8",
+    "image": "./myhome_material_icons/item_003.png"
+  },
+  {
+    "name": "솜",
+    "category": "농작물",
+    "normal": 0.4,
+    "high": 0.4,
+    "icon": "☁️",
+    "bg": "#f4f6f9",
+    "border": "#d8dee6",
+    "image": "./myhome_material_icons/item_004.png"
+  },
+  {
+    "name": "당근",
+    "category": "농작물",
+    "normal": 0.05,
+    "high": 0.084,
+    "icon": "🥕",
+    "bg": "#ffebd9",
+    "border": "#f5c79d",
+    "image": "./myhome_material_icons/item_005.png"
+  },
+  {
+    "name": "감자",
+    "category": "농작물",
+    "normal": 0.15,
+    "high": 0.25,
+    "icon": "🥔",
+    "bg": "#f5e7d3",
+    "border": "#dec39e",
+    "image": "./myhome_material_icons/item_006.png"
+  },
+  {
+    "name": "옥수수",
+    "category": "농작물",
+    "normal": 0.3,
+    "high": 0.5,
+    "icon": "🌽",
+    "bg": "#fff4cc",
+    "border": "#ebd383",
+    "image": "./myhome_material_icons/item_007.png"
+  },
+  {
+    "name": "사탕수수",
+    "category": "농작물",
+    "normal": 0.4,
+    "high": 0.67,
+    "icon": "🎋",
+    "bg": "#e7f5e4",
+    "border": "#bedeb8",
+    "image": "./myhome_material_icons/item_008.png"
+  },
+  {
+    "name": "포도",
+    "category": "농작물",
+    "normal": 0.7,
+    "high": 1.2,
+    "icon": "🍇",
+    "bg": "#f0e5fa",
+    "border": "#d4bdf0",
+    "image": "./myhome_material_icons/item_009.png"
+  },
+  {
+    "name": "라벤더",
+    "category": "농작물",
+    "normal": 0.9,
+    "high": 1.3,
+    "icon": "🪻",
+    "bg": "#ede6fc",
+    "border": "#cfc2f2",
+    "image": "./myhome_material_icons/item_010.png"
+  },
+  {
+    "name": "양배추",
+    "category": "농작물",
+    "normal": 1,
+    "high": 2,
+    "icon": "🥬",
+    "bg": "#e6f6e6",
+    "border": "#bce0bc",
+    "image": "./myhome_material_icons/item_011.png"
+  },
+  {
+    "name": "바닐라",
+    "category": "농작물",
+    "normal": 1.5,
+    "high": 2.5,
+    "icon": "🌼",
+    "bg": "#fff8db",
+    "border": "#eee0a6",
+    "image": "./myhome_material_icons/item_012.png"
+  },
+  {
+    "name": "씨앗",
+    "category": "덤불 채집류",
+    "normal": 0.1,
+    "high": 0.1,
+    "stall": true,
+    "icon": "🌱",
+    "bg": "#eaf7e6",
+    "border": "#c3e3ba",
+    "image": "./myhome_material_icons/item_013.png"
+  },
+  {
+    "name": "자갈",
+    "category": "덤불 채집류",
+    "normal": 0.8,
+    "high": 1.1,
+    "icon": "🪨",
+    "bg": "#eceae6",
+    "border": "#cfcac2",
+    "image": "./myhome_material_icons/item_014.png"
+  },
+  {
+    "name": "묘목",
+    "category": "덤불 채집류",
+    "normal": 0.7,
+    "high": 1,
+    "icon": "🌿",
+    "bg": "#e5f5e7",
+    "border": "#b8dec0",
+    "image": "./myhome_material_icons/item_015.png"
+  },
+  {
+    "name": "블루베리",
+    "category": "덤불 채집류",
+    "normal": 0.6,
+    "high": 2,
+    "icon": "🫐",
+    "bg": "#e3eafc",
+    "border": "#b8c7f2",
+    "image": "./myhome_material_icons/item_016.png"
+  },
+  {
+    "name": "나무넝쿨",
+    "category": "덤불 채집류",
+    "normal": 0.9,
+    "high": 1.2,
+    "icon": "🪴",
+    "bg": "#e8f3e4",
+    "border": "#c2dbb9",
+    "image": "./myhome_material_icons/item_017.png"
+  },
+  {
+    "name": "노란장미",
+    "category": "덤불 채집류",
+    "normal": 0.7,
+    "high": 1,
+    "icon": "🌻",
+    "bg": "#fff3cc",
+    "border": "#edd27e",
+    "image": "./myhome_material_icons/item_018.png"
+  },
+  {
+    "name": "찻잎",
+    "category": "덤불 채집류",
+    "normal": 0.6,
+    "high": 1,
+    "icon": "🍃",
+    "bg": "#e4f4ea",
+    "border": "#b9dec7",
+    "image": "./myhome_material_icons/item_019.png"
+  },
+  {
+    "name": "흙",
+    "category": "광산",
+    "normal": 0.7,
+    "high": 1.4,
+    "icon": "⛰️",
+    "bg": "#f2e5d7",
+    "border": "#d6be9f",
+    "image": "./myhome_material_icons/item_020.png"
+  },
+  {
+    "name": "광천수",
+    "category": "광산",
+    "normal": 0.6,
+    "high": 1.2,
+    "icon": "💧",
+    "bg": "#e2f3fc",
+    "border": "#b4def5",
+    "image": "./myhome_material_icons/item_021.png"
+  },
+  {
+    "name": "철",
+    "category": "광산",
+    "normal": 0.7,
+    "high": 1.4,
+    "icon": "⚙️",
+    "bg": "#ebeff2",
+    "border": "#cbd3da",
+    "image": "./myhome_material_icons/item_022.png"
+  },
+  {
+    "name": "소금",
+    "category": "광산",
+    "normal": 0.3,
+    "high": 1,
+    "icon": "🧂",
+    "bg": "#f7f8fa",
+    "border": "#dcdfe6",
+    "image": "./myhome_material_icons/item_023.png"
+  },
+  {
+    "name": "석회석",
+    "category": "광산",
+    "normal": 1.1,
+    "high": 2,
+    "icon": "🧱",
+    "bg": "#f2eee9",
+    "border": "#d6cfc5",
+    "image": "./myhome_material_icons/item_024.png"
+  },
+  {
+    "name": "은",
+    "category": "광산",
+    "normal": 1.4,
+    "high": 1.8,
+    "icon": "🥈",
+    "bg": "#eef2f7",
+    "border": "#cad3e0",
+    "image": "./myhome_material_icons/item_025.png"
+  },
+  {
+    "name": "금",
+    "category": "광산",
+    "normal": 1.7,
+    "high": 2.856,
+    "icon": "🪙",
+    "bg": "#fff2cc",
+    "border": "#ebd07a",
+    "image": "./myhome_material_icons/item_026.png"
+  },
+  {
+    "name": "알루미늄",
+    "category": "광산",
+    "normal": 2.2,
+    "high": 2.5,
+    "icon": "🔩",
+    "bg": "#e8eef2",
+    "border": "#c3cfd8",
+    "image": "./myhome_material_icons/item_027.png"
+  },
+  {
+    "name": "백금원석",
+    "category": "광산",
+    "normal": 2.5,
+    "high": 4.2,
+    "icon": "💎",
+    "bg": "#e8f6fa",
+    "border": "#bce3ed",
+    "image": "./myhome_material_icons/item_028.png"
+  },
+  {
+    "name": "조개",
+    "category": "해변 채집류",
+    "normal": 0.6,
+    "high": 1.2,
+    "icon": "🐚",
+    "bg": "#fce8ef",
+    "border": "#f2c2d4",
+    "image": "./myhome_material_icons/item_029.png"
+  },
+  {
+    "name": "빨간산호",
+    "category": "해변 채집류",
+    "normal": 0.6,
+    "high": 1.008,
+    "icon": "🪸",
+    "bg": "#ffe3e0",
+    "border": "#f5b8b0",
+    "image": "./myhome_material_icons/item_030.png"
+  },
+  {
+    "name": "흰산호",
+    "category": "해변 채집류",
+    "normal": 0.6,
+    "high": 1.008,
+    "icon": "🪼",
+    "bg": "#f2f6fa",
+    "border": "#d4dfe9",
+    "image": "./myhome_material_icons/item_031.png"
+  },
+  {
+    "name": "빨간별",
+    "category": "별 열매",
+    "normal": 0.3,
+    "high": 0.5,
+    "icon": "⭐",
+    "bg": "#ffe4e4",
+    "border": "#f5b8b8",
+    "image": "./myhome_material_icons/item_032.png"
+  },
+  {
+    "name": "노란별",
+    "category": "별 열매",
+    "normal": 0.3,
+    "high": 0.5,
+    "icon": "🌟",
+    "bg": "#fff5cc",
+    "border": "#f0d778",
+    "image": "./myhome_material_icons/item_033.png"
+  },
+  {
+    "name": "초록별",
+    "category": "별 열매",
+    "normal": 0.7,
+    "high": 1,
+    "icon": "✳️",
+    "bg": "#e3f7e8",
+    "border": "#b4e3c0",
+    "image": "./myhome_material_icons/item_034.png"
+  },
+  {
+    "name": "파란별",
+    "category": "별 열매",
+    "normal": 1.5,
+    "high": 3,
+    "icon": "💠",
+    "bg": "#e2f0fc",
+    "border": "#b3d4f2",
+    "image": "./myhome_material_icons/item_035.png"
+  },
+  {
+    "name": "바나나",
+    "category": "나무 채집류",
+    "normal": 0.4,
+    "high": 0.672,
+    "icon": "🍌",
+    "bg": "#fff3cc",
+    "border": "#edd27e",
+    "image": "./myhome_material_icons/item_036.png"
+  },
+  {
+    "name": "야자열매",
+    "category": "나무 채집류",
+    "normal": 1.2,
+    "high": 2.016,
+    "icon": "🥥",
+    "bg": "#fff3cc",
+    "border": "#edd27e",
+    "image": "./myhome_material_icons/item_037.png"
+  },
+  {
+    "name": "사과",
+    "category": "나무 채집류",
+    "normal": 0.1,
+    "high": 0.1,
+    "stall": true,
+    "icon": "🍎",
+    "bg": "#ffe3e0",
+    "border": "#f5b8b0",
+    "image": "./myhome_material_icons/item_038.png"
+  },
+  {
+    "name": "오렌지",
+    "category": "나무 채집류",
+    "normal": 0.4,
+    "high": 0.8,
+    "icon": "🍊",
+    "bg": "#ffebd4",
+    "border": "#f5c48c",
+    "image": "./myhome_material_icons/item_039.png"
+  },
+  {
+    "name": "복숭아",
+    "category": "나무 채집류",
+    "normal": 0.1,
+    "high": 0.4,
+    "stall": true,
+    "icon": "🍑",
+    "bg": "#ffe5e8",
+    "border": "#f7bec5",
+    "image": "./myhome_material_icons/item_040.png"
+  },
+  {
+    "name": "고무",
+    "category": "나무 채집류",
+    "normal": 0.7,
+    "high": 1.5,
+    "icon": "⚫",
+    "bg": "#ece9e6",
+    "border": "#cfc9c2",
+    "image": "./myhome_material_icons/item_041.png"
+  },
+  {
+    "name": "커피",
+    "category": "나무 채집류",
+    "normal": 0.6,
+    "high": 1.2,
+    "icon": "☕",
+    "bg": "#f2e6dc",
+    "border": "#d6bfa9",
+    "image": "./myhome_material_icons/item_042.png"
+  },
+  {
+    "name": "카카오",
+    "category": "나무 채집류",
+    "normal": 1.2,
+    "high": 2.3,
+    "icon": "🍫",
+    "bg": "#efe2d8",
+    "border": "#d1b59d",
+    "image": "./myhome_material_icons/item_043.png"
+  },
+  {
+    "name": "체리",
+    "category": "나무 채집류",
+    "normal": 1.8,
+    "high": 2.7,
+    "icon": "🍒",
+    "bg": "#ffe0e6",
+    "border": "#f5b3c0",
+    "image": "./myhome_material_icons/item_045.png"
+  },
+  {
+    "name": "레몬",
+    "category": "나무 채집류",
+    "normal": 1.3,
+    "high": 1.6,
+    "icon": "🍋",
+    "bg": "#fff8cc",
+    "border": "#f0e178",
+    "image": "./myhome_material_icons/item_046.png"
+  },
+  {
+    "name": "전나무",
+    "category": "나무",
+    "normal": 0.1,
+    "high": 0.1,
+    "stall": true,
+    "icon": "🌲",
+    "bg": "#e3f3e6",
+    "border": "#b5dbc0",
+    "image": "./myhome_material_icons/item_047.png"
+  },
+  {
+    "name": "단풍나무",
+    "category": "나무",
+    "normal": 0.8,
+    "high": 1.6,
+    "icon": "🍁",
+    "bg": "#ffe6d9",
+    "border": "#f5be9f",
+    "image": "./myhome_material_icons/item_048.png"
+  },
+  {
+    "name": "오동나무",
+    "category": "나무",
+    "normal": 0.7,
+    "high": 1,
+    "icon": "🪵",
+    "bg": "#f3e7d8",
+    "border": "#d8c1a3",
+    "image": "./myhome_material_icons/item_049.png"
+  },
+  {
+    "name": "호두나무",
+    "category": "나무",
+    "normal": 0.5,
+    "high": 2.7,
+    "icon": "🌰",
+    "bg": "#efe3d6",
+    "border": "#cfb99f",
+    "image": "./myhome_material_icons/item_050.png"
+  },
+  {
+    "name": "우유",
+    "category": "동물/곤충",
+    "normal": 0.1,
+    "high": 0.3,
+    "icon": "🥛",
+    "bg": "#f5f7fa",
+    "border": "#d8dfe8",
+    "image": "./myhome_material_icons/item_051.png"
+  },
+  {
+    "name": "양털",
+    "category": "동물/곤충",
+    "normal": 0.2,
+    "high": 0.5,
+    "icon": "🧶",
+    "bg": "#f7f4ef",
+    "border": "#ded6c8",
+    "image": "./myhome_material_icons/item_052.png"
+  },
+  {
+    "name": "꿀",
+    "category": "동물/곤충",
+    "normal": 0.3,
+    "high": 0.6,
+    "icon": "🍯",
+    "bg": "#fff1c9",
+    "border": "#edce74",
+    "image": "./myhome_material_icons/item_053.png"
+  },
+  {
+    "name": "달걀",
+    "category": "동물/곤충",
+    "normal": 0.6,
+    "high": 1.3,
+    "icon": "🥚",
+    "bg": "#fcf4e3",
+    "border": "#e8d5b3",
+    "image": "./myhome_material_icons/item_054.png"
+  },
+  {
+    "name": "토끼털",
+    "category": "동물/곤충",
+    "normal": 1.4,
+    "high": 2.5,
+    "icon": "🐇",
+    "bg": "#f7f2ee",
+    "border": "#dfd4c8",
+    "image": "./myhome_material_icons/item_055.png"
+  },
+  {
+    "name": "누에",
+    "category": "동물/곤충",
+    "normal": 1.2,
+    "high": 1.8,
+    "icon": "🐛",
+    "bg": "#eef7e8",
+    "border": "#c7e0b8",
+    "image": "./myhome_material_icons/item_056.png"
+  },
+  {
+    "name": "거위털",
+    "category": "동물/곤충",
+    "normal": 5,
+    "high": 8.4,
+    "icon": "🪶",
+    "bg": "#f4f6f8",
+    "border": "#d4dce3",
+    "image": "./myhome_material_icons/item_057.png"
+  },
+  {
+    "name": "꽁치",
+    "category": "낚시",
+    "normal": 1,
+    "high": 1.68,
+    "icon": "🐟",
+    "bg": "#e4f2fa",
+    "border": "#b8d9ed",
+    "image": "./myhome_material_icons/item_058.png"
+  },
+  {
+    "name": "새우",
+    "category": "낚시",
+    "normal": 1,
+    "high": 1.68,
+    "icon": "🦐",
+    "bg": "#ffe6e0",
+    "border": "#f5bdb0",
+    "image": "./myhome_material_icons/item_059.png"
+  },
+  {
+    "name": "랍스터",
+    "category": "낚시",
+    "normal": 1.1,
+    "high": 1.848,
+    "icon": "🦞",
+    "bg": "#ffe2dc",
+    "border": "#f5b4a8",
+    "image": "./myhome_material_icons/item_060.png"
+  },
+  {
+    "name": "연어",
+    "category": "낚시",
+    "normal": 0.9,
+    "high": 1.512,
+    "icon": "🍣",
+    "bg": "#ffe9df",
+    "border": "#f5c4b0",
+    "image": "./myhome_material_icons/item_061.png"
+  },
+  {
+    "name": "참치",
+    "category": "낚시",
+    "normal": 0.4,
+    "high": 0.672,
+    "icon": "🐠",
+    "bg": "#e2f0fa",
+    "border": "#b3d4ed",
+    "image": "./myhome_material_icons/item_062.png"
+  },
+  {
+    "name": "상어",
+    "category": "낚시",
+    "normal": 1.3,
+    "high": 2.184,
+    "icon": "🦈",
+    "bg": "#e6eef5",
+    "border": "#c2d2e0",
+    "image": "./myhome_material_icons/item_063.png"
+  },
+  {
+    "name": "고래",
+    "category": "낚시",
+    "normal": 2,
+    "high": 3.36,
+    "icon": "🐳",
+    "bg": "#e1f3fc",
+    "border": "#b0dcf2",
+    "image": "./myhome_material_icons/item_064.png"
+  },
+  {
+    "name": "양가죽",
+    "category": "로빈샵",
+    "normal": 0.6,
+    "high": 1.2,
+    "icon": "🧥",
+    "bg": "#f3e8dc",
+    "border": "#d6c2ab",
+    "image": "./myhome_material_icons/item_065.png"
+  },
+  {
+    "name": "소고기",
+    "category": "로빈샵",
+    "normal": 0.1,
+    "high": 0.3,
+    "icon": "🥩",
+    "bg": "#ffe3e3",
+    "border": "#f5b8b8",
+    "image": "./myhome_material_icons/item_066.png"
+  },
+  {
+    "name": "아스파라거스",
+    "category": "로빈샵",
+    "normal": 0.2,
+    "high": 0.336,
+    "icon": "🥦",
+    "bg": "#e5f5e6",
+    "border": "#b8dec0",
+    "image": "./myhome_material_icons/item_067.png"
+  },
+  {
+    "name": "소가죽",
+    "category": "로빈샵",
+    "normal": 1,
+    "high": 1.8,
+    "icon": "👜",
+    "bg": "#efe1d3",
+    "border": "#cfb79d",
+    "image": "./myhome_material_icons/item_068.png"
+  },
+  {
+    "name": "말가죽",
+    "category": "로빈샵",
+    "normal": 1.4,
+    "high": 2,
+    "icon": "🥾",
+    "bg": "#ede0d1",
+    "border": "#ccb499",
+    "image": "./myhome_material_icons/item_069.png"
+  },
+  {
+    "name": "동화 나라 깜짝 티켓",
+    "category": "티켓류",
+    "normal": 0.7,
+    "high": 1.4,
+    "icon": "🎟️",
+    "bg": "#fff4cc",
+    "border": "#ebd383",
+    "image": "./myhome_material_icons/item_072.png"
+  },
+  {
+    "name": "파란 톱니 물약",
+    "category": "가공품",
+    "normal": 3.3,
+    "high": 8,
+    "icon": "🧪",
+    "bg": "#e2f0fc",
+    "border": "#b3d4f2",
+    "image": "./myhome_material_icons/item_071.png"
+  },
+  {
+    "name": "강철",
+    "category": "가공품",
+    "normal": 6,
+    "high": 9,
+    "icon": "🔩",
+    "bg": "#ebeff2",
+    "border": "#cbd3da",
+    "image": "./myhome_material_icons/item_073.png",
+    "recipe": {
+      "ingredients": [
+        {
+          "name": "꽁치",
+          "qty": 2
+        },
+        {
+          "name": "사과",
+          "qty": 3
+        },
+        {
+          "name": "자갈",
+          "qty": 1
+        },
+        {
+          "name": "철",
+          "qty": 2
+        },
+        {
+          "name": "흙",
+          "qty": 1
+        }
+      ],
+      "output": 1,
+      "normalMarkup": 15,
+      "highMarkup": 0,
+      "rounding": 0.1
+    }
+  },
+  {
+    "name": "초콜릿",
+    "category": "가공품",
+    "normal": 3,
+    "high": 5.04,
+    "icon": "🍫",
+    "bg": "#EFE7D8",
+    "border": "#E3EBDD",
+    "image": "./myhome_material_icons/item_044.png"
+  },
+  {
+    "name": "닭고기",
+    "category": "로빈샵",
+    "normal": 0.3,
+    "high": 0.6,
+    "icon": "🍗",
+    "bg": "#ffebd6",
+    "border": "#f5c798",
+    "image": "./myhome_material_icons/item_070.png"
+  }
+]

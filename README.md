@@ -1,0 +1,40 @@
+# 마이홈 계산기 (놀러와! 마이홈 재료 교환 계산기)
+
+- 라이브: https://myhome-calculator.pages.dev/
+- 관리자: https://myhome-calculator.pages.dev/admin
+- 호스팅: Cloudflare Pages 프로젝트 `myhome-calculator`
+
+## 구성
+
+- `index.html` — 계산기 본체 (시세 기준 교환 · 자유 교환 · 골드 거래 계산기 · 공지 · 피드백 폼)
+- `admin.html` — 관리자 페이지 (Cloudflare Pages 기본 설정에서 `/admin` 으로 서빙됩니다)
+- `catalog-base.json` — 기본 재료 73종과 기본 시세
+- `feedback-thanks.html` — 피드백 접수 안내 페이지
+- `myhome_material_icons/` — 재료 아이콘 73종
+- `functions/api/market.js` — Cloudflare Pages Function (`/api/market`)
+  - `GET` — Upstash Redis(`myhome:machine`, `myhome:catalog`) 조회. 예전 0.1212… 시세로 저장된 `솜`은 기본가 0.4로 보정합니다.
+  - `POST` — `Authorization: Bearer <ADMIN_PASSWORD>` 확인 후 `addItem` / `updateItem` / `analyze` / `save` 처리. 공개 조회 결과에는 `Cache-Control: no-store` 가 붙습니다.
+
+## Cloudflare Pages 환경변수 (Production 및 Preview)
+
+| 이름 | 설명 |
+| --- | --- |
+| `KV_REST_API_URL` | Upstash Redis REST URL |
+| `KV_REST_API_TOKEN` | Upstash Redis REST Token |
+| `ADMIN_PASSWORD` | `/admin` 관리자 비밀번호 |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` (선택) | 관리자 페이지의 '사진 분석' 기능용 |
+
+환경변수는 Cloudflare 대시보드의 Workers & Pages → `myhome-calculator` → Settings → Variables and Secrets 에서 관리합니다.
+
+## 배포
+
+```bash
+wrangler pages deploy . --project-name=myhome-calculator --branch=main
+```
+
+`functions/` 폴더가 함께 업로드됩니다.
+
+## 참고
+
+- 이전 Vercel 배포(`api/market.js`, Vercel Node Functions)는 더 이상 사용하지 않습니다.
+- 시세 데이터는 기존 Upstash Redis의 `myhome:machine`, `myhome:catalog` 키를 그대로 사용합니다.
