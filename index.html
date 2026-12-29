@@ -623,7 +623,7 @@ body > main { padding-top: 16px !important; }
 
       if (qMine && ITEMS.some(i => i.name === qMine)) state.mine = qMine;
       if (qWant && ITEMS.some(i => i.name === qWant)) state.want = qWant;
-      if (!isNaN(qNeed) && qNeed >= 0) state.need = qNeed;
+      if (!isNaN(qNeed) && qNeed >= 0 && qNeed <= 999999999) state.need = qNeed;
 
       for (const key of ["mineMode", "wantMode"]) {
         if (["normal", "high"].includes(params.get(key))) state[key] = params.get(key);
@@ -634,6 +634,34 @@ body > main { padding-top: 16px !important; }
       document.getElementById("needInput").value = state.need;
       renderCategoryTabs();
       updateUI();
+
+      // 딥링크 복원 1) 시세 기준 교환: 추가 재료 행 + 수동 '내가 줄 수량'
+      const extraMine = parseDeepRows(params.get("extraMine"));
+      const extraWant = parseDeepRows(params.get("extraWant"));
+      if (extraMine.length || extraWant.length) {
+        extraMine.forEach(r => appendMainRow("mainGive", r));
+        extraWant.forEach(r => appendMainRow("mainReceive", r));
+      }
+      const qMineQty = Number(params.get("mineQty"));
+      if (params.has("mineQty") && Number.isInteger(qMineQty) && qMineQty >= 0 && qMineQty <= 999999999) {
+        document.getElementById("mineQty").value = qMineQty;
+      }
+      if (extraMine.length || extraWant.length || params.has("mineQty")) mainTotals();
+
+      // 딥링크 복원 2) 자유 교환 탭
+      if (params.get("tab") === "free") {
+        switchTrade(true);
+        const freeGive = parseDeepRows(params.get("freeGive"));
+        const freeWant = parseDeepRows(params.get("freeWant"));
+        if (freeGive.length || freeWant.length) {
+          document.getElementById("freeGive").replaceChildren();
+          document.getElementById("freeWant").replaceChildren();
+          freeGive.forEach(r => appendFreeRow("freeGive", r));
+          freeWant.forEach(r => appendFreeRow("freeWant", r));
+          freeRender();
+        }
+      }
+      syncUrlParams();
     }
 
     function getItem(name) {
@@ -664,12 +692,8 @@ body > main { padding-top: 16px !important; }
 
     function syncUrlParams() {
       try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("mine", state.mine);
-        url.searchParams.set("want", state.want);
-        url.searchParams.set("need", state.need);
-        for (const key of ["mineMode", "wantMode", "haggle"]) url.searchParams.set(key, state[key]);
-        window.history.replaceState({}, "", url.toString());
+        const qs = buildDeepQuery();
+        window.history.replaceState({}, "", window.location.pathname + (qs ? "?" + qs : ""));
       } catch (e) {}
     }
 
@@ -732,7 +756,6 @@ body > main { padding-top: 16px !important; }
       document.getElementById("resWantGold").textContent = `${formatGold(totalWantValue)} (${formatPrice(totalWantValue)})`;
 
       renderAlternatives(mineItem, mineUnit, adjustedValueNeeded);
-      syncUrlParams();
     }
 
     function updateModeButtons(side, item) {
@@ -1004,7 +1027,7 @@ body > main { padding-top: 16px !important; }
 
     function copyShareUrl() {
       syncUrlParams();
-      copyToClipboard(window.location.href, "현재 조건이 담긴 계산기 링크가 복사되었습니다!");
+      copyToClipboard(buildDeepLink(), "현재 조건이 담긴 계산기 링크가 복사되었습니다!");
     }
 
     async function copyToClipboard(text, msg) {
@@ -1159,24 +1182,60 @@ function renderTradePreview(){
    addText(item,`${r.name} ${fmtQty(r.q)}`);row.append(item);
   });root.append(row);
  }
- const footer=document.createElement('div');footer.textContent='Made by 마이홈 커뮤니티 1호점';root.append(footer);const link=document.createElement("div");link.textContent="https://myhome-calculator.pages.dev/";link.style.cssText="font-size:0.75em;overflow-wrap:anywhere";root.append(link);
+ const footer=document.createElement('div');footer.textContent='Made by 마이홈 커뮤니티 1호점';root.append(footer);const link=document.createElement("div");link.textContent=buildDeepLink();link.style.cssText="font-size:0.75em;overflow-wrap:anywhere";root.append(link);
 }
-function mainTotals(){renderTradePreview();const sum=side=>mainData(side).reduce((v,r)=>v+r.q*tradeUnit(getItem(r.name),r.mode,getItem(state[side==='mine'?'want':'mine']),state[side==='mine'?'wantMode':'mineMode']),0);const a=sum('mine'),b=sum('want');document.getElementById('resMineGold').textContent=formatGold(a)+' ('+formatPrice(a)+')';document.getElementById('resWantGold').textContent=formatGold(b)+' ('+formatPrice(b)+')';document.getElementById('mainTotals').textContent=`필요한 가치 ${formatGold(a)} · 받을 가치 ${formatGold(b)} · ${b>=a?'차익':'차손'} ${formatGold(Math.abs(b-a))}`}
+function mainTotals(){renderTradePreview();const sum=side=>mainData(side).reduce((v,r)=>v+r.q*tradeUnit(getItem(r.name),r.mode,getItem(state[side==='mine'?'want':'mine']),state[side==='mine'?'wantMode':'mineMode']),0);const a=sum('mine'),b=sum('want');document.getElementById('resMineGold').textContent=formatGold(a)+' ('+formatPrice(a)+')';document.getElementById('resWantGold').textContent=formatGold(b)+' ('+formatPrice(b)+')';document.getElementById('mainTotals').textContent=`필요한 가치 ${formatGold(a)} · 받을 가치 ${formatGold(b)} · ${b>=a?'차익':'차손'} ${formatGold(Math.abs(b-a))}`;syncUrlParams()}
 const oldNeed=handleNeedChange;handleNeedChange=function(v){oldNeed(v);mainTotals()};
 const oldCalcExtra=calcExtra;calcExtra=function(){if(document.getElementById('extraResult'))oldCalcExtra();mainTotals()};
-function tradeText(){const txt=side=>mainData(side).filter(r=>r.q>0).map(r=>`${r.name} ${fmtQty(r.q)}`).join(', ');return `[마이홈 교환]\n제가 드려요: ${txt('mine')}\n님이 주세요: ${txt('want')}\nMade by 마이홈 커뮤니티 1호점\nhttps://myhome-calculator.pages.dev/`}
+function tradeText(){const txt=side=>mainData(side).filter(r=>r.q>0).map(r=>`${r.name} ${fmtQty(r.q)}`).join(', ');return `[마이홈 교환]\n제가 드려요: ${txt('mine')}\n님이 주세요: ${txt('want')}\nMade by 마이홈 커뮤니티 1호점\n${buildDeepLink()}`}
 copyChatSummary=function(){copyToClipboard(tradeText(),'거래글 복사 완료')};
 function goldCalcUpdate(){const q=Math.max(0,Number(document.getElementById('goldAmount').value)||0),r=Math.max(0,Number(document.getElementById('goldRate').value)||0);document.getElementById('goldResult').textContent=Math.round(q*r/1000000).toLocaleString('ko-KR')+'원'}
 function copyGold(){goldCalcUpdate();copyToClipboard(`[골드 ${document.getElementById('goldMode').value}] ${Number(document.getElementById('goldAmount').value).toLocaleString()}골드 / ${document.getElementById('goldResult').textContent}\nMade by 마이홈 커뮤니티 1호점`,'거래글 복사 완료')}
 </script><script>
-function switchTrade(free){document.getElementById('marketTrade').classList.toggle('marketHidden',free);document.getElementById('freeTrade').hidden=!free;document.getElementById('marketTab').setAttribute('aria-pressed',String(!free));document.getElementById('freeTab').setAttribute('aria-pressed',String(free));if(free&&!document.getElementById('freeGive').children.length&&!document.getElementById('freeWant').children.length){freeAdd('freeGive',state.mine);freeAdd('freeWant',state.want)}if(free)freeRender();}
+function switchTrade(free){document.getElementById('marketTrade').classList.toggle('marketHidden',free);document.getElementById('freeTrade').hidden=!free;document.getElementById('marketTab').setAttribute('aria-pressed',String(!free));document.getElementById('freeTab').setAttribute('aria-pressed',String(free));if(free&&!document.getElementById('freeGive').children.length&&!document.getElementById('freeWant').children.length){freeAdd('freeGive',state.mine);freeAdd('freeWant',state.want)}if(free)freeRender();else syncUrlParams();}
 function freeAdd(id,name){const row=document.createElement('div');row.className='freeLine';row.dataset.name=name||ITEMS[0].name;const img=document.createElement('img');img.alt='';const pick=document.createElement('button');pick.type='button';pick.className='freePick';pick.setAttribute('aria-label','재료 변경');pick.onclick=()=>openSelectModal(id,row);const q=document.createElement('input');q.type='number';q.min='0';q.step='1';q.value='0';q.inputMode='numeric';q.className='freeQty';q.setAttribute('aria-label','수량');const del=document.createElement('button');del.className='freeRemove';del.textContent='×';del.setAttribute('aria-label','재료 삭제');del.onclick=()=>{row.remove();freeRender()};const bundle=document.createElement('button');bundle.className='freeBundle';bundle.textContent='+1뭉';bundle.onclick=()=>{q.value=freeCount(q)+99;freeRender()};row.append(img,pick,del,q,bundle);row.refreshMaterial=()=>{img.src=ITEM_IMAGE_OVERRIDES[row.dataset.name]||'';pick.textContent=row.dataset.name+' · 재료 변경 🔍';freeRender()};q.oninput=freeRender;document.getElementById(id).append(row);row.refreshMaterial()}
 
 function freeCount(q){return Math.max(0,Math.floor(Number(q.value)||0))}
 function freeRows(id){return Array.from(document.getElementById(id).children,r=>({name:r.dataset.name,q:freeCount(r.querySelector('input'))})).filter(r=>r.q>0)}
-function freeText(){const fmt=id=>freeRows(id).map(r=>r.name+' '+fmtQty(r.q)).join(', ');return '[마이홈 교환]\n제가 드려요: '+fmt('freeGive')+'\n님이 주세요: '+fmt('freeWant')+'\nMade by 마이홈 커뮤니티 1호점\nhttps://myhome-calculator.pages.dev/'}
-function freeRender(){const root=document.getElementById('freePreview');root.replaceChildren();const add=t=>{const d=document.createElement('div');d.textContent=t;root.append(d);return d};add('[마이홈 교환]');for(const [id,label] of [['freeGive','제가 드려요: '],['freeWant','님이 주세요: ']]){const d=add(label);freeRows(id).forEach((r,i)=>{if(i)d.append(', ');const span=document.createElement('span');span.style.cssText='display:inline-flex;align-items:center;gap:4px;vertical-align:middle';const src=ITEM_IMAGE_OVERRIDES[r.name];if(src){const img=document.createElement('img');img.src=src;img.alt='';img.className='freePreviewIcon';span.append(img)}span.append(r.name+' '+fmtQty(r.q));d.append(span)})}add('Made by 마이홈 커뮤니티 1호점');add('https://myhome-calculator.pages.dev/').style.cssText='font-size:0.75em;overflow-wrap:anywhere';const sum=id=>freeRows(id).reduce((a,r)=>a+r.q*getEffectiveUnitPrice(getItem(r.name),'normal'),0);const a=sum('freeGive'),b=sum('freeWant');document.getElementById('freeValue').textContent='기본가 참고 (특별 비율 미적용) · 주는 가치 '+formatGold(a)+' · 받는 가치 '+formatGold(b)+' · '+(b>=a?'차익 ':'차손 ')+formatGold(Math.abs(b-a))}
+function freeText(){const fmt=id=>freeRows(id).map(r=>r.name+' '+fmtQty(r.q)).join(', ');return '[마이홈 교환]\n제가 드려요: '+fmt('freeGive')+'\n님이 주세요: '+fmt('freeWant')+'\nMade by 마이홈 커뮤니티 1호점\n'+buildDeepLink()}
+function freeRender(){const root=document.getElementById('freePreview');root.replaceChildren();const add=t=>{const d=document.createElement('div');d.textContent=t;root.append(d);return d};add('[마이홈 교환]');for(const [id,label] of [['freeGive','제가 드려요: '],['freeWant','님이 주세요: ']]){const d=add(label);freeRows(id).forEach((r,i)=>{if(i)d.append(', ');const span=document.createElement('span');span.style.cssText='display:inline-flex;align-items:center;gap:4px;vertical-align:middle';const src=ITEM_IMAGE_OVERRIDES[r.name];if(src){const img=document.createElement('img');img.src=src;img.alt='';img.className='freePreviewIcon';span.append(img)}span.append(r.name+' '+fmtQty(r.q));d.append(span)})}add('Made by 마이홈 커뮤니티 1호점');add(buildDeepLink()).style.cssText='font-size:0.75em;overflow-wrap:anywhere';const sum=id=>freeRows(id).reduce((a,r)=>a+r.q*getEffectiveUnitPrice(getItem(r.name),'normal'),0);const a=sum('freeGive'),b=sum('freeWant');document.getElementById('freeValue').textContent='기본가 참고 (특별 비율 미적용) · 주는 가치 '+formatGold(a)+' · 받는 가치 '+formatGold(b)+' · '+(b>=a?'차익 ':'차손 ')+formatGold(Math.abs(b-a));syncUrlParams()}
 function freeCopy(){if(!freeRows('freeGive').length||!freeRows('freeWant').length){showToast('양쪽 재료와 수량을 입력해주세요.');return}copyToClipboard(freeText(),'거래글 복사 완료')}
+
+const DEEP_LINK_BASE="https://myhome-calculator.pages.dev/";
+function deepValidQty(v){const n=Number(v);return Number.isSafeInteger(n)&&n>=1&&n<=999999999}
+function deepFindItem(name){return typeof name==="string"?ITEMS.find(i=>i.name===name)||null:null}
+function parseDeepRows(raw){const out=[];if(!raw)return out;for(const part of String(raw).split(",")){const seg=part.split(":");if(seg.length<2)continue;let name=seg[0];try{name=decodeURIComponent(name)}catch(e){}const item=deepFindItem(name);if(!item)continue;const q=Number(seg[1]);if(!deepValidQty(q))continue;const wantHigh=(seg[2]==="h"||seg[2]==="high");out.push({name:item.name,q,mode:wantHigh&&item.high!==null?"high":"normal"})}return out}
+function deepEncodeRows(rows){return rows.map(r=>encodeURIComponent(r.name)+":"+r.q+(r.mode==="high"?":h":"")).join(",")}
+function buildDeepQuery(){
+  const parts=[];const add=(k,v)=>parts.push(k+"="+encodeURIComponent(String(v)));
+  add("mine",state.mine);add("want",state.want);
+  const need=Math.max(0,parseInt(state.need,10)||0);if(need>0)add("need",need);
+  if(state.mineMode==="high")add("mineMode","high");
+  if(state.wantMode==="high")add("wantMode","high");
+  const haggle=parseInt(state.haggle,10)||0;if(haggle!==0)add("haggle",haggle);
+  const readMainRows=id=>Array.from(document.getElementById(id).children).map(r=>({name:r.dataset.name,q:Math.max(0,Math.floor(Number(r.querySelector("input").value)||0)),mode:r.querySelector("select").value==="high"?"high":"normal"})).filter(r=>deepFindItem(r.name)&&r.q>0);
+  const exMine=readMainRows("mainGive"),exWant=readMainRows("mainReceive");
+  if(exMine.length)parts.push("extraMine="+deepEncodeRows(exMine));
+  if(exWant.length)parts.push("extraWant="+deepEncodeRows(exWant));
+  const mineQtyEl=document.getElementById("mineQty");
+  const mineQty=mineQtyEl?Math.max(0,Math.floor(Number(mineQtyEl.value)||0)):0;
+  const unitA=tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode);
+  const unitB=tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode);
+  const autoQty=unitA>0?Math.round(need*unitB*(1-haggle/100)/unitA):0;
+  if(mineQty!==autoQty)add("mineQty",mineQty);
+  const freeTabEl=document.getElementById("freeTab");
+  if(freeTabEl&&freeTabEl.getAttribute("aria-pressed")==="true"){
+    add("tab","free");
+    const readFreeRows=id=>Array.from(document.getElementById(id).children).map(r=>({name:r.dataset.name,q:freeCount(r.querySelector("input"))})).filter(r=>deepFindItem(r.name)&&r.q>0);
+    const fg=readFreeRows("freeGive"),fw=readFreeRows("freeWant");
+    if(fg.length)parts.push("freeGive="+deepEncodeRows(fg));
+    if(fw.length)parts.push("freeWant="+deepEncodeRows(fw));
+  }
+  return parts.join("&");
+}
+function buildDeepLink(){return DEEP_LINK_BASE+"?"+buildDeepQuery()}
+function appendMainRow(id,row){appendMain(id);const el=document.getElementById(id).lastElementChild;if(!el)return;el.dataset.name=row.name;const q=el.querySelector("input");if(q)q.value=row.q;const m=el.querySelector("select");if(m)m.value=row.mode==="high"?"high":"normal";if(el.refreshMaterial)el.refreshMaterial()}
+function appendFreeRow(id,row){freeAdd(id,row.name);const el=document.getElementById(id).lastElementChild;if(!el)return;el.dataset.name=row.name;const q=el.querySelector("input");if(q)q.value=row.q;if(el.refreshMaterial)el.refreshMaterial()}
 </script><div id="machineNotice" hidden style="position:fixed;bottom:0;left:0;background:#294D3D;color:white;padding:5px;font-size:12px;z-index:20">🎰 깜짝머신 기간제 시세 적용 중</div><style>#noticeDialog{width:min(92vw,480px);max-height:85vh;overflow:auto;border:1px solid #C4D2BF;border-radius:18px;padding:18px;background:#FAF8F2;color:#294D3D}#noticeDialog::backdrop{background:#0007}#noticeDialog button{border:1px solid #C4D2BF;border-radius:9px;padding:8px 12px}#noticeDialog article{border:1px solid #C4D2BF;border-radius:12px;padding:12px;margin:10px 0}#noticeDialog summary{cursor:pointer;font-weight:bold}#noticeCount[hidden]{display:none}</style><dialog id="noticeDialog"><div style="display:flex;justify-content:space-between;align-items:center"><b>📢 공지사항</b><button onclick="document.getElementById('noticeDialog').close()">닫기</button></div><div id="noticeList"></div></dialog><script>
 const PINNED_NOTICES=[{id:'pinned-2026-12-27-nickname-required',pinned:true,title:'📢 일시적 상한가 거래 및 개선 문의 안내',lines:['현재 모든 재료가 일시적으로 상한가(상한 시세)로 거래되고 있습니다. 계산기에서 시세를 확인하실 때는 상한가 기준으로 봐 주세요.','이용 중 불편한 점이나 수정이 필요한 사항이 있으면, 페이지 맨 아래의 「💌 개선 & 요구사항 보내기」 버튼으로 개발자에게 메일을 보내주세요. 확인하는 대로 빠른 시일 내에 수정하겠습니다.','개선·시세 제보 시 닉네임을 꼭 함께 적어 주세요. 닉네임이 비어 있으면 어떤 분의 제보인지 확인할 수 없어 반영이 늦어질 수 있습니다.']}];
 let noticeItems=[...PINNED_NOTICES], noticeRead=new Set();try{noticeRead=new Set(JSON.parse(localStorage.getItem('myhomeNoticeRead')||'[]'))}catch(e){}
