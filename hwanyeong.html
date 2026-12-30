@@ -100,16 +100,6 @@ body > main { padding-top: 16px !important; }
     </symbol>
   </defs>
 </svg>
-<div class="hw-sky" aria-hidden="true">
-  <svg class="hw-h1" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h2" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h3" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h4" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h5" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h6" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h7" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-  <svg class="hw-h8" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-</div>
 <div id="hwPreviewBar" role="status">
   <span>✨ 공유된 테마 미리보기 · 환영님이 꾸민 다이어리 색감으로 보는 중이에요</span>
   <button type="button" id="hwPreviewBack">일반 화면으로 보기</button>
@@ -118,22 +108,21 @@ body > main { padding-top: 16px !important; }
   <!-- 상단 헤더 영역 -->
   <header class="bg-white border-b border-[#EFE7D8] pt-3 pb-3 px-4">
     <div class="hw-shell mx-auto flex flex-col items-center text-center">
-      <div class="hw-header-deco" aria-hidden="true">
-        <svg class="hw-deco-heart-a" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-        <svg class="hw-deco-heart-b" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-        <svg class="hw-deco-heart-c" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
-        <svg class="hw-deco-heart-d" viewBox="0 0 64 62" aria-hidden="true"><use href="#hw-heart"/></svg>
+
+
+      <!-- 타이틀 이미지 배지 (계산기 이름 위) -->
+      <div id="hwTitleImageWrap" class="hw-title-img-wrap" hidden>
+        <img id="hwTitleImage" alt="타이틀 이미지" draggable="false">
       </div>
-
-
-
       <!-- 메인 타이틀 -->
       <h1 id="hwTitle" class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
         환영이꺼
       </h1>
-      <p class="header-subtitle text-sm text-[#294D3D] mt-1.5 font-semibold">
-        시세표 단가 (1.0 = 10,000원) · 1뭉 = 99개 · 초성 검색 지원
-      </p>
+      <!-- 한마디 (기존 시세 안내 문구 대체 · 최대 30자) -->
+      <p id="hwMomdi" class="hw-momdi">환영이의 마이홈에 놀러와 주세요 ♡</p>
+      <div class="hw-cy-editrow">
+        <button type="button" id="hwEditOpenBtn" aria-haspopup="dialog">🔒 스킨 편집</button>
+      </div>
 
       <!-- 상단 액션 바 -->
       <div class="mt-4 w-full grid grid-cols-2 gap-2 header-actions">
@@ -155,11 +144,15 @@ body > main { padding-top: 16px !important; }
   <!-- 메인 계산기 영역 -->
   <main class="hw-shell mx-auto px-4 pt-4 space-y-3.5">
     <!-- 🎨 환영님 전용: 색상 커스텀 패널 -->
-    <section id="hwThemePanel" class="soft-card hw-theme-panel" aria-label="색상 커스텀">
+    <section id="hwThemePanel" class="soft-card hw-theme-panel" aria-label="스킨 편집">
       <button type="button" id="hwThemeToggle" class="hw-theme-toggle" aria-expanded="false" aria-controls="hwThemeBody">
-        <span>🎨 색상 커스텀 · 나만의 다이어리 꾸미기</span>
+        <span>🎨 스킨 편집 · 나만의 미니홈피 꾸미기</span>
         <span id="hwThemeArrow" aria-hidden="true">▾</span>
       </button>
+      <div class="hw-panel-lockrow">
+        <span class="hw-panel-unlocked-tag">🔓 잠금 해제됨 · 바꾼 내용은 이 기기에 자동 저장돼요</span>
+        <button type="button" id="hwRelockBtn" class="hw-ext-btn">🔒 다시 잠그기</button>
+      </div>
       <div id="hwThemeBody" class="hw-theme-body" hidden>
         <!-- ✏️ 계산기 제목 -->
         <div class="hw-title-sec" id="hwTitleSec">
@@ -210,7 +203,7 @@ body > main { padding-top: 16px !important; }
         <!-- 🎀 스티커 꾸미기 -->
         <div class="hw-ext-sec" id="hwStickerSec">
           <h3 class="hw-ext-title">🎀 스티커 꾸미기</h3>
-          <p class="hw-ext-hint">갖고 싶은 이미지를 올려 화면 위에 스티커처럼 붙여 보세요. 편집 모드를 켜면 끌어서 이동하고 크기·회전·투명도를 바꿀 수 있어요. (사진은 이 기기에만 저장돼요)</p>
+          <p class="hw-ext-hint">갖고 싶은 이미지를 올려 화면 위에 스티커처럼 붙여 보세요. 편집 모드를 켜면 끌어서 이동하고 ✂️ 자르기(정사각·원형·가로 4:3·세로 3:4)·크기·기울기·투명도를 바꿀 수 있어요. (사진은 이 기기에만 저장돼요)</p>
           <div class="hw-ext-row">
             <label class="hw-ext-btn hw-ext-filebtn">📷 이미지 추가<input type="file" id="hwStickerFile" accept="image/*" multiple aria-label="스티커 이미지 추가"></label>
             <button type="button" id="hwStickerEditBtn" class="hw-ext-btn" aria-pressed="false">✏️ 편집 모드 OFF</button>
@@ -261,6 +254,58 @@ body > main { padding-top: 16px !important; }
             <button type="button" id="hwFontReset" class="hw-ext-btn">↺ 글씨 설정 기본값으로</button>
           </div>
           <p id="hwFontStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 💬 한마디 -->
+        <div class="hw-ext-sec" id="hwMomdiSec">
+          <h3 class="hw-ext-title">💬 한마디 (상태 메시지)</h3>
+          <p class="hw-ext-hint">계산기 이름 아래에 표시되는 짧은 한마디예요. 최대 30자까지 적을 수 있고, 입력하는 즉시 반영·자동 저장돼요.</p>
+          <div class="hw-title-row">
+            <input type="text" id="hwMomdiInput" maxlength="30" placeholder="환영이의 마이홈에 놀러와 주세요 ♡ (기본)" aria-label="한마디" autocomplete="off" spellcheck="false">
+            <button type="button" id="hwMomdiReset" class="hw-ext-btn">↺ 기본 한마디</button>
+          </div>
+          <p class="hw-char-count"><b id="hwMomdiCount">0</b> / 30자</p>
+        </div>
+
+        <!-- 🖼 타이틀 이미지 -->
+        <div class="hw-ext-sec" id="hwTitleImgSec">
+          <h3 class="hw-ext-title">🖼 타이틀 이미지 (계산기 이름 위 배지)</h3>
+          <p class="hw-ext-hint">계산기 이름 위에 원형 배지로 보여 줄 사진을 올려 보세요. (사진은 이 기기에만 저장돼요)</p>
+          <div class="hw-ext-row">
+            <label class="hw-ext-btn hw-ext-filebtn">📷 이미지 올리기<input type="file" id="hwTitleImgFile" accept="image/*" aria-label="타이틀 이미지 올리기"></label>
+            <button type="button" id="hwTitleImgDelete" class="hw-ext-btn hw-ext-danger">🗑 삭제</button>
+          </div>
+          <p id="hwTitleImgStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 🎵 유튜브 BGM -->
+        <div class="hw-ext-sec" id="hwBgmSec">
+          <h3 class="hw-ext-title">🎵 유튜브 BGM</h3>
+          <p class="hw-ext-hint">유튜브 영상 링크(또는 영상 ID)를 붙여 넣으면 오른쪽 「♪ BGM」 박스에서 재생할 수 있어요. 브라우저 정책상 ▶ 버튼을 눌러야 재생돼요.</p>
+          <div class="hw-title-row">
+            <input type="url" id="hwBgmUrl" placeholder="https://www.youtube.com/watch?v=..." aria-label="유튜브 BGM 주소" autocomplete="off" spellcheck="false">
+            <button type="button" id="hwBgmApply" class="hw-ext-btn">적용</button>
+            <button type="button" id="hwBgmClear" class="hw-ext-btn hw-ext-danger">해제</button>
+          </div>
+          <p id="hwBgmStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 🖱 커서 & 따라오는 이펙트 -->
+        <div class="hw-ext-sec" id="hwCursorSec">
+          <h3 class="hw-ext-title">🖱 마우스 커서 &amp; 따라오는 이펙트</h3>
+          <p class="hw-ext-hint">커서를 움직일 때 따라오는 이펙트를 고르거나, 직접 올린 이미지가 커서를 따라오게 할 수 있어요. (터치 기기·「모션 줄이기」 설정에서는 자동으로 꺼져요)</p>
+          <div class="hw-ext-chips" id="hwCursorModes" role="group" aria-label="커서 이펙트">
+            <button type="button" data-hw-cursor="none" aria-pressed="false">🚫 없음</button>
+            <button type="button" data-hw-cursor="sparkle" aria-pressed="true">✨ 반짝이</button>
+            <button type="button" data-hw-cursor="heart" aria-pressed="false">💖 하트</button>
+            <button type="button" data-hw-cursor="star" aria-pressed="false">⭐ 별</button>
+            <button type="button" data-hw-cursor="image" aria-pressed="false">🖼 내 이미지</button>
+          </div>
+          <div class="hw-ext-row">
+            <label class="hw-ext-btn hw-ext-filebtn">📷 커서·따라오기 이미지 올리기<input type="file" id="hwCursorImgFile" accept="image/*" aria-label="커서 이미지 올리기"></label>
+            <button type="button" id="hwCursorImgDelete" class="hw-ext-btn hw-ext-danger">🗑 이미지 삭제</button>
+          </div>
+          <p id="hwCursorStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -449,7 +494,7 @@ body > main { padding-top: 16px !important; }
     </section>
 
 </div>    <section class="soft-card rounded-2xl p-3" id="goldCalc"><h2 class="font-extrabold">골드 거래 계산기</h2><div class="pairQty"><div><label>골드 수량</label><input id="goldAmount" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div><div><label>100만 골드당 단가 (원)</label><input id="goldRate" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div></div><select id="goldMode" onchange="goldCalcUpdate()"><option>구매</option><option>판매</option></select> <b id="goldResult">0원</b> <button onclick="copyGold()">거래글 복사</button></section>
-    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 색상 커스텀</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 ☆ 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
+    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 스킨 편집</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 ☆ 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
     <!-- 하단 팬메이드 / 저작권 면책 문구 -->
     <footer class="pt-4 pb-6 text-center text-xs sm:text-sm text-[#294D3D] leading-relaxed px-2">
       <p>농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
@@ -2929,6 +2974,7 @@ header button, header a { height: auto !important; }
     <label class="hw-sb-row"><span>크기 <output id="hwStickerSizeOut">120px</output></span><input type="range" id="hwStickerSize" min="40" max="320" step="4" value="120" aria-label="스티커 크기"></label>
     <label class="hw-sb-row"><span>회전 <output id="hwStickerRotOut">0°</output></span><input type="range" id="hwStickerRot" min="-45" max="45" step="1" value="0" aria-label="스티커 회전"></label>
     <label class="hw-sb-row"><span>투명도 <output id="hwStickerOpaOut">100%</output></span><input type="range" id="hwStickerOpa" min="20" max="100" step="5" value="100" aria-label="스티커 투명도"></label>
+    <button type="button" id="hwStickerCropBtn" class="hw-ext-btn">✂️ 이 스티커 자르기 (정사각·원형·비율)</button>
     <button type="button" id="hwStickerDeleteBtn" class="hw-ext-btn hw-ext-danger">🗑 이 스티커 삭제</button>
   </div>
 </div>
@@ -3338,6 +3384,7 @@ header button, header a { height: auto !important; }
     return {
       id: typeof s.id === 'string' && s.id ? s.id : ('s' + Math.random().toString(36).slice(2, 9)),
       src: s.src,
+      origSrc: (typeof s.origSrc === 'string' && s.origSrc.indexOf('data:image') === 0) ? s.origSrc : s.src,
       x: isFinite(Number(s.x)) ? Math.max(0, Math.min(1, Number(s.x))) : 0.5,
       y: isFinite(Number(s.y)) ? Math.max(0, Math.min(1, Number(s.y))) : 0.4,
       size: isFinite(Number(s.size)) ? Math.max(40, Math.min(320, Number(s.size))) : 120,
@@ -3456,7 +3503,7 @@ header button, header a { height: auto !important; }
   document.addEventListener('pointerdown', function (e) {
     if (!editMode || !selectedId) return;
     var t = e.target;
-    if (t && t.closest && (t.closest('.hw-sticker') || t.closest('#hwStickerBar'))) return;
+    if (t && t.closest && (t.closest('.hw-sticker') || t.closest('#hwStickerBar') || t.closest('dialog') || t.closest('#hwCyStage'))) return;
     selectSticker(null);
   }, true);
 
@@ -3576,6 +3623,30 @@ header button, header a { height: auto !important; }
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(renderStickers, 120);
   });
+
+  /* ============================================================
+     ✂️ 자르기 연동 API (새 스크립트에서 사용)
+     ============================================================ */
+  window.HwStickers = {
+    get: function (id) { return byId(id) || null; },
+    update: function (id, patch) {
+      var st = byId(id); if (!st) return null;
+      if (patch && typeof patch.src === 'string' && patch.src.indexOf('data:image') === 0) {
+        st.src = patch.src;
+        saveStickers();
+        renderStickers();
+        selectSticker(id);
+      }
+      return st;
+    }
+  };
+  (function () {
+    var cb = $('hwStickerCropBtn');
+    if (cb) cb.addEventListener('click', function () {
+      if (!selectedId) { setStickerStatus('먼저 자를 스티커를 선택해 주세요.'); return; }
+      if (typeof window.__hwOpenCrop === 'function') window.__hwOpenCrop(selectedId);
+    });
+  })();
 
   /* ============================================================
      초기화
@@ -3744,5 +3815,1169 @@ header button, header a { height: auto !important; }
 })();
 
 </script>
+
+<!-- ============================================================
+     🧸 환영님 싸이월드 미니홈피풍 프레임 v1 (잠금 · 한마디 · 미니미 · BGM · 커서 · 자르기)
+     ============================================================ -->
+<dialog id="hwLockDialog" class="hw-cy-dialog" aria-labelledby="hwLockTitle">
+  <form id="hwLockForm" class="hw-cy-dlg-inner" novalidate>
+    <h2 id="hwLockTitle">🔒 스킨 편집 잠금</h2>
+    <p class="hw-cy-dlg-desc">스킨·꾸미기 편집은 정해진 암호를 입력해야 열려요.<br>(한 번 풀면 이 창을 닫을 때까지 유지돼요)</p>
+    <label class="hw-cy-dlg-label" for="hwLockInput">암호</label>
+    <input type="password" id="hwLockInput" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="암호 입력" aria-label="스킨 편집 암호">
+    <p id="hwLockMsg" class="hw-cy-dlg-msg" role="alert" aria-live="assertive"></p>
+    <div class="hw-cy-dlg-btns">
+      <button type="button" id="hwLockCancel" class="hw-cy-btn">취소</button>
+      <button type="submit" id="hwLockOk" class="hw-cy-btn hw-cy-btn-primary">확인</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="hwCropDialog" class="hw-cy-dialog hw-crop-dialog" aria-labelledby="hwCropTitle">
+  <div class="hw-cy-dlg-inner hw-crop-inner">
+    <h2 id="hwCropTitle">✂️ 스티커 자르기</h2>
+    <p class="hw-cy-dlg-desc">모양을 고르고, 사진을 끌거나 슬라이더로 확대·위치를 맞춰 보세요.</p>
+    <div class="hw-crop-shapes" role="group" aria-label="자르기 모양">
+      <button type="button" data-hw-crop-shape="square" aria-pressed="true">⬜ 정사각</button>
+      <button type="button" data-hw-crop-shape="circle" aria-pressed="false">⚪ 원형</button>
+      <button type="button" data-hw-crop-shape="wide" aria-pressed="false">▭ 가로 4:3</button>
+      <button type="button" data-hw-crop-shape="tall" aria-pressed="false">▯ 세로 3:4</button>
+    </div>
+    <div class="hw-crop-stage">
+      <div class="hw-crop-mask" id="hwCropMask" data-shape="square">
+        <img id="hwCropImg" alt="자르기 미리보기" draggable="false">
+      </div>
+    </div>
+    <label class="hw-crop-row"><span>확대 <output id="hwCropZoomOut">100%</output></span><input type="range" id="hwCropZoom" min="100" max="300" step="5" value="100" aria-label="확대"></label>
+    <label class="hw-crop-row"><span>가로 위치 <output id="hwCropPanXOut">0</output></span><input type="range" id="hwCropPanX" min="-100" max="100" step="2" value="0" aria-label="가로 위치"></label>
+    <label class="hw-crop-row"><span>세로 위치 <output id="hwCropPanYOut">0</output></span><input type="range" id="hwCropPanY" min="-100" max="100" step="2" value="0" aria-label="세로 위치"></label>
+    <p id="hwCropMsg" class="hw-cy-dlg-msg" role="status"></p>
+    <div class="hw-cy-dlg-btns">
+      <button type="button" id="hwCropDefaultBtn" class="hw-cy-btn">↺ 원본으로</button>
+      <button type="button" id="hwCropCancel" class="hw-cy-btn">취소</button>
+      <button type="button" id="hwCropApply" class="hw-cy-btn hw-cy-btn-primary">✅ 적용</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="hwCursorTrail" aria-hidden="true"></div>
+<div id="hwBgmHost" aria-hidden="true"></div>
+
+<style id="hw-cy-style">
+/* ============================================================
+   🧸 싸이월드 미니홈피풍 프레임 · 사이드 꾸미기 공간
+   ============================================================ */
+html body { overflow-x: hidden; }
+.hw-sky, .hw-header-deco { display: none !important; }
+
+#hwCyStage { position: relative; z-index: 2; width: 100%; max-width: 1160px; margin: 0 auto; padding: 18px 16px 30px; box-sizing: border-box; }
+#hwCyFrame {
+  position: relative; box-sizing: border-box;
+  border: 2px dashed var(--border-strong, var(--border));
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 16px 38px -26px var(--shadow), 0 0 0 4px var(--paper-2) inset;
+  padding: 14px 18px 10px;
+}
+
+/* 상단 TODAY / TOTAL · TODAY IS... */
+.hw-cy-topbar { display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 2px 6px 10px; font-size: calc(13.5px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.4; flex-wrap: wrap; }
+.hw-cy-counts { display: inline-flex; align-items: center; gap: 6px; letter-spacing: .02em; }
+.hw-cy-counts b { color: var(--accent-hover); font-weight: 800; }
+.hw-cy-sep { opacity: .5; }
+.hw-cy-todayis { letter-spacing: .03em; }
+
+/* 3단 레이아웃 — 가운데 계산기, 양옆 스티커 꾸미기 여백 */
+.hw-cy-grid { display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; gap: 16px; align-items: start; }
+.hw-cy-center { min-width: 0; position: relative; z-index: 1; }
+.hw-cy-side { min-width: 0; display: grid; gap: 12px; align-content: start; }
+
+.hw-cy-widget {
+  box-sizing: border-box; width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--paper-2);
+  color: var(--text);
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: 0 2px 0 var(--border-soft);
+}
+.hw-cy-welcome {
+  text-align: center;
+  border: 1.5px solid var(--accent);
+  background: var(--paper-3);
+  color: var(--accent-hover);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: calc(12.5px * var(--hw-font-scale, 1));
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
+
+/* 미니미 박스 */
+.hw-minimi-box { display: grid; justify-items: center; gap: 6px; }
+.hw-minimi-avatar {
+  width: 92px; height: 92px; border-radius: 50%;
+  border: 2px dashed var(--border-strong, var(--border));
+  background: var(--card);
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: 0 4px 10px -6px var(--shadow);
+}
+.hw-minimi-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hw-minimi-empty { font-size: 38px; line-height: 1; opacity: .55; }
+.hw-minimi-name { font-size: calc(14.5px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); }
+.hw-minimi-hint { margin: 0; font-size: calc(11.5px * var(--hw-font-scale, 1)); line-height: 1.45; color: var(--text-soft); }
+.hw-minimi-actions { display: grid; gap: 6px; width: 100%; }
+.hw-mini-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
+  border-radius: 10px !important; padding: 6px 6px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important;
+  cursor: pointer; position: relative; overflow: hidden; width: 100%; box-sizing: border-box; line-height: 1.35;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+}
+.hw-mini-btn:hover { background: var(--paper-3) !important; }
+.hw-mini-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; padding: 0 !important; border: 0 !important; }
+.hw-mini-btn[hidden] { display: none !important; }
+.hw-cy-side-note { text-align: center; font-size: calc(11px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.5; opacity: .88; padding: 0 4px; }
+
+/* 방명록 버튼 */
+.hw-cy-guestbtn {
+  display: grid; justify-items: center; gap: 4px; cursor: pointer;
+  font-family: inherit; font-weight: 800;
+  font-size: calc(13px * var(--hw-font-scale, 1)) !important;
+  line-height: 1.4;
+}
+.hw-cy-guestbtn:hover { background: var(--paper-3); }
+.hw-guest-icon { font-size: calc(30px * var(--hw-font-scale, 1)); line-height: 1.1; }
+
+/* BGM 박스 */
+.hw-bgm-box { display: grid; gap: 6px; }
+.hw-bgm-box[hidden] { display: none !important; }
+.hw-bgm-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.hw-bgm-title { font-size: calc(13px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); }
+.hw-bgm-mini {
+  border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
+  border-radius: 8px !important; width: 24px; height: 22px; line-height: 1; padding: 0 !important; cursor: pointer;
+  font-size: 13px !important; font-weight: 800 !important;
+}
+.hw-bgm-now { font-size: calc(11.5px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.4; min-height: 1.4em; overflow-wrap: anywhere; }
+.hw-bgm-box.is-playing .hw-bgm-now { color: var(--accent-hover); font-weight: 800; }
+.hw-bgm-controls { display: flex; justify-content: center; gap: 6px; }
+.hw-bgm-controls button {
+  border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
+  border-radius: 9px !important; min-width: 36px; padding: 5px 4px !important; cursor: pointer;
+  font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; line-height: 1.2;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+}
+.hw-bgm-controls button:hover { background: var(--paper-3) !important; }
+.hw-bgm-controls button[aria-pressed="true"] { background: var(--accent) !important; color: var(--on-accent) !important; }
+.hw-bgm-editlink {
+  border: 0 !important; background: transparent !important; color: var(--text-soft) !important;
+  font-size: calc(11px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; cursor: pointer;
+  padding: 2px 0 !important; text-decoration: underline dashed; text-underline-offset: 3px;
+}
+.hw-bgm-restore {
+  position: fixed; right: 14px; bottom: 16px; z-index: 80;
+  border: 1.5px solid var(--border-strong) !important; background: var(--card) !important; color: var(--text) !important;
+  border-radius: 999px !important; padding: 8px 14px !important; font-weight: 800 !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; cursor: pointer;
+  box-shadow: 0 8px 20px -12px var(--shadow) !important;
+}
+.hw-bgm-restore[hidden] { display: none !important; }
+
+/* 카피라이트 */
+.hw-cy-copyright { text-align: center; padding: 14px 4px 2px; font-size: calc(12px * var(--hw-font-scale, 1)); color: var(--text-soft); letter-spacing: .01em; }
+
+/* 프레임 안으로 옮긴 header / main 보정 */
+.hw-cy-center > header {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 6px 8px !important;
+}
+.hw-cy-center > main.hw-shell { max-width: 100% !important; width: 100% !important; padding: 4px 2px 0 !important; }
+.hw-cy-center > main { margin-left: 0 !important; margin-right: 0 !important; }
+
+/* 타이틀 이미지 배지 */
+.hw-title-img-wrap {
+  width: 92px; height: 92px; border-radius: 50%; overflow: hidden;
+  border: 2.5px solid var(--border-strong, var(--border));
+  background: var(--paper-2); margin: 2px auto 6px;
+  box-shadow: 0 6px 14px -8px var(--shadow);
+  display: grid; place-items: center;
+}
+.hw-title-img-wrap[hidden] { display: none !important; }
+.hw-title-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 한마디 */
+.hw-momdi {
+  margin: 4px 0 0 !important; max-width: 100%; text-align: center;
+  font-size: calc(clamp(13px, 3.3vw, 16px) * var(--hw-font-scale, 1)) !important;
+  font-weight: 700; color: var(--text-soft) !important; line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+#hwTitle::before { content: "✧ "; color: var(--accent); font-weight: 700; }
+#hwTitle::after { content: " ✧"; color: var(--accent); font-weight: 700; }
+
+.hw-cy-editrow { margin-top: 8px; display: flex; justify-content: center; gap: 6px; }
+#hwEditOpenBtn { font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; padding: 5px 14px !important; min-height: 32px !important; border-radius: 999px !important; }
+html.hw-preview #hwEditOpenBtn, html.hw-preview .hw-cy-editrow { display: none !important; }
+
+/* 잠금: 잠금 해제 전에는 편집 패널 숨김 */
+body:not(.hw-unlocked) #hwThemePanel { display: none !important; }
+html.hw-preview #hwThemePanel { display: none !important; }
+html.hw-preview .hw-minimi-actions { display: none !important; }
+html.hw-preview .hw-bgm-editlink { display: none !important; }
+.hw-panel-lockrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px 2px; flex-wrap: wrap; }
+.hw-panel-unlocked-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 700; color: var(--accent-hover); }
+#hwRelockBtn { flex: 0 0 auto; padding: 6px 12px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; }
+
+/* 새 입력칸 */
+.hw-title-row input[type="url"] {
+  flex: 1 1 220px; min-width: 0; box-sizing: border-box;
+  border: 1.5px solid var(--border) !important; border-radius: 12px !important;
+  background: var(--card) !important; color: var(--text) !important;
+  padding: 10px 12px !important; font-size: calc(14px * var(--hw-font-scale, 1)) !important;
+  user-select: text !important; -webkit-user-select: text !important;
+}
+.hw-title-row input[type="url"]:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
+.hw-char-count { margin: 0; text-align: right; font-size: calc(12px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; font-weight: 700; }
+.hw-char-count b { color: var(--accent-hover); }
+
+/* 다이얼로그 공통 */
+dialog.hw-cy-dialog {
+  width: min(92vw, 420px); max-height: 88dvh; overflow: auto; margin: auto;
+  padding: 0; border: 2px solid var(--border-strong, var(--border)); border-radius: 22px;
+  background: var(--card); color: var(--text);
+  box-shadow: 0 18px 50px -20px var(--shadow);
+}
+dialog.hw-cy-dialog::backdrop { background: var(--overlay, rgba(45,30,40,.45)); }
+.hw-cy-dlg-inner { display: grid; gap: 10px; padding: 20px 20px 18px; }
+.hw-cy-dlg-inner h2 { margin: 0; font-size: calc(19px * var(--hw-font-scale, 1)) !important; font-weight: 800; }
+.hw-cy-dlg-desc { margin: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; color: var(--text-soft); line-height: 1.55; }
+.hw-cy-dlg-label { font-size: calc(13px * var(--hw-font-scale, 1)); font-weight: 700; }
+#hwLockInput {
+  width: 100%; box-sizing: border-box; text-align: center; letter-spacing: .35em;
+  border: 1.5px solid var(--border) !important; border-radius: 14px !important;
+  background: var(--paper-2) !important; color: var(--text) !important;
+  padding: 12px 10px !important; font-size: calc(20px * var(--hw-font-scale, 1)) !important; font-weight: 800;
+}
+#hwLockInput:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-mid); }
+.hw-cy-dlg-msg { margin: 0; min-height: 1.3em; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 700; color: #C2556B; }
+.hw-cy-dlg-msg:empty { display: none; }
+.hw-cy-dlg-msg.is-ok { color: var(--accent-hover); }
+.hw-cy-dlg-btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.hw-cy-btn {
+  border: 1.5px solid var(--border) !important; background: var(--paper-2) !important; color: var(--text) !important;
+  border-radius: 12px !important; padding: 9px 16px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; cursor: pointer;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+}
+.hw-cy-btn:hover { background: var(--paper-3) !important; }
+.hw-cy-btn-primary { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--border-strong) !important; }
+.hw-cy-dialog.shake { animation: hwShake .32s ease; }
+@keyframes hwShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)} }
+
+/* 자르기 다이얼로그 */
+dialog.hw-crop-dialog { width: min(94vw, 380px); }
+.hw-crop-shapes { display: flex; flex-wrap: wrap; gap: 6px; }
+.hw-crop-shapes button {
+  flex: 1 1 auto; border: 1.5px solid var(--border) !important; background: var(--paper-2) !important; color: var(--text) !important;
+  border-radius: 999px !important; padding: 6px 10px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; cursor: pointer;
+}
+.hw-crop-shapes button[aria-pressed="true"] { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--border-strong) !important; }
+.hw-crop-stage { display: grid; place-items: center; padding: 6px 0; }
+.hw-crop-mask {
+  position: relative; overflow: hidden; background: var(--paper-2);
+  border: 2px dashed var(--accent-hover); box-sizing: border-box;
+  touch-action: none; cursor: grab; width: 100%; max-width: 260px; aspect-ratio: 1/1;
+}
+.hw-crop-mask:active { cursor: grabbing; }
+.hw-crop-mask[data-shape="wide"] { aspect-ratio: 4/3; }
+.hw-crop-mask[data-shape="tall"] { aspect-ratio: 3/4; max-width: 195px; }
+.hw-crop-mask[data-shape="circle"] { border-radius: 50%; }
+.hw-crop-mask img { position: absolute; left: 0; top: 0; max-width: none !important; max-height: none !important; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.hw-crop-row { display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); align-items: center; gap: 8px; font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; font-weight: 700; }
+.hw-crop-row output { color: var(--accent-hover); font-weight: 800; margin-left: 4px; }
+.hw-crop-row input[type="range"] { width: 100%; }
+
+/* 스티커 자르기 버튼 */
+#hwStickerCropBtn { flex: initial; justify-self: start; padding: 7px 12px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+
+/* 커서 따라오기 레이어 */
+#hwCursorTrail { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 70; }
+.hw-trail-p { position: absolute; left: 0; top: 0; will-change: transform, opacity; pointer-events: none; user-select: none; line-height: 1; }
+.hw-trail-sparkle { color: var(--accent); text-shadow: 0 0 6px var(--accent-mid); animation: hwTrailFade .75s ease-out forwards; }
+.hw-trail-heart { color: #FF8FAE; animation: hwTrailFade .85s ease-out forwards; }
+.hw-trail-star { color: #F6C453; text-shadow: 0 0 6px #FFE9A8; animation: hwTrailFade .85s ease-out forwards; }
+@keyframes hwTrailFade {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--hw-tx, 0px)), calc(-50% - 18px)) scale(.45) rotate(var(--hw-tr, 20deg)); }
+}
+#hwCursorFollower { position: absolute; left: 0; top: 0; width: 44px; height: 44px; object-fit: contain; pointer-events: none; transform: translate(-50%, -50%); will-change: transform; display: none; }
+@media (hover: none), (pointer: coarse) { #hwCursorTrail { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { #hwCursorTrail { display: none !important; } }
+
+/* YouTube 플레이어 호스트 (화면 밖, 소리만) */
+#hwBgmHost { position: fixed; left: 0; top: 0; width: 200px; height: 112px; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1023px) {
+  #hwCyStage { max-width: 100%; padding: 12px 10px 24px; }
+  #hwCyFrame { padding: 12px 12px 10px; border-radius: 20px; }
+  .hw-cy-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "left right" "center center"; gap: 10px; }
+  .hw-cy-left { grid-area: left; }
+  .hw-cy-right { grid-area: right; }
+  .hw-cy-center { grid-area: center; }
+  .hw-cy-side-note { display: none; }
+}
+@media (max-width: 400px) {
+  #hwCyStage { padding: 8px 6px 20px; }
+  #hwCyFrame { padding: 10px 9px 8px; border-radius: 18px; }
+  .hw-cy-grid { gap: 8px; }
+  .hw-cy-widget { padding: 9px 6px; border-radius: 13px; }
+  .hw-minimi-avatar { width: 72px; height: 72px; }
+  .hw-minimi-empty { font-size: 30px; }
+  .hw-title-img-wrap { width: 76px; height: 76px; }
+  .hw-bgm-controls { gap: 4px; }
+  .hw-bgm-controls button { min-width: 30px; padding: 4px 2px !important; }
+  .hw-cy-topbar { font-size: calc(12.5px * var(--hw-font-scale, 1)); }
+  .hw-cy-center > header { padding: 2px 0 6px !important; }
+}
+</style>
+
+<script id="hw-cy-js">
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function readLS(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function writeLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  var root = document.documentElement;
+  var IS_PREVIEW = root.classList.contains('hw-preview') || !!window.hwPreviewTheme;
+
+  /* ============================================================
+     1) 싸이월드 미니홈피 프레임 구성
+     ============================================================ */
+  function buildFrame() {
+    var header = document.querySelector('body > header');
+    var main = document.querySelector('body > main');
+    if (!header || !main || $('hwCyStage')) return false;
+    var stage = document.createElement('div');
+    stage.id = 'hwCyStage';
+    stage.className = 'hw-cy-stage';
+    stage.innerHTML =
+      '<div id="hwCyFrame" class="hw-cy-frame">' +
+        '<div class="hw-cy-topbar">' +
+          '<div class="hw-cy-counts"><span id="hwTodayCount">TODAY 0</span><span class="hw-cy-sep">|</span><span id="hwTotalCount">TOTAL 0</span></div>' +
+          '<div class="hw-cy-todayis" id="hwTodayIs">TODAY IS... ♡</div>' +
+        '</div>' +
+        '<div class="hw-cy-grid">' +
+          '<aside class="hw-cy-side hw-cy-left" aria-label="왼쪽 꾸미기 공간">' +
+            '<div class="hw-cy-welcome">♡ WELCOME ♡</div>' +
+            '<div class="hw-cy-widget hw-minimi-box" id="hwMinimiBox">' +
+              '<div class="hw-minimi-avatar" id="hwMinimiAvatar"><span class="hw-minimi-empty" aria-hidden="true">👤</span></div>' +
+              '<div class="hw-minimi-name" id="hwMinimiName">환영 미니미</div>' +
+              '<p class="hw-minimi-hint" id="hwMinimiHint">아직 미니미 사진이 없어요.<br>내 사진을 올려 꾸며 보세요!</p>' +
+              '<div class="hw-minimi-actions">' +
+                '<label class="hw-mini-btn" id="hwMinimiUpload">📷 사진 올리기<input type="file" id="hwMinimiFile" accept="image/*" aria-label="미니미 사진 올리기"></label>' +
+                '<button type="button" id="hwMinimiDeleteBtn" class="hw-mini-btn" hidden>🗑 사진 삭제</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="hw-cy-side-note">양옆 여백에 스티커를 붙여 꾸밀 수 있어요 ✧</div>' +
+          '</aside>' +
+          '<div class="hw-cy-center" id="hwCyCenter"></div>' +
+          '<aside class="hw-cy-side hw-cy-right" aria-label="오른쪽 꾸미기 공간">' +
+            '<button type="button" class="hw-cy-widget hw-cy-guestbtn" id="hwGuestBtn" aria-label="방명록 열기">' +
+              '<span class="hw-guest-icon" aria-hidden="true">💌</span><span>방명록</span>' +
+            '</button>' +
+            '<div class="hw-cy-widget hw-bgm-box" id="hwBgmBox">' +
+              '<div class="hw-bgm-top"><span class="hw-bgm-title">♪ BGM</span><button type="button" id="hwBgmHideBtn" class="hw-bgm-mini" title="BGM 박스 숨기기" aria-label="BGM 박스 숨기기">–</button></div>' +
+              '<div class="hw-bgm-now" id="hwBgmNow">등록된 BGM 없음</div>' +
+              '<div class="hw-bgm-controls">' +
+                '<button type="button" id="hwBgmPlayBtn" aria-label="BGM 재생" title="재생" aria-pressed="false">▶</button>' +
+                '<button type="button" id="hwBgmPauseBtn" aria-label="BGM 일시정지" title="일시정지">⏸</button>' +
+                '<button type="button" id="hwBgmStopBtn" aria-label="BGM 정지" title="정지">⏹</button>' +
+              '</div>' +
+              '<button type="button" id="hwBgmEditBtn" class="hw-bgm-editlink">♪ 유튜브 BGM 설정</button>' +
+            '</div>' +
+          '</aside>' +
+        '</div>' +
+        '<div class="hw-cy-copyright">Copyright © Hwanyeong. Since 2026.</div>' +
+      '</div>' +
+      '<button type="button" id="hwBgmRestoreBtn" class="hw-bgm-restore" hidden>♪ BGM</button>';
+    header.parentNode.insertBefore(stage, header);
+    var center = $('hwCyCenter');
+    center.appendChild(header);
+    center.appendChild(main);
+    return true;
+  }
+  buildFrame();
+
+  function showCyToast(msg) {
+    var el = $('toast'); if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('opacity-0');
+    clearTimeout(showCyToast._t);
+    showCyToast._t = setTimeout(function () { el.classList.add('opacity-0'); }, 2200);
+  }
+
+  /* ============================================================
+     2) TODAY / TOTAL 방문 카운터 · TODAY IS...
+     ============================================================ */
+  (function initVisit() {
+    var VISIT_KEY = 'myhomeHwVisit';
+    var d = new Date();
+    var ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var v = readLS(VISIT_KEY, null);
+    if (!v || typeof v !== 'object') v = {};
+    if (v.date !== ymd) { v.date = ymd; v.today = 0; }
+    v.today = (Number(v.today) || 0) + 1;
+    v.total = (Number(v.total) || 0) + 1;
+    writeLS(VISIT_KEY, v);
+    var tEl = $('hwTodayCount'), totEl = $('hwTotalCount');
+    if (tEl) tEl.innerHTML = 'TODAY <b>' + v.today + '</b>';
+    if (totEl) totEl.innerHTML = 'TOTAL <b>' + v.total + '</b>';
+    var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    var isEl = $('hwTodayIs');
+    if (isEl) isEl.textContent = 'TODAY IS... ' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + days[d.getDay()] + ' ♡';
+  })();
+
+  /* ============================================================
+     3) 공용: 이미지 파일 → 리사이즈 dataURL
+     ============================================================ */
+  function fileToDataURL(file, maxDim, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+          if (!W || !H) throw new Error('empty');
+          var sx = 0, sy = 0, sw = W, sh = H;
+          if (opts.square) { var side = Math.min(W, H); sx = (W - side) / 2; sy = (H - side) / 2; sw = sh = side; }
+          var scale = Math.min(1, maxDim / Math.max(sw, sh));
+          var cw = Math.max(1, Math.round(sw * scale)), ch = Math.max(1, Math.round(sh * scale));
+          var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+          var ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+          var out = c.toDataURL('image/webp', 0.88);
+          if (out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/png');
+          try { URL.revokeObjectURL(url); } catch (e) { }
+          resolve({ src: out, w: cw, h: ch });
+        } catch (err) { try { URL.revokeObjectURL(url); } catch (e) { } reject(err); }
+      };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) { } reject(new Error('load')); };
+      img.src = url;
+    });
+  }
+
+  /* ============================================================
+     4) 💬 한마디 (최대 30자)
+     ============================================================ */
+  (function initMomdi() {
+    var MOMDI_KEY = 'myhomeHwMomdi', DEFAULT_MOMDI = '환영이의 마이홈에 놀러와 주세요 ♡';
+    var momdi = readLS(MOMDI_KEY, '');
+    if (typeof momdi !== 'string') momdi = '';
+    if (!momdi) { try { var rawMomdi = localStorage.getItem(MOMDI_KEY); if (rawMomdi && rawMomdi.charAt(0) !== '"') momdi = rawMomdi; } catch (e) { } }
+    var pEl = $('hwMomdi'), inp = $('hwMomdiInput'), cnt = $('hwMomdiCount'), resetBtn = $('hwMomdiReset');
+    function current() {
+      var v = String(momdi || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+      return v || DEFAULT_MOMDI;
+    }
+    function apply(persist) {
+      var v = current();
+      if (pEl) pEl.textContent = v;
+      if (inp && document.activeElement !== inp) inp.value = (String(momdi || '').trim() ? String(momdi).slice(0, 30) : '');
+      if (cnt) cnt.textContent = String(inp && inp.value ? inp.value.length : v.length);
+      if (persist) {
+        try {
+          if (String(momdi || '').trim()) localStorage.setItem(MOMDI_KEY, JSON.stringify(String(momdi).slice(0, 30)));
+          else localStorage.removeItem(MOMDI_KEY);
+        } catch (e) { }
+      }
+    }
+    if (inp) inp.addEventListener('input', function () {
+      momdi = inp.value.slice(0, 30);
+      apply(true);
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      momdi = '';
+      if (inp) inp.value = '';
+      apply(true);
+      showCyToast('↺ 한마디를 기본값으로 되돌렸어요.');
+    });
+    apply(false);
+  })();
+
+  /* ============================================================
+     5) 🖼 타이틀 이미지 배지
+     ============================================================ */
+  (function initTitleImage() {
+    var KEY = 'myhomeHwTitleImg';
+    var src = readLS(KEY, '');
+    if (typeof src !== 'string') src = '';
+    var wrap = $('hwTitleImageWrap'), img = $('hwTitleImage'), fileInp = $('hwTitleImgFile'), del = $('hwTitleImgDelete'), st = $('hwTitleImgStatus');
+    function setStatus(m) { if (st) st.textContent = m || ''; }
+    function apply() {
+      if (src && src.indexOf('data:image') === 0) {
+        if (img) img.src = src;
+        if (wrap) wrap.hidden = false;
+      } else {
+        if (img) img.removeAttribute('src');
+        if (wrap) wrap.hidden = true;
+      }
+    }
+    if (fileInp) fileInp.addEventListener('change', function () {
+      var f = fileInp.files && fileInp.files[0]; fileInp.value = '';
+      if (!f) return;
+      setStatus('이미지를 준비하는 중…');
+      fileToDataURL(f, 256, { square: true }).then(function (res) {
+        src = res.src;
+        var ok = writeLS(KEY, src);
+        apply();
+        setStatus('✅ 타이틀 이미지를 올렸어요!' + (ok ? '' : ' (저장 공간이 부족해 새로고침 후에는 유지되지 않을 수 있어요)'));
+      }).catch(function () { setStatus('⚠️ 이미지를 불러오지 못했어요. 다른 이미지로 시도해 주세요.'); });
+    });
+    if (del) del.addEventListener('click', function () {
+      if (!src) { setStatus('삭제할 타이틀 이미지가 없어요.'); return; }
+      src = '';
+      try { localStorage.removeItem(KEY); } catch (e) { }
+      apply();
+      setStatus('🗑 타이틀 이미지를 삭제했어요.');
+    });
+    apply();
+  })();
+
+  /* ============================================================
+     6) 🔒 스킨 편집 잠금 (암호 0918 · 세션 유지)
+     ============================================================ */
+  var PASS = '0918', UNLOCK_KEY = 'myhomeHwUnlocked';
+  var pendingSection = null;
+
+  function isUnlocked() { try { return sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) { return false; } }
+  function openPanelBody() {
+    var b = $('hwThemeBody'); if (!b) return;
+    b.hidden = false;
+    var t = $('hwThemeToggle'); if (t) t.setAttribute('aria-expanded', 'true');
+    var a = $('hwThemeArrow'); if (a) a.textContent = '▴';
+  }
+  function closePanelBody() {
+    var b = $('hwThemeBody'); if (!b) return;
+    b.hidden = true;
+    var t = $('hwThemeToggle'); if (t) t.setAttribute('aria-expanded', 'false');
+    var a = $('hwThemeArrow'); if (a) a.textContent = '▾';
+  }
+  function scrollToEditSection(secId) {
+    var panel = $('hwThemePanel'); if (!panel) return;
+    var target = (secId && $(secId)) || panel;
+    setTimeout(function () {
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { target.scrollIntoView(); } catch (e2) { } }
+    }, 80);
+  }
+  function applyLockUi() {
+    var unlocked = isUnlocked();
+    document.body.classList.toggle('hw-unlocked', unlocked);
+    var btn = $('hwEditOpenBtn');
+    if (btn) btn.textContent = unlocked ? '🎨 스킨 편집' : '🔒 스킨 편집';
+    if (unlocked) openPanelBody(); else closePanelBody();
+  }
+  function openLockDialog(sectionId) {
+    if (IS_PREVIEW) return;
+    pendingSection = sectionId || null;
+    var d = $('hwLockDialog'); if (!d) return;
+    var msg = $('hwLockMsg'), inp = $('hwLockInput');
+    if (msg) msg.textContent = '';
+    if (inp) inp.value = '';
+    try { if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else if (inp) { inp.focus(); } } catch (e) { }
+    setTimeout(function () { try { if (inp) inp.focus(); } catch (e) { } }, 60);
+  }
+  function openEditSection(secId) {
+    if (IS_PREVIEW) return;
+    if (isUnlocked()) { openPanelBody(); scrollToEditSection(secId); }
+    else openLockDialog(secId);
+  }
+
+  (function initLock() {
+    applyLockUi();
+    var openBtn = $('hwEditOpenBtn');
+    if (openBtn) openBtn.addEventListener('click', function () {
+      if (IS_PREVIEW) return;
+      if (isUnlocked()) { openPanelBody(); scrollToEditSection(null); }
+      else openLockDialog(null);
+    });
+    var form = $('hwLockForm');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inp = $('hwLockInput'), msg = $('hwLockMsg'), dlg = $('hwLockDialog');
+      var v = (inp && inp.value ? inp.value : '').trim();
+      if (v === PASS) {
+        try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e2) { }
+        if (dlg && dlg.open) dlg.close();
+        applyLockUi();
+        var sec = pendingSection; pendingSection = null;
+        scrollToEditSection(sec);
+        showCyToast('🔓 잠금이 해제됐어요! 이제 자유롭게 꾸며 보세요.');
+      } else {
+        if (msg) msg.textContent = '암호가 맞지 않아요. 다시 입력해 주세요.';
+        if (dlg) { dlg.classList.remove('shake'); void dlg.offsetWidth; dlg.classList.add('shake'); }
+        if (inp) { try { inp.focus(); inp.select(); } catch (e2) { } }
+      }
+    });
+    var cancel = $('hwLockCancel');
+    if (cancel) cancel.addEventListener('click', function () {
+      var d = $('hwLockDialog'); if (d && d.open) d.close();
+      pendingSection = null;
+    });
+    var relock = $('hwRelockBtn');
+    if (relock) relock.addEventListener('click', function () {
+      try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) { }
+      applyLockUi();
+      showCyToast('🔒 스킨 편집을 다시 잠갔어요.');
+      try { $('hwEditOpenBtn').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+    });
+    window.openHwTheme = function () {
+      if (IS_PREVIEW) return;
+      if (isUnlocked()) { openPanelBody(); scrollToEditSection(null); }
+      else openLockDialog(null);
+    };
+  })();
+
+  /* ============================================================
+     7) 🤖 미니미 사진
+     ============================================================ */
+  (function initMinimi() {
+    var KEY = 'myhomeHwMinimi';
+    var src = readLS(KEY, '');
+    if (typeof src !== 'string') src = '';
+    var avatar = $('hwMinimiAvatar'), hint = $('hwMinimiHint'), fileInp = $('hwMinimiFile'), del = $('hwMinimiDeleteBtn'), uploadLabel = $('hwMinimiUpload');
+    function apply() {
+      if (!avatar) return;
+      if (src && src.indexOf('data:image') === 0) {
+        avatar.innerHTML = '';
+        var img = document.createElement('img'); img.src = src; img.alt = '환영 미니미'; img.draggable = false;
+        avatar.appendChild(img);
+        if (hint) hint.textContent = '환영님의 미니미 ♡';
+        if (del) del.hidden = false;
+        if (uploadLabel) uploadLabel.firstChild && (uploadLabel.firstChild.nodeValue = '📷 사진 바꾸기');
+      } else {
+        avatar.innerHTML = '<span class="hw-minimi-empty" aria-hidden="true">👤</span>';
+        if (hint) hint.innerHTML = '아직 미니미 사진이 없어요.<br>내 사진을 올려 꾸며 보세요!';
+        if (del) del.hidden = true;
+        if (uploadLabel) uploadLabel.firstChild && (uploadLabel.firstChild.nodeValue = '📷 사진 올리기');
+      }
+    }
+    if (uploadLabel) uploadLabel.addEventListener('click', function (e) {
+      if (IS_PREVIEW) { e.preventDefault(); return; }
+      if (!isUnlocked()) {
+        e.preventDefault();
+        openLockDialog('hwMinimiBox');
+        setTimeout(function () { showCyToast('🔓 잠금을 풀고 「📷 사진 올리기」를 다시 눌러 주세요.'); }, 200);
+      }
+    }, true);
+    if (fileInp) fileInp.addEventListener('change', function () {
+      var f = fileInp.files && fileInp.files[0]; fileInp.value = '';
+      if (!f) return;
+      if (!isUnlocked()) { openLockDialog('hwMinimiBox'); return; }
+      fileToDataURL(f, 420, { square: true }).then(function (res) {
+        src = res.src;
+        var ok = writeLS(KEY, src);
+        apply();
+        showCyToast(ok ? '🖼 미니미 사진을 바꿨어요!' : '🖼 사진은 바뀌었지만 저장 공간이 부족해 새로고침 후엔 유지되지 않을 수 있어요.');
+      }).catch(function () { showCyToast('⚠️ 이미지를 불러오지 못했어요.'); });
+    });
+    if (del) del.addEventListener('click', function () {
+      src = '';
+      try { localStorage.removeItem(KEY); } catch (e) { }
+      apply();
+      showCyToast('🗑 미니미 사진을 삭제했어요.');
+    });
+    apply();
+  })();
+
+  /* ============================================================
+     8) 💌 방명록 (기존 건의 폼 연결)
+     ============================================================ */
+  (function initGuest() {
+    var b = $('hwGuestBtn');
+    if (b) b.addEventListener('click', function () {
+      var dlg = $('feedbackDialog');
+      if (dlg && typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+    });
+  })();
+
+  /* ============================================================
+     9) 🎵 유튜브 BGM (YouTube IFrame Player API)
+     ============================================================ */
+  var ytPlayer = null, ytReady = false, ytPendingPlay = false, ytLoadingPromise = null, ytCreating = null;
+  function parseYouTubeId(input) {
+    var s = String(input || '').trim();
+    if (!s) return null;
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    if (m) return m[1];
+    try {
+      var u = new URL(s);
+      var v = u.searchParams.get('v');
+      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      if (u.hostname.indexOf('youtu.be') >= 0) {
+        var p = u.pathname.replace(/^\//, '').slice(0, 11);
+        if (/^[A-Za-z0-9_-]{11}$/.test(p)) return p;
+      }
+    } catch (e) { }
+    return null;
+  }
+  function loadYT() {
+    if (ytLoadingPromise) return ytLoadingPromise;
+    ytLoadingPromise = new Promise(function (resolve, reject) {
+      if (window.YT && window.YT.Player) { resolve(); return; }
+      var done = false;
+      function fin(ok) {
+        if (done) return; done = true;
+        if (ok) resolve(); else { ytLoadingPromise = null; reject(new Error('yt-load')); }
+      }
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        try { if (typeof prev === 'function') prev(); } catch (e) { }
+        fin(true);
+      };
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.async = true;
+      s.onerror = function () { fin(false); };
+      document.head.appendChild(s);
+      setTimeout(function () { if (window.YT && window.YT.Player) fin(true); else fin(false); }, 9000);
+    });
+    return ytLoadingPromise;
+  }
+
+  (function initBgm() {
+    var BGM_KEY = 'myhomeHwBgm';
+    var saved = readLS(BGM_KEY, null);
+    if (!saved || typeof saved !== 'object') saved = {};
+    var state = {
+      videoId: typeof saved.videoId === 'string' ? saved.videoId : '',
+      url: typeof saved.url === 'string' ? saved.url : '',
+      hidden: !!saved.hidden
+    };
+    var stat = 'idle';
+
+    function save() { writeLS(BGM_KEY, state); }
+    function setStatus(m) { var el = $('hwBgmStatus'); if (el) el.textContent = m || ''; }
+    function updateBox() {
+      var box = $('hwBgmBox'), now = $('hwBgmNow');
+      if (now) {
+        if (!state.videoId) now.textContent = '등록된 BGM 없음';
+        else if (stat === 'playing') now.textContent = '♪ BGM 재생 중';
+        else if (stat === 'paused') now.textContent = '⏸ 일시정지됨';
+        else now.textContent = '▶ 를 눌러 재생';
+      }
+      if (box) box.classList.toggle('is-playing', stat === 'playing');
+      var pb = $('hwBgmPlayBtn');
+      if (pb) pb.setAttribute('aria-pressed', String(stat === 'playing'));
+      var urlInp = $('hwBgmUrl');
+      if (urlInp && document.activeElement !== urlInp && !urlInp.value && state.videoId) {
+        urlInp.value = state.url || ('https://www.youtube.com/watch?v=' + state.videoId);
+      }
+    }
+    function applyVisibility() {
+      var box = $('hwBgmBox'); if (box) box.hidden = !!state.hidden;
+      var rb = $('hwBgmRestoreBtn'); if (rb) rb.hidden = !state.hidden;
+    }
+    function destroyPlayer() {
+      ytPendingPlay = false; ytReady = false; ytCreating = null;
+      if (ytPlayer) { try { ytPlayer.destroy(); } catch (e) { } }
+      ytPlayer = null;
+      var host = $('hwBgmHost'); if (host) host.replaceChildren();
+    }
+    function createPlayer(videoId) {
+      destroyPlayer();
+      ytCreating = loadYT().then(function () {
+        return new Promise(function (resolve, reject) {
+          var host = $('hwBgmHost');
+          var div = document.createElement('div'); div.id = 'hwBgmPlayer';
+          host.appendChild(div);
+          ytPlayer = new window.YT.Player('hwBgmPlayer', {
+            width: '200', height: '112', videoId: videoId,
+            playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, loop: 1, playlist: videoId, modestbranding: 1, playsinline: 1, rel: 0 },
+            events: {
+              onReady: function () {
+                ytReady = true; resolve(ytPlayer);
+                if (ytPendingPlay) { ytPendingPlay = false; try { ytPlayer.playVideo(); } catch (e) { } }
+              },
+              onStateChange: function (ev) {
+                var s = ev.data;
+                if (s === 1) stat = 'playing';
+                else if (s === 2) stat = 'paused';
+                else if (s === 0) stat = 'idle';
+                else if (s === 5) stat = 'idle';
+                updateBox();
+              },
+              onError: function () {
+                stat = 'idle'; updateBox();
+                setStatus('⚠️ 이 영상은 재생할 수 없어요. 다른 유튜브 링크를 넣어 보세요.');
+              }
+            }
+          });
+        });
+      }).catch(function (err) {
+        ytCreating = null; ytPendingPlay = false;
+        setStatus('⚠️ 유튜브 플레이어를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+        throw err;
+      });
+      return ytCreating;
+    }
+
+    var playBtn = $('hwBgmPlayBtn'), pauseBtn = $('hwBgmPauseBtn'), stopBtn = $('hwBgmStopBtn');
+    if (playBtn) playBtn.addEventListener('click', function () {
+      if (!state.videoId) {
+        setStatus('먼저 「🎵 유튜브 BGM」에서 링크를 등록해 주세요.');
+        openEditSection('hwBgmSec');
+        return;
+      }
+      if (ytPlayer && ytReady) {
+        try { ytPlayer.playVideo(); } catch (e) { }
+        return;
+      }
+      ytPendingPlay = true;
+      if (!ytCreating) {
+        createPlayer(state.videoId).catch(function () { });
+      }
+    });
+    if (pauseBtn) pauseBtn.addEventListener('click', function () {
+      if (ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (e) { } }
+    });
+    if (stopBtn) stopBtn.addEventListener('click', function () {
+      if (ytPlayer && ytReady) {
+        try { ytPlayer.pauseVideo(); ytPlayer.seekTo(0); } catch (e) { }
+        stat = 'idle'; updateBox();
+      }
+    });
+    var hideBtn = $('hwBgmHideBtn');
+    if (hideBtn) hideBtn.addEventListener('click', function () { state.hidden = true; save(); applyVisibility(); });
+    var restoreBtn = $('hwBgmRestoreBtn');
+    if (restoreBtn) restoreBtn.addEventListener('click', function () { state.hidden = false; save(); applyVisibility(); });
+    var editBtn = $('hwBgmEditBtn');
+    if (editBtn) editBtn.addEventListener('click', function () { openEditSection('hwBgmSec'); });
+
+    var applyBtn = $('hwBgmApply'), clearBtn = $('hwBgmClear'), urlInp = $('hwBgmUrl');
+    if (applyBtn) applyBtn.addEventListener('click', function () {
+      var raw = (urlInp && urlInp.value ? urlInp.value : '').trim();
+      if (!raw) { setStatus('유튜브 링크를 입력해 주세요.'); return; }
+      var id = parseYouTubeId(raw);
+      if (!id) { setStatus('⚠️ 유튜브 영상 링크를 알아보지 못했어요. 예: https://www.youtube.com/watch?v=XXXXXXXXXXX 또는 https://youtu.be/XXXXXXXXXXX'); return; }
+      state.videoId = id; state.url = raw; stat = 'idle'; save();
+      updateBox();
+      setStatus('✅ BGM을 등록했어요! 오른쪽 「♪ BGM」 박스의 ▶ 를 눌러 재생해 보세요.');
+      createPlayer(id).catch(function () { });
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      state.videoId = ''; state.url = ''; stat = 'idle'; save();
+      destroyPlayer();
+      if (urlInp) urlInp.value = '';
+      updateBox();
+      setStatus('🗑 BGM을 해제했어요.');
+    });
+
+    applyVisibility();
+    updateBox();
+    if (state.videoId) {
+      urlInp && urlInp.value === '' && (urlInp.value = state.url || ('https://www.youtube.com/watch?v=' + state.videoId));
+      createPlayer(state.videoId).catch(function () { });
+    }
+  })();
+
+  /* ============================================================
+     10) 🖱 커서 & 따라오는 이펙트
+     ============================================================ */
+  (function initCursor() {
+    var CURSOR_KEY = 'myhomeHwCursor', CURSOR_IMG_KEY = 'myhomeHwCursorImg';
+    var saved = readLS(CURSOR_KEY, null);
+    var state = { mode: saved && typeof saved.mode === 'string' ? saved.mode : 'sparkle' };
+    if (['none', 'sparkle', 'heart', 'star', 'image'].indexOf(state.mode) < 0) state.mode = 'sparkle';
+    var img = readLS(CURSOR_IMG_KEY, '');
+    if (typeof img !== 'string' || img.indexOf('data:image') !== 0) img = '';
+
+    var trailHost = $('hwCursorTrail');
+    var follower = null, followerRaf = 0, fx = 0, fy = 0, tx = 0, ty = 0, followerActive = false;
+    var lastSpawn = 0, lastX = 0, lastY = 0;
+    var finePointer = false, reducedMotion = false;
+    try {
+      finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) { }
+    var cursorStyleEl = null;
+
+    function setCssCursor(url) {
+      if (!cursorStyleEl) {
+        cursorStyleEl = document.createElement('style');
+        cursorStyleEl.id = 'hwCursorCss';
+        document.head.appendChild(cursorStyleEl);
+      }
+      if (url) {
+        cursorStyleEl.textContent = 'html.hw-cursor-img, html.hw-cursor-img * { cursor: url("' + url + '") 4 4, auto !important; }';
+        root.classList.add('hw-cursor-img');
+      } else {
+        cursorStyleEl.textContent = '';
+        root.classList.remove('hw-cursor-img');
+      }
+    }
+    function makeCssCursor(src) {
+      return new Promise(function (resolve) {
+        var im = new Image();
+        im.onload = function () {
+          try {
+            var c = document.createElement('canvas'); c.width = 32; c.height = 32;
+            var ctx = c.getContext('2d');
+            var s = Math.max(32 / im.width, 32 / im.height);
+            var dw = im.width * s, dh = im.height * s;
+            ctx.drawImage(im, (32 - dw) / 2, (32 - dh) / 2, dw, dh);
+            resolve(c.toDataURL('image/png'));
+          } catch (e) { resolve(null); }
+        };
+        im.onerror = function () { resolve(null); };
+        im.src = src;
+      });
+    }
+
+    function setStatus(m) { var el = $('hwCursorStatus'); if (el) el.textContent = m || ''; }
+    function enabled() { return finePointer && !reducedMotion && state.mode !== 'none'; }
+
+    function ensureFollower() {
+      if (follower) return follower;
+      follower = document.createElement('img');
+      follower.id = 'hwCursorFollower'; follower.alt = ''; follower.draggable = false;
+      trailHost.appendChild(follower);
+      return follower;
+    }
+    function stepFollower() {
+      followerRaf = 0;
+      if (!followerActive || !follower) return;
+      fx += (tx - fx) * 0.18; fy += (ty - fy) * 0.18;
+      follower.style.transform = 'translate(' + fx.toFixed(1) + 'px,' + fy.toFixed(1) + 'px) translate(-50%,-50%)';
+      if (Math.abs(tx - fx) + Math.abs(ty - fy) > 0.6) followerRaf = requestAnimationFrame(stepFollower);
+      else { fx = tx; fy = ty; followerActive = false; }
+    }
+    function spawnParticle(x, y) {
+      if (!trailHost || trailHost.children.length > 46) return;
+      var chars = { sparkle: ['✧', '✦', '✧', '⋆'], heart: ['♥', '♡'], star: ['★', '☆'] }[state.mode] || ['✧'];
+      var sp = document.createElement('span');
+      sp.textContent = chars[Math.floor(Math.random() * chars.length)];
+      sp.className = 'hw-trail-p hw-trail-' + state.mode;
+      sp.style.fontSize = (11 + Math.random() * 9).toFixed(1) + 'px';
+      sp.style.left = (x + (Math.random() * 14 - 7)).toFixed(1) + 'px';
+      sp.style.top = (y + (Math.random() * 14 - 7)).toFixed(1) + 'px';
+      sp.style.setProperty('--hw-tr', (Math.random() * 80 - 40).toFixed(0) + 'deg');
+      sp.style.setProperty('--hw-tx', (Math.random() * 20 - 10).toFixed(0) + 'px');
+      trailHost.appendChild(sp);
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1600);
+    }
+    function onMove(e) {
+      if (!enabled()) return;
+      tx = e.clientX; ty = e.clientY;
+      if (state.mode === 'image') {
+        if (!img) return;
+        var f = ensureFollower();
+        if (f.getAttribute('src') !== img) f.setAttribute('src', img);
+        f.style.display = 'block';
+        if (!followerActive) { fx = tx; fy = ty; followerActive = true; }
+        if (!followerRaf) followerRaf = requestAnimationFrame(stepFollower);
+        return;
+      }
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      var dist = Math.abs(e.clientX - lastX) + Math.abs(e.clientY - lastY);
+      if (now - lastSpawn < 55 || dist < 7) return;
+      lastSpawn = now; lastX = e.clientX; lastY = e.clientY;
+      spawnParticle(e.clientX, e.clientY);
+    }
+    function apply(persist) {
+      document.querySelectorAll('[data-hw-cursor]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.hwCursor === state.mode));
+      });
+      if (state.mode === 'image' && img) {
+        makeCssCursor(img).then(function (cssUrl) { if (state.mode === 'image') setCssCursor(cssUrl); });
+        if (enabled()) ensureFollower();
+      } else {
+        setCssCursor(null);
+        if (follower) follower.style.display = 'none';
+        followerActive = false;
+      }
+      if (persist) writeLS(CURSOR_KEY, state);
+      var label = { none: '없음', sparkle: '✨ 반짝이', heart: '💖 하트', star: '⭐ 별', image: '🖼 내 이미지' }[state.mode] || state.mode;
+      if (!finePointer) setStatus('현재: ' + label + ' — 터치 기기에서는 따라오기 이펙트가 자동으로 꺼져요.');
+      else if (reducedMotion) setStatus('현재: ' + label + ' — 기기의 「모션 줄이기」 설정으로 자동으로 꺼져 있어요.');
+      else setStatus('현재: ' + label + ' — 화면 위에서 마우스를 움직여 보세요!');
+      updateDeleteBtn();
+    }
+    function updateDeleteBtn() {
+      var del = $('hwCursorImgDelete');
+      if (del) del.disabled = !img;
+    }
+    document.querySelectorAll('[data-hw-cursor]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = b.dataset.hwCursor;
+        if (m === 'image' && !img) {
+          setStatus('먼저 「📷 커서·따라오기 이미지 올리기」로 이미지를 올려 주세요.');
+          return;
+        }
+        state.mode = m;
+        apply(true);
+      });
+    });
+    var fileInp = $('hwCursorImgFile');
+    if (fileInp) fileInp.addEventListener('change', function () {
+      var f = fileInp.files && fileInp.files[0]; fileInp.value = '';
+      if (!f) return;
+      fileToDataURL(f, 160, { square: true }).then(function (res) {
+        img = res.src;
+        var ok = writeLS(CURSOR_IMG_KEY, img);
+        state.mode = 'image';
+        apply(true);
+        setStatus(ok ? '✅ 커서 이미지를 올렸어요! 이제 마우스를 따라와요.' : '✅ 이미지는 올라갔지만 저장 공간이 부족해 새로고침 후엔 유지되지 않을 수 있어요.');
+      }).catch(function () { setStatus('⚠️ 이미지를 불러오지 못했어요. 다른 이미지로 시도해 주세요.'); });
+    });
+    var delBtn = $('hwCursorImgDelete');
+    if (delBtn) delBtn.addEventListener('click', function () {
+      if (!img) return;
+      img = '';
+      try { localStorage.removeItem(CURSOR_IMG_KEY); } catch (e) { }
+      if (state.mode === 'image') state.mode = 'sparkle';
+      apply(true);
+      setStatus('🗑 커서 이미지를 삭제했어요.');
+    });
+
+    if (finePointer && !reducedMotion) {
+      document.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('mouseleave', function () { if (follower) follower.style.display = 'none'; followerActive = false; });
+    }
+    apply(false);
+  })();
+
+  /* ============================================================
+     11) ✂️ 스티커 자르기 다이얼로그
+     ============================================================ */
+  (function initCrop() {
+    var dlg = $('hwCropDialog');
+    if (!dlg) return;
+    var cs = { id: null, shape: 'square', zoom: 100, panX: 0, panY: 0, img: null };
+    function setMsg(m) { var el = $('hwCropMsg'); if (el) el.textContent = m || ''; }
+    function maskEl() { return $('hwCropMask'); }
+    function layout() {
+      var mask = maskEl(), imgEl = $('hwCropImg');
+      if (!cs.img || !mask) return null;
+      mask.setAttribute('data-shape', cs.shape);
+      var vw = mask.clientWidth, vh = mask.clientHeight;
+      if (!vw || !vh) return null;
+      var W = cs.img.naturalWidth, H = cs.img.naturalHeight;
+      var base = Math.max(vw / W, vh / H);
+      var s = base * (cs.zoom / 100);
+      var dw = W * s, dh = H * s;
+      var maxPanX = Math.max(0, (dw - vw) / 2), maxPanY = Math.max(0, (dh - vh) / 2);
+      var px = (cs.panX / 100) * maxPanX, py = (cs.panY / 100) * maxPanY;
+      var left = (vw - dw) / 2 + px, top = (vh - dh) / 2 + py;
+      imgEl.style.width = dw + 'px'; imgEl.style.height = dh + 'px';
+      imgEl.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+      return { vw: vw, vh: vh, W: W, H: H, s: s, left: left, top: top, maxPanX: maxPanX, maxPanY: maxPanY };
+    }
+    function syncUI() {
+      $('hwCropZoom').value = String(cs.zoom); $('hwCropZoomOut').textContent = cs.zoom + '%';
+      $('hwCropPanX').value = String(cs.panX); $('hwCropPanXOut').textContent = String(Math.round(cs.panX));
+      $('hwCropPanY').value = String(cs.panY); $('hwCropPanYOut').textContent = String(Math.round(cs.panY));
+      document.querySelectorAll('[data-hw-crop-shape]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.hwCropShape === cs.shape));
+      });
+      layout();
+    }
+    window.__hwOpenCrop = function (id) {
+      var st = window.HwStickers && window.HwStickers.get ? window.HwStickers.get(id) : null;
+      if (!st) return;
+      cs.id = id; cs.zoom = 100; cs.panX = 0; cs.panY = 0; cs.img = null;
+      setMsg('이미지를 불러오는 중…');
+      try { if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } } catch (e) { }
+      var src = st.origSrc || st.src;
+      var im = new Image();
+      im.onload = function () {
+        cs.img = im;
+        $('hwCropImg').src = src;
+        setMsg('');
+        requestAnimationFrame(function () { syncUI(); });
+      };
+      im.onerror = function () { setMsg('⚠️ 이미지를 불러오지 못했어요.'); };
+      im.src = src;
+    };
+    document.querySelectorAll('[data-hw-crop-shape]').forEach(function (b) {
+      b.addEventListener('click', function () { cs.shape = b.dataset.hwCropShape; syncUI(); });
+    });
+    $('hwCropZoom').addEventListener('input', function () { cs.zoom = Number(this.value) || 100; syncUI(); });
+    $('hwCropPanX').addEventListener('input', function () { cs.panX = Number(this.value) || 0; syncUI(); });
+    $('hwCropPanY').addEventListener('input', function () { cs.panY = Number(this.value) || 0; syncUI(); });
+
+    (function bindDrag() {
+      var mask = maskEl(); if (!mask) return;
+      var drag = null;
+      mask.addEventListener('pointerdown', function (ev) {
+        var m = layout(); if (!m) return;
+        drag = { x: ev.clientX, y: ev.clientY, px: (cs.panX / 100) * m.maxPanX, py: (cs.panY / 100) * m.maxPanY, mx: m.maxPanX, my: m.maxPanY };
+        try { mask.setPointerCapture(ev.pointerId); } catch (e) { }
+        ev.preventDefault();
+      });
+      mask.addEventListener('pointermove', function (ev) {
+        if (!drag) return;
+        var nx = drag.px + (ev.clientX - drag.x), ny = drag.py + (ev.clientY - drag.y);
+        cs.panX = drag.mx > 0 ? Math.max(-100, Math.min(100, (nx / drag.mx) * 100)) : 0;
+        cs.panY = drag.my > 0 ? Math.max(-100, Math.min(100, (ny / drag.my) * 100)) : 0;
+        syncUI();
+      });
+      function end() { drag = null; }
+      mask.addEventListener('pointerup', end); mask.addEventListener('pointercancel', end);
+    })();
+
+    $('hwCropCancel').addEventListener('click', function () { if (dlg.open) dlg.close(); });
+    $('hwCropDefaultBtn').addEventListener('click', function () {
+      if (!cs.id || !window.HwStickers) return;
+      var st = window.HwStickers.get(cs.id); if (!st) return;
+      window.HwStickers.update(cs.id, { src: st.origSrc || st.src });
+      if (dlg.open) dlg.close();
+      var sEl = $('hwStickerStatus'); if (sEl) sEl.textContent = '↺ 스티커를 원본 모양으로 되돌렸어요.';
+    });
+    $('hwCropApply').addEventListener('click', function () {
+      var m = layout();
+      if (!cs.img || !m || !cs.id || !window.HwStickers) { setMsg('이미지를 준비하는 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
+      var ratio = m.vw / m.vh;
+      var outW, outH;
+      if (ratio >= 1) { outW = 480; outH = Math.max(1, Math.round(480 / ratio)); }
+      else { outH = 480; outW = Math.max(1, Math.round(480 * ratio)); }
+      var c = document.createElement('canvas'); c.width = outW; c.height = outH;
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      var sx = -m.left / m.s, sy = -m.top / m.s, sw = m.vw / m.s, sh = m.vh / m.s;
+      sx = Math.max(0, Math.min(m.W - sw, sx)); sy = Math.max(0, Math.min(m.H - sh, sy));
+      ctx.drawImage(cs.img, sx, sy, sw, sh, 0, 0, outW, outH);
+      if (cs.shape === 'circle') {
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.beginPath(); ctx.arc(outW / 2, outH / 2, Math.min(outW, outH) / 2, 0, Math.PI * 2); ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      var out = c.toDataURL('image/webp', 0.9);
+      if (out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/png');
+      window.HwStickers.update(cs.id, { src: out });
+      if (dlg.open) dlg.close();
+      var sEl = $('hwStickerStatus');
+      if (sEl) sEl.textContent = '✂️ 스티커를 잘랐어요! 다시 자르거나 「↺ 원본으로」로 되돌릴 수 있어요.';
+    });
+
+    // 바깥(배경) 클릭 시 닫기
+    [ 'hwLockDialog', 'hwCropDialog' ].forEach(function (id) {
+      var d = $(id); if (!d) return;
+      d.addEventListener('click', function (e) { if (e.target === d && d.open) d.close(); });
+    });
+  })();
+})();
+</script>
+
 </body>
 </html>
