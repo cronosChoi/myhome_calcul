@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FDEBF0" id="hwThemeColor" />
   <title>환영이꺼 · 놀러와! 마이홈</title>
+  <script>try{if(new URLSearchParams(location.search).get('view')==='1')document.documentElement.classList.add('hw-view');}catch(e){}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -931,6 +932,10 @@ body > main { padding-top: 16px !important; }
     function syncUrlParams() {
       try {
         let qs = buildDeepQuery();
+        /* 읽기 전용 관람 딥링크(?view=1)로 들어왔으면 주소에 view=1 유지 */
+        let isView = false;
+        try { isView = new URLSearchParams(window.location.search).get("view") === "1"; } catch (e) {}
+        if (isView) qs = "view=1" + (qs ? "&" + qs : "");
         if (window.hwPreviewTheme) qs += (qs ? "&" : "") + "theme=" + window.hwPreviewTheme;
         window.history.replaceState({}, "", window.location.pathname + (qs ? "?" + qs : ""));
       } catch (e) {}
@@ -1611,7 +1616,7 @@ function freeText(){const fmt=id=>freeRows(id).map(r=>r.name+' '+fmtQty(r.q)).jo
 function freeRender(){const root=document.getElementById('freePreview');root.replaceChildren();const add=t=>{const d=document.createElement('div');d.textContent=t;root.append(d);return d};add('[마이홈 교환]');for(const [id,label] of [['freeGive','제가 드려요: '],['freeWant','님이 주세요: ']]){const d=add(label);freeRows(id).forEach((r,i)=>{if(i)d.append(', ');const span=document.createElement('span');span.style.cssText='display:inline-flex;align-items:center;gap:4px;vertical-align:middle';const src=ITEM_IMAGE_OVERRIDES[r.name];if(src){const img=document.createElement('img');img.src=src;img.alt='';img.className='freePreviewIcon';span.append(img)}span.append(r.name+' '+fmtQty(r.q));d.append(span)})}add('Made by 마이홈 커뮤니티 1호점');add(buildDeepLink()).style.cssText='font-size:0.75em;overflow-wrap:anywhere';const sum=id=>freeRows(id).reduce((a,r)=>a+r.q*getEffectiveUnitPrice(getItem(r.name),'normal'),0);const a=sum('freeGive'),b=sum('freeWant');document.getElementById('freeValue').textContent='기본가 참고 (특별 비율 미적용) · 주는 가치 '+formatGold(a)+' · 받는 가치 '+formatGold(b)+' · '+(b>=a?'차익 ':'차손 ')+formatGold(Math.abs(b-a));syncUrlParams()}
 function freeCopy(){if(!freeRows('freeGive').length||!freeRows('freeWant').length){showToast('양쪽 재료와 수량을 입력해주세요.');return}copyToClipboard(freeText(),'거래글 복사 완료')}
 
-const DEEP_LINK_BASE=(/^https?:$/.test(location.protocol)?location.origin:"https://myhome-calculator.pages.dev")+"/";
+const DEEP_LINK_BASE=(/^https?:$/.test(location.protocol)?location.origin:"https://myhome-calculator.pages.dev")+"/hwanyeong";
 function deepValidQty(v){const n=Number(v);return Number.isSafeInteger(n)&&n>=1&&n<=999999999}
 function deepFindItem(name){return typeof name==="string"?ITEMS.find(i=>i.name===name)||null:null}
 function parseDeepRows(raw){const out=[];if(!raw)return out;for(const part of String(raw).split(",")){const seg=part.split(":");if(seg.length<2)continue;let name=seg[0];try{name=decodeURIComponent(name)}catch(e){}const item=deepFindItem(name);if(!item)continue;const q=Number(seg[1]);if(!deepValidQty(q))continue;const wantHigh=(seg[2]==="h"||seg[2]==="high");out.push({name:item.name,q,mode:wantHigh&&item.high!==null?"high":"normal"})}return out}
@@ -1643,7 +1648,7 @@ function buildDeepQuery(){
   }
   return parts.join("&");
 }
-function buildDeepLink(){var q=buildDeepQuery(),t=(window.hwThemeParam?window.hwThemeParam():"");return DEEP_LINK_BASE+"?"+q+(t?"&theme="+t:"")}
+function buildDeepLink(){var q=buildDeepQuery(),t=(window.hwThemeParam?window.hwThemeParam():"");var parts=["view=1"];if(q)parts.push(q);if(t)parts.push("theme="+t);return DEEP_LINK_BASE+"?"+parts.join("&")}
 function appendMainRow(id,row){appendMain(id);const el=document.getElementById(id).lastElementChild;if(!el)return;el.dataset.name=row.name;const q=el.querySelector("input");if(q)q.value=row.q;const m=el.querySelector("select");if(m)m.value=row.mode==="high"?"high":"normal";if(el.refreshMaterial)el.refreshMaterial()}
 function appendFreeRow(id,row){freeAdd(id,row.name);const el=document.getElementById(id).lastElementChild;if(!el)return;el.dataset.name=row.name;const q=el.querySelector("input");if(q)q.value=row.q;if(el.refreshMaterial)el.refreshMaterial()}
 </script><div id="machineNotice" hidden style="position:fixed;bottom:0;left:0;background:#294D3D;color:white;padding:5px;font-size:12px;z-index:20">🎰 깜짝머신 기간제 시세 적용 중</div><style>#noticeDialog{width:min(92vw,480px);max-height:85vh;overflow:auto;border:1px solid #C4D2BF;border-radius:18px;padding:18px;background:#FAF8F2;color:#294D3D}#noticeDialog::backdrop{background:#0007}#noticeDialog button{border:1px solid #C4D2BF;border-radius:9px;padding:8px 12px}#noticeDialog article{border:1px solid #C4D2BF;border-radius:12px;padding:12px;margin:10px 0}#noticeDialog summary{cursor:pointer;font-weight:bold}#noticeCount[hidden]{display:none}</style><dialog id="noticeDialog"><div style="display:flex;justify-content:space-between;align-items:center"><b>📢 공지사항</b><button onclick="document.getElementById('noticeDialog').close()">닫기</button></div><div id="noticeList"></div></dialog><script>
@@ -3973,25 +3978,29 @@ html body { overflow-x: hidden; }
   text-align: center;
   box-shadow: 0 2px 0 var(--border-soft);
 }
-/* 미니미 박스 */
-.hw-minimi-box { display: grid; justify-items: center; gap: 6px; }
+/* 미니미 박스 — 사진이 카드의 대부분을 차지하도록 크게 */
+.hw-cy-widget.hw-minimi-box { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; padding: 8px 8px 10px; }
 .hw-minimi-avatar {
-  width: 92px; height: 92px; border-radius: 50%;
+  width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 18px;
   border: 2px dashed var(--border-strong, var(--border));
   background: var(--card);
   display: grid; place-items: center; overflow: hidden;
   box-shadow: 0 4px 10px -6px var(--shadow);
+  flex: 0 0 auto; box-sizing: border-box;
 }
-.hw-minimi-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hw-minimi-empty { font-size: 38px; line-height: 1; opacity: .55; }
-.hw-minimi-name { font-size: calc(14.5px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); }
-.hw-minimi-hint { margin: 0; font-size: calc(11.5px * var(--hw-font-scale, 1)); line-height: 1.45; color: var(--text-soft); }
-.hw-minimi-actions { display: grid; gap: 6px; width: 100%; }
+.hw-minimi-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.hw-minimi-empty { font-size: 54px; line-height: 1; opacity: .55; }
+.hw-minimi-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 4px; width: 100%; min-width: 0; margin-top: 1px; }
+.hw-minimi-name { font-size: calc(14px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); white-space: nowrap; }
+.hw-minimi-hint { margin: 0; font-size: calc(11px * var(--hw-font-scale, 1)); line-height: 1.35; color: var(--text-soft); }
+.hw-minimi-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
 .hw-mini-btn {
   display: inline-flex; align-items: center; justify-content: center;
   border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
-  border-radius: 10px !important; padding: 6px 6px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important;
-  cursor: pointer; position: relative; overflow: hidden; width: 100%; box-sizing: border-box; line-height: 1.35;
+  border-radius: 9px !important; padding: 0 !important;
+  width: 26px; height: 26px; min-width: 26px; box-sizing: border-box;
+  font-size: 13px !important; font-weight: 700 !important; line-height: 1 !important;
+  cursor: pointer; position: relative; overflow: hidden;
   box-shadow: 0 2px 0 var(--border-soft) !important;
 }
 .hw-mini-btn:hover { background: var(--paper-3) !important; }
@@ -4086,6 +4095,13 @@ body:not(.hw-unlocked) #hwThemePanel { display: none !important; }
 html.hw-preview #hwThemePanel { display: none !important; }
 html.hw-preview .hw-minimi-actions { display: none !important; }
 html.hw-preview .hw-bgm-editlink { display: none !important; }
+/* 읽기 전용 관람 모드 (?view=1) — 편집 버튼·패널·사진 편집을 숨김 */
+html.hw-view #hwEditOpenBtn, html.hw-view .hw-cy-editrow { display: none !important; }
+html.hw-view #hwThemePanel { display: none !important; }
+html.hw-view .hw-minimi-actions { display: none !important; }
+html.hw-view .hw-bgm-editlink { display: none !important; }
+html.hw-view [onclick="openHwTheme()"] { display: none !important; }
+html.hw-view #hwPreviewBar { display: none !important; }
 .hw-panel-lockrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 16px 2px; flex-wrap: wrap; }
 .hw-panel-unlocked-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 700; color: var(--accent-hover); }
 #hwRelockBtn { flex: 0 0 auto; padding: 6px 12px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; }
@@ -4212,8 +4228,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   #hwCyFrame { padding: 10px 9px 8px; border-radius: 18px; }
   .hw-cy-grid { gap: 8px; }
   .hw-cy-widget { padding: 9px 6px; border-radius: 13px; }
-  .hw-minimi-avatar { width: 72px; height: 72px; }
-  .hw-minimi-empty { font-size: 30px; }
+  .hw-minimi-empty { font-size: 46px; }
   .hw-title-img-wrap { width: 76px; height: 76px; }
   .hw-bgm-controls { gap: 4px; }
   .hw-bgm-controls button { min-width: 30px; padding: 4px 2px !important; }
@@ -4251,13 +4266,14 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
           '<aside class="hw-cy-side hw-cy-left" aria-label="왼쪽 꾸미기 공간">' +
             '<div class="hw-cy-widget hw-minimi-box" id="hwMinimiBox">' +
               '<div class="hw-minimi-avatar" id="hwMinimiAvatar"><span class="hw-minimi-empty" aria-hidden="true">👤</span></div>' +
-              '<div class="hw-minimi-name" id="hwMinimiName">환영 미니미</div>' +
-              '<p class="hw-minimi-hint" id="hwMinimiHint">아직 미니미 사진이 없어요.<br>내 사진을 올려 꾸며 보세요!</p>' +
-              '<div class="hw-minimi-actions">' +
-                '<label class="hw-mini-btn" id="hwMinimiUpload">📷 사진 올리기<input type="file" id="hwMinimiFile" accept="image/*" aria-label="미니미 사진 올리기"></label>' +
-                '<button type="button" id="hwMinimiDeleteBtn" class="hw-mini-btn" hidden>🗑 사진 삭제</button>' +
+              '<div class="hw-minimi-meta">' +
+                '<div class="hw-minimi-name" id="hwMinimiName">환영 미니미</div>' +
+                '<div class="hw-minimi-actions">' +
+                  '<label class="hw-mini-btn" id="hwMinimiUpload" title="미니미 사진 올리기" aria-label="미니미 사진 올리기">📷<input type="file" id="hwMinimiFile" accept="image/*" aria-label="미니미 사진 올리기"></label>' +
+                  '<button type="button" id="hwMinimiDeleteBtn" class="hw-mini-btn" title="미니미 사진 삭제" aria-label="미니미 사진 삭제" hidden>🗑</button>' +
+                '</div>' +
               '</div>' +
-              '<div class="hw-cy-side-note">양옆 여백에 스티커를 붙여 꾸밀 수 있어요 ✧</div>' +
+              '<p class="hw-minimi-hint" id="hwMinimiHint">아직 미니미 사진이 없어요.<br>내 사진을 올려 꾸며 보세요!</p>' +
             '</div>' +
           '</aside>' +
           '<div class="hw-cy-center" id="hwCyCenter"></div>' +
@@ -4599,12 +4615,15 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
         avatar.appendChild(img);
         if (hint) hint.textContent = '환영님의 미니미 ♡';
         if (del) del.hidden = !!external;
-        if (uploadLabel && uploadLabel.firstChild) uploadLabel.firstChild.nodeValue = external ? '📷 사진 올리기' : '📷 사진 바꾸기';
+        if (uploadLabel) {
+          var lbl = external ? '미니미 사진 올리기' : '미니미 사진 바꾸기';
+          uploadLabel.title = lbl; uploadLabel.setAttribute('aria-label', lbl);
+        }
       } else {
         avatar.innerHTML = '<span class="hw-minimi-empty" aria-hidden="true">👤</span>';
         if (hint) hint.innerHTML = '아직 미니미 사진이 없어요.<br>내 사진을 올려 꾸며 보세요!';
         if (del) del.hidden = true;
-        if (uploadLabel && uploadLabel.firstChild) uploadLabel.firstChild.nodeValue = '📷 사진 올리기';
+        if (uploadLabel) { uploadLabel.title = '미니미 사진 올리기'; uploadLabel.setAttribute('aria-label', '미니미 사진 올리기'); }
       }
     }
     function apply() { applySrc(src, false); }
@@ -5167,6 +5186,9 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   var DEFAULT_TITLE = '환영이꺼', TITLE_SUFFIX = ' · 놀러와! 마이홈';
   var DEFAULT_MOMDI = '환영이의 마이홈에 놀러와 주세요 ♡';
   var IS_PREVIEW = document.documentElement.classList.contains('hw-preview');
+  var IS_VIEW = false;
+  try { IS_VIEW = new URLSearchParams(location.search).get('view') === '1'; } catch (e) { }
+  if (IS_VIEW) document.documentElement.classList.add('hw-view');
 
   function rawLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function jsonLS(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -5312,15 +5334,17 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   if (saveBtn) saveBtn.addEventListener('click', publish);
 
   /* ---------- 페이지 열 때 공개 프로필 확인 ---------- */
-  if (!IS_PREVIEW) {
+  /* ?view=1 읽기 전용 관람 모드는 theme 파라미터가 함께 있어도 항상 공개 프로필을 적용한다. */
+  if (!IS_PREVIEW || IS_VIEW) {
     var localOwner = localHasDecor();
     fetch('/api/hwanyeong', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.ok) return;
         setStatus(idleStatus(d.profile));
-        /* 이 기기에 꾸며 둔 내용이 있으면(환영님 기기) 서버 데이터로 덮어쓰지 않아요. */
-        if (d.profile && !localOwner) applyProfile(d.profile);
+        /* ?view=1 읽기 전용 관람 모드에서는 항상 공개 프로필을 그대로 보여줘요. */
+        /* 일반 /hwanyeong에서 이 기기에 꾸며 둔 내용이 있으면(환영님 기기) 서버 데이터로 덮어쓰지 않아요. */
+        if (d.profile && (IS_VIEW || !localOwner)) applyProfile(d.profile);
       })
       .catch(function () { });
   }
