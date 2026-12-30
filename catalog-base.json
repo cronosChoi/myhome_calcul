@@ -52,8 +52,8 @@
   {
     "name": "감자",
     "category": "농작물",
-    "normal": 0.15,
-    "high": 0.25,
+    "normal": 0.4,
+    "high": 0.67,
     "icon": "🥔",
     "bg": "#f5e7d3",
     "border": "#dec39e",
@@ -62,8 +62,8 @@
   {
     "name": "옥수수",
     "category": "농작물",
-    "normal": 0.3,
-    "high": 0.5,
+    "normal": 0.6,
+    "high": 1.0,
     "icon": "🌽",
     "bg": "#fff4cc",
     "border": "#ebd383",
@@ -72,8 +72,8 @@
   {
     "name": "사탕수수",
     "category": "농작물",
-    "normal": 0.4,
-    "high": 0.67,
+    "normal": 0.7,
+    "high": 1.2,
     "icon": "🎋",
     "bg": "#e7f5e4",
     "border": "#bedeb8",
