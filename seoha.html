@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#141518" id="hwThemeColor" />
+  <meta name="theme-color" content="#FFFFFF" id="hwThemeColor" />
   <title>서하의 계산기 · 놀러와! 마이홈</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -42,8 +42,8 @@
   </style>
 <style>button.favstar {color:#EAB308!important;-webkit-text-fill-color:#EAB308!important;}</style>
 <style id="white-layout-fix">
-html, body, body > header { background-color: #141518 !important; }
-body > header { border-bottom: 0 !important; }
+html, body { background-color: var(--bg) !important; }
+body > header { background-color: var(--card) !important; border-bottom: 0 !important; }
 body > main { padding-top: 16px !important; }
 .header-subtitle { white-space: nowrap; font-size: clamp(8px, 2.65vw, 14px) !important; letter-spacing: -0.025em; line-height: 1.5; max-width: 100%; }
 </style>
@@ -158,7 +158,8 @@ body > main { padding-top: 16px !important; }
           </label>
         </div>
         <div class="hw-presets" role="group" aria-label="색상 프리셋">
-          <button type="button" data-hw-preset="dark">🌙 다크 모노 (기본)</button>
+          <button type="button" data-hw-preset="pink">🌸 핑크 화이트 (기본)</button>
+          <button type="button" data-hw-preset="dark">🌙 다크 모노</button>
           <button type="button" data-hw-preset="simple">🌿 심플 키치</button>
           <button type="button" data-hw-preset="mocha">☕ 뮤트 모카</button>
           <button type="button" data-hw-preset="lavender">🫧 라벤더 소다</button>
@@ -1488,36 +1489,36 @@ function openNotices(){const root=document.getElementById('noticeList');root.rep
 </script>
 <style id="seoha-theme">
 /* ============================================================
-   🖤 서하의 계산기 — 다크 미니멀(DARK MINIMAL) 기본 테마
+   🌸 서하의 계산기 — 핑크 · 화이트(PINK WHITE) 기본 테마
    8가지 색(배경·카드·기본 글씨·강조 글씨·메인 강조·보조 강조·서브 버튼·외곽선)에서
    모든 색이 파생됩니다: --bg / --card / --text / --accentText / --accent / --accent2 / --sub / --border
    ============================================================ */
 :root {
-  --bg: #141518;
-  --card: #1E2025;
-  --text: #E5E7EB;
-  --accent-text: #D1D5DB;
-  --accent: #2E323B;
-  --accent-2: #383D47;
-  --sub: #262930;
-  --border: #32363F;
-  --bg-2: #282B32;
-  --bg-3: #1A1C20;
-  --paper-2: #2A2D34;
-  --paper-3: #262930;
-  --accent-mid: #3D4049;
-  --accent-hover: #474B53;
-  --on-accent: #EEEFF2;
-  --text-soft: #999CA0;
-  --text-strong: #F3F4F6;
-  --border-soft: #272A31;
-  --border-strong: #5F626A;
-  --overlay: rgba(12, 13, 14, 0.72);
-  --shadow: rgba(0, 0, 0, 0.50);
-  color-scheme: dark;
+  --bg: #FFFFFF;
+  --card: #FFFFFF;
+  --text: #624756;
+  --accent-text: #B48899;
+  --accent: #FFEBEB;
+  --accent-2: #FFE0E0;
+  --sub: #FFF5F5;
+  --border: #F0DBE8;
+  --bg-2: #FFEEEE;
+  --bg-3: #FFFFFF;
+  --paper-2: #FFF1F1;
+  --paper-3: #FFF5F5;
+  --accent-mid: #FFF6F6;
+  --accent-hover: #E9D4D6;
+  --on-accent: #4E3A47;
+  --text-soft: #A99AA2;
+  --text-strong: #4B3845;
+  --border-soft: #F8EFF5;
+  --border-strong: #CDB6C4;
+  --overlay: rgba(98, 71, 86, 0.42);
+  --shadow: rgba(160, 120, 136, 0.16);
+  color-scheme: light;
 }
 
-/* ---------- 기본 타이포 & 은은한 다크 그라데이션 배경 ---------- */
+/* ---------- 기본 타이포 & 은은한 핑크 그라데이션 배경 ---------- */
 html { background: var(--bg) !important; }
 html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
@@ -1594,7 +1595,7 @@ input::placeholder, textarea::placeholder { color: var(--text-soft) !important; 
 
 body > header, body > main { position: relative; z-index: 1; }
 
-/* ---------- 헤더 (차분한 다크 커버) ---------- */
+/* ---------- 헤더 (핑크 화이트 커버) ---------- */
 header {
   background-color: var(--card) !important;
   background-image: linear-gradient(180deg, var(--card) 0%, var(--card) 60%, var(--paper-2) 100%) !important;
@@ -1682,7 +1683,7 @@ body > main { padding-top: 20px !important; }
 body > main.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px !important; }
 .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 15px !important; }
 
-/* ---------- 추천 교환 비율 결과 (wood-panel → 메인 강조 민트 카드) ---------- */
+/* ---------- 추천 교환 비율 결과 (wood-panel → 메인 강조 카드) ---------- */
 .wood-panel {
   position: relative;
   background-color: var(--accent) !important;
@@ -2011,14 +2012,15 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
 (function () {
   var KEYS = ['bg', 'card', 'text', 'accentText', 'accent', 'accent2', 'sub', 'border'];
   var PRESETS = {
+    pink: { bg: '#FFFFFF', card: '#FFFFFF', text: '#624756', accentText: '#B48899', accent: '#FFEBEB', accent2: '#FFE0E0', sub: '#FFF5F5', border: '#F0DBE8' },
     dark: { bg: '#141518', card: '#1E2025', text: '#E5E7EB', accentText: '#D1D5DB', accent: '#2E323B', accent2: '#383D47', sub: '#262930', border: '#32363F' },
     simple: { bg: '#FAF8F5', card: '#FFFFFF', text: '#706670', accentText: '#B66E8A', accent: '#DCE9DF', accent2: '#F4DCE5', sub: '#E8E1F0', border: '#E8DFE5' },
     mocha: { bg: '#F7F4F0', card: '#FFFDFB', text: '#75635D', accentText: '#A86B5E', accent: '#E9DDD3', accent2: '#DCC8C0', sub: '#E5DCE6', border: '#E0D3C9' },
     lavender: { bg: '#F8F7FC', card: '#FFFFFF', text: '#67627A', accentText: '#8A6FAE', accent: '#E6E1F6', accent2: '#F3E1EE', sub: '#EEE8F8', border: '#E4DFF0' },
     butter: { bg: '#FCFAF3', card: '#FFFFFF', text: '#6E6656', accentText: '#B0854A', accent: '#F5EDCF', accent2: '#F8E6DB', sub: '#EFE9DC', border: '#ECE3D2' }
   };
-  var DEFAULT = PRESETS.dark;
-  var STORE = 'myhomeSeohaThemeV2';
+  var DEFAULT = PRESETS.pink;
+  var STORE = 'myhomeSeohaThemeV3';
 
   function hex2rgb(h) {
     h = String(h || '').replace('#', '').trim();
