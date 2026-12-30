@@ -6,8 +6,9 @@
 
 ## 구성
 
-- `index.html` — 계산기 본체 (시세 기준 교환 · 자유 교환 · 골드 거래 계산기 · 공지 · 피드백 폼). `?theme=bg,card,text,accent,border`(6자리 HEX 5개)가 있으면 공유된 테마를 읽기 전용 다이어리 미리보기로 적용합니다.
+- `index.html` — 계산기 본체 (시세 기준 교환 · 자유 교환 · 골드 거래 계산기 · 공지 · 피드백 폼). `?theme=` 파라미터가 있으면 공유된 테마를 읽기 전용 미리보기로 적용합니다. 5색(`bg,card,text,accent,border`)은 환영님 다이어리 미리보기, 8색(`bg,card,text,accentText,accent,accent2,sub,border`)은 서하의 심플키치 미리보기입니다.
 - `hwanyeong.html` — 환영님 전용 다이어리 계산기 (`/hwanyeong`, 색상 커스텀·온글잎 박다현체·파스텔 수채화 UI). 외부 공유 딥링크는 항상 공개 주소(`/`)+`theme` 파라미터로 생성됩니다.
+- `seoha.html` — 서하님 전용 심플키치 계산기 (`/seoha`, 8색 색상 커스텀·프리텐다드체·심플 키치 UI). `localStorage(myhomeSeohaTheme)`에 색을 저장하고, 외부 공유 딥링크는 항상 공개 주소(`/`)+8색 `theme` 파라미터로 생성됩니다.
 - `notices.json` — 두 페이지가 함께 불러오는 고정 공지(실패 시 기본 공지로 폴백)
 - `admin.html` — 관리자 페이지 (Cloudflare Pages 기본 설정에서 `/admin` 으로 서빙됩니다)
 - `catalog-base.json` — 기본 재료 73종과 기본 시세

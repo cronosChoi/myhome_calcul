@@ -1869,17 +1869,86 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
 #hwPreviewBar button:hover { background: var(--paper-3) !important; }
 
 </style>
+<style id="seoha-preview-style" media="not all">
+/* ---------- 8색 테마(서하의 심플키치) 읽기 전용 미리보기 전용 보정 ---------- */
+html.seoha-preview body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.01em !important;
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(46% 34% at 3% 0%, var(--paper-2) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(40% 30% at 100% 6%, var(--accent-mid) 0%, rgba(255,255,255,0) 72%),
+    radial-gradient(44% 34% at 0% 92%, var(--paper-3) 0%, rgba(255,255,255,0) 72%),
+    radial-gradient(46% 34% at 100% 98%, var(--paper-2) 0%, rgba(255,255,255,0) 72%) !important;
+}
+html.seoha-preview button, html.seoha-preview input, html.seoha-preview select, html.seoha-preview textarea, html.seoha-preview dialog {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  letter-spacing: -0.01em !important;
+}
+html.seoha-preview .text-xs { font-size: 12.5px !important; line-height: 1.6 !important; }
+html.seoha-preview .text-\[11px\] { font-size: 11.5px !important; line-height: 1.45 !important; }
+html.seoha-preview .text-\[10px\] { font-size: 10.5px !important; line-height: 1.45 !important; }
+html.seoha-preview .text-sm { font-size: 14px !important; line-height: 1.62 !important; }
+html.seoha-preview .text-base { font-size: 16px !important; }
+html.seoha-preview .text-lg { font-size: 18px !important; }
+html.seoha-preview .text-xl { font-size: 20px !important; }
+html.seoha-preview .text-2xl { font-size: 23px !important; }
+html.seoha-preview .text-3xl { font-size: 27px !important; }
+html.seoha-preview input, html.seoha-preview select, html.seoha-preview textarea { font-size: 15px !important; }
+html.seoha-preview .hw-sky { display: none !important; }
+html.seoha-preview .soft-card::before { display: none !important; content: none !important; }
+html.seoha-preview header {
+  background-image: linear-gradient(180deg, var(--card) 0%, var(--card) 60%, var(--paper-2) 100%) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 0 28px 28px !important;
+  padding-top: 24px !important;
+  padding-bottom: 20px !important;
+}
+html.seoha-preview header h1 {
+  font-weight: 800 !important;
+  color: var(--text-strong) !important;
+  letter-spacing: -0.025em !important;
+  text-shadow: none !important;
+  padding: 0 34px;
+}
+html.seoha-preview .header-subtitle { color: var(--text-soft) !important; letter-spacing: -0.01em !important; }
+html.seoha-preview .soft-card { border-radius: 22px !important; }
+html.seoha-preview .wood-panel .bg-black\/20 #resWantGold { color: var(--accent-text) !important; font-weight: 800; }
+html.seoha-preview #hwPreviewBar {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+html.seoha-preview #hwPreviewBar button {
+  background: var(--sub) !important;
+  border: 1.5px solid var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+html.seoha-preview #hwPreviewBar button:hover { background: var(--accent-mid) !important; }
+html.seoha-preview .soft-card { padding: 16px !important; }
+html.seoha-preview .freeTabs button[aria-pressed="true"] { background-color: var(--accent) !important; color: var(--on-accent) !important; }
+
+</style>
 <script id="hw-preview-js">
 (function () {
-  // 공유된 테마 미리보기 (읽기 전용) — URL에 theme=bg,card,text,accent,border 가 있을 때만 동작
+  // 공유된 테마 미리보기 (읽기 전용)
+  //  - 5색 테마: bg,card,text,accent,border                 (환영님 다이어리 계산기)
+  //  - 8색 테마: bg,card,text,accentText,accent,accent2,sub,border  (서하의 심플키치 계산기)
   var raw = null;
   try { raw = new URLSearchParams(location.search).get('theme'); } catch (e) { return; }
   if (!raw) return;
-  var KEYS = ['bg', 'card', 'text', 'accent', 'border'];
   var parts = String(raw).split(',').map(function (x) { return x.trim().replace(/^#/, ''); });
-  if (parts.length !== 5) return;
+  var extended = parts.length === 8;
+  if (parts.length !== 5 && !extended) return;
+  var KEYS = extended
+    ? ['bg', 'card', 'text', 'accentText', 'accent', 'accent2', 'sub', 'border']
+    : ['bg', 'card', 'text', 'accent', 'border'];
   var c = {};
-  for (var i = 0; i < 5; i++) {
+  for (var i = 0; i < parts.length; i++) {
     if (!/^[0-9a-fA-F]{6}$/.test(parts[i])) return;
     c[KEYS[i]] = '#' + parts[i].toUpperCase();
   }
@@ -1894,27 +1963,66 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   function rgba(hex, a) { var cc = hex2rgb(hex); return 'rgba(' + cc[0] + ',' + cc[1] + ',' + cc[2] + ',' + a + ')'; }
 
   var dark = lum(c.accent) < 0.42;
-  var vars = {
-    '--bg': c.bg, '--card': c.card, '--text': c.text, '--accent': c.accent, '--border': c.border,
-    '--bg-2': mix(c.bg, c.accent, 0.20),
-    '--bg-3': mix(c.bg, c.card, 0.55),
-    '--paper-2': mix(c.accent, c.card, 0.86),
-    '--paper-3': mix(c.accent, c.card, 0.72),
-    '--accent-mid': mix(c.accent, c.card, 0.55),
-    '--accent-hover': mix(c.accent, c.text, 0.10),
-    '--on-accent': dark ? mix(c.card, '#ffffff', 0.15) : mix(c.text, '#2f2630', 0.35),
-    '--text-soft': mix(c.text, c.card, 0.42),
-    '--border-soft': mix(c.border, c.card, 0.55),
-    '--border-strong': mix(c.border, c.text, 0.28),
-    '--overlay': rgba(c.text, 0.42),
-    '--shadow': rgba(mix(c.accent, c.text, 0.45), 0.28)
-  };
+  var vars;
+  if (extended) {
+    vars = {
+      '--bg': c.bg, '--card': c.card, '--text': c.text, '--accent': c.accent, '--border': c.border,
+      '--accent-text': c.accentText, '--accent-2': c.accent2, '--sub': c.sub,
+      '--bg-2': mix(c.bg, c.accent2, 0.55),
+      '--bg-3': mix(c.bg, c.card, 0.60),
+      '--paper-2': mix(c.accent2, c.card, 0.55),
+      '--paper-3': c.sub,
+      '--accent-mid': mix(c.accent, c.card, 0.55),
+      '--accent-hover': mix(c.accent, c.text, 0.14),
+      '--on-accent': dark ? mix(c.card, '#ffffff', 0.15) : mix(c.text, '#2f2630', 0.40),
+      '--text-soft': mix(c.text, c.card, 0.45),
+      '--text-strong': mix(c.text, '#2f2630', 0.45),
+      '--border-soft': mix(c.border, c.card, 0.55),
+      '--border-strong': mix(c.border, c.text, 0.25),
+      '--overlay': rgba(c.text, 0.42),
+      '--shadow': rgba(mix(c.accentText, c.text, 0.25), 0.16)
+    };
+  } else {
+    vars = {
+      '--bg': c.bg, '--card': c.card, '--text': c.text, '--accent': c.accent, '--border': c.border,
+      '--bg-2': mix(c.bg, c.accent, 0.20),
+      '--bg-3': mix(c.bg, c.card, 0.55),
+      '--paper-2': mix(c.accent, c.card, 0.86),
+      '--paper-3': mix(c.accent, c.card, 0.72),
+      '--accent-mid': mix(c.accent, c.card, 0.55),
+      '--accent-hover': mix(c.accent, c.text, 0.10),
+      '--on-accent': dark ? mix(c.card, '#ffffff', 0.15) : mix(c.text, '#2f2630', 0.35),
+      '--text-soft': mix(c.text, c.card, 0.42),
+      '--border-soft': mix(c.border, c.card, 0.55),
+      '--border-strong': mix(c.border, c.text, 0.28),
+      '--overlay': rgba(c.text, 0.42),
+      '--shadow': rgba(mix(c.accent, c.text, 0.45), 0.28)
+    };
+  }
   var root = document.documentElement;
   for (var k in vars) root.style.setProperty(k, vars[k]);
   root.classList.add('hw-preview');
 
   var styleEl = document.getElementById('hw-preview-theme');
   if (styleEl) styleEl.media = 'all';
+
+  if (extended) {
+    root.classList.add('seoha-preview');
+    var spStyle = document.getElementById('seoha-preview-style');
+    if (spStyle) spStyle.media = 'all';
+    try {
+      var fl = document.createElement('link');
+      fl.rel = 'stylesheet';
+      fl.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';
+      document.head.appendChild(fl);
+    } catch (e) { }
+    var bar = document.getElementById('hwPreviewBar');
+    if (bar) {
+      var sp = bar.querySelector('span');
+      if (sp) sp.textContent = '✨ 공유된 테마 미리보기 · 서하님이 꾸민 색감으로 보는 중이에요';
+    }
+  }
+
   window.hwPreviewTheme = parts.join(',').toUpperCase();
 
   var meta = document.querySelector('meta[name="theme-color"]');
@@ -1923,14 +2031,13 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   var back = document.getElementById('hwPreviewBack');
   if (back) back.addEventListener('click', function () {
     try {
-      var sp = new URLSearchParams(location.search);
-      sp.delete('theme');
-      var q = sp.toString();
+      var sp2 = new URLSearchParams(location.search);
+      sp2.delete('theme');
+      var q = sp2.toString();
       location.href = location.pathname + (q ? '?' + q : '');
     } catch (e) { location.href = location.pathname; }
   });
 })();
-
 </script>
 </body>
 </html>

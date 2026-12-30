@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF8F5" id="hwThemeColor" />
+  <title>서하의 계산기 · 놀러와! 마이홈</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #FAF8F2;
+      color: #294D3D;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .soft-card {
+      background: #FAF8F2;
+      border: 1.5px solid #C4D2BF;
+      box-shadow: 0 4px 14px rgba(60, 40, 20, 0.06);
+    }
+    .wood-panel {
+      background: linear-gradient(180deg, #294D3D 0%, #294D3D 100%);
+      border: 2px solid #294D3D;
+      box-shadow: 0 10px 24px -4px rgba(78, 52, 35, 0.25);
+    }
+    input[type="range"] {
+      accent-color: #294D3D;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE7D8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4D2BF;
+      border-radius: 999px;
+    }
+  </style>
+<style>button.favstar {color:#EAB308!important;-webkit-text-fill-color:#EAB308!important;}</style>
+<style id="white-layout-fix">
+html, body, body > header { background-color: #FFFFFF !important; }
+body > header { border-bottom: 0 !important; }
+body > main { padding-top: 16px !important; }
+.header-subtitle { white-space: nowrap; font-size: clamp(8px, 2.65vw, 14px) !important; letter-spacing: -0.025em; line-height: 1.5; max-width: 100%; }
+</style>
+<style>
+.header-actions {grid-template-columns:repeat(2,minmax(0,1fr));}
+.header-actions-small {grid-template-columns:repeat(3,minmax(0,1fr));}
+.header-actions > a,.header-actions > button {min-width:0;white-space:nowrap;word-break:keep-all;flex-wrap:nowrap;padding-inline:4px;gap:4px;font-size:clamp(9px,3.1vw,13px);line-height:1.35;min-height:36px;-webkit-text-size-adjust:none;text-size-adjust:none;}
+.header-actions > a > svg,.header-actions > button > span:first-child {flex-shrink:0;}
+.header-actions > button > span:last-child {white-space:nowrap;}
+.price-values {gap:8px;flex-shrink:0;font-size:clamp(10px,3vw,14px);white-space:nowrap;}
+.price-values > span {width:auto;white-space:nowrap;}
+@media(max-width:350px){.header-actions{gap:4px}.header-actions > a,.header-actions > button{gap:2px;padding-inline:2px;font-size:clamp(8px,3vw,11px)}.header-actions svg,.header-actions button > span:first-child:not(:last-child){width:12px;height:12px}.price-values{gap:4px}}
+</style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style id="seoha-font">
+@font-face {
+  font-family: 'OngleipParkDahyeon';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+</style>
+</head>
+<body class="min-h-screen pb-10 select-none">
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="seoha-bunny" viewBox="0 0 120 120">
+      <path d="M39 45 C31 30 31 11 41 7 C50 4 56 19 57 41 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M81 45 C89 30 89 11 79 7 C70 4 64 19 63 41 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M42 37 C38 27 38 16 43 13 C47 11 50 21 51 35 Z" fill="var(--accent-2)"/>
+      <path d="M78 37 C82 27 82 16 77 13 C73 11 70 21 69 35 Z" fill="var(--accent-2)"/>
+      <path d="M20 66 C20 47 38 38 60 38 C82 38 100 47 100 66 C100 87 83 102 60 102 C37 102 20 87 20 66 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M60 39 C59 31 64 24 73 22 C73 30 68 37 60 39 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M60 39 C59 32 54 27 46 27 C47 34 53 38 60 39 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="45" cy="68" rx="3.8" ry="4.8" fill="var(--text)"/>
+      <ellipse cx="75" cy="68" rx="3.8" ry="4.8" fill="var(--text)"/>
+      <circle cx="43.6" cy="66" r="1.3" fill="#fff"/>
+      <circle cx="73.6" cy="66" r="1.3" fill="#fff"/>
+      <ellipse cx="34" cy="78" rx="7" ry="4" fill="var(--accent-2)" opacity="0.9"/>
+      <ellipse cx="86" cy="78" rx="7" ry="4" fill="var(--accent-2)" opacity="0.9"/>
+      <path d="M57 75 L60 77.6 L63 75" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M54 81.5 Q60 86.5 66 81.5" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M60 95 C55 91 49 91 47 95 C49 99 55 99 60 95 Z" fill="var(--accent-2)" stroke="var(--border-strong)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M60 95 C65 91 71 91 73 95 C71 99 65 99 60 95 Z" fill="var(--accent-2)" stroke="var(--border-strong)" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="60" cy="95" r="2.6" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="seoha-spark" viewBox="0 0 30 30">
+      <path d="M15 1 C16 9 21 14 29 15 C21 16 16 21 15 29 C14 21 9 16 1 15 C9 14 14 9 15 1 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="seoha-heart" viewBox="0 0 40 36">
+      <path d="M20 33 C8 24 2 17 2 10.5 C2 5 6 1.5 11 1.5 C14.8 1.5 18 3.8 20 7.2 C22 3.8 25.2 1.5 29 1.5 C34 1.5 38 5 38 10.5 C38 17 32 24 20 33 Z" fill="var(--accent-2)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9 9 C10 7 12 6 14 6.5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="seoha-leaf" viewBox="0 0 40 40">
+      <path d="M20 36 C19 24 22 14 32 6 C33 18 30 28 20 36 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M20 36 C20 26 16 17 8 11 C8 22 12 30 20 36 Z" fill="var(--paper-2)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M20 36 C20 28 20 20 24 13" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="seoha-deco" aria-hidden="true">
+  <svg class="sd-spark-a"><use href="#seoha-spark"/></svg>
+  <svg class="sd-spark-b"><use href="#seoha-spark"/></svg>
+  <svg class="sd-heart-a"><use href="#seoha-heart"/></svg>
+  <svg class="sd-leaf-a"><use href="#seoha-leaf"/></svg>
+  <svg class="sd-bunny-a"><use href="#seoha-bunny"/></svg>
+</div>
+
+  <!-- 상단 헤더 영역 -->
+  <header class="bg-white border-b border-[#EFE7D8] pt-3 pb-3 px-4">
+    <div class="max-w-xl mx-auto flex flex-col items-center text-center">
+      <div class="seoha-header-deco" aria-hidden="true">
+        <svg class="shd-spark"><use href="#seoha-spark"/></svg>
+        <svg class="shd-heart"><use href="#seoha-heart"/></svg>
+        <svg class="shd-leaf"><use href="#seoha-leaf"/></svg>
+      </div>
+
+      <div class="seoha-logo" aria-hidden="true">
+        <svg><use href="#seoha-bunny"/></svg>
+      </div>
+      <p class="seoha-hand">천천히, 편하게 계산해요</p>
+
+      <!-- 메인 타이틀 -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
+        서하의 계산기
+      </h1>
+      <p class="header-subtitle text-sm text-[#294D3D] mt-1.5 font-semibold">
+        시세표 단가 (1.0 = 10,000원) · 1뭉 = 99개 · 초성 검색 지원
+      </p>
+
+      <!-- 상단 액션 바 -->
+      <div class="mt-4 w-full grid grid-cols-2 gap-2 header-actions">
+        <a class="inline-flex items-center justify-center gap-1.5 bg-[#E3EBDD] hover:bg-[#C4D2BF] text-[#294D3D] font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-sm border border-[#294D3D] transition" href="https://open.kakao.com/o/g3nODJXi" target="_blank" rel="noopener noreferrer"><svg class="w-4 h-4 fill-current" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 3C6.48 3 2 6.48 2 10.76c0 2.77 1.86 5.21 4.66 6.57-.15.54-.96 3.48-.99 3.71 0 0-.02.16.08.22.1.06.22.02.22.02.29-.04 3.37-2.21 3.91-2.59.69.1 1.4.15 2.12.15 5.52 0 10-3.48 10-7.76S17.52 3 12 3z"/>
+          </svg><span>거래방 바로가기</span></a>
+        <a class="inline-flex items-center justify-center gap-1.5 bg-[#E3EBDD] hover:bg-[#C4D2BF] text-[#294D3D] font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-sm border border-[#294D3D] transition" href="https://open.kakao.com/o/gTp6AJXi" target="_blank" rel="noopener noreferrer"><svg class="w-4 h-4 fill-current" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 3C6.48 3 2 6.48 2 10.76c0 2.77 1.86 5.21 4.66 6.57-.15.54-.96 3.48-.99 3.71 0 0-.02.16.08.22.1.06.22.02.22.02.29-.04 3.37-2.21 3.91-2.59.69.1 1.4.15 2.12.15 5.52 0 10-3.48 10-7.76S17.52 3 12 3z"/>
+          </svg><span>수다방 바로가기</span></a>
+      </div>
+      <div class="mt-2 w-full grid grid-cols-3 gap-2 header-actions header-actions-small">
+        <button type="button" id="noticeButton" onclick="openNotices()" class="inline-flex items-center justify-center gap-1 bg-[#FAF8F2] text-[#294D3D] font-bold text-xs px-3 py-2 rounded-xl border border-[#C4D2BF] shadow-sm">📢 공지사항 <span id="noticeCount" hidden style="background:#d83b3b;color:white;border-radius:99px;padding:1px 5px;font-size:11px"></span></button>
+        <button type="button" onclick="toggleHelpModal(true)" class="inline-flex items-center justify-center gap-1 bg-[#FAF8F2] text-[#294D3D] font-bold text-xs px-3 py-2 rounded-xl border border-[#C4D2BF] shadow-sm"><span class="w-4 h-4 rounded-full bg-[#294D3D] text-white text-[11px] font-extrabold flex items-center justify-center">?</span><span>사용 도움말</span></button>
+        <button type="button" onclick="togglePriceModal(true)" class="inline-flex items-center justify-center gap-1 bg-[#FAF8F2] text-[#294D3D] font-bold text-xs px-3 py-2 rounded-xl border border-[#C4D2BF] shadow-sm">📋 전체 시세표</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 계산기 영역 -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-3.5">
+    <!-- 🎨 서하님 전용: 색상 커스텀 패널 -->
+    <section id="hwThemePanel" class="soft-card hw-theme-panel" aria-label="색상 커스텀">
+      <button type="button" id="hwThemeToggle" class="hw-theme-toggle" aria-expanded="false" aria-controls="hwThemeBody">
+        <span>🎨 색상 커스텀 · 나만의 무드 꾸미기</span>
+        <span id="hwThemeArrow" aria-hidden="true">▾</span>
+      </button>
+      <div id="hwThemeBody" class="hw-theme-body" hidden>
+        <p class="hw-theme-hint">HEX 색상 코드를 직접 입력하거나 컬러 피커를 눌러 배경 · 카드 · 글씨 · 강조 · 서브 버튼 · 외곽선 색을 바꿔 보세요. 바꾼 색은 이 기기에 자동 저장돼요.</p>
+        <div class="hw-color-grid">
+          <label class="hw-color-row">
+            <span>배경 색</span>
+            <input type="color" data-hw-color="bg" aria-label="배경 색 선택">
+            <input type="text" data-hw-hex="bg" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="배경 색 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>카드 배경</span>
+            <input type="color" data-hw-color="card" aria-label="카드 배경 색 선택">
+            <input type="text" data-hw-hex="card" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="카드 배경 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>기본 글씨</span>
+            <input type="color" data-hw-color="text" aria-label="기본 글씨 색 선택">
+            <input type="text" data-hw-hex="text" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="기본 글씨 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>강조 글씨</span>
+            <input type="color" data-hw-color="accentText" aria-label="강조 글씨 색 선택">
+            <input type="text" data-hw-hex="accentText" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="강조 글씨 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>메인 강조</span>
+            <input type="color" data-hw-color="accent" aria-label="메인 강조 색 선택">
+            <input type="text" data-hw-hex="accent" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="메인 강조 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>보조 강조</span>
+            <input type="color" data-hw-color="accent2" aria-label="보조 강조 색 선택">
+            <input type="text" data-hw-hex="accent2" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="보조 강조 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>서브 버튼</span>
+            <input type="color" data-hw-color="sub" aria-label="서브 버튼 색 선택">
+            <input type="text" data-hw-hex="sub" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="서브 버튼 HEX 코드">
+          </label>
+          <label class="hw-color-row">
+            <span>외곽선</span>
+            <input type="color" data-hw-color="border" aria-label="외곽선 색 선택">
+            <input type="text" data-hw-hex="border" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="외곽선 HEX 코드">
+          </label>
+        </div>
+        <div class="hw-presets" role="group" aria-label="색상 프리셋">
+          <button type="button" data-hw-preset="simple">🌿 심플 키치</button>
+          <button type="button" data-hw-preset="mocha">☕ 뮤트 모카</button>
+          <button type="button" data-hw-preset="lavender">🫧 라벤더 소다</button>
+          <button type="button" data-hw-preset="butter">🍮 버터 크림</button>
+          <button type="button" data-hw-preset="reset" id="hwThemeReset">↺ 기본값으로 되돌리기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 내가 줄 재료 / 구하는 재료 2단 카드 + 맞바꾸기 -->
+<section class="soft-card rounded-2xl p-3"><div class="freeTabs"><button id="marketTab" aria-pressed="true" onclick="switchTrade(false)">시세 기준 교환</button><button id="freeTab" aria-pressed="false" onclick="switchTrade(true)">자유 교환</button></div></section>
+<section id="freeTrade" hidden class="soft-card rounded-2xl p-3"><h2 class="font-extrabold">자유 교환</h2><p class="text-xs">재료와 수량을 자유롭게 설정하세요. 자동 수량 변경 없음.</p><div class="freeSides"><div><h3>상대방에게 받을 재료</h3><div id="freeWant"></div><button onclick="freeAdd('freeWant')">＋ 재료 추가</button></div><div><h3>내가 상대방에게 줄 재료</h3><div id="freeGive"></div><button onclick="freeAdd('freeGive')">＋ 재료 추가</button></div></div><div id="freeValue" class="extraResult"></div><div class="wood-panel rounded-2xl p-4 mt-3"><h2 class="font-extrabold">✨ 자유 교환 결과</h2><div id="freePreview" class="mt-3"></div><button class="w-full rounded-xl p-3 mt-3 font-extrabold" onclick="freeCopy()">💬 카톡 거래글 복사</button></div></section>
+<style>#freeTrade[hidden],.marketHidden{display:none!important}.freeTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.freeTabs button,#freeTrade button:not(.wood-panel button){border:1px solid #C4D2BF;border-radius:9px;padding:8px;font-weight:700}.freeTabs button[aria-pressed=true]{background:#294D3D;color:white}.freeSides>div{margin:12px 0;padding:10px;border:1px solid #C4D2BF;border-radius:12px}.freeSides h3{font-weight:700;font-size:14px}.freeLine{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;align-items:center;margin:8px 0}.freeLine select,.freeLine input{width:100%;min-width:0;border:1px solid #C4D2BF;border-radius:8px;padding:7px;background:#FAF8F2;color:#294D3D}.freeLine img,.freePreviewIcon{width:32px;height:32px;object-fit:contain;background:#FAF8F2;border-radius:6px;vertical-align:middle;display:inline-block}.freeLine .freePick{grid-column:2;min-width:0;width:100%;overflow-wrap:anywhere;text-align:left}.freeLine .freeQty{grid-column:2}.freeLine .freeRemove{grid-column:3;grid-row:1}.freeLine .freeBundle{grid-column:3;grid-row:2}</style><div id="marketTrade" class="space-y-3.5">    <section class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-stretch">
+
+      <!-- 오른쪽: 받을 재료 -->
+      <div onclick="openSelectModal('want')" class="soft-card rounded-2xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#294D3D] active:scale-[0.99] transition">
+        <div>
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="text-sm font-extrabold text-[#294D3D]">🥖 상대방에게 받을 재료</span>
+          </div>
+
+          <div class="bg-[#E3EBDD] rounded-xl p-2.5 border border-[#E3EBDD] mb-2.5 flex items-center gap-2.5">
+            <div id="wantThumb"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col items-start gap-0.5">
+              <span id="wantName" class="text-lg sm:text-xl font-extrabold text-[#294D3D]">카카오</span>
+              <span id="wantCat" class="text-xs font-bold text-[#294D3D]">나무 채집류</span>
+            </div>
+            <button
+          onclick="event.stopPropagation(); openSelectModal('want')"
+          class="w-full py-1.5 rounded-xl bg-[#E3EBDD] hover:bg-[#E3EBDD] text-[#294D3D] font-extrabold text-sm border border-[#C4D2BF] transition"
+        >
+          재료 변경 🔍
+        </button>
+<p id="wantPriceInfo" class="text-sm font-extrabold text-[#294D3D] mt-0.5">개당 1.2 (12,000원)</p>
+            </div>
+          </div>
+
+          <!-- 기본가 / 상한가 버튼 -->
+          <div class="grid grid-cols-2 gap-1.5 mb-2">
+            <button
+              id="wantNormalBtn"
+              onclick="event.stopPropagation(); setPriceMode('want', 'normal')"
+              class="py-2 rounded-lg text-xs sm:text-sm font-extrabold border transition"
+            >
+              기본가
+            </button>
+            <button
+              id="wantHighBtn"
+              onclick="event.stopPropagation(); setPriceMode('want', 'high')"
+              class="py-2 rounded-lg text-xs sm:text-sm font-extrabold border transition"
+            >
+              상한가
+            </button>
+          </div>
+        </div>
+
+        
+      </div>
+      <!-- 중앙: 재료 맞바꾸기 버튼 -->
+      <div class="flex items-center justify-center">
+        <button
+          onclick="swapItems()"
+          class="bg-[#FAF8F2] hover:bg-[#EFE7D8] text-[#294D3D] border border-[#C4D2BF] rounded-xl px-3 py-2 sm:py-3 shadow-sm text-xs font-extrabold flex sm:flex-col items-center gap-1 transition active:scale-95"
+          title="내 재료와 구하는 재료 맞바꾸기"
+        >
+          <span class="text-sm">⇄</span>
+          <span>재료 맞바꾸기</span>
+        </button>
+      </div>
+
+      <!-- 왼쪽: 필요한 재료 -->
+      <div onclick="openSelectModal('mine')" class="soft-card rounded-2xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#294D3D] active:scale-[0.99] transition">
+        <div>
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="text-sm font-extrabold text-[#294D3D]">🥕 내가 상대방에게 줄 재료</span>
+          </div>
+
+          <div class="bg-[#EFE7D8] rounded-xl p-2.5 border border-[#EFE7D8] mb-2.5 flex items-center gap-2.5">
+            <div id="mineThumb"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col items-start gap-0.5">
+              <span id="mineName" class="text-lg sm:text-xl font-extrabold text-[#294D3D]">고무</span>
+              <span id="mineCat" class="text-xs font-bold text-[#294D3D]">나무 채집류</span>
+            </div>
+            <button
+          onclick="event.stopPropagation(); openSelectModal('mine')"
+          class="w-full py-1.5 rounded-xl bg-[#EFE7D8] hover:bg-[#C4D2BF] text-[#294D3D] font-extrabold text-sm border border-[#C4D2BF] transition"
+        >
+          재료 변경 🔍
+        </button>
+<p id="minePriceInfo" class="text-sm font-extrabold text-[#294D3D] mt-0.5">개당 0.7 (7,000원)</p>
+            </div>
+          </div>
+
+          <!-- 기본가 / 상한가 버튼 -->
+          <div class="grid grid-cols-2 gap-1.5 mb-2">
+            <button
+              id="mineNormalBtn"
+              onclick="event.stopPropagation(); setPriceMode('mine', 'normal')"
+              class="py-2 rounded-lg text-xs sm:text-sm font-extrabold border transition"
+            >
+              기본가
+            </button>
+            <button
+              id="mineHighBtn"
+              onclick="event.stopPropagation(); setPriceMode('mine', 'high')"
+              class="py-2 rounded-lg text-xs sm:text-sm font-extrabold border transition"
+            >
+              상한가
+            </button>
+          </div>
+        </div>
+
+        
+      </div>
+
+    </section>
+
+<section class="soft-card rounded-2xl p-3"><div class="pairQty"><div><label for="needInput">상대방에게 받을 수량</label><input id="needInput" type="number" min="0" value="0" inputmode="numeric" oninput="handleNeedChange(this.value)"><button onclick="addNeed(99)">+1뭉</button></div><div><label for="mineQty">내가 줄 수량</label><input id="mineQty" type="number" min="0" value="0" inputmode="numeric" oninput="reverseQty(this.value)"><button onclick="reverseQty((Number(document.getElementById('mineQty').value)||0)+99)">+1뭉</button></div></div><span id="needBundleText" hidden></span><div class="pairQty"><div><div id="mainReceive"></div><button onclick="appendMain('mainReceive')">＋ 재료 추가</button></div><div><div id="mainGive"></div><button onclick="appendMain('mainGive')">＋ 재료 추가</button></div></div><p class="text-xs">재료를 추가하면 양쪽 수량을 직접 조정할 수 있습니다.</p><div id="mainTotals" class="extraResult"></div></section>
+    <!-- 2. 흥정(역제안) 비율 조절 카드 -->
+    <section class="soft-card rounded-2xl p-4">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-sm font-extrabold text-[#294D3D]">⚖️ 흥정(역제안) 비율 조절</span>
+        <span id="haggleBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE7D8] text-[#294D3D]">
+          0% (정가 교환)
+        </span>
+      </div>
+      <input
+        id="haggleSlider"
+        type="range"
+        min="-20"
+        max="20"
+        step="5"
+        value="0"
+        oninput="handleHaggleChange(this.value)"
+        class="w-full cursor-pointer my-1"
+      />
+      <div class="grid grid-cols-5 gap-1 mt-1.5">
+        <button onclick="setHaggle(-20)" class="text-[11px] font-bold bg-[#EFE7D8] hover:bg-[#EFE7D8] border border-[#C4D2BF] rounded-lg py-1 text-[#294D3D]">-20% 많이양보</button>
+        <button onclick="setHaggle(-10)" class="text-[11px] font-bold bg-[#EFE7D8] hover:bg-[#EFE7D8] border border-[#C4D2BF] rounded-lg py-1 text-[#294D3D]">-10% 양보</button>
+        <button onclick="setHaggle(0)" class="text-[11px] font-extrabold bg-[#EFE7D8] hover:bg-[#C4D2BF] border border-[#C4D2BF] rounded-lg py-1 text-[#294D3D]">0% 정가</button>
+        <button onclick="setHaggle(10)" class="text-[11px] font-bold bg-[#EFE7D8] hover:bg-[#EFE7D8] border border-[#C4D2BF] rounded-lg py-1 text-[#294D3D]">+10% 유리</button>
+        <button onclick="setHaggle(20)" class="text-[11px] font-bold bg-[#EFE7D8] hover:bg-[#EFE7D8] border border-[#C4D2BF] rounded-lg py-1 text-[#294D3D]">+20% 급구</button>
+      </div>
+    </section>
+
+    <!-- 3. 추천 교환 비율 결과 (우드 간판 카드) -->
+    <section class="wood-panel text-white rounded-2xl p-4 sm:p-5">
+      <div class="text-center mb-2">
+        <span id="unitRatioText" class="text-base sm:text-lg font-extrabold text-[#C4D2BF]">
+          ✨ 추천 교환 비율 결과 (1 : 1.71 비율)
+        </span>
+      </div>
+
+      <div class="bg-black/20 rounded-xl p-3.5 border border-white/10 text-center">
+        <div id="tradePreview" class="text-left font-extrabold text-base sm:text-lg whitespace-pre-wrap break-words"></div>
+        <div hidden style="display:none" id="resWantBox"><span id="resWantThumb"></span><span id="resWantSummary"></span><span id="resMineThumb"></span><span id="resMineName"></span><span id="resMineCount"></span><span id="resMineBundle"></span></div>
+        <div class="mt-3 pt-3 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs sm:text-sm text-[#EFE7D8]">
+          <span>내가 주는 총 가치: <b id="resMineGold" class="text-white">602,000원 (60.2)</b></span>
+          <span>내가 받는 총 가치: <b id="resWantGold" class="text-[#C4D2BF]">600,000원 (60.0)</b></span>
+        </div>
+      </div>
+
+      <!-- 카톡 거래글 복사 / 계산 링크 복사 -->
+      <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+        <button
+          onclick="copyChatSummary()"
+          class="bg-[#294D3D] hover:bg-[#294D3D] active:scale-95 text-[#294D3D] font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow"
+        >
+          <span>💬 카톡 거래글 복사</span>
+        </button>
+        <button
+          onclick="copyShareUrl()"
+          class="bg-[#294D3D] hover:bg-[#294D3D] active:scale-95 text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-[#294D3D] transition flex items-center justify-center gap-1.5"
+        >
+          <span>🔗 계산 링크 복사</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. 내 재료 부족할 때 대체 추천 TOP 4 -->
+    <section class="soft-card rounded-2xl p-4">
+      <div class="mb-2.5">
+        <h2 class="text-sm sm:text-base font-extrabold text-[#294D3D]">💡 내 재료 부족할 때 대체 추천 TOP 4</h2>
+        <p class="text-xs text-[#294D3D] font-medium">현재 선택한 <b id="altBaseName">고무</b>와 단가가 비슷한 재료입니다 (터치 시 즉시 교체)</p>
+      </div>
+      <div id="altList" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+</div>    <section class="soft-card rounded-2xl p-3" id="goldCalc"><h2 class="font-extrabold">골드 거래 계산기</h2><div class="pairQty"><div><label>골드 수량</label><input id="goldAmount" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div><div><label>100만 골드당 단가 (원)</label><input id="goldRate" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div></div><select id="goldMode" onchange="goldCalcUpdate()"><option>구매</option><option>판매</option></select> <b id="goldResult">0원</b> <button onclick="copyGold()">거래글 복사</button></section>
+    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 색상 커스텀</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 ☆ 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
+    <!-- 하단 팬메이드 / 저작권 면책 문구 -->
+    <footer class="pt-4 pb-6 text-center text-xs sm:text-sm text-[#294D3D] leading-relaxed px-2">
+      <p class="seoha-footer-hand">서하의 계산기 · 오늘도 편하게 🌿</p>
+      <p>농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
+      <p class="font-bold">※ 본 계산기는 팬이 제작한 비공식 팬메이드(Fan-made) 서비스입니다.</p>
+      <p>놀러와! 마이홈의 저작권 및 상표권은 원저작권자(SKYWALK)에 있으며, 상업적 목적으로 사용되지 않습니다.</p>
+    
+      <button type="button" onclick="document.getElementById('feedbackDialog').showModal()" style="margin:16px auto 0;padding:12px 20px;border:1.5px solid var(--border);border-radius:18px;background:var(--paper-2);color:var(--text);font-weight:800;cursor:pointer">💌 개선 &amp; 요구사항 보내기</button>
+<p class="seoha-share-note">💌 거래글·계산 링크를 복사해 보내면, 상대 화면에서는 모두의 계산기(myhome-calculator.pages.dev)로 열리고 서하의 색감으로 보여요.</p>
+<div class="mt-4">      <!-- Made by 마이홈 커뮤니티 1호점 배지 -->
+      <span class="seoha-footer-badge inline-flex items-center gap-1.5 bg-[#C4D2BF] text-[#294D3D] text-xs font-extrabold px-3.5 py-1 rounded-full border border-[#C4D2BF] mb-2">
+        🐾 Made by 마이홈 커뮤니티 1호점
+      </span></div></footer>
+
+  </main>
+
+  <!-- 토스트 알림 -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#294D3D] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"
+  >
+    복사되었습니다!
+  </div>
+
+  <!-- 사용 도움말 모달 (300자 이내) -->
+  <div id="helpModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-[#FAF8F2] rounded-2xl max-w-sm w-full p-5 border-2 border-[#C4D2BF] shadow-xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-[#294D3D] flex items-center gap-1.5">
+          <span class="w-6 h-6 rounded-full bg-[#294D3D] text-white text-xs flex items-center justify-center">?</span>
+          계산기 사용 도움말
+        </h3>
+        <button onclick="toggleHelpModal(false)" class="text-[#294D3D] hover:text-[#294D3D] font-bold text-lg">✕</button>
+      </div>
+      <p class="text-sm sm:text-base text-[#294D3D] leading-relaxed bg-[#EFE7D8] p-4 rounded-xl border border-[#C4D2BF]">
+        재료와 수량을 선택하면 교환량이 계산됩니다. 여러 재료는 ＋ 버튼으로 추가하세요. 1뭉은 99개입니다.
+      </p>
+      <button
+        onclick="toggleHelpModal(false)"
+        class="mt-4 w-full bg-[#294D3D] hover:bg-[#294D3D] text-white font-extrabold text-sm py-2.5 rounded-xl transition"
+      >
+        확인했어요
+      </button>
+    </div>
+  </div>
+
+  <!-- 재료 선택 & 초성 검색 모달 -->
+  <div id="selectModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-[#FAF8F2] rounded-2xl max-w-lg w-full max-h-[84vh] flex flex-col border-2 border-[#C4D2BF] shadow-xl overflow-hidden">
+      <div class="p-4 border-b border-[#EFE7D8] bg-[#EFE7D8]">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 id="selectModalTitle" class="text-base font-extrabold text-[#294D3D]">재료 선택</h3>
+          <button onclick="closeSelectModal()" class="text-[#294D3D] hover:text-[#294D3D] font-bold text-lg">✕</button>
+        </div>
+        <input
+          id="itemSearchInput"
+          type="text"
+          placeholder="재료명 또는 초성 입력 (예: 광천수, ㄱㅊ, ㅋㅋㅇ)"
+          oninput="renderSelectList()"
+          class="w-full bg-white border border-[#C4D2BF] focus:border-[#294D3D] focus:outline-none rounded-xl px-3.5 py-2 text-sm select-text"
+        />
+        <div id="categoryTabs" class="flex gap-2 overflow-x-auto pt-2.5 pb-1.5 text-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+      <div id="selectItemList" class="p-3 sm:p-4 overflow-y-auto flex-1 min-h-0">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 전체 시세표 모달 -->
+  <div id="priceModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-[#FAF8F2] rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col border-2 border-[#C4D2BF] shadow-xl overflow-hidden">
+      <div class="p-4 border-b border-[#EFE7D8] bg-[#EFE7D8]">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="text-base font-extrabold text-[#294D3D]">📋 놀러와! 마이홈 재료 시세표</h3>
+            <p class="text-xs text-[#294D3D] font-medium">단위: 1.0 = 10,000원 (초성 검색 가능)</p><p class="text-xs text-[#294D3D]">농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
+          </div>
+          <button onclick="togglePriceModal(false)" class="text-[#294D3D] hover:text-[#294D3D] font-bold text-lg">✕</button>
+        </div>
+        <input
+          id="priceSearchInput"
+          type="text"
+          placeholder="시세표 검색 (예: ㅂㄹㅂㄹ, 사탕수수)"
+          oninput="renderPriceTable()"
+          class="w-full bg-white border border-[#C4D2BF] focus:border-[#294D3D] focus:outline-none rounded-xl px-3.5 py-2 text-sm select-text"
+        />
+      </div>
+      <div id="priceTableBody" class="p-4 overflow-y-auto space-y-4 flex-1 text-sm">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <style>
+    #selectItemList { overscroll-behavior: contain; }
+    #selectItemList button { -webkit-tap-highlight-color: transparent; }
+    #categoryTabs button { white-space: nowrap; }
+    @media (max-width: 380px) {
+      #selectItemList { padding: 10px; }
+      #selectItemList .grid { gap: 8px; }
+      #selectItemList button > span:first-child { font-size: 11px; }
+    }
+  </style>
+
+  <script>
+    // 62종 전체 시세 데이터 (1.0 = 10,000원) + 개별 일러스트/이미지 슬롯
+    // 사용자 제공 화면을 기반으로 재료 아이콘을 연결했습니다.
+    
+    const ITEM_IMAGE_OVERRIDES = {
+ "강철":"./myhome_material_icons/item_073.png",
+      "밀": "./myhome_material_icons/item_001.png",
+      "딸기": "./myhome_material_icons/item_002.png",
+      "토마토": "./myhome_material_icons/item_003.png",
+      "솜": "./myhome_material_icons/item_004.png",
+      "당근": "./myhome_material_icons/item_005.png",
+      "감자": "./myhome_material_icons/item_006.png",
+      "옥수수": "./myhome_material_icons/item_007.png",
+      "사탕수수": "./myhome_material_icons/item_008.png",
+      "포도": "./myhome_material_icons/item_009.png",
+      "라벤더": "./myhome_material_icons/item_010.png",
+      "양배추": "./myhome_material_icons/item_011.png",
+      "바닐라": "./myhome_material_icons/item_012.png",
+      "씨앗": "./myhome_material_icons/item_013.png",
+      "자갈": "./myhome_material_icons/item_014.png",
+      "묘목": "./myhome_material_icons/item_015.png",
+      "블루베리": "./myhome_material_icons/item_016.png",
+      "나무넝쿨": "./myhome_material_icons/item_017.png",
+      "노란장미": "./myhome_material_icons/item_018.png",
+      "찻잎": "./myhome_material_icons/item_019.png",
+      "흙": "./myhome_material_icons/item_020.png",
+      "광천수": "./myhome_material_icons/item_021.png",
+      "철": "./myhome_material_icons/item_022.png",
+      "소금": "./myhome_material_icons/item_023.png",
+      "석회석": "./myhome_material_icons/item_024.png",
+      "은": "./myhome_material_icons/item_025.png",
+      "금": "./myhome_material_icons/item_026.png",
+      "알루미늄": "./myhome_material_icons/item_027.png",
+      "백금원석": "./myhome_material_icons/item_028.png",
+      "조개": "./myhome_material_icons/item_029.png",
+      "빨간산호": "./myhome_material_icons/item_030.png",
+      "흰산호": "./myhome_material_icons/item_031.png",
+      "빨간별": "./myhome_material_icons/item_032.png",
+      "노란별": "./myhome_material_icons/item_033.png",
+      "초록별": "./myhome_material_icons/item_034.png",
+      "파란별": "./myhome_material_icons/item_035.png",
+      "바나나": "./myhome_material_icons/item_036.png",
+      "야자열매": "./myhome_material_icons/item_037.png",
+      "사과": "./myhome_material_icons/item_038.png",
+      "오렌지": "./myhome_material_icons/item_039.png",
+      "복숭아": "./myhome_material_icons/item_040.png",
+      "고무": "./myhome_material_icons/item_041.png",
+      "커피": "./myhome_material_icons/item_042.png",
+      "카카오": "./myhome_material_icons/item_043.png",
+      "초콜릿": "./myhome_material_icons/item_044.png",
+      "체리": "./myhome_material_icons/item_045.png",
+      "레몬": "./myhome_material_icons/item_046.png",
+      "전나무": "./myhome_material_icons/item_047.png",
+      "단풍나무": "./myhome_material_icons/item_048.png",
+      "오동나무": "./myhome_material_icons/item_049.png",
+      "호두나무": "./myhome_material_icons/item_050.png",
+      "우유": "./myhome_material_icons/item_051.png",
+      "양털": "./myhome_material_icons/item_052.png",
+      "꿀": "./myhome_material_icons/item_053.png",
+      "달걀": "./myhome_material_icons/item_054.png",
+      "토끼털": "./myhome_material_icons/item_055.png",
+      "누에": "./myhome_material_icons/item_056.png",
+      "거위털": "./myhome_material_icons/item_057.png",
+      "꽁치": "./myhome_material_icons/item_058.png",
+      "새우": "./myhome_material_icons/item_059.png",
+      "랍스터": "./myhome_material_icons/item_060.png",
+      "연어": "./myhome_material_icons/item_061.png",
+      "참치": "./myhome_material_icons/item_062.png",
+      "상어": "./myhome_material_icons/item_063.png",
+      "고래": "./myhome_material_icons/item_064.png",
+      "양가죽": "./myhome_material_icons/item_065.png",
+      "소고기": "./myhome_material_icons/item_066.png",
+      "아스파라거스": "./myhome_material_icons/item_067.png",
+      "소가죽": "./myhome_material_icons/item_068.png",
+      "말가죽": "./myhome_material_icons/item_069.png",
+      "닭고기": "./myhome_material_icons/item_070.png",
+      "파란 톱니 물약": "./myhome_material_icons/item_071.png",
+      "동화 나라 깜짝 티켓": "./myhome_material_icons/item_072.png"
+    };
+
+    const ITEMS = [
+      // 농작물
+      { name: "밀", category: "농작물", normal: 0.005, high: 0.0084, icon: "🌾", bg: "#f9eed2", border: "#e2cf9e" },
+      { name: "딸기", category: "농작물", normal: 0.015, high: 0.0252, icon: "🍓", bg: "#fde2e6", border: "#f2b8c2" },
+      { name: "토마토", category: "농작물", normal: 0.03, high: 0.05, icon: "🍅", bg: "#fce2db", border: "#f0b7a8" },
+      { name: "솜", category: "농작물", normal: 0.4, high: 0.4, icon: "☁️", bg: "#f4f6f9", border: "#d8dee6" },
+      { name: "당근", category: "농작물", normal: 0.05, high: 0.084, icon: "🥕", bg: "#ffebd9", border: "#f5c79d" },
+      { name: "감자", category: "농작물", normal: 0.15, high: 0.25, icon: "🥔", bg: "#f5e7d3", border: "#dec39e" },
+      { name: "옥수수", category: "농작물", normal: 0.30, high: 0.50, icon: "🌽", bg: "#fff4cc", border: "#ebd383" },
+      { name: "사탕수수", category: "농작물", normal: 0.40, high: 0.67, icon: "🎋", bg: "#e7f5e4", border: "#bedeb8" },
+      { name: "포도", category: "농작물", normal: 0.70, high: 1.20, icon: "🍇", bg: "#f0e5fa", border: "#d4bdf0" },
+      { name: "라벤더", category: "농작물", normal: 0.9, high: 1.3, icon: "🪻", bg: "#ede6fc", border: "#cfc2f2" },
+      { name: "양배추", category: "농작물", normal: 1.0, high: 2.0, icon: "🥬", bg: "#e6f6e6", border: "#bce0bc" },
+      { name: "바닐라", category: "농작물", normal: 1.5, high: 2.5, icon: "🌼", bg: "#fff8db", border: "#eee0a6" },
+
+      // 덤불 채집류 + 보너스
+      { name: "씨앗", category: "덤불 채집류", normal: 0.1, high: 0.1, stall: true, icon: "🌱", bg: "#eaf7e6", border: "#c3e3ba" },
+      { name: "자갈", category: "덤불 채집류", normal: 0.8, high: 1.1, icon: "🪨", bg: "#eceae6", border: "#cfcac2" },
+      { name: "묘목", category: "덤불 채집류", normal: 0.7, high: 1, icon: "🌿", bg: "#e5f5e7", border: "#b8dec0" },
+      { name: "블루베리", category: "덤불 채집류", normal: 0.6, high: 2.0, icon: "🫐", bg: "#e3eafc", border: "#b8c7f2" },
+      { name: "나무넝쿨", category: "덤불 채집류", normal: 0.9, high: 1.2, icon: "🪴", bg: "#e8f3e4", border: "#c2dbb9" },
+      { name: "노란장미", category: "덤불 채집류", normal: 0.7, high: 1, icon: "🌻", bg: "#fff3cc", border: "#edd27e" },
+      { name: "찻잎", category: "덤불 채집류", normal: 0.6, high: 1.0, icon: "🍃", bg: "#e4f4ea", border: "#b9dec7" },
+
+      // 광산
+      { name: "흙", category: "광산", normal: 0.7, high: 1.4, icon: "⛰️", bg: "#f2e5d7", border: "#d6be9f" },
+      { name: "광천수", category: "광산", normal: 0.6, high: 1.2, icon: "💧", bg: "#e2f3fc", border: "#b4def5" },
+      { name: "철", category: "광산", normal: 0.7, high: 1.4, icon: "⚙️", bg: "#ebeff2", border: "#cbd3da" },
+      { name: "소금", category: "광산", normal: 0.3, high: 1.0, icon: "🧂", bg: "#f7f8fa", border: "#dcdfe6" },
+      { name: "석회석", category: "광산", normal: 1.1, high: 2.0, icon: "🧱", bg: "#f2eee9", border: "#d6cfc5" },
+      { name: "은", category: "광산", normal: 1.4, high: 1.8, icon: "🥈", bg: "#eef2f7", border: "#cad3e0" },
+      { name: "금", category: "광산", normal: 1.7, high: 2.856, icon: "🪙", bg: "#fff2cc", border: "#ebd07a" },
+      { name: "알루미늄", category: "광산", normal: 2.2, high: 2.5, icon: "🔩", bg: "#e8eef2", border: "#c3cfd8" },
+      { name: "백금원석", category: "광산", normal: 2.5, high: 4.200, icon: "💎", bg: "#e8f6fa", border: "#bce3ed" },
+
+      // 해변 채집류
+      { name: "조개", category: "해변 채집류", normal: 0.6, high: 1.2, icon: "🐚", bg: "#fce8ef", border: "#f2c2d4" },
+      { name: "빨간산호", category: "해변 채집류", normal: 0.6, high: 1.008, icon: "🪸", bg: "#ffe3e0", border: "#f5b8b0" },
+      { name: "흰산호", category: "해변 채집류", normal: 0.6, high: 1.008, icon: "🪼", bg: "#f2f6fa", border: "#d4dfe9" },
+
+      // 별 열매
+      { name: "빨간별", category: "별 열매", normal: 0.3, high: 0.5, icon: "⭐", bg: "#ffe4e4", border: "#f5b8b8" },
+      { name: "노란별", category: "별 열매", normal: 0.3, high: 0.5, icon: "🌟", bg: "#fff5cc", border: "#f0d778" },
+      { name: "초록별", category: "별 열매", normal: 0.7, high: 1.0, icon: "✳️", bg: "#e3f7e8", border: "#b4e3c0" },
+      { name: "파란별", category: "별 열매", normal: 1.5, high: 3.0, icon: "💠", bg: "#e2f0fc", border: "#b3d4f2" },
+
+      // 나무 채집류
+      { name: "바나나", category: "나무 채집류", normal: 0.4, high: 0.672, icon: "🍌", bg: "#fff3cc", border: "#edd27e" },
+      { name: "야자열매", category: "나무 채집류", normal: 1.2, high: 2.016, icon: "🥥", bg: "#fff3cc", border: "#edd27e" },
+      { name: "사과", category: "나무 채집류", normal: 0.1, high: 0.1, stall: true, icon: "🍎", bg: "#ffe3e0", border: "#f5b8b0" },
+      { name: "오렌지", category: "나무 채집류", normal: 0.4, high: 0.8, icon: "🍊", bg: "#ffebd4", border: "#f5c48c" },
+      { name: "복숭아", category: "나무 채집류", normal: 0.1, high: 0.4, stall: true, icon: "🍑", bg: "#ffe5e8", border: "#f7bec5" },
+      { name: "고무", category: "나무 채집류", normal: 0.7, high: 1.5, icon: "⚫", bg: "#ece9e6", border: "#cfc9c2" },
+      { name: "커피", category: "나무 채집류", normal: 0.6, high: 1.2, icon: "☕", bg: "#f2e6dc", border: "#d6bfa9" },
+      { name: "카카오", category: "나무 채집류", normal: 1.2, high: 2.3, icon: "🍫", bg: "#efe2d8", border: "#d1b59d" },
+      { name: "체리", category: "나무 채집류", normal: 1.8, high: 2.7, icon: "🍒", bg: "#ffe0e6", border: "#f5b3c0" },
+      { name: "레몬", category: "나무 채집류", normal: 1.3, high: 1.6, icon: "🍋", bg: "#fff8cc", border: "#f0e178" },
+
+      // 나무
+      { name: "전나무", category: "나무", normal: 0.1, high: 0.1, stall: true, icon: "🌲", bg: "#e3f3e6", border: "#b5dbc0" },
+      { name: "단풍나무", category: "나무", normal: 0.8, high: 1.6, icon: "🍁", bg: "#ffe6d9", border: "#f5be9f" },
+      { name: "오동나무", category: "나무", normal: 0.7, high: 1.0, icon: "🪵", bg: "#f3e7d8", border: "#d8c1a3" },
+      { name: "호두나무", category: "나무", normal: 0.5, high: 2.7, icon: "🌰", bg: "#efe3d6", border: "#cfb99f" },
+
+      // 동물 / 곤충
+      { name: "우유", category: "동물/곤충", normal: 0.1, high: 0.3, icon: "🥛", bg: "#f5f7fa", border: "#d8dfe8" },
+      { name: "양털", category: "동물/곤충", normal: 0.2, high: 0.5, icon: "🧶", bg: "#f7f4ef", border: "#ded6c8" },
+      { name: "꿀", category: "동물/곤충", normal: 0.3, high: 0.6, icon: "🍯", bg: "#fff1c9", border: "#edce74" },
+      { name: "달걀", category: "동물/곤충", normal: 0.6, high: 1.3, icon: "🥚", bg: "#fcf4e3", border: "#e8d5b3" },
+      { name: "토끼털", category: "동물/곤충", normal: 1.4, high: 2.5, icon: "🐇", bg: "#f7f2ee", border: "#dfd4c8" },
+      { name: "누에", category: "동물/곤충", normal: 1.2, high: 1.8, icon: "🐛", bg: "#eef7e8", border: "#c7e0b8" },
+      { name: "거위털", category: "동물/곤충", normal: 5.0, high: 8.400, icon: "🪶", bg: "#f4f6f8", border: "#d4dce3" },
+
+      // 낚시
+      { name: "꽁치", category: "낚시", normal: 1.0, high: 1.680, icon: "🐟", bg: "#e4f2fa", border: "#b8d9ed" },
+      { name: "새우", category: "낚시", normal: 1.0, high: 1.680, icon: "🦐", bg: "#ffe6e0", border: "#f5bdb0" },
+      { name: "랍스터", category: "낚시", normal: 1.1, high: 1.848, icon: "🦞", bg: "#ffe2dc", border: "#f5b4a8" },
+      { name: "연어", category: "낚시", normal: 0.9, high: 1.512, icon: "🍣", bg: "#ffe9df", border: "#f5c4b0" },
+      { name: "참치", category: "낚시", normal: 0.4, high: 0.672, icon: "🐠", bg: "#e2f0fa", border: "#b3d4ed" },
+      { name: "상어", category: "낚시", normal: 1.3, high: 2.184, icon: "🦈", bg: "#e6eef5", border: "#c2d2e0" },
+      { name: "고래", category: "낚시", normal: 2.0, high: 3.360, icon: "🐳", bg: "#e1f3fc", border: "#b0dcf2" },
+
+      // 로빈샵
+      { name: "양가죽", category: "로빈샵", normal: 0.6, high: 1.2, icon: "🧥", bg: "#f3e8dc", border: "#d6c2ab" },
+      { name: "소고기", category: "로빈샵", normal: 0.1, high: 0.3, icon: "🥩", bg: "#ffe3e3", border: "#f5b8b8" },
+      { name: "아스파라거스", category: "로빈샵", normal: 0.2, high: 0.336, icon: "🥦", bg: "#e5f5e6", border: "#b8dec0" },
+      { name: "소가죽", category: "로빈샵", normal: 1.0, high: 1.8, icon: "👜", bg: "#efe1d3", border: "#cfb79d" },
+      { name: "말가죽", category: "로빈샵", normal: 1.4, high: 2.0, icon: "🥾", bg: "#ede0d1", border: "#ccb499" },
+      { name: "동화 나라 깜짝 티켓", category: "티켓류", normal: 0.7, high: 1.4, icon: "🎟️", bg: "#fff4cc", border: "#ebd383" },
+      { name: "파란 톱니 물약", category: "가공품", normal: 3.3, high: 8.0, icon: "🧪", bg: "#e2f0fc", border: "#b3d4f2" },
+      {name:"강철",category:"가공품",normal:6,high:9,icon:"🔩",bg:"#ebeff2",border:"#cbd3da"},
+      { name: "초콜릿", category: "가공품", normal: 3.0, high: 5.04, icon: "🍫", bg: "#EFE7D8", border: "#E3EBDD" },
+      { name: "닭고기", category: "로빈샵", normal: 0.3, high: 0.6, icon: "🍗", bg: "#ffebd6", border: "#f5c798" }
+    ];
+
+    function renderItemThumbnail(item, sizeClass = "w-11 h-11 text-xl") {
+      const imageUrl = ITEM_IMAGE_OVERRIDES[item.name];
+      if (imageUrl) {
+        return `<div class="${sizeClass} flex items-center justify-center shrink-0 overflow-hidden rounded-xl" style="background:linear-gradient(145deg,var(--card),var(--paper-2));border:1px solid var(--border);">
+          <img src="${imageUrl}" alt="${item.name}" draggable="false" class="block w-[88%] h-[88%] object-contain object-center" style="max-width:100%;max-height:100%;" />
+        </div>`;
+      }
+      return `<div class="${sizeClass} flex items-center justify-center shrink-0 rounded-xl" style="background:var(--paper-2);border:1px solid var(--border);"><span>${item.icon}</span></div>`;
+    }
+
+    const CHOSUNG_LIST = [
+      "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"
+    ];
+
+    function getChosung(str) {
+      let result = "";
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i) - 44032;
+        if (code >= 0 && code <= 11171) {
+          result += CHOSUNG_LIST[Math.floor(code / 588)];
+        } else {
+          result += str[i];
+        }
+      }
+      return result;
+    }
+
+    function matchKoreanSearch(target, query) {
+      const q = query.trim().toLowerCase().replace(/\s+/g, "");
+      if (!q) return true;
+      const t = target.toLowerCase().replace(/\s+/g, "");
+      if (t.includes(q)) return true;
+      const chosung = getChosung(t);
+      return chosung.includes(q);
+    }
+
+    let state = {
+      mine: "고무",
+      want: "카카오",
+      need: 0,
+      mineMode: "normal",
+      wantMode: "normal",
+      haggle: 0,
+      selectTarget: "mine",
+      selectedCategory: "전체"
+    };
+
+    async function init() {
+      try { const r=await fetch("/api/market",{cache:"no-store"}); if(r.ok){const d=await r.json(); loadNotices(d); for(const i of (d.catalog||[])){const existing=ITEMS.find(j=>j.name===i.name);if(existing){Object.assign(existing,i);}else{ITEMS.push(i);}if(i.image)ITEM_IMAGE_OVERRIDES[i.name]=i.image;}{const cotton=ITEMS.find(j=>j.name==="솜");if(cotton&&Math.abs(Number(cotton.normal)-0.1212121212121212)<1e-6){cotton.normal=0.4;cotton.high=0.4;}} if(d.until && Date.parse(d.until)>Date.now()){for(const i of ITEMS){const p=Number(d.rates?.[i.name]);if(p>0&&p<=50){i.normal*=1-p/100;if(i.high!==null)i.high*=1-p/100;}} document.getElementById("machineNotice").hidden=false;}} } catch(e){}
+      const params = new URLSearchParams(window.location.search);
+      const qMine = params.get("mine");
+      const qWant = params.get("want");
+      const qNeed = parseInt(params.get("need"), 10);
+
+      if (qMine && ITEMS.some(i => i.name === qMine)) state.mine = qMine;
+      if (qWant && ITEMS.some(i => i.name === qWant)) state.want = qWant;
+      if (!isNaN(qNeed) && qNeed >= 0 && qNeed <= 999999999) state.need = qNeed;
+
+      for (const key of ["mineMode", "wantMode"]) {
+        if (["normal", "high"].includes(params.get(key))) state[key] = params.get(key);
+      }
+      const h = Number(params.get("haggle"));
+      if (Number.isInteger(h) && h >= -20 && h <= 20 && h % 5 === 0) state.haggle = h;
+      document.getElementById("haggleSlider").value = state.haggle;
+      document.getElementById("needInput").value = state.need;
+      renderCategoryTabs();
+      updateUI();
+
+      // 딥링크 복원 1) 시세 기준 교환: 추가 재료 행 + 수동 '내가 줄 수량'
+      const extraMine = parseDeepRows(params.get("extraMine"));
+      const extraWant = parseDeepRows(params.get("extraWant"));
+      if (extraMine.length || extraWant.length) {
+        extraMine.forEach(r => appendMainRow("mainGive", r));
+        extraWant.forEach(r => appendMainRow("mainReceive", r));
+      }
+      const qMineQty = Number(params.get("mineQty"));
+      if (params.has("mineQty") && Number.isInteger(qMineQty) && qMineQty >= 0 && qMineQty <= 999999999) {
+        document.getElementById("mineQty").value = qMineQty;
+      }
+      if (extraMine.length || extraWant.length || params.has("mineQty")) mainTotals();
+
+      // 딥링크 복원 2) 자유 교환 탭
+      if (params.get("tab") === "free") {
+        switchTrade(true);
+        const freeGive = parseDeepRows(params.get("freeGive"));
+        const freeWant = parseDeepRows(params.get("freeWant"));
+        if (freeGive.length || freeWant.length) {
+          document.getElementById("freeGive").replaceChildren();
+          document.getElementById("freeWant").replaceChildren();
+          freeGive.forEach(r => appendFreeRow("freeGive", r));
+          freeWant.forEach(r => appendFreeRow("freeWant", r));
+          freeRender();
+        }
+      }
+      syncUrlParams();
+    }
+
+    function getItem(name) {
+      return ITEMS.find(i => i.name === name) || ITEMS[0];
+    }
+
+    function getEffectiveUnitPrice(item, mode) {
+      if (mode === "high" && item.high !== null) return item.high;
+      return item.normal;
+    }
+
+    function tradeUnit(item, mode, other, otherMode) {
+      return getEffectiveUnitPrice(item, mode);
+    }
+    function formatBundle(count) {
+      const bundles = Math.floor(count / 99);
+      const rem = count % 99;
+      return `${bundles}뭉 + ${rem}개`;
+    }
+
+    function formatPrice(val) {
+      return val.toLocaleString("en-US", {useGrouping:false, minimumFractionDigits:1, maximumFractionDigits:4});
+    }
+
+    function formatGold(val) {
+      return Math.round(val * 10000).toLocaleString("ko-KR") + "원";
+    }
+
+    function syncUrlParams() {
+      try {
+        let qs = buildDeepQuery();
+        if (window.hwPreviewTheme) qs += (qs ? "&" : "") + "theme=" + window.hwPreviewTheme;
+        window.history.replaceState({}, "", window.location.pathname + (qs ? "?" + qs : ""));
+      } catch (e) {}
+    }
+
+    function updateUI() {
+      const mineItem = getItem(state.mine);
+      const wantItem = getItem(state.want);
+
+      if (state.mineMode === "high" && mineItem.high === null) state.mineMode = "normal";
+      if (state.wantMode === "high" && wantItem.high === null) state.wantMode = "normal";
+
+      const mineUnit = tradeUnit(mineItem, state.mineMode, wantItem, state.wantMode);
+      const wantUnit = tradeUnit(wantItem, state.wantMode, mineItem, state.mineMode);
+
+      updateModeButtons("mine", mineItem);
+      updateModeButtons("want", wantItem);
+
+      document.getElementById("mineThumb").innerHTML = renderItemThumbnail(mineItem, "w-11 h-11 text-xl");
+      document.getElementById("mineName").textContent = mineItem.name;
+      document.getElementById("mineCat").textContent = mineItem.category;
+      document.getElementById("minePriceInfo").textContent =
+        `개당 ${formatPrice(mineUnit)}` +
+        (mineItem.high === null ? " · 상한가 미등록" : "");
+
+      document.getElementById("wantThumb").innerHTML = renderItemThumbnail(wantItem, "w-11 h-11 text-xl");
+      document.getElementById("wantName").textContent = wantItem.name;
+      document.getElementById("wantCat").textContent = wantItem.category;
+      document.getElementById("wantPriceInfo").textContent =
+        `개당 ${formatPrice(wantUnit)}` +
+        (wantItem.high === null ? " · 상한가 미등록" : "");
+
+      document.getElementById("needBundleText").textContent = formatBundle(state.need);
+
+      const totalWantValue = wantUnit * state.need;
+      const adjustedValueNeeded = totalWantValue * (1 - state.haggle / 100);
+      const rawMineCount = adjustedValueNeeded / mineUnit;
+      const finalMineCount = Math.max(0, Math.round(rawMineCount));
+      const totalMineValue = mineUnit * finalMineCount;
+
+      const haggleBadge = document.getElementById("haggleBadge");
+      if (state.haggle === 0) {
+        haggleBadge.textContent = "0% (정가 교환)";
+        haggleBadge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE7D8] text-[#294D3D]";
+      } else if (state.haggle > 0) {
+        haggleBadge.textContent = `+${state.haggle}% (내가 유리하게)`;
+        haggleBadge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#E3EBDD] text-[#294D3D]";
+      } else {
+        haggleBadge.textContent = `${state.haggle}% (상대에게 양보)`;
+        haggleBadge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE7D8] text-[#294D3D]";
+      }
+
+      const ratio = (wantUnit / mineUnit).toFixed(2);
+      document.getElementById("unitRatioText").textContent = `✨ 추천 교환 비율 결과 (1 : ${ratio} 비율)`;
+      document.getElementById("resWantThumb").innerHTML = renderItemThumbnail(wantItem, "w-7 h-7 text-sm");
+      document.getElementById("resMineThumb").innerHTML = renderItemThumbnail(mineItem, "w-7 h-7 text-sm");
+      document.getElementById("resWantSummary").textContent = `${wantItem.name} ${state.need.toLocaleString()}개를 받으려면`;
+      document.getElementById("resMineName").textContent = mineItem.name;
+      document.getElementById("resMineCount").textContent = `${finalMineCount.toLocaleString()}개`;
+      document.getElementById("resMineBundle").textContent = `(${formatBundle(finalMineCount)})`;
+      document.getElementById("resMineGold").textContent = `${formatGold(totalMineValue)} (${formatPrice(totalMineValue)})`;
+      document.getElementById("resWantGold").textContent = `${formatGold(totalWantValue)} (${formatPrice(totalWantValue)})`;
+
+      renderAlternatives(mineItem, mineUnit, adjustedValueNeeded);
+    }
+
+    function updateModeButtons(side, item) {
+      const normBtn = document.getElementById(`${side}NormalBtn`);
+      const highBtn = document.getElementById(`${side}HighBtn`);
+      const mode = state[`${side}Mode`];
+      const hasHigh = item.high !== null;
+
+      highBtn.disabled = !hasHigh;
+      highBtn.style.opacity = hasHigh ? "1" : "0.4";
+
+      if (side === "mine") {
+        normBtn.className = mode === "normal"
+          ? "py-1.5 rounded-lg text-xs font-extrabold border transition bg-[#294D3D] text-white border-[#294D3D] shadow-sm"
+          : "py-1.5 rounded-lg text-xs font-extrabold border transition bg-white text-[#294D3D] border-[#C4D2BF]";
+        highBtn.className = mode === "high"
+          ? "py-1.5 rounded-lg text-xs font-extrabold border transition bg-[#294D3D] text-white border-[#294D3D] shadow-sm"
+          : "py-1.5 rounded-lg text-xs font-extrabold border transition bg-white text-[#294D3D] border-[#C4D2BF]";
+      } else {
+        normBtn.className = mode === "normal"
+          ? "py-1.5 rounded-lg text-xs font-extrabold border transition bg-[#294D3D] text-white border-[#294D3D] shadow-sm"
+          : "py-1.5 rounded-lg text-xs font-extrabold border transition bg-white text-[#294D3D] border-[#C4D2BF]";
+        highBtn.className = mode === "high"
+          ? "py-1.5 rounded-lg text-xs font-extrabold border transition bg-[#294D3D] text-white border-[#294D3D] shadow-sm"
+          : "py-1.5 rounded-lg text-xs font-extrabold border transition bg-white text-[#294D3D] border-[#C4D2BF]";
+      }
+    }
+
+    function renderAlternatives(mineItem, mineUnit, targetValue) {
+      document.getElementById("altBaseName").textContent = mineItem.name;
+      const candidates = ITEMS
+        .filter(i => i.name !== mineItem.name && i.name !== state.want && !i.stall)
+        .map(i => {
+          const u = tradeUnit(i, state.mineMode, getItem(state.want), state.wantMode);
+          return { ...i, unit: u, diff: Math.abs(u - mineUnit) };
+        })
+        .sort((a, b) => a.diff - b.diff || b.unit - a.unit)
+        .slice(0, 4);
+
+      const container = document.getElementById("altList");
+      container.innerHTML = candidates.map(c => {
+        const cnt = Math.max(0, Math.round(tradeUnit(getItem(state.want),state.wantMode,c,state.mineMode)*state.need*(1-state.haggle/100) / c.unit));
+        return `
+          <button
+            onclick="selectQuickMine('${c.name}')"
+            class="text-left bg-[#EFE7D8] hover:bg-[#EFE7D8] border border-[#C4D2BF] rounded-xl p-2.5 transition"
+          >
+            <div class="flex items-center gap-1.5"><span class="text-base">${c.icon}</span><span class="font-extrabold text-sm text-[#294D3D]">${c.name}</span></div>
+            <div class="text-sm font-extrabold text-[#294D3D] mt-1">${cnt.toLocaleString()}개</div>
+            <div class="text-xs font-semibold text-[#294D3D] mt-0.5">(${formatBundle(cnt)})</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectQuickMine(name) {
+      state.mine = name;
+      updateUI();
+      showToast(`내 재료를 '${name}'(으)로 변경했습니다.`);
+    }
+
+    function setPriceMode(side, mode) {
+      const item = getItem(state[side]);
+      if (mode === "high" && item.high === null) {
+        showToast("해당 재료는 상한가 시세가 없습니다.");
+        return;
+      }
+      state[`${side}Mode`] = mode;
+      updateUI();
+    }
+
+    function handleNeedChange(val) {
+      const num = parseInt(val, 10);
+      state.need = (!isNaN(num) && num >= 0) ? num : 0;
+      updateUI();
+    }
+
+    function addNeed(delta) {
+      state.need = Math.max(0, (parseInt(state.need, 10) || 0) + delta);
+      document.getElementById("needInput").value = state.need;
+      updateUI();
+    }
+
+    function swapItems() {
+      const tmpItem = state.mine;
+      const tmpMode = state.mineMode;
+      state.mine = state.want;
+      state.mineMode = state.wantMode;
+      state.want = tmpItem;
+      state.wantMode = tmpMode;
+      updateUI();
+    }
+
+    function handleHaggleChange(val) {
+      state.haggle = parseInt(val, 10) || 0;
+      updateUI();
+    }
+
+    function setHaggle(val) {
+      state.haggle = val;
+      document.getElementById("haggleSlider").value = val;
+      updateUI();
+    }
+
+    let freePickerRow = null;
+    function openSelectModal(target, row = null) {
+      freePickerRow = row;
+      state.selectTarget = target;
+      document.getElementById("selectModalTitle").textContent =
+        (target === "mine" || target === "freeGive" || target === "mainGive") ? "내가 줄 재료 선택 (초성 검색 가능)" : "받을 재료 선택 (초성 검색 가능)";
+      document.getElementById("itemSearchInput").value = "";
+      renderSelectList();
+      const modal = document.getElementById("selectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => document.getElementById("itemSearchInput").focus(), 50);
+    }
+
+    function closeSelectModal() {
+      freePickerRow = null;
+      const modal = document.getElementById("selectModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderCategoryTabs() {
+      const cats = ["전체", "즐겨찾기", ...new Set(ITEMS.map(i => i.category))];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = cats.map(cat => `
+        <button
+          onclick="setCategory('${cat}')"
+          class="px-2.5 py-1 rounded-full shrink-0 font-bold transition ${
+            state.selectedCategory === cat
+              ? "bg-[#294D3D] text-white"
+              : "bg-white text-[#294D3D] border border-[#C4D2BF] hover:bg-[#EFE7D8]"
+          }"
+        >
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryTabs();
+      renderSelectList();
+    }
+
+    function renderSelectList() {
+      const query = document.getElementById("itemSearchInput").value;
+      const filtered = ITEMS.filter(item => {
+        const matchCat = state.selectedCategory === "전체" || (state.selectedCategory === "즐겨찾기" ? favs.includes(item.name) : item.category === state.selectedCategory);
+        const matchText = matchKoreanSearch(item.name, query);
+        return matchCat && matchText;
+      }).sort((a,b)=>Number(favs.includes(b.name))-Number(favs.includes(a.name)));
+
+      const listEl = document.getElementById("selectItemList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center text-xs text-[#294D3D] py-8">일치하는 재료가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = `<div class="grid grid-cols-3 gap-2.5 sm:gap-3">${filtered.map(item => `
+        <div style="position:relative;min-width:0"><button type="button" class="favstar" title="즐겨찾기 추가 또는 해제" aria-label="즐겨찾기 ${item.name}" aria-pressed="${favs.includes(item.name)}" onclick="toggleFav('${item.name}')">${favs.includes(item.name)?"★":"☆"}</button><button style="width:100%"
+          type="button"
+          onclick="chooseItem('${item.name}')"
+          class="group min-w-0 overflow-hidden rounded-2xl border-2 border-[#C4D2BF] bg-[#FAF8F2] text-center shadow-[0_2px_0_#294D3D] transition active:translate-y-0.5 active:shadow-none hover:border-[#294D3D] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#294D3D]"
+        >
+          <span class="flex min-h-[42px] items-center justify-center px-1 pt-5 whitespace-nowrap text-[12px] sm:text-sm font-extrabold leading-tight text-[#294D3D]">${item.name}</span>
+          <span class="mt-1 flex h-[88px] items-center justify-center bg-[#EFE7D8]">
+            <span class="flex items-center justify-center drop-shadow-[0_5px_3px_rgba(105,72,43,0.16)] transition-transform group-hover:scale-105">${renderItemThumbnail(item, "h-[66px] w-[66px] text-[42px]")}</span>
+          </span>
+          <span class="flex min-h-[26px] items-center justify-center px-1 text-[10px] font-semibold text-[#294D3D]">${item.category}</span>
+        </button></div>
+      `).join("")}</div>`;
+    }
+
+    function chooseItem(name) {
+      if (freePickerRow) {
+        const row = freePickerRow;
+        if (row.isConnected) { row.dataset.name = name; row.refreshMaterial(); }
+        closeSelectModal();
+        return;
+      }
+      state[state.selectTarget] = name;
+      closeSelectModal();
+      updateUI();
+    }
+
+    function selectFromPriceTable(name) {
+      state.mine = name;
+      togglePriceModal(false);
+      updateUI();
+      showToast(`내가 줄 재료를 '${name}'(으)로 선택했습니다.`);
+    }
+
+    function togglePriceModal(show) {
+      const modal = document.getElementById("priceModal");
+      if (show) {
+        document.getElementById("priceSearchInput").value = "";
+        renderPriceTable();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function renderPriceTable() {
+      const query = document.getElementById("priceSearchInput").value;
+      const cats = [...new Set(ITEMS.map(i => i.category))];
+      const container = document.getElementById("priceTableBody");
+
+      const html = cats.map(cat => {
+        const items = ITEMS.filter(i => i.category === cat && matchKoreanSearch(i.name, query));
+        if (items.length === 0) return "";
+        return `
+          <div>
+            <h4 class="font-extrabold text-[#294D3D] bg-[#EFE7D8] px-3 py-1.5 rounded-lg mb-1.5">${cat}</h4>
+            <div class="divide-y divide-[#EFE7D8] border border-[#C4D2BF] rounded-xl overflow-hidden">
+              ${items.map(i => `
+                <div onclick="selectFromPriceTable('${i.name}')" class="flex items-center justify-between px-3 py-2.5 bg-white hover:bg-[#FAF8F2] cursor-pointer transition">
+                  <span class="inline-flex items-center gap-1.5 font-bold text-[#294D3D]"><span class="text-base">${i.icon}</span><span>${i.name}</span> ${i.stall ? '<span class="text-[10px] text-[#294D3D] font-normal">(가판대)</span>' : ''}</span>
+                  <div class="flex items-center gap-3 price-values">
+                    <span class="text-[#294D3D]">기본가: <b>${formatPrice(i.normal)}</b></span>
+                    <span class="w-16 text-right ${i.high !== null ? 'text-[#294D3D] font-bold' : 'text-[#C4D2BF]'}">
+                      ${i.high !== null ? '상한가: ' + formatPrice(i.high) : '-'}
+                    </span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = html || `<div class="text-center text-[#294D3D] py-8">검색 결과가 없습니다.</div>`;
+    }
+
+    function toggleHelpModal(show) {
+      const modal = document.getElementById("helpModal");
+      if (show) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function copyChatSummary() {
+      const mineItem = getItem(state.mine);
+      const wantItem = getItem(state.want);
+      const mineUnit = tradeUnit(mineItem, state.mineMode, wantItem, state.wantMode);
+      const wantUnit = tradeUnit(wantItem, state.wantMode, mineItem, state.mineMode);
+      const totalWantValue = wantUnit * state.need;
+      const adjustedValue = totalWantValue * (1 - state.haggle / 100);
+      const finalMineCount = Math.max(0, Math.round(adjustedValue / mineUnit));
+
+      const haggleNote = state.haggle !== 0 ? ` [흥정 ${state.haggle > 0 ? '+' : ''}${state.haggle}% 반영]` : "";
+      const text = `[놀러와! 마이홈 교환 제안]${haggleNote}\n` +
+        `• 드리는 재료: ${mineItem.name} ${finalMineCount}개 (${formatBundle(finalMineCount)})\n` +
+        `• 구하는 재료: ${wantItem.name} ${state.need}개 (${formatBundle(state.need)})\n` +
+        `※ 시세표 단가 기준 (Made by 마이홈 커뮤니티 1호점)`;
+
+      copyToClipboard(text, "카톡 거래글이 복사되었습니다!");
+    }
+
+    function copyShareUrl() {
+      syncUrlParams();
+      copyToClipboard(buildDeepLink(), "현재 조건이 담긴 계산기 링크가 복사되었습니다!");
+    }
+
+    async function copyToClipboard(text, msg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(msg); return;
+        }
+      } catch (e) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;left:0;top:0;opacity:0;";
+      document.body.appendChild(ta);
+      let copied = false;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); copied = document.execCommand("copy"); }
+      catch (e) {} finally { ta.remove(); }
+      if (copied) showToast(msg);
+      else { showToast("자동 복사 실패: 직접 복사해주세요."); window.prompt("아래 내용을 직접 복사해주세요.", text); }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+
+  <dialog id="feedbackDialog" style="width:min(92vw,440px);max-height:85vh;overflow:auto;margin:auto;padding:22px;border:2px solid var(--border);border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 12px 48px rgba(90,60,80,.25)">
+    <form id="feedbackForm" action="https://formsubmit.co/time080385@gmail.com" method="POST" novalidate style="display:grid;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px;font-weight:800">💌 개선 &amp; 요구사항</h2><button type="button" aria-label="닫기" onclick="document.getElementById('feedbackDialog').close()" style="font-size:26px">×</button></div>
+      <p style="font-size:13px">계산기 사용 중 불편한 점이나 원하는 기능을 알려주세요.<br><strong>제보·문의 시 닉네임을 꼭 입력해 주세요.</strong></p>
+      <input type="hidden" name="_next" id="feedbackNext">
+      <input type="hidden" name="_subject" value="마이홈 계산기 개선 및 요구사항">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <label style="font-size:14px;font-weight:700">닉네임 (필수)<input name="닉네임" required maxlength="60" placeholder="인게임 또는 커뮤니티 닉네임을 꼭 입력해 주세요." style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></label>
+      <label style="font-size:14px;font-weight:700">문의 유형<select name="문의 유형" style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"><option>개선 요청</option><option>기능 추가</option><option>오류 신고</option><option>시세 수정</option><option>기타</option></select></label>
+      <label style="font-size:14px;font-weight:700">내용 (필수)<textarea name="내용" required maxlength="3000" rows="5" placeholder="개선할 점이나 요청사항을 입력해주세요." style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></textarea></label>
+      <p style="font-size:12px;color:var(--text-soft)">입력 내용은 FormSubmit을 통해 운영자 이메일로 전달됩니다. 개인정보는 입력하지 말아주세요.</p>
+      <p id="feedbackStatus" role="status" aria-live="polite" style="font-size:13px;white-space:pre-wrap"></p><button id="feedbackSend" type="submit" style="padding:12px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-weight:800;border:1.5px solid var(--border-strong)">의견 보내기</button>
+    </form>
+  </dialog>
+  <style>#feedbackDialog::backdrop{background:rgba(45,30,20,.55)}</style>
+<script>
+(() => {
+ const form = document.getElementById('feedbackForm');
+ const status = document.getElementById('feedbackStatus');
+ const button = document.getElementById('feedbackSend');
+ const nickInput = form.elements['닉네임'];
+ const contentInput = form.elements['내용'];
+ const clearFeedbackError = () => { if (status.dataset.error === '1') { status.textContent = ''; delete status.dataset.error; } };
+ nickInput.addEventListener('input', () => { nickInput.setCustomValidity(''); clearFeedbackError(); });
+ contentInput.addEventListener('input', () => { contentInput.setCustomValidity(''); clearFeedbackError(); });
+ document.getElementById('feedbackNext').value = new URL('feedback-thanks.html', location.href).href;
+ form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (button.disabled) return;
+  nickInput.setCustomValidity(nickInput.value.trim() ? '' : '닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)');
+  contentInput.setCustomValidity(contentInput.value.trim() ? '' : '내용을 입력해 주세요. (공백만 입력할 수 없습니다.)');
+  if (!form.reportValidity()) {
+   status.dataset.error = '1';
+   status.style.color = '#b02a2a';
+   status.textContent = !nickInput.value.trim() ? '⚠️ 닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)' : '⚠️ 내용을 입력해 주세요. (공백만 입력할 수 없습니다.)';
+   return;
+  }
+  clearFeedbackError();
+  const data = new FormData(form);
+  data.delete('_next');
+  data.set('닉네임', nickInput.value.trim());
+  data.set('내용', contentInput.value.trim());
+  button.disabled = true;
+  button.textContent = '전송 중…';
+  status.style.color = 'var(--text)';
+  status.textContent = '의견을 전송하고 있어요…';
+  try {
+   const res = await fetch('https://formsubmit.co/ajax/time080385@gmail.com', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: data
+   });
+   let result = {};
+   try { result = await res.json(); } catch (_) {}
+   if (!res.ok || String(result.success) === 'false') throw new Error(result.message || ('HTTP ' + res.status));
+   try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
+   form.reset();
+   delete status.dataset.error;
+   status.style.color = 'var(--text)';
+   status.textContent = '✅ 의견이 개발자에게 정상적으로 전송되었어요! 소중한 의견 감사합니다.';
+  } catch (err) {
+   status.dataset.error = '1';
+   status.style.color = '#b02a2a';
+   status.textContent = '⚠️ 전송에 실패했어요. 잠시 후 다시 시도해 주세요. 카카오톡 등 앱 안에서 열었다면 크롬·사파리 같은 기본 브라우저에서 다시 시도해 주세요.';
+  } finally {
+   button.disabled = false;
+   button.textContent = '의견 보내기';
+  }
+ });
+ window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = '의견 보내기'; status.textContent = ''; delete status.dataset.error; });
+})();
+</script>
+<style>
+.extraPanel,#extraDialog{background:#FAF8F2;color:#294D3D;border:1px solid #C4D2BF;border-radius:18px;padding:16px}.extraPanel{margin:16px 0}.extraPanel h2,#extraDialog h2{font-weight:800;font-size:18px;margin-bottom:12px}.extraGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.extraPanel button,#extraDialog button{background:#EFE7D8;border:1px solid #C4D2BF;border-radius:10px;padding:10px;font-weight:700}.favstar{position:absolute;z-index:1;right:3px;top:2px;color:#294D3D;font-size:19px;padding:0 5px;background:#FAF8F2;border-radius:8px}.favstar[aria-pressed=true]{color:#294D3D}#extraDialog{width:min(94vw,480px);max-height:85dvh;overflow:auto;margin:auto}#extraDialog::backdrop{background:#30201488}#extraDialog input,#extraDialog select{background:#fff;border:1px solid #C4D2BF;border-radius:8px;padding:8px;min-width:0;width:100%;color:#294D3D}#extraDialog label{display:block;margin:8px 0;font-weight:700}.extraLine{display:grid;grid-template-columns:1.3fr 1fr .8fr auto;gap:5px;margin:8px 0;align-items:center}.extraLine button{padding:8px!important}.extraResult{padding:12px;background:#EFE7D8;border-radius:10px;margin-top:12px;white-space:pre-line}html.myDark{filter:invert(.88) hue-rotate(180deg);background:#FAF8F2}html.myDark img,html.myDark canvas{filter:invert(1) hue-rotate(180deg)}
+</style><dialog id="extraDialog"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="extraTitle"></h2><button onclick="this.closest('dialog').close()">닫기</button></div><div id="extraBody"></div></dialog>
+<script>
+function readLocal(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function writeLocal(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){document.getElementById('extraStatus').textContent='기기 저장 공간을 사용할 수 없습니다.'}}
+let favs=readLocal('mhFavs',[]), records=readLocal('mhHistory',[]);let historyTimer;
+function toggleFav(n){favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];writeLocal('mhFavs',favs);renderSelectList()}
+function snapshot(){return {mine:state.mine,want:state.want,need:state.need,mineMode:state.mineMode,wantMode:state.wantMode,haggle:state.haggle}}
+function saveHistory(manual=false){const r=snapshot();records=[r,...records.filter(x=>JSON.stringify(x)!==JSON.stringify(r))].slice(0,20);writeLocal('mhHistory',records);if(manual)showToast('현재 계산을 저장했어요!')}
+const oldUpdate=updateUI;updateUI=function(){oldUpdate();clearTimeout(historyTimer);historyTimer=setTimeout(()=>saveHistory(),1200)};
+function restoreHistory(i){const r=records[i];if(!r)return;Object.assign(state,r);document.getElementById('needInput').value=state.need;document.getElementById('haggleSlider').value=state.haggle;updateUI();document.getElementById('extraDialog').close()}
+function opts(n){return ITEMS.map(i=>`<option ${i.name===n?'selected':''}>${i.name}</option>`).join('')}
+function line(n,q){const d=document.createElement('div');d.className='extraLine';d.innerHTML=`<select aria-label="재료">${opts(n)}</select><input aria-label="수량" type="number" min="1" max="999999999" step="1" value="${q}"><select aria-label="시세"><option value="normal">기본가</option><option value="high">상한가</option></select><button aria-label="삭제" onclick="this.parentElement.remove();calcExtra()">×</button>`;d.addEventListener('input',calcExtra);return d}
+let extraMode='';function openExtra(mode){extraMode=mode;const b=document.getElementById('extraBody');document.getElementById('extraTitle').textContent={history:'최근 계산 기록',multi:'복합 재료 교환',profit:'거래 손익 판정'}[mode];if(mode==='history'){b.innerHTML=records.length?records.map((r,i)=>`<button style="display:block;width:100%;margin:6px 0" onclick="restoreHistory(${i})">${r.mine} → ${r.want} ${r.need}개 · 흥정 ${r.haggle}%</button>`).join('')+'<button onclick="records=[];writeLocal(&quot;mhHistory&quot;,records);openExtra(&quot;history&quot;)">기록 지우기</button>':'저장된 기록이 없어요.'}else{b.innerHTML=`<small>등록된 시세 기준 · 흥정 미반영 · 수요가가 없으면 정가 적용</small><label>내가 주는 재료</label><div id="extraGive"></div><button onclick="addLine('extraGive')">＋ 재료 추가</button><label>내가 받는 재료</label><div id="extraReceive"></div><button onclick="addLine('extraReceive')">＋ 재료 추가</button><div class="extraResult" id="extraResult" role="status"></div>`;const a=line(state.mine,Math.max(0,Math.round(state.need*tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode)/tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode))));const c=line(state.want,state.need);a.querySelectorAll('select')[1].value=state.mineMode;c.querySelectorAll('select')[1].value=state.wantMode;document.getElementById('extraGive').append(a);document.getElementById('extraReceive').append(c);calcExtra()}const dlg=document.getElementById('extraDialog');if(!dlg.open)dlg.showModal()}
+function addLine(id){document.getElementById(id).append(line(ITEMS[0].name,1));calcExtra()}
+function extraUnit(item,mode,id){const other=document.getElementById(id==='extraGive'?'extraReceive':'extraGive');if(other.children.length!==1)return getEffectiveUnitPrice(item,mode);const [n,q,m]=other.children[0].querySelectorAll('select,input');return tradeUnit(item,mode,getItem(n.value),m.value)}
+function totals(id){let sum=0,valid=true;const rows=[...document.getElementById(id).children];for(const r of rows){const [n,q,m]=r.querySelectorAll('select,input');const v=Number(q.value);if(!Number.isSafeInteger(v)||v<1||v>999999999)valid=false;sum+=extraUnit(getItem(n.value),m.value,id)*v}return {sum,valid:valid&&rows.length>0,rows}}
+function calcExtra(){const a=totals('extraGive'),b=totals('extraReceive'),out=document.getElementById('extraResult');if(!a.valid||!b.valid){out.textContent='양쪽 재료와 올바른 수량을 입력해주세요.';return}const d=b.sum-a.sum;let t=`주는 가치: ${formatGold(a.sum)}\n받는 가치: ${formatGold(b.sum)}\n${Math.abs(d)<1e-8?'균형 거래':d>0?'이득':'손해'}: ${formatGold(Math.abs(d))} (${(Math.abs(d)/a.sum*100).toFixed(2)}%)`;if(b.rows.length===1){const [n,q,m]=b.rows[0].querySelectorAll('select,input');t+=`\n적정 받는 수량: ${Math.round(a.sum/extraUnit(getItem(n.value),m.value,'extraReceive')).toLocaleString()}개`}if(a.rows.length===1){const [n,q,m]=a.rows[0].querySelectorAll('select,input');t+=`\n적정 주는 수량: ${Math.round(b.sum/extraUnit(getItem(n.value),m.value,'extraGive')).toLocaleString()}개`}out.textContent=t}
+function toggleDark(){if(window.openHwTheme)openHwTheme()}
+async function saveTradeImage(btn){btn.disabled=true;const status=document.getElementById('extraStatus');try{const r=snapshot(),a=getItem(r.mine),b=getItem(r.want),q=Math.max(0,Math.round(tradeUnit(b,r.wantMode,a,r.mineMode)*r.need*(1-r.haggle/100)/tradeUnit(a,r.mineMode,b,r.wantMode)));const c=document.createElement('canvas');c.width=900;c.height=620;const x=c.getContext('2d');x.fillStyle=hwVar('--paper-2','#FAF8F5');x.fillRect(0,0,900,620);x.textAlign='center';x.fillStyle=hwVar('--text','#706670');x.font='bold 38px sans-serif';x.fillText('놀러와! 마이홈 교환 제안',450,75);for(const [i,item,count,label] of [[0,a,q,'드리는 재료'],[1,b,r.need,'구하는 재료']]){const cx=235+i*430;x.fillStyle=hwVar('--card','#FFFFFF');x.fillRect(cx-190,115,380,390);x.fillStyle=hwVar('--text','#706670');x.font='bold 28px sans-serif';x.fillText(label,cx,160);const img=new Image();img.src=ITEM_IMAGE_OVERRIDES[item.name];await img.decode();const scale=Math.min(180/img.width,180/img.height);x.drawImage(img,cx-img.width*scale/2,270-img.height*scale/2,img.width*scale,img.height*scale);x.font='bold 36px sans-serif';x.fillText(item.name,cx,410);x.fillText(count.toLocaleString()+'개',cx,460)}x.fillStyle=hwVar('--text','#706670');x.font='24px sans-serif';x.fillText('시세표 기준 · 흥정 '+r.haggle+'% · 팬메이드 / SKYWALK',450,565);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error();const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='마이홈_교환제안.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='거래 이미지 저장을 요청했어요.'}catch(e){status.textContent='이미지를 저장하지 못했어요. 다시 시도해주세요.'}finally{btn.disabled=false}}
+</script>
+<style>
+:root{color-scheme:light} body,header{background:#FAF8F2!important;color:#294D3D} .wood-panel{background:#294D3D!important;border-color:#294D3D!important;color:#FAF8F2!important} .wood-panel span,.wood-panel b{color:#FAF8F2!important} .wood-panel button{background:#E3EBDD!important;color:#294D3D!important} .wood-panel button span{color:#294D3D!important} #mineName,#wantName{white-space:nowrap;font-size:clamp(13px,3.6vw,20px);max-width:100%;} #mineCat,#wantCat{white-space:nowrap;font-size:10px} #selectItemList button:not(.favstar)>span:first-child{white-space:nowrap;font-size:clamp(9px,2.8vw,13px);padding-top:18px} .favstar{background:transparent!important;color:#294D3D!important;line-height:1.1} .favstar[aria-pressed=true]{color:#94651c!important} input[type=range]{accent-color:#294D3D} header a{background:#E3EBDD!important;color:#294D3D!important} html.myDark{filter:invert(1) hue-rotate(180deg)!important} html.myDark img,html.myDark canvas{filter:invert(1) hue-rotate(180deg)!important} html.myDark .wood-panel{background:#C4D2BF!important;color:#294D3D!important} html.myDark .wood-panel span,html.myDark .wood-panel b{color:#294D3D!important}
+</style><style>.pairQty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.pairQty input,#goldCalc select{width:100%;min-width:0;border:1px solid #C4D2BF;border-radius:8px;padding:7px;background:transparent}.pairQty button,#goldCalc button,.roomLink{border:1px solid #C4D2BF;border-radius:9px;padding:7px;font-size:12px;font-weight:700}.roomLink{background:#E3EBDD;color:#294D3D}.pairQty label{font-size:12px;font-weight:700}.pairQty .extraLine{display:flex;flex-wrap:wrap;gap:4px}.pairQty .extraLine select{max-width:100%;min-width:0}.pairQty .extraLine input{width:100%}.myDark .roomLink{color:#294D3D}</style><script>
+let reverseActive=false, mainManual=false;
+const baseUpdate=updateUI;
+updateUI=function(){baseUpdate();if(!reverseActive&&!mainManual){const a=tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode),b=tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode);document.getElementById('mineQty').value=Math.round(state.need*b*(1-state.haggle/100)/a)}mainTotals()};
+function reverseQty(v){if(mainManual){document.getElementById('mineQty').value=Math.max(0,Math.floor(Number(v)||0));mainTotals();return}const a=tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode),b=tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode);const q=Math.max(0,Math.floor(Number(v)||0));document.getElementById('mineQty').value=q;state.need=Math.round(q*a/(b*(1-state.haggle/100)));document.getElementById('needInput').value=state.need;reverseActive=true;updateUI();reverseActive=false}
+function appendMain(id){mainManual=true;const r=document.createElement('div');r.className='extraLine';r.dataset.name=ITEMS[0].name;const img=document.createElement('img');img.className='freePreviewIcon';img.alt='';const pick=document.createElement('button');pick.type='button';pick.onclick=()=>openSelectModal(id,r);const q=document.createElement('input');q.type='number';q.min=0;q.step=1;q.value=0;q.inputMode='numeric';q.setAttribute('aria-label','수량');const mode=document.createElement('select');mode.innerHTML='<option value="normal">기본가</option><option value="high">상한가</option>';const del=document.createElement('button');del.textContent='×';del.onclick=()=>{r.remove();mainManual=!!document.querySelector('#mainGive .extraLine,#mainReceive .extraLine');updateUI()};const bundle=document.createElement('button');bundle.textContent='+1뭉';bundle.onclick=()=>{q.value=freeCount(q)+99;mainTotals()};r.append(img,pick,q,mode,bundle,del);r.refreshMaterial=()=>{img.src=ITEM_IMAGE_OVERRIDES[r.dataset.name]||'';pick.textContent=r.dataset.name+' 🔍';mainTotals()};q.oninput=mainTotals;mode.onchange=mainTotals;document.getElementById(id).append(r);r.refreshMaterial()}
+function mainData(side){const left=side==='mine',id=left?'mainGive':'mainReceive',q=Number(document.getElementById(left?'mineQty':'needInput').value)||0;return [{name:state[side],q,mode:state[side+'Mode']},...[...document.getElementById(id).children].map(r=>({name:r.dataset.name,q:freeCount(r.querySelector('input')),mode:r.querySelector('select').value}))]}
+function fmtQty(q){q=Number(q)||0;if(q<99)return q+'개';const a=Math.floor(q/99),b=q%99;return q+'개 ('+(b?a+'뭉 '+b+'개':a+'뭉')+')'}
+function renderTradePreview(){
+ const root=document.getElementById('tradePreview');
+ root.replaceChildren();
+ const addText=(parent,text)=>parent.append(document.createTextNode(text));
+ const header=document.createElement('div');header.textContent='[마이홈 교환]';root.append(header);
+ for(const [side,label] of [['mine','제가 드려요: '],['want','님이 주세요: ']]){
+  const row=document.createElement('div');addText(row,label);
+  mainData(side).filter(r=>r.q>0).forEach((r,i)=>{
+   if(i)addText(row,', ');
+   const item=document.createElement('span');item.style.cssText='display:inline-flex;align-items:center;gap:5px;vertical-align:middle;white-space:nowrap;max-width:100%;';
+   const src=ITEM_IMAGE_OVERRIDES[r.name];
+   if(src){const img=document.createElement('img');img.src=src;img.alt='';img.style.cssText='width:1.65em;height:1.65em;object-fit:contain;background:var(--card);border-radius:7px;padding:2px;flex-shrink:0;';item.append(img);}
+   addText(item,`${r.name} ${fmtQty(r.q)}`);row.append(item);
+  });root.append(row);
+ }
+ const footer=document.createElement('div');footer.textContent='Made by 마이홈 커뮤니티 1호점';root.append(footer);const link=document.createElement("div");link.textContent=buildDeepLink();link.style.cssText="font-size:0.75em;overflow-wrap:anywhere";root.append(link);
+}
+function mainTotals(){renderTradePreview();const sum=side=>mainData(side).reduce((v,r)=>v+r.q*tradeUnit(getItem(r.name),r.mode,getItem(state[side==='mine'?'want':'mine']),state[side==='mine'?'wantMode':'mineMode']),0);const a=sum('mine'),b=sum('want');document.getElementById('resMineGold').textContent=formatGold(a)+' ('+formatPrice(a)+')';document.getElementById('resWantGold').textContent=formatGold(b)+' ('+formatPrice(b)+')';document.getElementById('mainTotals').textContent=`필요한 가치 ${formatGold(a)} · 받을 가치 ${formatGold(b)} · ${b>=a?'차익':'차손'} ${formatGold(Math.abs(b-a))}`;syncUrlParams()}
+const oldNeed=handleNeedChange;handleNeedChange=function(v){oldNeed(v);mainTotals()};
+const oldCalcExtra=calcExtra;calcExtra=function(){if(document.getElementById('extraResult'))oldCalcExtra();mainTotals()};
+function tradeText(){const txt=side=>mainData(side).filter(r=>r.q>0).map(r=>`${r.name} ${fmtQty(r.q)}`).join(', ');return `[마이홈 교환]\n제가 드려요: ${txt('mine')}\n님이 주세요: ${txt('want')}\nMade by 마이홈 커뮤니티 1호점\n${buildDeepLink()}`}
+copyChatSummary=function(){copyToClipboard(tradeText(),'거래글 복사 완료')};
+function goldCalcUpdate(){const q=Math.max(0,Number(document.getElementById('goldAmount').value)||0),r=Math.max(0,Number(document.getElementById('goldRate').value)||0);document.getElementById('goldResult').textContent=Math.round(q*r/1000000).toLocaleString('ko-KR')+'원'}
+function copyGold(){goldCalcUpdate();copyToClipboard(`[골드 ${document.getElementById('goldMode').value}] ${Number(document.getElementById('goldAmount').value).toLocaleString()}골드 / ${document.getElementById('goldResult').textContent}\nMade by 마이홈 커뮤니티 1호점`,'거래글 복사 완료')}
+</script><script>
+function switchTrade(free){document.getElementById('marketTrade').classList.toggle('marketHidden',free);document.getElementById('freeTrade').hidden=!free;document.getElementById('marketTab').setAttribute('aria-pressed',String(!free));document.getElementById('freeTab').setAttribute('aria-pressed',String(free));if(free&&!document.getElementById('freeGive').children.length&&!document.getElementById('freeWant').children.length){freeAdd('freeGive',state.mine);freeAdd('freeWant',state.want)}if(free)freeRender();else syncUrlParams();}
+function freeAdd(id,name){const row=document.createElement('div');row.className='freeLine';row.dataset.name=name||ITEMS[0].name;const img=document.createElement('img');img.alt='';const pick=document.createElement('button');pick.type='button';pick.className='freePick';pick.setAttribute('aria-label','재료 변경');pick.onclick=()=>openSelectModal(id,row);const q=document.createElement('input');q.type='number';q.min='0';q.step='1';q.value='0';q.inputMode='numeric';q.className='freeQty';q.setAttribute('aria-label','수량');const del=document.createElement('button');del.className='freeRemove';del.textContent='×';del.setAttribute('aria-label','재료 삭제');del.onclick=()=>{row.remove();freeRender()};const bundle=document.createElement('button');bundle.className='freeBundle';bundle.textContent='+1뭉';bundle.onclick=()=>{q.value=freeCount(q)+99;freeRender()};row.append(img,pick,del,q,bundle);row.refreshMaterial=()=>{img.src=ITEM_IMAGE_OVERRIDES[row.dataset.name]||'';pick.textContent=row.dataset.name+' · 재료 변경 🔍';freeRender()};q.oninput=freeRender;document.getElementById(id).append(row);row.refreshMaterial()}
+
+function freeCount(q){return Math.max(0,Math.floor(Number(q.value)||0))}
+function freeRows(id){return Array.from(document.getElementById(id).children,r=>({name:r.dataset.name,q:freeCount(r.querySelector('input'))})).filter(r=>r.q>0)}
+function freeText(){const fmt=id=>freeRows(id).map(r=>r.name+' '+fmtQty(r.q)).join(', ');return '[마이홈 교환]\n제가 드려요: '+fmt('freeGive')+'\n님이 주세요: '+fmt('freeWant')+'\nMade by 마이홈 커뮤니티 1호점\n'+buildDeepLink()}
+function freeRender(){const root=document.getElementById('freePreview');root.replaceChildren();const add=t=>{const d=document.createElement('div');d.textContent=t;root.append(d);return d};add('[마이홈 교환]');for(const [id,label] of [['freeGive','제가 드려요: '],['freeWant','님이 주세요: ']]){const d=add(label);freeRows(id).forEach((r,i)=>{if(i)d.append(', ');const span=document.createElement('span');span.style.cssText='display:inline-flex;align-items:center;gap:4px;vertical-align:middle';const src=ITEM_IMAGE_OVERRIDES[r.name];if(src){const img=document.createElement('img');img.src=src;img.alt='';img.className='freePreviewIcon';span.append(img)}span.append(r.name+' '+fmtQty(r.q));d.append(span)})}add('Made by 마이홈 커뮤니티 1호점');add(buildDeepLink()).style.cssText='font-size:0.75em;overflow-wrap:anywhere';const sum=id=>freeRows(id).reduce((a,r)=>a+r.q*getEffectiveUnitPrice(getItem(r.name),'normal'),0);const a=sum('freeGive'),b=sum('freeWant');document.getElementById('freeValue').textContent='기본가 참고 (특별 비율 미적용) · 주는 가치 '+formatGold(a)+' · 받는 가치 '+formatGold(b)+' · '+(b>=a?'차익 ':'차손 ')+formatGold(Math.abs(b-a));syncUrlParams()}
+function freeCopy(){if(!freeRows('freeGive').length||!freeRows('freeWant').length){showToast('양쪽 재료와 수량을 입력해주세요.');return}copyToClipboard(freeText(),'거래글 복사 완료')}
+
+const DEEP_LINK_BASE=(/^https?:$/.test(location.protocol)?location.origin:"https://myhome-calculator.pages.dev")+"/";
+function deepValidQty(v){const n=Number(v);return Number.isSafeInteger(n)&&n>=1&&n<=999999999}
+function deepFindItem(name){return typeof name==="string"?ITEMS.find(i=>i.name===name)||null:null}
+function parseDeepRows(raw){const out=[];if(!raw)return out;for(const part of String(raw).split(",")){const seg=part.split(":");if(seg.length<2)continue;let name=seg[0];try{name=decodeURIComponent(name)}catch(e){}const item=deepFindItem(name);if(!item)continue;const q=Number(seg[1]);if(!deepValidQty(q))continue;const wantHigh=(seg[2]==="h"||seg[2]==="high");out.push({name:item.name,q,mode:wantHigh&&item.high!==null?"high":"normal"})}return out}
+function deepEncodeRows(rows){return rows.map(r=>encodeURIComponent(r.name)+":"+r.q+(r.mode==="high"?":h":"")).join(",")}
+function buildDeepQuery(){
+  const parts=[];const add=(k,v)=>parts.push(k+"="+encodeURIComponent(String(v)));
+  add("mine",state.mine);add("want",state.want);
+  const need=Math.max(0,parseInt(state.need,10)||0);if(need>0)add("need",need);
+  if(state.mineMode==="high")add("mineMode","high");
+  if(state.wantMode==="high")add("wantMode","high");
+  const haggle=parseInt(state.haggle,10)||0;if(haggle!==0)add("haggle",haggle);
+  const readMainRows=id=>Array.from(document.getElementById(id).children).map(r=>({name:r.dataset.name,q:Math.max(0,Math.floor(Number(r.querySelector("input").value)||0)),mode:r.querySelector("select").value==="high"?"high":"normal"})).filter(r=>deepFindItem(r.name)&&r.q>0);
+  const exMine=readMainRows("mainGive"),exWant=readMainRows("mainReceive");
+  if(exMine.length)parts.push("extraMine="+deepEncodeRows(exMine));
+  if(exWant.length)parts.push("extraWant="+deepEncodeRows(exWant));
+  const mineQtyEl=document.getElementById("mineQty");
+  const mineQty=mineQtyEl?Math.max(0,Math.floor(Number(mineQtyEl.value)||0)):0;
+  const unitA=tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode);
+  const unitB=tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode);
+  const autoQty=unitA>0?Math.round(need*unitB*(1-haggle/100)/unitA):0;
+  if(mineQty!==autoQty)add("mineQty",mineQty);
+  const freeTabEl=document.getElementById("freeTab");
+  if(freeTabEl&&freeTabEl.getAttribute("aria-pressed")==="true"){
+    add("tab","free");
+    const readFreeRows=id=>Array.from(document.getElementById(id).children).map(r=>({name:r.dataset.name,q:freeCount(r.querySelector("input"))})).filter(r=>deepFindItem(r.name)&&r.q>0);
+    const fg=readFreeRows("freeGive"),fw=readFreeRows("freeWant");
+    if(fg.length)parts.push("freeGive="+deepEncodeRows(fg));
+    if(fw.length)parts.push("freeWant="+deepEncodeRows(fw));
+  }
+  return parts.join("&");
+}
+function buildDeepLink(){var q=buildDeepQuery(),t=(window.hwThemeParam?window.hwThemeParam():"");return DEEP_LINK_BASE+"?"+q+(t?"&theme="+t:"")}
+function appendMainRow(id,row){appendMain(id);const el=document.getElementById(id).lastElementChild;if(!el)return;el.dataset.name=row.name;const q=el.querySelector("input");if(q)q.value=row.q;const m=el.querySelector("select");if(m)m.value=row.mode==="high"?"high":"normal";if(el.refreshMaterial)el.refreshMaterial()}
+function appendFreeRow(id,row){freeAdd(id,row.name);const el=document.getElementById(id).lastElementChild;if(!el)return;el.dataset.name=row.name;const q=el.querySelector("input");if(q)q.value=row.q;if(el.refreshMaterial)el.refreshMaterial()}
+</script><div id="machineNotice" hidden style="position:fixed;bottom:0;left:0;background:#294D3D;color:white;padding:5px;font-size:12px;z-index:20">🎰 깜짝머신 기간제 시세 적용 중</div><style>#noticeDialog{width:min(92vw,480px);max-height:85vh;overflow:auto;border:1px solid #C4D2BF;border-radius:18px;padding:18px;background:#FAF8F2;color:#294D3D}#noticeDialog::backdrop{background:#0007}#noticeDialog button{border:1px solid #C4D2BF;border-radius:9px;padding:8px 12px}#noticeDialog article{border:1px solid #C4D2BF;border-radius:12px;padding:12px;margin:10px 0}#noticeDialog summary{cursor:pointer;font-weight:bold}#noticeCount[hidden]{display:none}</style><dialog id="noticeDialog"><div style="display:flex;justify-content:space-between;align-items:center"><b>📢 공지사항</b><button onclick="document.getElementById('noticeDialog').close()">닫기</button></div><div id="noticeList"></div></dialog><script>
+const FALLBACK_PINNED_NOTICES=[{id:'pinned-2026-12-27-nickname-required',pinned:true,title:'📢 일시적 상한가 거래 및 개선 문의 안내',lines:['현재 모든 재료가 일시적으로 상한가(상한 시세)로 거래되고 있습니다. 계산기에서 시세를 확인하실 때는 상한가 기준으로 봐 주세요.','이용 중 불편한 점이나 수정이 필요한 사항이 있으면, 페이지 맨 아래의 「💌 개선 & 요구사항 보내기」 버튼으로 개발자에게 메일을 보내주세요. 확인하는 대로 빠른 시일 내에 수정하겠습니다.','개선·시세 제보 시 닉네임을 꼭 함께 적어 주세요. 닉네임이 비어 있으면 어떤 분의 제보인지 확인할 수 없어 반영이 늦어질 수 있습니다.']}];let PINNED_NOTICES=FALLBACK_PINNED_NOTICES,marketNotices=[];
+let noticeItems=[...PINNED_NOTICES], noticeRead=new Set();try{noticeRead=new Set(JSON.parse(localStorage.getItem('myhomeNoticeRead')||'[]'))}catch(e){}
+function legacyNotice(d){return {id:'legacy:'+d.until+':'+JSON.stringify(d.rates),rates:d.rates,until:d.until}}
+function applyNotices(){noticeItems=[...PINNED_NOTICES,...marketNotices];updateNoticeCount()}
+function loadNotices(d){marketNotices=Array.isArray(d.notices)?d.notices:(d.until&&d.rates?[legacyNotice(d)]:[]);applyNotices()}
+fetch('notices.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const list=Array.isArray(j)?j:(j&&Array.isArray(j.pinned)?j.pinned:null);if(list&&list.length){PINNED_NOTICES=list;applyNotices()}}).catch(()=>{});
+function updateNoticeCount(){const n=noticeItems.filter(x=>!noticeRead.has(x.id)).length,b=document.getElementById('noticeCount');b.textContent=n;b.hidden=!n}
+updateNoticeCount();
+function openNotices(){const root=document.getElementById('noticeList');root.replaceChildren();if(!noticeItems.length)root.textContent='등록된 공지사항이 없습니다.';for(const n of noticeItems){const a=document.createElement('article'),d=document.createElement('details'),s=document.createElement('summary');if(n.pinned){a.style.borderColor='var(--border-strong)';a.style.background='var(--paper-2)';s.textContent=(noticeRead.has(n.id)?'':'● ')+n.title;d.append(s);for(const line of (n.lines||[])){const para=document.createElement('p');para.style.fontWeight='700';para.textContent=line;d.append(para)}d.open=true;d.addEventListener('toggle',()=>{if(d.open){noticeRead.add(n.id);try{localStorage.setItem('myhomeNoticeRead',JSON.stringify([...noticeRead]))}catch(e){}s.textContent=n.title;updateNoticeCount()}});a.append(d);root.append(a);continue}const rates=Object.entries(n.rates||{}).filter(([k,v])=>v>0);const title=rates.length?'골드·하트 깜짝머신 시세 인하 안내':'깜짝머신 시세 조정 안내';s.textContent=(noticeRead.has(n.id)?'':'● ')+title;d.append(s);const p=document.createElement('p');p.textContent=rates.length?'깜짝머신 재료 공급 증가를 고려하여 아래 시세를 한시적으로 인하합니다.':'깜짝머신 시세 인하 설정이 변경되었습니다.';d.append(p);for(const [k,v] of rates){const line=document.createElement('div');line.textContent=k+' −'+v+'%';d.append(line)}const end=document.createElement('p');end.textContent='적용 종료: '+new Date(n.until).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});d.append(end);if(n.created){const date=document.createElement('small');date.textContent='등록: '+new Date(n.created).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});d.append(date)}d.addEventListener('toggle',()=>{if(d.open){noticeRead.add(n.id);try{localStorage.setItem('myhomeNoticeRead',JSON.stringify([...noticeRead]))}catch(e){}s.textContent=title;updateNoticeCount()}});a.append(d);root.append(a)}document.getElementById('noticeDialog').showModal()}
+</script>
+<style id="seoha-theme">
+/* ============================================================
+   🌿 서하의 계산기 — 심플 키치(SIMPLE KITSCH) 테마
+   8가지 색(배경·카드·기본 글씨·강조 글씨·메인 강조·보조 강조·서브 버튼·외곽선)에서
+   모든 색이 파생됩니다: --bg / --card / --text / --accentText / --accent / --accent2 / --sub / --border
+   ============================================================ */
+:root {
+  --bg: #FAF8F5;
+  --card: #FFFFFF;
+  --text: #706670;
+  --accent-text: #B66E8A;
+  --accent: #DCE9DF;
+  --accent-2: #F4DCE5;
+  --sub: #E8E1F0;
+  --border: #E8DFE5;
+  --bg-2: #F7EEF1;
+  --bg-3: #FDFCFB;
+  --paper-2: #FAEEF2;
+  --paper-3: #E8E1F0;
+  --accent-mid: #ECF2EC;
+  --accent-hover: #CBDCD1;
+  --on-accent: #46504B;
+  --text-soft: #A79EA5;
+  --text-strong: #464047;
+  --border-soft: #F3EEF1;
+  --border-strong: #CFC3CC;
+  --overlay: rgba(112, 102, 112, 0.42);
+  --shadow: rgba(156, 118, 132, 0.16);
+  color-scheme: light;
+}
+
+/* ---------- 기본 타이포 & 은은한 파스텔 배경 ---------- */
+html { background: var(--bg) !important; }
+html.myDark { filter: none !important; background: var(--bg) !important; }
+html.myDark img, html.myDark canvas { filter: none !important; }
+
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--text) !important;
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(46% 34% at 3% 0%, var(--paper-2) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(40% 30% at 100% 6%, var(--accent-mid) 0%, rgba(255,255,255,0) 72%),
+    radial-gradient(44% 34% at 0% 92%, var(--paper-3) 0%, rgba(255,255,255,0) 72%),
+    radial-gradient(46% 34% at 100% 98%, var(--paper-2) 0%, rgba(255,255,255,0) 72%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  min-height: 100vh;
+}
+button, input, select, textarea, dialog { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
+::selection { background: var(--accent-2); color: var(--text-strong); }
+::-webkit-scrollbar-track { background: var(--paper-2) !important; }
+::-webkit-scrollbar-thumb { background: var(--border) !important; border-radius: 999px; }
+
+/* 글씨 크기 — 오래 봐도 편한 여백과 줄간격 */
+.text-xs { font-size: 12.5px !important; line-height: 1.6 !important; }
+.text-\[11px\] { font-size: 11.5px !important; line-height: 1.45 !important; }
+.text-\[10px\] { font-size: 10.5px !important; line-height: 1.45 !important; }
+.text-sm { font-size: 14px !important; line-height: 1.62 !important; }
+.text-base { font-size: 16px !important; }
+.text-lg { font-size: 18px !important; }
+.text-xl { font-size: 20px !important; }
+.text-2xl { font-size: 23px !important; }
+.text-3xl { font-size: 27px !important; }
+input, select, textarea { font-size: 15px !important; }
+input::placeholder, textarea::placeholder { color: var(--text-soft) !important; opacity: 0.85; }
+
+/* ---------- 테마 색 토큰 매핑 (기존 Tailwind 임의색 클래스 덮어쓰기) ---------- */
+.text-\[\#294D3D\] { color: var(--text) !important; }
+.hover\:text-\[\#294D3D\]:hover { color: var(--text) !important; }
+.text-white { color: var(--on-accent) !important; }
+.text-\[\#C4D2BF\] { color: var(--text-soft) !important; }
+.text-\[\#EFE7D8\] { color: var(--text-soft) !important; }
+
+.bg-\[\#294D3D\] { background-color: var(--accent) !important; color: var(--on-accent) !important; }
+.hover\:bg-\[\#294D3D\]:hover { background-color: var(--accent-hover) !important; }
+.bg-\[\#FAF8F2\] { background-color: var(--card) !important; }
+.hover\:bg-\[\#FAF8F2\]:hover { background-color: var(--paper-2) !important; }
+.bg-white { background-color: var(--card) !important; }
+.hover\:bg-white:hover { background-color: var(--card) !important; }
+.bg-\[\#EFE7D8\] { background-color: var(--paper-2) !important; }
+.hover\:bg-\[\#EFE7D8\]:hover { background-color: var(--paper-3) !important; }
+.bg-\[\#E3EBDD\] { background-color: var(--sub) !important; }
+.hover\:bg-\[\#E3EBDD\] { background-color: var(--sub) !important; }
+.hover\:bg-\[\#E3EBDD\]:hover { background-color: var(--accent-mid) !important; }
+.bg-\[\#C4D2BF\] { background-color: var(--sub) !important; }
+.hover\:bg-\[\#C4D2BF\]:hover { background-color: var(--accent-mid) !important; }
+.bg-black\/20 { background-color: var(--paper-2) !important; }
+.bg-black\/50 { background-color: var(--overlay) !important; }
+
+.border-\[\#C4D2BF\] { border-color: var(--border) !important; }
+.hover\:border-\[\#294D3D\]:hover { border-color: var(--border-strong) !important; }
+.border-\[\#294D3D\] { border-color: var(--border-strong) !important; }
+.border-\[\#EFE7D8\] { border-color: var(--border-soft) !important; }
+.border-\[\#E3EBDD\] { border-color: var(--border) !important; }
+.border-white\/10, .border-white\/15 { border-color: var(--border-soft) !important; }
+.divide-\[\#EFE7D8\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-soft) !important; }
+.focus\:border-\[\#294D3D\]:focus { border-color: var(--accent-hover) !important; }
+.focus\:ring-\[\#294D3D\]:focus { --tw-ring-color: var(--accent-hover) !important; }
+.shadow-\[0_2px_0_\#294D3D\] { box-shadow: 0 2px 0 var(--border-soft) !important; }
+.border-2 { border-width: 1.5px !important; }
+.border { border-width: 1.5px !important; }
+
+/* ---------- 작은 장식 레이어 (스파클·하트·잎·토끼) ---------- */
+.seoha-deco { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.seoha-deco svg { position: absolute; height: auto; display: block; }
+.sd-spark-a { width: 22px; top: 118px; right: 22px; opacity: 0.75; animation: seohaTwinkle 6s ease-in-out infinite; }
+.sd-spark-b { width: 16px; top: 58%; left: 18px; opacity: 0.6; animation: seohaTwinkle 7.5s ease-in-out infinite reverse; }
+.sd-heart-a { width: 20px; top: 236px; left: 16px; transform: rotate(-10deg); opacity: 0.7; animation: seohaBob 8s ease-in-out infinite; }
+.sd-leaf-a { width: 26px; bottom: 10%; right: 16px; opacity: 0.6; transform: rotate(10deg); animation: seohaBob 9.5s ease-in-out infinite reverse; }
+.sd-bunny-a { display: none; }
+@media (min-width: 900px) {
+  .sd-bunny-a { display: block; width: 76px; bottom: 26px; right: max(20px, calc(50% - 392px)); opacity: 0.88; animation: seohaBob 10s ease-in-out infinite; }
+}
+@keyframes seohaBob { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes seohaTwinkle { 0%,100% { opacity: 0.35; } 50% { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .seoha-deco svg, .seoha-header-deco svg { animation: none !important; } }
+
+body > header, body > main { position: relative; z-index: 1; }
+
+/* ---------- 헤더 (깔끔한 화이트 커버) ---------- */
+header {
+  background-color: var(--card) !important;
+  background-image: linear-gradient(180deg, var(--card) 0%, var(--card) 60%, var(--paper-2) 100%) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 0 28px 28px !important;
+  box-shadow: 0 16px 32px -26px var(--shadow) !important;
+  color: var(--text) !important;
+  padding-top: 24px !important;
+  padding-bottom: 20px !important;
+}
+header .max-w-xl { position: relative; }
+header h1 {
+  font-size: clamp(22px, 6.2vw, 29px) !important;
+  font-weight: 800 !important;
+  line-height: 1.32 !important;
+  color: var(--text-strong) !important;
+  letter-spacing: -0.025em !important;
+  padding: 0 34px;
+}
+.seoha-hand {
+  font-family: 'OngleipParkDahyeon', 'Pretendard Variable', Pretendard, sans-serif !important;
+  color: var(--accent-text) !important;
+  font-size: clamp(12.5px, 3.3vw, 15px) !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.01em !important;
+  margin: 0 0 3px !important;
+  font-weight: 400 !important;
+}
+.header-subtitle {
+  white-space: normal !important;
+  font-size: clamp(11px, 2.9vw, 13px) !important;
+  letter-spacing: -0.01em !important;
+  color: var(--text-soft) !important;
+  line-height: 1.55 !important;
+}
+.seoha-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  margin-bottom: 8px;
+  transform: rotate(-3deg);
+  background: radial-gradient(circle at 35% 28%, var(--card) 0%, var(--paper-2) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 0 0 5px var(--bg), 0 12px 20px -14px var(--shadow);
+}
+.seoha-logo svg { width: 100%; height: 100%; display: block; }
+.seoha-header-deco { position: absolute; inset: 0; pointer-events: none; }
+.seoha-header-deco svg { position: absolute; }
+.shd-spark { width: 20px; top: 4px; left: 4px; opacity: 0.85; transform: rotate(-12deg); }
+.shd-heart { width: 18px; top: 10px; right: 6px; opacity: 0.8; transform: rotate(12deg); }
+.shd-leaf { width: 22px; bottom: 6px; left: 2px; opacity: 0.75; transform: rotate(-8deg); }
+header button, header a {
+  border-radius: 16px !important;
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  border-color: var(--border) !important;
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+  font-weight: 700 !important;
+  min-height: 40px;
+}
+header a { background-color: var(--sub) !important; }
+header button:hover, header a:hover { background-color: var(--accent-mid) !important; }
+header button:active, header a:active { transform: translateY(1px); }
+#noticeCount { background: var(--accent-text) !important; color: #FFFFFF !important; }
+
+/* ---------- 카드 (넓은 여백의 화이트 카드) ---------- */
+.soft-card {
+  position: relative;
+  background-color: var(--card) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 3px 0 0 var(--border-soft), 0 18px 30px -26px var(--shadow) !important;
+  padding: 16px !important;
+}
+.hw-theme-panel { padding: 0 !important; overflow: hidden; }
+body > main { padding-top: 20px !important; }
+body > main.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px !important; }
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 15px !important; }
+
+/* ---------- 추천 교환 비율 결과 (wood-panel → 메인 강조 민트 카드) ---------- */
+.wood-panel {
+  position: relative;
+  background-color: var(--accent) !important;
+  background-image:
+    radial-gradient(120% 90% at 0% 0%, var(--accent-mid) 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(110% 90% at 100% 100%, var(--paper-2) 0%, rgba(255,255,255,0) 62%) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 22px !important;
+  color: var(--on-accent) !important;
+  box-shadow: 0 16px 28px -22px var(--shadow) !important;
+}
+.wood-panel span, .wood-panel b, .wood-panel h2, .wood-panel div { color: var(--on-accent) !important; }
+.wood-panel .text-\[\#C4D2BF\] { color: var(--on-accent) !important; opacity: 0.92; }
+.wood-panel .bg-black\/20 {
+  background-color: var(--card) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 16px !important;
+}
+.wood-panel .bg-black\/20, .wood-panel .bg-black\/20 * { color: var(--text) !important; }
+.wood-panel .bg-black\/20 #resWantGold { color: var(--accent-text) !important; font-weight: 800; }
+.wood-panel button {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+  font-size: 14px !important;
+}
+.wood-panel button span, .wood-panel button b { color: var(--text) !important; }
+.wood-panel button:hover { background-color: var(--paper-2) !important; }
+.wood-panel button:active { transform: translateY(1px); }
+
+/* ---------- 탭 / 입력칸 / 버튼 ---------- */
+.freeTabs button {
+  background-color: var(--card) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 16px !important;
+  color: var(--text) !important;
+  padding: 10px 8px !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--border-soft);
+  transition: background-color 0.15s ease;
+}
+.freeTabs button:hover { background-color: var(--paper-2) !important; }
+.freeTabs button[aria-pressed="true"] {
+  background-color: var(--accent) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--on-accent) !important;
+  box-shadow: none;
+}
+.freeTabs button[aria-pressed="false"] { background-color: var(--card) !important; color: var(--text) !important; }
+
+input[type="range"] { accent-color: var(--accent-hover) !important; }
+.pairQty input, #goldCalc select, .freeLine select, .freeLine input,
+.extraLine select, .extraLine input, #extraDialog input, #extraDialog select {
+  background-color: var(--card) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+  padding: 9px 8px !important;
+}
+.pairQty input:focus, #goldCalc select:focus, .freeLine select:focus, .freeLine input:focus,
+.extraLine select:focus, .extraLine input:focus {
+  outline: none;
+  border-color: var(--accent-hover) !important;
+  box-shadow: 0 0 0 3px var(--accent-mid);
+}
+.pairQty label { font-size: 13px !important; color: var(--text) !important; }
+.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink {
+  background-color: var(--sub) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  padding: 8px 6px !important;
+}
+.pairQty button:hover, #goldCalc button:hover, .freeLine button:hover, .freeSides button:hover, .roomLink:hover { background-color: var(--accent-mid) !important; }
+.freeSides > div { border: 1.5px dashed var(--border) !important; border-radius: 18px !important; background: var(--paper-2) !important; }
+.freeSides h3 { color: var(--text) !important; font-size: 14.5px !important; }
+.freeLine img, .freePreviewIcon { background: var(--card) !important; border-radius: 10px !important; border: 1px solid var(--border-soft) !important; }
+.freeValue, #freeValue { color: var(--text) !important; }
+.pairQty .extraLine button, .pairQty .extraLine select { border-radius: 10px !important; }
+
+/* ---------- 거래 도우미 / 최근 기록 패널 ---------- */
+.extraPanel, #extraDialog {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 3px 0 0 var(--border-soft), 0 18px 30px -26px var(--shadow) !important;
+}
+.extraPanel h2, #extraDialog h2 { color: var(--text-strong) !important; }
+.extraPanel small, .extraPanel p, #extraDialog small { color: var(--text-soft) !important; }
+.extraPanel button, #extraDialog button {
+  background-color: var(--sub) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 14px !important;
+  color: var(--text) !important;
+  font-size: 14px !important;
+  box-shadow: 0 2px 0 var(--border-soft);
+}
+.extraPanel button:hover, #extraDialog button:hover { background-color: var(--accent-mid) !important; }
+.extraResult {
+  background-color: var(--paper-2) !important;
+  color: var(--text) !important;
+  border: 1.5px dashed var(--border) !important;
+  border-radius: 16px !important;
+  padding: 13px !important;
+  font-size: 14px !important;
+}
+#extraDialog { border-radius: 24px !important; }
+#extraDialog::backdrop, #feedbackDialog::backdrop, #noticeDialog::backdrop { background: var(--overlay) !important; }
+
+/* ---------- 모달 (도움말 · 재료 선택 · 시세표) ---------- */
+#helpModal > div, #selectModal > div, #priceModal > div {
+  border: 1.5px solid var(--border) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 22px 44px -22px var(--shadow) !important;
+  background-color: var(--card) !important;
+  background-image: linear-gradient(180deg, var(--card) 0%, var(--card) 70%, var(--paper-2) 100%) !important;
+}
+#helpModal > div p { border: 1.5px dashed var(--border) !important; }
+#selectItemList button:not(.favstar) > span:first-child {
+  font-size: clamp(11.5px, 3.2vw, 14px) !important;
+  color: var(--text) !important;
+}
+#selectItemList button.rounded-2xl { border-radius: 18px !important; }
+#mineCat, #wantCat { font-size: 11.5px !important; color: var(--text-soft) !important; }
+#categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
+.favstar { background: transparent !important; color: var(--text-soft) !important; line-height: 1.1; }
+.favstar[aria-pressed="true"] { color: #D99A2B !important; }
+#priceTableBody h4 { border-radius: 12px !important; }
+#priceTableBody > div > div { border-radius: 16px !important; }
+
+/* ---------- 공지 / 피드백 / 토스트 / 깜짝머신 배너 ---------- */
+#noticeDialog {
+  border: 1.5px solid var(--border) !important;
+  border-radius: 24px !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+  box-shadow: 0 22px 44px -22px var(--shadow) !important;
+}
+#noticeDialog button {
+  background: var(--sub) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--text) !important;
+  font-size: 14px !important;
+}
+#noticeDialog article {
+  border: 1.5px solid var(--border) !important;
+  border-radius: 16px !important;
+  background: var(--card) !important;
+}
+#noticeDialog article p, #noticeDialog article div { color: var(--text) !important; }
+#noticeDialog summary { font-size: 15px !important; color: var(--text) !important; }
+
+#feedbackDialog {
+  border: 1.5px solid var(--border) !important;
+  border-radius: 24px !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+  box-shadow: 0 22px 44px -22px var(--shadow) !important;
+}
+#feedbackDialog input, #feedbackDialog select, #feedbackDialog textarea {
+  border: 1.5px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+}
+#feedbackDialog button[type="submit"] {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+}
+#feedbackDialog button[type="button"] { background: transparent !important; border: 0 !important; color: var(--text) !important; }
+
+#toast {
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 999px !important;
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-size: 13.5px !important;
+}
+#machineNotice {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-bottom: 0 !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 -6px 16px -12px var(--shadow) !important;
+}
+
+/* ---------- 색상 커스텀 패널 ---------- */
+.hw-theme-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 15px 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text-strong) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  text-align: left;
+}
+#hwThemeArrow { font-size: 14px; color: var(--accent-text); }
+.hw-theme-body { padding: 0 16px 16px; display: grid; gap: 12px; }
+.hw-theme-body[hidden] { display: none !important; }
+.hw-theme-hint { margin: 0; font-size: 12.5px !important; color: var(--text-soft) !important; line-height: 1.6; }
+.hw-color-grid { display: grid; gap: 8px; }
+.hw-color-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46px 100px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--bg);
+}
+.hw-color-row > span { font-size: 13.5px !important; font-weight: 600; color: var(--text) !important; white-space: nowrap; }
+.hw-color-row input[type="color"] {
+  width: 44px;
+  height: 34px;
+  padding: 2px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 11px !important;
+  background: var(--card) !important;
+  cursor: pointer;
+}
+.hw-color-row input[type="text"] {
+  width: 100%;
+  padding: 6px 8px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase;
+  text-align: center;
+}
+.hw-color-row input[type="text"]:focus { outline: none; border-color: var(--accent-hover) !important; box-shadow: 0 0 0 3px var(--accent-mid); }
+.hw-color-row input[type="text"].hw-invalid { border-color: #D9778F !important; background: #FFF3F5 !important; }
+.hw-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.hw-presets button {
+  flex: 1 1 44%;
+  border: 1.5px solid var(--border) !important;
+  background: var(--sub) !important;
+  color: var(--text) !important;
+  border-radius: 14px !important;
+  padding: 10px 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+  transition: background-color 0.15s ease;
+}
+.hw-presets button:hover { background: var(--accent-mid) !important; }
+.hw-presets button[aria-pressed="true"] { outline: 2px solid var(--accent-hover); outline-offset: 1px; background: var(--accent) !important; color: var(--on-accent) !important; }
+#hwThemeReset { flex: 1 1 100%; background: var(--card) !important; border-style: dashed !important; }
+
+/* ---------- 푸터 ---------- */
+footer.hw-footer, body > main > footer { color: var(--text) !important; }
+.seoha-footer-hand {
+  font-family: 'OngleipParkDahyeon', 'Pretendard Variable', Pretendard, sans-serif !important;
+  color: var(--accent-text) !important;
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+  margin: 14px 0 2px !important;
+  letter-spacing: 0.01em !important;
+}
+footer button[onclick*="feedbackDialog"] {
+  border: 1.5px solid var(--border) !important;
+  border-radius: 18px !important;
+  background: var(--paper-2) !important;
+  color: var(--text) !important;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+}
+footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !important; }
+.seoha-share-note {
+  display: inline-block;
+  margin: 10px auto 0;
+  padding: 7px 14px;
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  background: var(--paper-2);
+  color: var(--text-soft);
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+}
+.seoha-footer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--border) !important;
+  background: var(--sub) !important;
+  color: var(--text) !important;
+  border-radius: 999px !important;
+  padding: 4px 14px !important;
+  font-size: 12px !important;
+}
+
+/* ---------- 좁은 화면 보정 ---------- */
+@media (max-width: 420px) {
+  .hw-color-row { grid-template-columns: minmax(0, 1fr) 42px 94px; padding: 6px 8px; gap: 6px; }
+  .hw-color-row > span { font-size: 12.5px !important; }
+  .hw-color-row input[type="text"] { font-size: 12.5px !important; }
+  body { font-size: 15.5px !important; }
+  .soft-card { padding: 14px !important; }
+  .hw-theme-panel { padding: 0 !important; }
+  header { padding-top: 20px !important; padding-bottom: 16px !important; }
+  .seoha-logo { width: 54px; height: 54px; }
+}
+
+</style>
+<script id="seoha-theme-js">
+(function () {
+  var KEYS = ['bg', 'card', 'text', 'accentText', 'accent', 'accent2', 'sub', 'border'];
+  var PRESETS = {
+    simple: { bg: '#FAF8F5', card: '#FFFFFF', text: '#706670', accentText: '#B66E8A', accent: '#DCE9DF', accent2: '#F4DCE5', sub: '#E8E1F0', border: '#E8DFE5' },
+    mocha: { bg: '#F7F4F0', card: '#FFFDFB', text: '#75635D', accentText: '#A86B5E', accent: '#E9DDD3', accent2: '#DCC8C0', sub: '#E5DCE6', border: '#E0D3C9' },
+    lavender: { bg: '#F8F7FC', card: '#FFFFFF', text: '#67627A', accentText: '#8A6FAE', accent: '#E6E1F6', accent2: '#F3E1EE', sub: '#EEE8F8', border: '#E4DFF0' },
+    butter: { bg: '#FCFAF3', card: '#FFFFFF', text: '#6E6656', accentText: '#B0854A', accent: '#F5EDCF', accent2: '#F8E6DB', sub: '#EFE9DC', border: '#ECE3D2' }
+  };
+  var DEFAULT = PRESETS.simple;
+  var STORE = 'myhomeSeohaTheme';
+
+  function hex2rgb(h) {
+    h = String(h || '').replace('#', '').trim();
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function rgb2hex(r) {
+    return '#' + r.map(function (v) {
+      v = Math.max(0, Math.min(255, Math.round(v))).toString(16);
+      return v.length < 2 ? '0' + v : v;
+    }).join('').toUpperCase();
+  }
+  function normHex(v) { const rgb = hex2rgb(v); return rgb ? rgb2hex(rgb) : null; }
+  function mix(a, b, t) {
+    const A = hex2rgb(a), B = hex2rgb(b);
+    return rgb2hex(A.map(function (v, i) { return v * (1 - t) + B[i] * t; }));
+  }
+  function lum(hex) {
+    const c = hex2rgb(hex).map(function (v) {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function rgba(hex, a) { const c = hex2rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+
+  var colors = {};
+  KEYS.forEach(function (k) { colors[k] = DEFAULT[k]; });
+
+  function sanitize(o) {
+    const out = {};
+    for (const k of KEYS) { const n = normHex(o && o[k]); out[k] = n || DEFAULT[k]; }
+    return out;
+  }
+  function derive(c) {
+    const dark = lum(c.accent) < 0.42;
+    return {
+      '--bg': c.bg, '--card': c.card, '--text': c.text,
+      '--accent-text': c.accentText,
+      '--accent': c.accent, '--accent-2': c.accent2, '--sub': c.sub, '--border': c.border,
+      '--bg-2': mix(c.bg, c.accent2, 0.55),
+      '--bg-3': mix(c.bg, c.card, 0.60),
+      '--paper-2': mix(c.accent2, c.card, 0.55),
+      '--paper-3': c.sub,
+      '--accent-mid': mix(c.accent, c.card, 0.55),
+      '--accent-hover': mix(c.accent, c.text, 0.14),
+      '--on-accent': dark ? mix(c.card, '#ffffff', 0.15) : mix(c.text, '#2f2630', 0.40),
+      '--text-soft': mix(c.text, c.card, 0.45),
+      '--text-strong': mix(c.text, '#2f2630', 0.45),
+      '--border-soft': mix(c.border, c.card, 0.55),
+      '--border-strong': mix(c.border, c.text, 0.25),
+      '--overlay': rgba(c.text, 0.42),
+      '--shadow': rgba(mix(c.accentText, c.text, 0.25), 0.16)
+    };
+  }
+
+  function apply(persist) {
+    const vars = derive(colors);
+    for (const k in vars) document.documentElement.style.setProperty(k, vars[k]);
+    document.querySelectorAll('[data-hw-color]').forEach(function (el) {
+      const v = colors[el.dataset.hwColor];
+      if (v && el.value.toLowerCase() !== v.toLowerCase()) el.value = v.toLowerCase();
+    });
+    document.querySelectorAll('[data-hw-hex]').forEach(function (el) {
+      const v = colors[el.dataset.hwHex];
+      if (document.activeElement !== el) el.value = v;
+      el.classList.remove('hw-invalid');
+    });
+    document.querySelectorAll('[data-hw-preset]').forEach(function (b) {
+      const p = PRESETS[b.dataset.hwPreset];
+      if (!p) { b.setAttribute('aria-pressed', 'false'); return; }
+      b.setAttribute('aria-pressed', String(KEYS.every(function (k) { return normHex(p[k]) === colors[k]; })));
+    });
+    const meta = document.getElementById('hwThemeColor');
+    if (meta) meta.setAttribute('content', colors.bg);
+    if (persist) {
+      // 바뀐 색이 공유 링크(theme=)에도 바로 반영되도록 계산 미리보기를 다시 그려요.
+      try { if (typeof mainTotals === 'function') mainTotals(); if (typeof freeRender === 'function') freeRender(); } catch (e) { }
+      try { localStorage.setItem(STORE, JSON.stringify(colors)); } catch (e) { }
+    }
+  }
+
+  // 컬러 피커 → HEX 칸 동기화
+  document.querySelectorAll('[data-hw-color]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      const k = el.dataset.hwColor, n = normHex(el.value);
+      if (!n) return;
+      colors[k] = n;
+      apply(true);
+    });
+  });
+  // HEX 코드 직접 입력 → 컬러 피커·화면 동기화
+  document.querySelectorAll('[data-hw-hex]').forEach(function (el) {
+    const k = el.dataset.hwHex;
+    el.addEventListener('input', function () {
+      let v = el.value.trim().replace(/^#/, '');
+      if (/^[0-9a-fA-F]{3}$/.test(v)) v = v.split('').map(function (c) { return c + c; }).join('');
+      if (/^[0-9a-fA-F]{6}$/.test(v)) {
+        colors[k] = '#' + v.toUpperCase();
+        el.classList.remove('hw-invalid');
+        apply(true);
+      } else if (v !== '' && !/^[0-9a-fA-F]{1,6}$/.test(v)) {
+        el.classList.add('hw-invalid');
+      } else {
+        el.classList.toggle('hw-invalid', v.length >= 6);
+      }
+    });
+    el.addEventListener('blur', function () { el.value = colors[k]; el.classList.remove('hw-invalid'); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+  });
+  // 프리셋 · 초기화
+  document.querySelectorAll('[data-hw-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const k = btn.dataset.hwPreset;
+      if (k === 'reset') colors = sanitize(DEFAULT);
+      else if (PRESETS[k]) colors = sanitize(PRESETS[k]);
+      else return;
+      apply(true);
+    });
+  });
+
+  // 접이식 패널
+  const toggle = document.getElementById('hwThemeToggle');
+  const bodyEl = document.getElementById('hwThemeBody');
+  const arrow = document.getElementById('hwThemeArrow');
+  function setOpen(open) {
+    if (!bodyEl) return;
+    bodyEl.hidden = !open;
+    if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    if (arrow) arrow.textContent = open ? '▴' : '▾';
+  }
+  if (toggle && bodyEl) toggle.addEventListener('click', function () { setOpen(bodyEl.hidden); });
+  window.openHwTheme = function () {
+    setOpen(true);
+    const panel = document.getElementById('hwThemePanel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.hwThemeParam = function () {
+    return KEYS.map(function (k) { return colors[k].replace('#', ''); }).join(',');
+  };
+  window.seohaThemeParam = window.hwThemeParam;
+  window.hwVar = function (name, fallback) {
+    try {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    } catch (e) { return fallback; }
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (saved) colors = sanitize(saved);
+  } catch (e) { }
+  apply(false);
+})();
+
+</script>
+</body>
+</html>
