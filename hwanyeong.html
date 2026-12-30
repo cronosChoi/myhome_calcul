@@ -154,6 +154,15 @@ body > main { padding-top: 16px !important; }
         <button type="button" id="hwRelockBtn" class="hw-ext-btn">🔒 다시 잠그기</button>
       </div>
       <div id="hwThemeBody" class="hw-theme-body" hidden>
+        <!-- 🌐 모두에게 공개 저장 -->
+        <div class="hw-ext-sec hw-pub-sec" id="hwPubSec">
+          <h3 class="hw-ext-title">🌐 모두에게 공개 저장</h3>
+          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미 · 스티커 · 타이틀 이미지 · BGM · 테마 색 · 글꼴 · 커서를 서버에 올려, /hwanyeong 주소로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
+          <div class="hw-ext-row">
+            <button type="button" id="hwPubSaveBtn" class="hw-ext-btn hw-pub-btn">🌐 현재 꾸미기 모두에게 공개 저장</button>
+          </div>
+          <p id="hwPubStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        </div>
         <!-- ✏️ 계산기 제목 -->
         <div class="hw-title-sec" id="hwTitleSec">
           <h3 class="hw-ext-title">✏️ 계산기 제목</h3>
@@ -3394,6 +3403,18 @@ header button, header a { height: auto !important; }
     });
   })();
 
+  window.HwFont = {
+    /* 공개 프로필(읽기 전용) 글꼴 설정 적용 — 이 기기 저장소에는 쓰지 않아요 */
+    applyExternal: function (f) {
+      if (!f || typeof f !== 'object') return;
+      if (typeof f.choice === 'string' && presetById(f.choice)) fontState.choice = f.choice;
+      if (f.weight === 'default' || f.weight === '400' || f.weight === '500' || f.weight === '700') fontState.weight = f.weight;
+      fontState.italic = !!f.italic;
+      if (isFinite(Number(f.scale))) fontState.scale = Math.max(80, Math.min(135, Number(f.scale)));
+      applyFont(false);
+    }
+  };
+
   /* ============================================================
      🎀 스티커 꾸미기
      ============================================================ */
@@ -3658,6 +3679,25 @@ header button, header a { height: auto !important; }
         selectSticker(id);
       }
       return st;
+    },
+    /* 공개 프로필(읽기 전용) 스티커 목록 적용 — 이 기기 저장소에는 쓰지 않아요 */
+    applyExternal: function (list) {
+      if (!Array.isArray(list)) return;
+      stickers = list.filter(function (s) { return s && typeof s.src === 'string' && s.src.indexOf('data:image') === 0; }).slice(0, 80).map(function (s, i) {
+        return {
+          id: (typeof s.id === 'string' && s.id) ? s.id : ('e' + i),
+          src: s.src,
+          origSrc: s.src,
+          x: isFinite(Number(s.x)) ? Math.max(0, Math.min(1, Number(s.x))) : 0.5,
+          y: isFinite(Number(s.y)) ? Math.max(0, Math.min(1, Number(s.y))) : 0.4,
+          size: isFinite(Number(s.size)) ? Math.max(40, Math.min(320, Number(s.size))) : 120,
+          rot: isFinite(Number(s.rot)) ? Math.max(-45, Math.min(45, Number(s.rot))) : 0,
+          opacity: isFinite(Number(s.opacity)) ? Math.max(0.2, Math.min(1, Number(s.opacity))) : 1
+        };
+      });
+      selectedId = null; editMode = false;
+      if (editBtn) { editBtn.setAttribute('aria-pressed', 'false'); editBtn.textContent = '✏️ 편집 모드 OFF'; }
+      renderStickers();
     }
   };
   (function () {
@@ -3816,6 +3856,10 @@ header button, header a { height: auto !important; }
     setOpen(true);
     const panel = document.getElementById('hwThemePanel');
     if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.HwTheme = {
+    /* 공개 프로필(읽기 전용) 테마 적용 — 이 기기 저장소에는 쓰지 않아요 */
+    applyExternal: function (c) { colors = sanitize(c); apply(false); }
   };
   window.hwThemeParam = function () {
     return KEYS.map(function (k) { return colors[k].replace('#', ''); }).join(',');
@@ -4046,6 +4090,12 @@ html.hw-preview .hw-bgm-editlink { display: none !important; }
 .hw-panel-unlocked-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 700; color: var(--accent-hover); }
 #hwRelockBtn { flex: 0 0 auto; padding: 6px 12px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; }
 
+/* 🌐 모두에게 공개 저장 */
+.hw-pub-sec.hw-ext-sec { border: 1.5px dashed var(--accent) !important; border-radius: 16px !important; padding: 14px 16px !important; background: var(--paper-2) !important; }
+.hw-pub-sec .hw-pub-btn { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--border-strong) !important; font-weight: 800 !important; width: 100%; flex: 1 1 100%; }
+.hw-pub-sec .hw-pub-btn:hover { filter: brightness(1.03); }
+.hw-pub-sec .hw-pub-btn:disabled { opacity: .65; cursor: wait; }
+
 /* 새 입력칸 */
 .hw-title-row input[type="url"] {
   flex: 1 1 220px; min-width: 0; box-sizing: border-box;
@@ -4268,8 +4318,9 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   })();
 
   /* 직접 입력한 TODAY / TOTAL (localStorage 'myhomeHwVisitManual') — 없으면 자동 카운트 표시 */
+  var externalVisit = null; /* 공개 프로필(읽기 전용)에서 받은 TODAY / TOTAL */
   function readVisitManual() {
-    var m = readLS(VISIT_MANUAL_KEY, null), out = { today: null, total: null };
+    var m = externalVisit || readLS(VISIT_MANUAL_KEY, null), out = { today: null, total: null };
     if (m && typeof m === 'object') {
       if (typeof m.today === 'number' && isFinite(m.today) && m.today >= 0) out.today = Math.floor(m.today);
       if (typeof m.total === 'number' && isFinite(m.total) && m.total >= 0) out.total = Math.floor(m.total);
@@ -4309,6 +4360,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       if (!b.empty) manual.total = b.value;
       if (a.empty && b.empty) { try { localStorage.removeItem(VISIT_MANUAL_KEY); } catch (e) { } }
       else writeLS(VISIT_MANUAL_KEY, manual);
+      externalVisit = null;
       renderVisitCounts();
       fillInputs();
       if (a.empty && b.empty) setStatus('↺ 비워 두어서 자동 방문자 카운트로 표시돼요.');
@@ -4320,6 +4372,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     if (totInp) totInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyManual(); } });
     if (resetBtn) resetBtn.addEventListener('click', function () {
       try { localStorage.removeItem(VISIT_MANUAL_KEY); } catch (e) { }
+      externalVisit = null;
       renderVisitCounts();
       fillInputs();
       setStatus('↺ 자동 방문자 카운트로 되돌렸어요.');
@@ -4538,22 +4591,23 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     var src = readLS(KEY, '');
     if (typeof src !== 'string') src = '';
     var avatar = $('hwMinimiAvatar'), hint = $('hwMinimiHint'), fileInp = $('hwMinimiFile'), del = $('hwMinimiDeleteBtn'), uploadLabel = $('hwMinimiUpload');
-    function apply() {
+    function applySrc(value, external) {
       if (!avatar) return;
-      if (src && src.indexOf('data:image') === 0) {
+      if (value && value.indexOf('data:image') === 0) {
         avatar.innerHTML = '';
-        var img = document.createElement('img'); img.src = src; img.alt = '환영 미니미'; img.draggable = false;
+        var img = document.createElement('img'); img.src = value; img.alt = '환영 미니미'; img.draggable = false;
         avatar.appendChild(img);
         if (hint) hint.textContent = '환영님의 미니미 ♡';
-        if (del) del.hidden = false;
-        if (uploadLabel) uploadLabel.firstChild && (uploadLabel.firstChild.nodeValue = '📷 사진 바꾸기');
+        if (del) del.hidden = !!external;
+        if (uploadLabel && uploadLabel.firstChild) uploadLabel.firstChild.nodeValue = external ? '📷 사진 올리기' : '📷 사진 바꾸기';
       } else {
         avatar.innerHTML = '<span class="hw-minimi-empty" aria-hidden="true">👤</span>';
         if (hint) hint.innerHTML = '아직 미니미 사진이 없어요.<br>내 사진을 올려 꾸며 보세요!';
         if (del) del.hidden = true;
-        if (uploadLabel) uploadLabel.firstChild && (uploadLabel.firstChild.nodeValue = '📷 사진 올리기');
+        if (uploadLabel && uploadLabel.firstChild) uploadLabel.firstChild.nodeValue = '📷 사진 올리기';
       }
     }
+    function apply() { applySrc(src, false); }
     if (uploadLabel) uploadLabel.addEventListener('click', function (e) {
       if (IS_PREVIEW) { e.preventDefault(); return; }
       if (!isUnlocked()) {
@@ -4580,6 +4634,10 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       showCyToast('🗑 미니미 사진을 삭제했어요.');
     });
     apply();
+    /* 공개 프로필(읽기 전용) 미니미 사진 적용 — 이 기기 저장소에는 쓰지 않아요 */
+    window.HwMinimi = {
+      applyExternal: function (v) { applySrc(typeof v === 'string' && v.indexOf('data:image') === 0 ? v : '', true); }
+    };
   })();
 
   /* ============================================================
@@ -4772,6 +4830,17 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       urlInp && urlInp.value === '' && (urlInp.value = state.url || ('https://www.youtube.com/watch?v=' + state.videoId));
       createPlayer(state.videoId).catch(function () { });
     }
+    /* 공개 프로필(읽기 전용) BGM 적용 — 이 기기 저장소에는 쓰지 않아요 */
+    window.HwBgm = {
+      applyExternal: function (url) {
+        var id = parseYouTubeId(url);
+        if (!id) return;
+        state.videoId = id; state.url = String(url); state.hidden = false; stat = 'idle';
+        var ui = $('hwBgmUrl'); if (ui) ui.value = state.url;
+        applyVisibility(); updateBox();
+        createPlayer(id).catch(function () { });
+      }
+    };
   })();
 
   /* ============================================================
@@ -4938,6 +5007,15 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       document.addEventListener('mouseleave', function () { if (follower) follower.style.display = 'none'; followerActive = false; });
     }
     apply(false);
+    /* 공개 프로필(읽기 전용) 커서 이펙트 적용 — 이 기기 저장소에는 쓰지 않아요 */
+    window.HwCursor = {
+      applyExternal: function (mode, imgSrc) {
+        if (['none', 'sparkle', 'heart', 'star', 'image'].indexOf(mode) >= 0) state.mode = mode;
+        if (typeof imgSrc === 'string' && imgSrc.indexOf('data:image') === 0) img = imgSrc;
+        if (state.mode === 'image' && !img) state.mode = 'sparkle';
+        apply(false);
+      }
+    };
   })();
 
   /* ============================================================
@@ -5059,6 +5137,193 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       d.addEventListener('click', function (e) { if (e.target === d && d.open) d.close(); });
     });
   })();
+
+  /* 공개 프로필(읽기 전용) TODAY / TOTAL 적용 — 이 기기 저장소에는 쓰지 않아요 */
+  window.HwCy = {
+    applyExternalVisit: function (m) {
+      externalVisit = (m && typeof m === 'object') ? m : null;
+      renderVisitCounts();
+    }
+  };
+})();
+</script>
+
+<script id="hw-pub-js">
+/* ============================================================
+   🌐 환영님 미니홈피 공개 저장 (/api/hwanyeong)
+   - 이 기기에 꾸며 둔 내용이 있으면(환영님 기기) 그 내용을 그대로 보여 주고,
+     꾸며 둔 내용이 없는 다른 사람의 화면에서는 서버에 공개 저장된 프로필을 읽기 전용으로 보여줘요.
+   - 🔒 0918 잠금을 풀고 「🌐 현재 꾸미기 모두에게 공개 저장」을 누르면 이 기기의 꾸미기를 서버에 올려요.
+   ============================================================ */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var DECOR_KEYS = ['myhomeHwTitle', 'myhomeHwMomdi', 'myhomeHwVisitManual', 'myhomeHwTheme', 'myhomeHwFont', 'myhomeHwFontData', 'myhomeHwTitleImg', 'myhomeHwMinimi', 'myhomeHwStickers', 'myhomeHwBgm', 'myhomeHwCursor', 'myhomeHwCursorImg'];
+  var FONT_PRESETS = ['dahyeon', 'pretendard', 'nanumpen', 'jua', 'gowundodum', 'nanumgothic', 'gaegu', 'dongle', 'dohyeon', 'poorstory'];
+  var THEME_KEYS = ['bg', 'card', 'text', 'accent', 'border'];
+  var CURSOR_MODES = ['none', 'sparkle', 'heart', 'star', 'image'];
+  var PASS = '0918';
+  var MAX_BYTES = 2 * 1024 * 1024;
+  var DEFAULT_TITLE = '환영이꺼', TITLE_SUFFIX = ' · 놀러와! 마이홈';
+  var DEFAULT_MOMDI = '환영이의 마이홈에 놀러와 주세요 ♡';
+  var IS_PREVIEW = document.documentElement.classList.contains('hw-preview');
+
+  function rawLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function jsonLS(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function strVal(k) {
+    var r = rawLS(k); if (r == null) return '';
+    try { var v = JSON.parse(r); if (typeof v === 'string') return v; } catch (e) { }
+    return r;
+  }
+  function imgVal(k) { var v = strVal(k); return (typeof v === 'string' && v.indexOf('data:image') === 0) ? v : ''; }
+  function clampN(v, lo, hi, d) { if (v === null || v === undefined || v === '') return d; var n = Number(v); return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; }
+  function localHasDecor() {
+    for (var i = 0; i < DECOR_KEYS.length; i++) { if (rawLS(DECOR_KEYS[i]) != null) return true; }
+    return false;
+  }
+  function fmtTime(iso) {
+    try { return new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return String(iso || ''); }
+  }
+  function toast(msg) {
+    var el = $('toast'); if (!el) return;
+    el.textContent = msg; el.classList.remove('opacity-0');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('opacity-0'); }, 2400);
+  }
+
+  /* ---------- 이 기기의 꾸미기 상태 → 공개 프로필 ---------- */
+  function collectProfile() {
+    var p = {};
+    p.title = String(strVal('myhomeHwTitle')).slice(0, 60);
+    p.momdi = String(strVal('myhomeHwMomdi')).slice(0, 60);
+    var vm = jsonLS('myhomeHwVisitManual', null), vmo = null;
+    if (vm && typeof vm === 'object') {
+      if (typeof vm.today === 'number' && isFinite(vm.today) && vm.today >= 0) { vmo = vmo || {}; vmo.today = Math.min(999999999, Math.floor(vm.today)); }
+      if (typeof vm.total === 'number' && isFinite(vm.total) && vm.total >= 0) { vmo = vmo || {}; vmo.total = Math.min(999999999, Math.floor(vm.total)); }
+    }
+    p.visitManual = vmo;
+    var th = jsonLS('myhomeHwTheme', null), theme = null;
+    if (th && typeof th === 'object') {
+      var tc = {};
+      for (var i = 0; i < THEME_KEYS.length; i++) {
+        var hx = String(th[THEME_KEYS[i]] || '').toUpperCase();
+        if (/^#[0-9A-F]{6}$/.test(hx)) tc[THEME_KEYS[i]] = hx;
+      }
+      if (Object.keys(tc).length === THEME_KEYS.length) theme = tc;
+    }
+    p.theme = theme;
+    var fs = jsonLS('myhomeHwFont', null) || {};
+    p.font = (typeof fs.choice === 'string' && FONT_PRESETS.indexOf(fs.choice) >= 0) ? fs.choice : 'dahyeon';
+    p.fontScale = isFinite(Number(fs.scale)) ? Math.max(80, Math.min(135, Number(fs.scale))) : 100;
+    p.fontWeight = (fs.weight === '400' || fs.weight === '500' || fs.weight === '700') ? fs.weight : 'default';
+    p.fontItalic = !!fs.italic;
+    p.titleImage = imgVal('myhomeHwTitleImg');
+    p.minimiImage = imgVal('myhomeHwMinimi');
+    var st = jsonLS('myhomeHwStickers', []), list = [];
+    if (Array.isArray(st)) {
+      for (var j = 0; j < st.length && list.length < 80; j++) {
+        var s = st[j]; if (!s || typeof s.src !== 'string' || s.src.indexOf('data:image') !== 0) continue;
+        list.push({
+          id: String(s.id || ('s' + j)).slice(0, 40),
+          src: s.src,
+          x: clampN(s.x, 0, 1, 0.5), y: clampN(s.y, 0, 1, 0.4),
+          size: clampN(s.size, 40, 320, 120), rot: clampN(s.rot, -45, 45, 0), opacity: clampN(s.opacity, 0.2, 1, 1)
+        });
+      }
+    }
+    p.stickers = list;
+    var bgm = jsonLS('myhomeHwBgm', null) || {};
+    p.bgmUrl = (typeof bgm.url === 'string' && bgm.url) ? bgm.url.slice(0, 500) : (typeof bgm.videoId === 'string' && bgm.videoId ? 'https://www.youtube.com/watch?v=' + bgm.videoId : '');
+    var cur = jsonLS('myhomeHwCursor', null) || {};
+    p.cursorMode = CURSOR_MODES.indexOf(cur.mode) >= 0 ? cur.mode : 'sparkle';
+    p.cursorImage = imgVal('myhomeHwCursorImg');
+    return p;
+  }
+
+  /* ---------- 공개 프로필(읽기 전용)을 화면에 적용 ---------- */
+  function applyProfile(p) {
+    if (!p || typeof p !== 'object') return;
+    if (p.theme && window.HwTheme) window.HwTheme.applyExternal(p.theme);
+    if (window.HwFont) window.HwFont.applyExternal({ choice: p.font, weight: p.fontWeight, italic: p.fontItalic, scale: p.fontScale });
+    var t = String(p.title == null ? '' : p.title).replace(/\s+/g, ' ').trim().slice(0, 30);
+    var h1 = $('hwTitle'); if (h1) h1.textContent = t || DEFAULT_TITLE;
+    document.title = (t || DEFAULT_TITLE) + TITLE_SUFFIX;
+    var ti = $('hwTitleInput'); if (ti) ti.value = t;
+    var m = String(p.momdi == null ? '' : p.momdi).replace(/\s+/g, ' ').trim().slice(0, 30);
+    var mp = $('hwMomdi'); if (mp) mp.textContent = m || DEFAULT_MOMDI;
+    var mi = $('hwMomdiInput'); if (mi) mi.value = m;
+    var mc = $('hwMomdiCount'); if (mc) mc.textContent = String((m || DEFAULT_MOMDI).length);
+    if (window.HwCy) window.HwCy.applyExternalVisit(p.visitManual || null);
+    var wrap = $('hwTitleImageWrap'), timg = $('hwTitleImage');
+    if (timg && wrap) {
+      if (typeof p.titleImage === 'string' && p.titleImage.indexOf('data:image') === 0) { timg.src = p.titleImage; wrap.hidden = false; }
+      else { timg.removeAttribute('src'); wrap.hidden = true; }
+    }
+    if (window.HwMinimi) window.HwMinimi.applyExternal(p.minimiImage || '');
+    if (window.HwStickers && typeof window.HwStickers.applyExternal === 'function') window.HwStickers.applyExternal(p.stickers || []);
+    if (p.bgmUrl && window.HwBgm) window.HwBgm.applyExternal(p.bgmUrl);
+    if (window.HwCursor) window.HwCursor.applyExternal(p.cursorMode || 'sparkle', p.cursorImage || '');
+  }
+
+  /* ---------- 상태 문구 · 공개 저장 버튼 ---------- */
+  var saveBtn = $('hwPubSaveBtn'), statusEl = $('hwPubStatus');
+  var busy = false;
+  function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ''; }
+  function idleStatus(profile) {
+    if (profile && profile.updatedAt) return '🌐 지금 모두에게 공개 중이에요 · 마지막 공개 저장: ' + fmtTime(profile.updatedAt);
+    return '아직 공개 저장 전이에요. 「🌐 현재 꾸미기 모두에게 공개 저장」을 한 번 누르면 지금 꾸민 화면 그대로 모두에게 보여요.';
+  }
+
+  function publish() {
+    if (busy) return;
+    busy = true;
+    if (saveBtn) saveBtn.disabled = true;
+    setStatus('저장 중… 잠시만 기다려 주세요.');
+    var profile = collectProfile();
+    var bodyStr = JSON.stringify({ password: PASS, profile: profile });
+    var bytes = 0;
+    try { bytes = new TextEncoder().encode(bodyStr).length; } catch (e) { bytes = bodyStr.length * 3; }
+    if (bytes > MAX_BYTES) {
+      busy = false; if (saveBtn) saveBtn.disabled = false;
+      setStatus('⚠️ 꾸미기 용량이 너무 커서 공개 저장을 못 해요 (' + (bytes / 1024 / 1024).toFixed(2) + 'MB / 최대 2MB). 사진·스티커를 줄이거나 지운 뒤 다시 눌러 주세요.');
+      return;
+    }
+    fetch('/api/hwanyeong', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: bodyStr, cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
+      .then(function (res) {
+        busy = false; if (saveBtn) saveBtn.disabled = false;
+        if (res.status === 200 && res.data && res.data.ok) {
+          setStatus('✅ 모두에게 공개 저장 완료! 이제 /hwanyeong 주소로 들어온 누구나 지금 화면 그대로 볼 수 있어요 · ' + fmtTime(res.data.updatedAt));
+          var fs = jsonLS('myhomeHwFont', null) || {};
+          if (fs.choice === 'custom' || fs.choice === 'url') toast('🌐 공개 저장 완료! (직접 올린 폰트는 기본 폰트로 보여요)');
+          else toast('🌐 모두에게 공개 저장 완료!');
+          return;
+        }
+        if (res.status === 401) setStatus('⚠️ 암호가 맞지 않아 공개 저장이 거부됐어요.');
+        else if (res.status === 413) setStatus('⚠️ ' + (res.data && res.data.error ? res.data.error : '꾸미기 데이터가 너무 커요 (최대 2MB).'));
+        else setStatus('⚠️ ' + (res.data && res.data.error ? res.data.error : '공개 저장에 실패했어요 (오류 ' + res.status + '). 잠시 후 다시 시도해 주세요.'));
+      })
+      .catch(function () {
+        busy = false; if (saveBtn) saveBtn.disabled = false;
+        setStatus('⚠️ 공개 저장에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      });
+  }
+
+  if (saveBtn) saveBtn.addEventListener('click', publish);
+
+  /* ---------- 페이지 열 때 공개 프로필 확인 ---------- */
+  if (!IS_PREVIEW) {
+    var localOwner = localHasDecor();
+    fetch('/api/hwanyeong', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        setStatus(idleStatus(d.profile));
+        /* 이 기기에 꾸며 둔 내용이 있으면(환영님 기기) 서버 데이터로 덮어쓰지 않아요. */
+        if (d.profile && !localOwner) applyProfile(d.profile);
+      })
+      .catch(function () { });
+  }
 })();
 </script>
 
