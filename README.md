@@ -8,13 +8,14 @@
 
 - `index.html` — 계산기 본체 (시세 기준 교환 · 자유 교환 · 골드 거래 계산기 · 공지 · 피드백 폼). `?theme=` 파라미터가 있으면 공유된 테마를 읽기 전용 미리보기로 적용합니다. 5색(`bg,card,text,accent,border`)은 환영님 다이어리 미리보기, 8색(`bg,card,text,accentText,accent,accent2,sub,border`)은 서하의 심플키치 미리보기입니다.
 - `hwanyeong.html` — 환영님 전용 다이어리 계산기 `♥환영이꺼♥` (`/hwanyeong`, 색상 커스텀·온글잎 박다현체·파스텔 수채화 UI·파스텔 입체 하트 장식·와이드 레이아웃). 외부 공유 딥링크는 항상 공개 주소(`/`)+`theme` 파라미터로 생성됩니다.
-- `seoha.html` — 서하님 전용 심플키치 계산기 (`/seoha`, 8색 색상 커스텀·프리텐다드체·심플 키치 UI). `localStorage(myhomeSeohaTheme)`에 색을 저장하고, 외부 공유 딥링크는 항상 공개 주소(`/`)+8색 `theme` 파라미터로 생성됩니다.
+- `seoha.html` — 서하님 전용 다크 미니멀 계산기 (`/seoha`, 8색 색상 커스텀·눈누 '그리운 예은체'·상단 검은 고양이 배너 아이콘). `localStorage(myhomeSeohaTheme)`에 색을 저장하고, 외부 공유 딥링크는 항상 공개 주소(`/`)+8색 `theme` 파라미터로 생성됩니다.
 - `notices.json` — 두 페이지가 함께 불러오는 고정 공지(실패 시 기본 공지로 폴백)
 - `admin.html` — 관리자 페이지 (Cloudflare Pages 기본 설정에서 `/admin` 으로 서빙됩니다)
 - `catalog-base.json` — 기본 재료 73종과 기본 시세
 - `feedback-thanks.html` — 피드백 접수 안내 페이지
 - 「💌 개선 & 요구사항 보내기」 폼(`index.html`·`hwanyeong.html`·`seoha.html` 공통) — 닉네임(필수)·답변 받을 이메일(선택, `답변_이메일`)·문의 유형·내용(필수)·이미지 첨부(선택, `attachment`, `accept="image/*"`, 10MB 이하) 입력. 이미지가 없으면 FormSubmit AJAX(`/ajax/`)로 페이지 이동 없이 전송하고, 이미지가 있으면 `enctype="multipart/form-data"` 정식 POST로 `_next`=`https://myhome-calculator.pages.dev/feedback-thanks.html`로 전송합니다.
 - `myhome_material_icons/` — 재료 아이콘 73종
+- `assets/seoha-icon.png` — 서하님 계산기 상단 배너 아이콘(검은 고양이, 256×256)
 - `functions/api/market.js` — Cloudflare Pages Function (`/api/market`)
   - `GET` — Upstash Redis(`myhome:machine`, `myhome:catalog`) 조회. 예전 0.1212… 시세로 저장된 `솜`은 기본가 0.4로 보정합니다.
   - `POST` — `Authorization: Bearer <ADMIN_PASSWORD>` 확인 후 `addItem` / `updateItem` / `analyze` / `save` 처리. 공개 조회 결과에는 `Cache-Control: no-store` 가 붙습니다.

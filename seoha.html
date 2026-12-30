@@ -58,10 +58,12 @@ body > main { padding-top: 16px !important; }
 @media(max-width:350px){.header-actions{gap:4px}.header-actions > a,.header-actions > button{gap:2px;padding-inline:2px;font-size:clamp(8px,3vw,11px)}.header-actions svg,.header-actions button > span:first-child:not(:last-child){width:12px;height:12px}.price-values{gap:4px}}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/Project-Noonnu/2609271945@griun-yeeun-rg/griun-yeeun-rg/Griun_Yeeun-Rg.woff2" crossorigin />
 <style id="seoha-font">
+/* 눈누 '그리운 예은체' (Griun_Yeeun-Rg) — 상업용 무료 웹폰트 */
 @font-face {
-  font-family: 'OngleipParkDahyeon';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+  font-family: 'Griun_Yeeun-Rg';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2609271945@griun-yeeun-rg/griun-yeeun-rg/Griun_Yeeun-Rg.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -72,6 +74,10 @@ body > main { padding-top: 16px !important; }
   <!-- 상단 헤더 영역 -->
   <header class="bg-white border-b border-[#EFE7D8] pt-3 pb-3 px-4">
     <div class="max-w-xl mx-auto flex flex-col items-center text-center">
+      <!-- 상단 배너 아이콘 -->
+      <div class="seoha-banner-icon">
+        <img src="assets/seoha-icon.png" alt="서하의 계산기 아이콘" width="84" height="84" decoding="async" />
+      </div>
       <!-- 메인 타이틀 -->
       <h1 class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
         서하의 계산기
@@ -1400,7 +1406,7 @@ html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  font-family: 'Griun_Yeeun-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
   font-size: 16px !important;
   line-height: 1.7 !important;
   letter-spacing: -0.01em !important;
@@ -1415,7 +1421,7 @@ body {
   background-repeat: no-repeat !important;
   min-height: 100vh;
 }
-button, input, select, textarea, dialog { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
+button, input, select, textarea, dialog { font-family: 'Griun_Yeeun-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
 ::selection { background: var(--accent-2); color: var(--text-strong); }
 ::-webkit-scrollbar-track { background: var(--paper-2) !important; }
 ::-webkit-scrollbar-thumb { background: var(--border) !important; border-radius: 999px; }
@@ -1483,6 +1489,25 @@ header {
   padding-bottom: 20px !important;
 }
 header .max-w-xl { position: relative; }
+/* ---------- 상단 배너 아이콘 (서하님 검은 고양이) ---------- */
+.seoha-banner-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  background: var(--sub);
+  box-shadow: 0 12px 24px -16px var(--shadow), 0 2px 0 var(--border-soft);
+  flex-shrink: 0;
+}
+.seoha-banner-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none !important;
+}
 header h1 {
   font-size: clamp(22px, 6.2vw, 29px) !important;
   font-weight: 800 !important;
@@ -1849,6 +1874,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
   .soft-card { padding: 14px !important; }
   .hw-theme-panel { padding: 0 !important; }
   header { padding-top: 20px !important; padding-bottom: 16px !important; }
+  .seoha-banner-icon { width: 72px; height: 72px; margin-bottom: 10px; }
 }
 
 </style>
