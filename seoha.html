@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#FAF8F5" id="hwThemeColor" />
+  <meta name="theme-color" content="#141518" id="hwThemeColor" />
   <title>서하의 계산기 · 놀러와! 마이홈</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -42,7 +42,7 @@
   </style>
 <style>button.favstar {color:#EAB308!important;-webkit-text-fill-color:#EAB308!important;}</style>
 <style id="white-layout-fix">
-html, body, body > header { background-color: #FFFFFF !important; }
+html, body, body > header { background-color: #141518 !important; }
 body > header { border-bottom: 0 !important; }
 body > main { padding-top: 16px !important; }
 .header-subtitle { white-space: nowrap; font-size: clamp(8px, 2.65vw, 14px) !important; letter-spacing: -0.025em; line-height: 1.5; max-width: 100%; }
@@ -68,64 +68,10 @@ body > main { padding-top: 16px !important; }
 </style>
 </head>
 <body class="min-h-screen pb-10 select-none">
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="seoha-bunny" viewBox="0 0 120 120">
-      <path d="M39 45 C31 30 31 11 41 7 C50 4 56 19 57 41 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M81 45 C89 30 89 11 79 7 C70 4 64 19 63 41 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M42 37 C38 27 38 16 43 13 C47 11 50 21 51 35 Z" fill="var(--accent-2)"/>
-      <path d="M78 37 C82 27 82 16 77 13 C73 11 70 21 69 35 Z" fill="var(--accent-2)"/>
-      <path d="M20 66 C20 47 38 38 60 38 C82 38 100 47 100 66 C100 87 83 102 60 102 C37 102 20 87 20 66 Z" fill="var(--card)" stroke="var(--border-strong)" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M60 39 C59 31 64 24 73 22 C73 30 68 37 60 39 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M60 39 C59 32 54 27 46 27 C47 34 53 38 60 39 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="2" stroke-linejoin="round"/>
-      <ellipse cx="45" cy="68" rx="3.8" ry="4.8" fill="var(--text)"/>
-      <ellipse cx="75" cy="68" rx="3.8" ry="4.8" fill="var(--text)"/>
-      <circle cx="43.6" cy="66" r="1.3" fill="#fff"/>
-      <circle cx="73.6" cy="66" r="1.3" fill="#fff"/>
-      <ellipse cx="34" cy="78" rx="7" ry="4" fill="var(--accent-2)" opacity="0.9"/>
-      <ellipse cx="86" cy="78" rx="7" ry="4" fill="var(--accent-2)" opacity="0.9"/>
-      <path d="M57 75 L60 77.6 L63 75" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M54 81.5 Q60 86.5 66 81.5" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M60 95 C55 91 49 91 47 95 C49 99 55 99 60 95 Z" fill="var(--accent-2)" stroke="var(--border-strong)" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M60 95 C65 91 71 91 73 95 C71 99 65 99 60 95 Z" fill="var(--accent-2)" stroke="var(--border-strong)" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="60" cy="95" r="2.6" fill="var(--card)" stroke="var(--border-strong)" stroke-width="1.6"/>
-    </symbol>
-    <symbol id="seoha-spark" viewBox="0 0 30 30">
-      <path d="M15 1 C16 9 21 14 29 15 C21 16 16 21 15 29 C14 21 9 16 1 15 C9 14 14 9 15 1 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="1.2" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="seoha-heart" viewBox="0 0 40 36">
-      <path d="M20 33 C8 24 2 17 2 10.5 C2 5 6 1.5 11 1.5 C14.8 1.5 18 3.8 20 7.2 C22 3.8 25.2 1.5 29 1.5 C34 1.5 38 5 38 10.5 C38 17 32 24 20 33 Z" fill="var(--accent-2)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M9 9 C10 7 12 6 14 6.5" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="seoha-leaf" viewBox="0 0 40 40">
-      <path d="M20 36 C19 24 22 14 32 6 C33 18 30 28 20 36 Z" fill="var(--accent)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M20 36 C20 26 16 17 8 11 C8 22 12 30 20 36 Z" fill="var(--paper-2)" stroke="var(--border-strong)" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M20 36 C20 28 20 20 24 13" fill="none" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round"/>
-    </symbol>
-  </defs>
-</svg>
-<div class="seoha-deco" aria-hidden="true">
-  <svg class="sd-spark-a"><use href="#seoha-spark"/></svg>
-  <svg class="sd-spark-b"><use href="#seoha-spark"/></svg>
-  <svg class="sd-heart-a"><use href="#seoha-heart"/></svg>
-  <svg class="sd-leaf-a"><use href="#seoha-leaf"/></svg>
-  <svg class="sd-bunny-a"><use href="#seoha-bunny"/></svg>
-</div>
 
   <!-- 상단 헤더 영역 -->
   <header class="bg-white border-b border-[#EFE7D8] pt-3 pb-3 px-4">
     <div class="max-w-xl mx-auto flex flex-col items-center text-center">
-      <div class="seoha-header-deco" aria-hidden="true">
-        <svg class="shd-spark"><use href="#seoha-spark"/></svg>
-        <svg class="shd-heart"><use href="#seoha-heart"/></svg>
-        <svg class="shd-leaf"><use href="#seoha-leaf"/></svg>
-      </div>
-
-      <div class="seoha-logo" aria-hidden="true">
-        <svg><use href="#seoha-bunny"/></svg>
-      </div>
-      <p class="seoha-hand">천천히, 편하게 계산해요</p>
-
       <!-- 메인 타이틀 -->
       <h1 class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
         서하의 계산기
@@ -204,6 +150,7 @@ body > main { padding-top: 16px !important; }
           </label>
         </div>
         <div class="hw-presets" role="group" aria-label="색상 프리셋">
+          <button type="button" data-hw-preset="dark">🌙 다크 모노 (기본)</button>
           <button type="button" data-hw-preset="simple">🌿 심플 키치</button>
           <button type="button" data-hw-preset="mocha">☕ 뮤트 모카</button>
           <button type="button" data-hw-preset="lavender">🫧 라벤더 소다</button>
@@ -400,16 +347,15 @@ body > main { padding-top: 16px !important; }
     <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 색상 커스텀</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 ☆ 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
     <!-- 하단 팬메이드 / 저작권 면책 문구 -->
     <footer class="pt-4 pb-6 text-center text-xs sm:text-sm text-[#294D3D] leading-relaxed px-2">
-      <p class="seoha-footer-hand">서하의 계산기 · 오늘도 편하게 🌿</p>
       <p>농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
       <p class="font-bold">※ 본 계산기는 팬이 제작한 비공식 팬메이드(Fan-made) 서비스입니다.</p>
       <p>놀러와! 마이홈의 저작권 및 상표권은 원저작권자(SKYWALK)에 있으며, 상업적 목적으로 사용되지 않습니다.</p>
     
       <button type="button" onclick="document.getElementById('feedbackDialog').showModal()" style="margin:16px auto 0;padding:12px 20px;border:1.5px solid var(--border);border-radius:18px;background:var(--paper-2);color:var(--text);font-weight:800;cursor:pointer">💌 개선 &amp; 요구사항 보내기</button>
-<p class="seoha-share-note">💌 거래글·계산 링크를 복사해 보내면, 상대 화면에서는 모두의 계산기(myhome-calculator.pages.dev)로 열리고 서하의 색감으로 보여요.</p>
+<p class="seoha-share-note">거래글·계산 링크를 복사해 보내면, 상대 화면에서는 모두의 계산기(myhome-calculator.pages.dev)로 열리고 서하의 색감으로 보여요.</p>
 <div class="mt-4">      <!-- Made by 마이홈 커뮤니티 1호점 배지 -->
       <span class="seoha-footer-badge inline-flex items-center gap-1.5 bg-[#C4D2BF] text-[#294D3D] text-xs font-extrabold px-3.5 py-1 rounded-full border border-[#C4D2BF] mb-2">
-        🐾 Made by 마이홈 커뮤니티 1호점
+        Made by 마이홈 커뮤니티 1호점
       </span></div></footer>
 
   </main>
@@ -1177,7 +1123,7 @@ body > main { padding-top: 16px !important; }
   </script>
 
   <dialog id="feedbackDialog" style="width:min(92vw,440px);max-height:85vh;overflow:auto;margin:auto;padding:22px;border:2px solid var(--border);border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 12px 48px rgba(90,60,80,.25)">
-    <form id="feedbackForm" action="https://formsubmit.co/time080385@gmail.com" method="POST" novalidate style="display:grid;gap:12px">
+    <form id="feedbackForm" action="https://formsubmit.co/time080385@gmail.com" method="POST" enctype="multipart/form-data" novalidate style="display:grid;gap:12px">
       <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px;font-weight:800">💌 개선 &amp; 요구사항</h2><button type="button" aria-label="닫기" onclick="document.getElementById('feedbackDialog').close()" style="font-size:26px">×</button></div>
       <p style="font-size:13px">계산기 사용 중 불편한 점이나 원하는 기능을 알려주세요.<br><strong>제보·문의 시 닉네임을 꼭 입력해 주세요.</strong></p>
       <input type="hidden" name="_next" id="feedbackNext">
@@ -1185,8 +1131,12 @@ body > main { padding-top: 16px !important; }
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <label style="font-size:14px;font-weight:700">닉네임 (필수)<input name="닉네임" required maxlength="60" placeholder="인게임 또는 커뮤니티 닉네임을 꼭 입력해 주세요." style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></label>
+      <label style="font-size:14px;font-weight:700">답변 받을 이메일 (선택)<input name="답변_이메일" type="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="답변을 원하시면 이메일을 적어주세요 (선택)" style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></label>
       <label style="font-size:14px;font-weight:700">문의 유형<select name="문의 유형" style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"><option>개선 요청</option><option>기능 추가</option><option>오류 신고</option><option>시세 수정</option><option>기타</option></select></label>
       <label style="font-size:14px;font-weight:700">내용 (필수)<textarea name="내용" required maxlength="3000" rows="5" placeholder="개선할 점이나 요청사항을 입력해주세요." style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></textarea></label>
+      <label style="font-size:14px;font-weight:700">이미지 첨부 (선택 · 10MB 이하)<input type="file" name="attachment" id="feedbackAttachment" accept="image/*" style="display:block;width:100%;padding:9px;border:1.5px dashed var(--border);border-radius:14px;background:var(--card);color:var(--text);font-size:13px;margin-top:4px"></label>
+      <div id="feedbackPreview" style="display:none;align-items:center;gap:10px;padding:8px;border:1.5px solid var(--border);border-radius:14px;background:var(--paper-2)"><img id="feedbackPreviewImg" alt="첨부 이미지 미리보기" style="width:54px;height:54px;object-fit:cover;border-radius:12px;border:1.5px solid var(--border);background:var(--card);flex-shrink:0"><div style="flex:1;min-width:0"><div id="feedbackFileName" style="font-size:13px;font-weight:700;overflow-wrap:anywhere"></div><div id="feedbackFileMeta" style="font-size:12px;color:var(--text-soft)"></div></div><button type="button" id="feedbackAttachmentRemove" aria-label="첨부 이미지 삭제" style="padding:6px 10px;border:1.5px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-weight:700;font-size:13px">삭제</button></div>
+      <p style="font-size:12px;color:var(--text-soft);margin:0">스크린샷 같은 이미지를 1장 첨부할 수 있어요. 10MB가 넘는 파일은 보낼 수 없습니다.</p>
       <p style="font-size:12px;color:var(--text-soft)">입력 내용은 FormSubmit을 통해 운영자 이메일로 전달됩니다. 개인정보는 입력하지 말아주세요.</p>
       <p id="feedbackStatus" role="status" aria-live="polite" style="font-size:13px;white-space:pre-wrap"></p><button id="feedbackSend" type="submit" style="padding:12px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-weight:800;border:1.5px solid var(--border-strong)">의견 보내기</button>
     </form>
@@ -1199,9 +1149,43 @@ body > main { padding-top: 16px !important; }
  const button = document.getElementById('feedbackSend');
  const nickInput = form.elements['닉네임'];
  const contentInput = form.elements['내용'];
+ const emailInput = form.elements['답변_이메일'];
+ const fileInput = document.getElementById('feedbackAttachment');
+ const previewBox = document.getElementById('feedbackPreview');
+ const previewImg = document.getElementById('feedbackPreviewImg');
+ const fileNameEl = document.getElementById('feedbackFileName');
+ const fileMetaEl = document.getElementById('feedbackFileMeta');
+ const fileRemoveBtn = document.getElementById('feedbackAttachmentRemove');
+ const OK_COLOR = 'var(--text)';
+ const MAX_SIZE = 10 * 1024 * 1024;
+ const THANKS_URL = 'https://myhome-calculator.pages.dev/feedback-thanks.html';
+ let previewUrl = '';
  const clearFeedbackError = () => { if (status.dataset.error === '1') { status.textContent = ''; delete status.dataset.error; } };
+ const sizeText = (n) => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+ const showError = (msg) => { status.dataset.error = '1'; status.style.color = '#b02a2a'; status.textContent = msg; };
+ const resetPreview = () => {
+  if (previewUrl) { try { URL.revokeObjectURL(previewUrl); } catch (_) {} previewUrl = ''; }
+  if (previewImg) previewImg.removeAttribute('src');
+  if (previewBox) previewBox.style.display = 'none';
+ };
+ const syncAttachment = () => {
+  resetPreview();
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (!file) return;
+  fileNameEl.textContent = file.name;
+  const isImage = /^image\//.test(file.type);
+  let meta = sizeText(file.size);
+  if (!isImage) meta += ' · 이미지 파일이 아니에요';
+  else if (file.size > MAX_SIZE) meta += ' · 10MB 초과';
+  fileMetaEl.textContent = meta;
+  if (isImage) { previewUrl = URL.createObjectURL(file); previewImg.src = previewUrl; }
+  previewBox.style.display = 'flex';
+ };
  nickInput.addEventListener('input', () => { nickInput.setCustomValidity(''); clearFeedbackError(); });
  contentInput.addEventListener('input', () => { contentInput.setCustomValidity(''); clearFeedbackError(); });
+ if (emailInput) emailInput.addEventListener('input', () => { emailInput.setCustomValidity(''); clearFeedbackError(); });
+ if (fileInput) fileInput.addEventListener('change', () => { clearFeedbackError(); syncAttachment(); });
+ if (fileRemoveBtn) fileRemoveBtn.addEventListener('click', () => { if (fileInput) fileInput.value = ''; resetPreview(); clearFeedbackError(); });
  document.getElementById('feedbackNext').value = new URL('feedback-thanks.html', location.href).href;
  form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1209,19 +1193,38 @@ body > main { padding-top: 16px !important; }
   nickInput.setCustomValidity(nickInput.value.trim() ? '' : '닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)');
   contentInput.setCustomValidity(contentInput.value.trim() ? '' : '내용을 입력해 주세요. (공백만 입력할 수 없습니다.)');
   if (!form.reportValidity()) {
-   status.dataset.error = '1';
-   status.style.color = '#b02a2a';
-   status.textContent = !nickInput.value.trim() ? '⚠️ 닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)' : '⚠️ 내용을 입력해 주세요. (공백만 입력할 수 없습니다.)';
+   showError(!nickInput.value.trim() ? '⚠️ 닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)' : !contentInput.value.trim() ? '⚠️ 내용을 입력해 주세요. (공백만 입력할 수 없습니다.)' : '⚠️ 이메일 주소 형식이 올바르지 않아요. (선택 항목이라 비워 두셔도 됩니다.)');
    return;
   }
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (file) {
+   if (!/^image\//.test(file.type)) { showError('⚠️ 이미지 파일만 첨부할 수 있어요. (JPG · PNG · GIF 등)'); return; }
+   if (file.size > MAX_SIZE) { showError('⚠️ 첨부 이미지가 10MB를 넘어 보낼 수 없어요. (' + sizeText(file.size) + ') 더 작은 이미지로 다시 시도해 주세요.'); return; }
+  }
   clearFeedbackError();
+  nickInput.value = nickInput.value.trim();
+  contentInput.value = contentInput.value.trim();
+  if (emailInput) emailInput.value = emailInput.value.trim();
+  if (file) {
+   // 이미지가 첨부되면 FormSubmit AJAX가 파일을 지원하지 않으므로 정식 multipart POST로 전송합니다.
+   document.getElementById('feedbackNext').value = THANKS_URL;
+   try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
+   button.disabled = true;
+   button.textContent = '전송 중…';
+   status.style.color = OK_COLOR;
+   status.textContent = '이미지와 함께 의견을 전송하고 있어요…';
+   form.submit();
+   return;
+  }
   const data = new FormData(form);
   data.delete('_next');
-  data.set('닉네임', nickInput.value.trim());
-  data.set('내용', contentInput.value.trim());
+  data.delete('attachment');
+  data.set('닉네임', nickInput.value);
+  data.set('내용', contentInput.value);
+  if (emailInput) data.set('답변_이메일', emailInput.value);
   button.disabled = true;
   button.textContent = '전송 중…';
-  status.style.color = 'var(--text)';
+  status.style.color = OK_COLOR;
   status.textContent = '의견을 전송하고 있어요…';
   try {
    const res = await fetch('https://formsubmit.co/ajax/time080385@gmail.com', {
@@ -1234,19 +1237,18 @@ body > main { padding-top: 16px !important; }
    if (!res.ok || String(result.success) === 'false') throw new Error(result.message || ('HTTP ' + res.status));
    try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
    form.reset();
+   resetPreview();
    delete status.dataset.error;
-   status.style.color = 'var(--text)';
+   status.style.color = OK_COLOR;
    status.textContent = '✅ 의견이 개발자에게 정상적으로 전송되었어요! 소중한 의견 감사합니다.';
   } catch (err) {
-   status.dataset.error = '1';
-   status.style.color = '#b02a2a';
-   status.textContent = '⚠️ 전송에 실패했어요. 잠시 후 다시 시도해 주세요. 카카오톡 등 앱 안에서 열었다면 크롬·사파리 같은 기본 브라우저에서 다시 시도해 주세요.';
+   showError('⚠️ 전송에 실패했어요. 잠시 후 다시 시도해 주세요. 카카오톡 등 앱 안에서 열었다면 크롬·사파리 같은 기본 브라우저에서 다시 시도해 주세요.');
   } finally {
    button.disabled = false;
    button.textContent = '의견 보내기';
   }
  });
- window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = '의견 보내기'; status.textContent = ''; delete status.dataset.error; });
+ window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = '의견 보내기'; status.textContent = ''; delete status.dataset.error; syncAttachment(); });
 })();
 </script>
 <style>
@@ -1363,36 +1365,36 @@ function openNotices(){const root=document.getElementById('noticeList');root.rep
 </script>
 <style id="seoha-theme">
 /* ============================================================
-   🌿 서하의 계산기 — 심플 키치(SIMPLE KITSCH) 테마
+   🖤 서하의 계산기 — 다크 미니멀(DARK MINIMAL) 기본 테마
    8가지 색(배경·카드·기본 글씨·강조 글씨·메인 강조·보조 강조·서브 버튼·외곽선)에서
    모든 색이 파생됩니다: --bg / --card / --text / --accentText / --accent / --accent2 / --sub / --border
    ============================================================ */
 :root {
-  --bg: #FAF8F5;
-  --card: #FFFFFF;
-  --text: #706670;
-  --accent-text: #B66E8A;
-  --accent: #DCE9DF;
-  --accent-2: #F4DCE5;
-  --sub: #E8E1F0;
-  --border: #E8DFE5;
-  --bg-2: #F7EEF1;
-  --bg-3: #FDFCFB;
-  --paper-2: #FAEEF2;
-  --paper-3: #E8E1F0;
-  --accent-mid: #ECF2EC;
-  --accent-hover: #CBDCD1;
-  --on-accent: #46504B;
-  --text-soft: #A79EA5;
-  --text-strong: #464047;
-  --border-soft: #F3EEF1;
-  --border-strong: #CFC3CC;
-  --overlay: rgba(112, 102, 112, 0.42);
-  --shadow: rgba(156, 118, 132, 0.16);
-  color-scheme: light;
+  --bg: #141518;
+  --card: #1E2025;
+  --text: #E5E7EB;
+  --accent-text: #D1D5DB;
+  --accent: #2E323B;
+  --accent-2: #383D47;
+  --sub: #262930;
+  --border: #32363F;
+  --bg-2: #282B32;
+  --bg-3: #1A1C20;
+  --paper-2: #2A2D34;
+  --paper-3: #262930;
+  --accent-mid: #3D4049;
+  --accent-hover: #474B53;
+  --on-accent: #EEEFF2;
+  --text-soft: #999CA0;
+  --text-strong: #F3F4F6;
+  --border-soft: #272A31;
+  --border-strong: #5F626A;
+  --overlay: rgba(12, 13, 14, 0.72);
+  --shadow: rgba(0, 0, 0, 0.50);
+  color-scheme: dark;
 }
 
-/* ---------- 기본 타이포 & 은은한 파스텔 배경 ---------- */
+/* ---------- 기본 타이포 & 은은한 다크 그라데이션 배경 ---------- */
 html { background: var(--bg) !important; }
 html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
@@ -1467,24 +1469,9 @@ input::placeholder, textarea::placeholder { color: var(--text-soft) !important; 
 .border-2 { border-width: 1.5px !important; }
 .border { border-width: 1.5px !important; }
 
-/* ---------- 작은 장식 레이어 (스파클·하트·잎·토끼) ---------- */
-.seoha-deco { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.seoha-deco svg { position: absolute; height: auto; display: block; }
-.sd-spark-a { width: 22px; top: 118px; right: 22px; opacity: 0.75; animation: seohaTwinkle 6s ease-in-out infinite; }
-.sd-spark-b { width: 16px; top: 58%; left: 18px; opacity: 0.6; animation: seohaTwinkle 7.5s ease-in-out infinite reverse; }
-.sd-heart-a { width: 20px; top: 236px; left: 16px; transform: rotate(-10deg); opacity: 0.7; animation: seohaBob 8s ease-in-out infinite; }
-.sd-leaf-a { width: 26px; bottom: 10%; right: 16px; opacity: 0.6; transform: rotate(10deg); animation: seohaBob 9.5s ease-in-out infinite reverse; }
-.sd-bunny-a { display: none; }
-@media (min-width: 900px) {
-  .sd-bunny-a { display: block; width: 76px; bottom: 26px; right: max(20px, calc(50% - 392px)); opacity: 0.88; animation: seohaBob 10s ease-in-out infinite; }
-}
-@keyframes seohaBob { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-@keyframes seohaTwinkle { 0%,100% { opacity: 0.35; } 50% { opacity: 0.85; } }
-@media (prefers-reduced-motion: reduce) { .seoha-deco svg, .seoha-header-deco svg { animation: none !important; } }
-
 body > header, body > main { position: relative; z-index: 1; }
 
-/* ---------- 헤더 (깔끔한 화이트 커버) ---------- */
+/* ---------- 헤더 (차분한 다크 커버) ---------- */
 header {
   background-color: var(--card) !important;
   background-image: linear-gradient(180deg, var(--card) 0%, var(--card) 60%, var(--paper-2) 100%) !important;
@@ -1504,15 +1491,6 @@ header h1 {
   letter-spacing: -0.025em !important;
   padding: 0 34px;
 }
-.seoha-hand {
-  font-family: 'OngleipParkDahyeon', 'Pretendard Variable', Pretendard, sans-serif !important;
-  color: var(--accent-text) !important;
-  font-size: clamp(12.5px, 3.3vw, 15px) !important;
-  line-height: 1.5 !important;
-  letter-spacing: 0.01em !important;
-  margin: 0 0 3px !important;
-  font-weight: 400 !important;
-}
 .header-subtitle {
   white-space: normal !important;
   font-size: clamp(11px, 2.9vw, 13px) !important;
@@ -1520,26 +1498,6 @@ header h1 {
   color: var(--text-soft) !important;
   line-height: 1.55 !important;
 }
-.seoha-logo {
-  width: 60px;
-  height: 60px;
-  border-radius: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px;
-  margin-bottom: 8px;
-  transform: rotate(-3deg);
-  background: radial-gradient(circle at 35% 28%, var(--card) 0%, var(--paper-2) 100%);
-  border: 1.5px solid var(--border);
-  box-shadow: 0 0 0 5px var(--bg), 0 12px 20px -14px var(--shadow);
-}
-.seoha-logo svg { width: 100%; height: 100%; display: block; }
-.seoha-header-deco { position: absolute; inset: 0; pointer-events: none; }
-.seoha-header-deco svg { position: absolute; }
-.shd-spark { width: 20px; top: 4px; left: 4px; opacity: 0.85; transform: rotate(-12deg); }
-.shd-heart { width: 18px; top: 10px; right: 6px; opacity: 0.8; transform: rotate(12deg); }
-.shd-leaf { width: 22px; bottom: 6px; left: 2px; opacity: 0.75; transform: rotate(-8deg); }
 header button, header a {
   border-radius: 16px !important;
   border-width: 1.5px !important;
@@ -1554,7 +1512,7 @@ header button, header a {
 header a { background-color: var(--sub) !important; }
 header button:hover, header a:hover { background-color: var(--accent-mid) !important; }
 header button:active, header a:active { transform: translateY(1px); }
-#noticeCount { background: var(--accent-text) !important; color: #FFFFFF !important; }
+#noticeCount { background: var(--accent-text) !important; color: var(--bg) !important; }
 
 /* ---------- 카드 (넓은 여백의 화이트 카드) ---------- */
 .soft-card {
@@ -1625,7 +1583,11 @@ body > main.space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px !i
 }
 .freeTabs button[aria-pressed="false"] { background-color: var(--card) !important; color: var(--text) !important; }
 
-input[type="range"] { accent-color: var(--accent-hover) !important; }
+input[type="range"] { accent-color: var(--accent-hover) !important; -webkit-appearance: none; appearance: none; height: 24px; background: transparent; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--border-strong); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--text); border: 2px solid var(--card); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: var(--border-strong); }
+input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 2px solid var(--card); }
 .pairQty input, #goldCalc select, .freeLine select, .freeLine input,
 .extraLine select, .extraLine input, #extraDialog input, #extraDialog select {
   background-color: var(--card) !important;
@@ -1826,7 +1788,7 @@ input[type="range"] { accent-color: var(--accent-hover) !important; }
   text-align: center;
 }
 .hw-color-row input[type="text"]:focus { outline: none; border-color: var(--accent-hover) !important; box-shadow: 0 0 0 3px var(--accent-mid); }
-.hw-color-row input[type="text"].hw-invalid { border-color: #D9778F !important; background: #FFF3F5 !important; }
+.hw-color-row input[type="text"].hw-invalid { border-color: #D9778F !important; background: rgba(217, 119, 143, 0.16) !important; }
 .hw-presets { display: flex; flex-wrap: wrap; gap: 8px; }
 .hw-presets button {
   flex: 1 1 44%;
@@ -1847,14 +1809,6 @@ input[type="range"] { accent-color: var(--accent-hover) !important; }
 
 /* ---------- 푸터 ---------- */
 footer.hw-footer, body > main > footer { color: var(--text) !important; }
-.seoha-footer-hand {
-  font-family: 'OngleipParkDahyeon', 'Pretendard Variable', Pretendard, sans-serif !important;
-  color: var(--accent-text) !important;
-  font-size: 14.5px !important;
-  line-height: 1.5 !important;
-  margin: 14px 0 2px !important;
-  letter-spacing: 0.01em !important;
-}
 footer button[onclick*="feedbackDialog"] {
   border: 1.5px solid var(--border) !important;
   border-radius: 18px !important;
@@ -1895,7 +1849,6 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
   .soft-card { padding: 14px !important; }
   .hw-theme-panel { padding: 0 !important; }
   header { padding-top: 20px !important; padding-bottom: 16px !important; }
-  .seoha-logo { width: 54px; height: 54px; }
 }
 
 </style>
@@ -1903,13 +1856,14 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
 (function () {
   var KEYS = ['bg', 'card', 'text', 'accentText', 'accent', 'accent2', 'sub', 'border'];
   var PRESETS = {
+    dark: { bg: '#141518', card: '#1E2025', text: '#E5E7EB', accentText: '#D1D5DB', accent: '#2E323B', accent2: '#383D47', sub: '#262930', border: '#32363F' },
     simple: { bg: '#FAF8F5', card: '#FFFFFF', text: '#706670', accentText: '#B66E8A', accent: '#DCE9DF', accent2: '#F4DCE5', sub: '#E8E1F0', border: '#E8DFE5' },
     mocha: { bg: '#F7F4F0', card: '#FFFDFB', text: '#75635D', accentText: '#A86B5E', accent: '#E9DDD3', accent2: '#DCC8C0', sub: '#E5DCE6', border: '#E0D3C9' },
     lavender: { bg: '#F8F7FC', card: '#FFFFFF', text: '#67627A', accentText: '#8A6FAE', accent: '#E6E1F6', accent2: '#F3E1EE', sub: '#EEE8F8', border: '#E4DFF0' },
     butter: { bg: '#FCFAF3', card: '#FFFFFF', text: '#6E6656', accentText: '#B0854A', accent: '#F5EDCF', accent2: '#F8E6DB', sub: '#EFE9DC', border: '#ECE3D2' }
   };
-  var DEFAULT = PRESETS.simple;
-  var STORE = 'myhomeSeohaTheme';
+  var DEFAULT = PRESETS.dark;
+  var STORE = 'myhomeSeohaThemeV2';
 
   function hex2rgb(h) {
     h = String(h || '').replace('#', '').trim();
@@ -1947,6 +1901,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
   }
   function derive(c) {
     const dark = lum(c.accent) < 0.42;
+    const darkBg = lum(c.bg) < 0.25;
     return {
       '--bg': c.bg, '--card': c.card, '--text': c.text,
       '--accent-text': c.accentText,
@@ -1955,15 +1910,15 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
       '--bg-3': mix(c.bg, c.card, 0.60),
       '--paper-2': mix(c.accent2, c.card, 0.55),
       '--paper-3': c.sub,
-      '--accent-mid': mix(c.accent, c.card, 0.55),
-      '--accent-hover': mix(c.accent, c.text, 0.14),
-      '--on-accent': dark ? mix(c.card, '#ffffff', 0.15) : mix(c.text, '#2f2630', 0.40),
-      '--text-soft': mix(c.text, c.card, 0.45),
-      '--text-strong': mix(c.text, '#2f2630', 0.45),
+      '--accent-mid': darkBg ? mix(c.accent, '#ffffff', 0.07) : mix(c.accent, c.card, 0.55),
+      '--accent-hover': darkBg ? mix(c.accent, '#ffffff', 0.12) : mix(c.accent, c.text, 0.14),
+      '--on-accent': darkBg ? mix(c.text, '#ffffff', 0.35) : (dark ? mix(c.card, '#ffffff', 0.15) : mix(c.text, '#2f2630', 0.40)),
+      '--text-soft': darkBg ? mix(c.text, c.card, 0.38) : mix(c.text, c.card, 0.45),
+      '--text-strong': darkBg ? mix(c.text, '#ffffff', 0.55) : mix(c.text, '#2f2630', 0.45),
       '--border-soft': mix(c.border, c.card, 0.55),
       '--border-strong': mix(c.border, c.text, 0.25),
-      '--overlay': rgba(c.text, 0.42),
-      '--shadow': rgba(mix(c.accentText, c.text, 0.25), 0.16)
+      '--overlay': darkBg ? rgba(mix(c.bg, '#000000', 0.4), 0.72) : rgba(c.text, 0.42),
+      '--shadow': darkBg ? 'rgba(0, 0, 0, 0.50)' : rgba(mix(c.accentText, c.text, 0.25), 0.16)
     };
   }
 

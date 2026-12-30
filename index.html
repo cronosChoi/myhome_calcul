@@ -1141,7 +1141,7 @@ body > main { padding-top: 16px !important; }
   </script>
 
   <dialog id="feedbackDialog" style="width:min(92vw,440px);max-height:85vh;overflow:auto;margin:auto;padding:22px;border:2px solid #C4D2BF;border-radius:20px;background:#FAF8F2;color:#294D3D;box-shadow:0 12px 48px #0004">
-    <form id="feedbackForm" action="https://formsubmit.co/time080385@gmail.com" method="POST" novalidate style="display:grid;gap:12px">
+    <form id="feedbackForm" action="https://formsubmit.co/time080385@gmail.com" method="POST" enctype="multipart/form-data" novalidate style="display:grid;gap:12px">
       <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px;font-weight:800">💌 개선 &amp; 요구사항</h2><button type="button" aria-label="닫기" onclick="document.getElementById('feedbackDialog').close()" style="font-size:26px">×</button></div>
       <p style="font-size:13px">계산기 사용 중 불편한 점이나 원하는 기능을 알려주세요.<br><strong>제보·문의 시 닉네임을 꼭 입력해 주세요.</strong></p>
       <input type="hidden" name="_next" id="feedbackNext">
@@ -1149,8 +1149,12 @@ body > main { padding-top: 16px !important; }
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <label style="font-size:14px;font-weight:700">닉네임 (필수)<input name="닉네임" required maxlength="60" placeholder="인게임 또는 커뮤니티 닉네임을 꼭 입력해 주세요." style="display:block;width:100%;padding:10px;border:1px solid #C4D2BF;border-radius:10px;background:white"></label>
+      <label style="font-size:14px;font-weight:700">답변 받을 이메일 (선택)<input name="답변_이메일" type="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="답변을 원하시면 이메일을 적어주세요 (선택)" style="display:block;width:100%;padding:10px;border:1px solid #C4D2BF;border-radius:10px;background:white"></label>
       <label style="font-size:14px;font-weight:700">문의 유형<select name="문의 유형" style="display:block;width:100%;padding:10px;border:1px solid #C4D2BF;border-radius:10px;background:white"><option>개선 요청</option><option>기능 추가</option><option>오류 신고</option><option>시세 수정</option><option>기타</option></select></label>
       <label style="font-size:14px;font-weight:700">내용 (필수)<textarea name="내용" required maxlength="3000" rows="5" placeholder="개선할 점이나 요청사항을 입력해주세요." style="display:block;width:100%;padding:10px;border:1px solid #C4D2BF;border-radius:10px;background:white"></textarea></label>
+      <label style="font-size:14px;font-weight:700">이미지 첨부 (선택 · 10MB 이하)<input type="file" name="attachment" id="feedbackAttachment" accept="image/*" style="display:block;width:100%;padding:9px;border:1.5px dashed #C4D2BF;border-radius:10px;background:white;color:#294D3D;font-size:13px;margin-top:4px"></label>
+      <div id="feedbackPreview" style="display:none;align-items:center;gap:10px;padding:8px;border:1px solid #C4D2BF;border-radius:10px;background:#fffaf0"><img id="feedbackPreviewImg" alt="첨부 이미지 미리보기" style="width:54px;height:54px;object-fit:cover;border-radius:10px;border:1px solid #C4D2BF;background:white;flex-shrink:0"><div style="flex:1;min-width:0"><div id="feedbackFileName" style="font-size:13px;font-weight:700;overflow-wrap:anywhere"></div><div id="feedbackFileMeta" style="font-size:12px;color:#5f7a6b"></div></div><button type="button" id="feedbackAttachmentRemove" aria-label="첨부 이미지 삭제" style="padding:6px 10px;border:1px solid #C4D2BF;border-radius:10px;background:white;color:#294D3D;font-weight:700;font-size:13px">삭제</button></div>
+      <p style="font-size:12px;color:#5f7a6b;margin:0">스크린샷 같은 이미지를 1장 첨부할 수 있어요. 10MB가 넘는 파일은 보낼 수 없습니다.</p>
       <p style="font-size:11px;color:#294D3D">입력 내용은 FormSubmit을 통해 운영자 이메일로 전달됩니다. 개인정보는 입력하지 말아주세요.</p>
       <p id="feedbackStatus" role="status" aria-live="polite" style="font-size:13px;white-space:pre-wrap"></p><button id="feedbackSend" type="submit" style="padding:12px;border-radius:12px;background:#294D3D;color:white;font-weight:800">의견 보내기</button>
     </form>
@@ -1163,9 +1167,43 @@ body > main { padding-top: 16px !important; }
  const button = document.getElementById('feedbackSend');
  const nickInput = form.elements['닉네임'];
  const contentInput = form.elements['내용'];
+ const emailInput = form.elements['답변_이메일'];
+ const fileInput = document.getElementById('feedbackAttachment');
+ const previewBox = document.getElementById('feedbackPreview');
+ const previewImg = document.getElementById('feedbackPreviewImg');
+ const fileNameEl = document.getElementById('feedbackFileName');
+ const fileMetaEl = document.getElementById('feedbackFileMeta');
+ const fileRemoveBtn = document.getElementById('feedbackAttachmentRemove');
+ const OK_COLOR = '#294D3D';
+ const MAX_SIZE = 10 * 1024 * 1024;
+ const THANKS_URL = 'https://myhome-calculator.pages.dev/feedback-thanks.html';
+ let previewUrl = '';
  const clearFeedbackError = () => { if (status.dataset.error === '1') { status.textContent = ''; delete status.dataset.error; } };
+ const sizeText = (n) => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+ const showError = (msg) => { status.dataset.error = '1'; status.style.color = '#b02a2a'; status.textContent = msg; };
+ const resetPreview = () => {
+  if (previewUrl) { try { URL.revokeObjectURL(previewUrl); } catch (_) {} previewUrl = ''; }
+  if (previewImg) previewImg.removeAttribute('src');
+  if (previewBox) previewBox.style.display = 'none';
+ };
+ const syncAttachment = () => {
+  resetPreview();
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (!file) return;
+  fileNameEl.textContent = file.name;
+  const isImage = /^image\//.test(file.type);
+  let meta = sizeText(file.size);
+  if (!isImage) meta += ' · 이미지 파일이 아니에요';
+  else if (file.size > MAX_SIZE) meta += ' · 10MB 초과';
+  fileMetaEl.textContent = meta;
+  if (isImage) { previewUrl = URL.createObjectURL(file); previewImg.src = previewUrl; }
+  previewBox.style.display = 'flex';
+ };
  nickInput.addEventListener('input', () => { nickInput.setCustomValidity(''); clearFeedbackError(); });
  contentInput.addEventListener('input', () => { contentInput.setCustomValidity(''); clearFeedbackError(); });
+ if (emailInput) emailInput.addEventListener('input', () => { emailInput.setCustomValidity(''); clearFeedbackError(); });
+ if (fileInput) fileInput.addEventListener('change', () => { clearFeedbackError(); syncAttachment(); });
+ if (fileRemoveBtn) fileRemoveBtn.addEventListener('click', () => { if (fileInput) fileInput.value = ''; resetPreview(); clearFeedbackError(); });
  document.getElementById('feedbackNext').value = new URL('feedback-thanks.html', location.href).href;
  form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1173,19 +1211,38 @@ body > main { padding-top: 16px !important; }
   nickInput.setCustomValidity(nickInput.value.trim() ? '' : '닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)');
   contentInput.setCustomValidity(contentInput.value.trim() ? '' : '내용을 입력해 주세요. (공백만 입력할 수 없습니다.)');
   if (!form.reportValidity()) {
-   status.dataset.error = '1';
-   status.style.color = '#b02a2a';
-   status.textContent = !nickInput.value.trim() ? '⚠️ 닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)' : '⚠️ 내용을 입력해 주세요. (공백만 입력할 수 없습니다.)';
+   showError(!nickInput.value.trim() ? '⚠️ 닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)' : !contentInput.value.trim() ? '⚠️ 내용을 입력해 주세요. (공백만 입력할 수 없습니다.)' : '⚠️ 이메일 주소 형식이 올바르지 않아요. (선택 항목이라 비워 두셔도 됩니다.)');
    return;
   }
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (file) {
+   if (!/^image\//.test(file.type)) { showError('⚠️ 이미지 파일만 첨부할 수 있어요. (JPG · PNG · GIF 등)'); return; }
+   if (file.size > MAX_SIZE) { showError('⚠️ 첨부 이미지가 10MB를 넘어 보낼 수 없어요. (' + sizeText(file.size) + ') 더 작은 이미지로 다시 시도해 주세요.'); return; }
+  }
   clearFeedbackError();
+  nickInput.value = nickInput.value.trim();
+  contentInput.value = contentInput.value.trim();
+  if (emailInput) emailInput.value = emailInput.value.trim();
+  if (file) {
+   // 이미지가 첨부되면 FormSubmit AJAX가 파일을 지원하지 않으므로 정식 multipart POST로 전송합니다.
+   document.getElementById('feedbackNext').value = THANKS_URL;
+   try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
+   button.disabled = true;
+   button.textContent = '전송 중…';
+   status.style.color = OK_COLOR;
+   status.textContent = '이미지와 함께 의견을 전송하고 있어요…';
+   form.submit();
+   return;
+  }
   const data = new FormData(form);
   data.delete('_next');
-  data.set('닉네임', nickInput.value.trim());
-  data.set('내용', contentInput.value.trim());
+  data.delete('attachment');
+  data.set('닉네임', nickInput.value);
+  data.set('내용', contentInput.value);
+  if (emailInput) data.set('답변_이메일', emailInput.value);
   button.disabled = true;
   button.textContent = '전송 중…';
-  status.style.color = '#294D3D';
+  status.style.color = OK_COLOR;
   status.textContent = '의견을 전송하고 있어요…';
   try {
    const res = await fetch('https://formsubmit.co/ajax/time080385@gmail.com', {
@@ -1198,19 +1255,18 @@ body > main { padding-top: 16px !important; }
    if (!res.ok || String(result.success) === 'false') throw new Error(result.message || ('HTTP ' + res.status));
    try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
    form.reset();
+   resetPreview();
    delete status.dataset.error;
-   status.style.color = '#294D3D';
+   status.style.color = OK_COLOR;
    status.textContent = '✅ 의견이 개발자에게 정상적으로 전송되었어요! 소중한 의견 감사합니다.';
   } catch (err) {
-   status.dataset.error = '1';
-   status.style.color = '#b02a2a';
-   status.textContent = '⚠️ 전송에 실패했어요. 잠시 후 다시 시도해 주세요. 카카오톡 등 앱 안에서 열었다면 크롬·사파리 같은 기본 브라우저에서 다시 시도해 주세요.';
+   showError('⚠️ 전송에 실패했어요. 잠시 후 다시 시도해 주세요. 카카오톡 등 앱 안에서 열었다면 크롬·사파리 같은 기본 브라우저에서 다시 시도해 주세요.');
   } finally {
    button.disabled = false;
    button.textContent = '의견 보내기';
   }
  });
- window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = '의견 보내기'; status.textContent = ''; delete status.dataset.error; });
+ window.addEventListener('pageshow', () => { button.disabled = false; button.textContent = '의견 보내기'; status.textContent = ''; delete status.dataset.error; syncAttachment(); });
 })();
 </script>
 <style>
