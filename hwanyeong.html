@@ -164,6 +164,26 @@ body > main { padding-top: 16px !important; }
           </div>
           <p id="hwTitleStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
         </div>
+        <!-- 🔢 TODAY / TOTAL 방문자 숫자 직접 입력 -->
+        <div class="hw-ext-sec" id="hwVisitSec">
+          <h3 class="hw-ext-title">🔢 TODAY / TOTAL 방문자 숫자</h3>
+          <p class="hw-ext-hint">맨 위 TODAY · TOTAL 숫자를 진짜 방문자 수 대신 내가 원하는 값으로 직접 바꿀 수 있어요. 0 이상의 정수만 들어가고, 비워 두면 자동 방문자 카운트로 표시돼요. 입력한 값은 이 기기에 저장돼요.</p>
+          <div class="hw-title-row hw-visit-row">
+            <label class="hw-ext-field hw-visit-field">
+              <span>TODAY</span>
+              <input type="number" id="hwTodayInput" min="0" step="1" inputmode="numeric" placeholder="자동" aria-label="TODAY 숫자 직접 입력">
+            </label>
+            <label class="hw-ext-field hw-visit-field">
+              <span>TOTAL</span>
+              <input type="number" id="hwTotalInput" min="0" step="1" inputmode="numeric" placeholder="자동" aria-label="TOTAL 숫자 직접 입력">
+            </label>
+          </div>
+          <div class="hw-ext-row">
+            <button type="button" id="hwVisitApply" class="hw-ext-btn">💾 숫자 적용</button>
+            <button type="button" id="hwVisitReset" class="hw-ext-btn">↺ 자동 카운트로 되돌리기</button>
+          </div>
+          <p id="hwVisitStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        </div>
         <p class="hw-theme-hint">HEX 색상 코드를 직접 입력하거나 팔레트를 눌러 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색을 바꿔 보세요. 바꾼 색은 이 기기에 자동 저장돼요.</p>
         <div class="hw-color-grid">
           <label class="hw-color-row">
@@ -3888,9 +3908,16 @@ html body { overflow-x: hidden; }
 .hw-cy-todayis { letter-spacing: .03em; }
 
 /* 3단 레이아웃 — 가운데 계산기, 양옆 스티커 꾸미기 여백 */
-.hw-cy-grid { display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; gap: 16px; align-items: start; }
-.hw-cy-center { min-width: 0; position: relative; z-index: 1; }
-.hw-cy-side { min-width: 0; display: grid; gap: 12px; align-content: start; }
+/* 양옆 사이드(왼쪽 미니미 카드 vs 오른쪽 방명록+BGM 스택)가 위·아래 라인에 딱 맞게 늘어나도록
+   가운데(계산기)는 두 행에 걸쳐 배치하고, 사이드 행 높이는 양옆 중 더 큰 쪽에 맞춘다. */
+.hw-cy-grid { display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; grid-template-rows: auto 1fr; gap: 16px; align-items: stretch; }
+.hw-cy-left { grid-column: 1; grid-row: 1; }
+.hw-cy-right { grid-column: 3; grid-row: 1; }
+.hw-cy-center { grid-column: 2; grid-row: 1 / span 2; min-width: 0; position: relative; z-index: 1; }
+.hw-cy-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.hw-cy-side > .hw-cy-widget { flex: 0 0 auto; }
+.hw-cy-left > #hwMinimiBox { flex: 1 1 auto; }
+.hw-cy-right > #hwBgmBox { flex: 1 1 auto; }
 
 .hw-cy-widget {
   box-sizing: border-box; width: 100%;
@@ -3902,19 +3929,6 @@ html body { overflow-x: hidden; }
   text-align: center;
   box-shadow: 0 2px 0 var(--border-soft);
 }
-.hw-cy-welcome {
-  text-align: center;
-  border: 1.5px solid var(--accent);
-  background: var(--paper-3);
-  color: var(--accent-hover);
-  border-radius: 8px;
-  padding: 5px 6px;
-  font-size: calc(12.5px * var(--hw-font-scale, 1));
-  font-weight: 800;
-  letter-spacing: .04em;
-  line-height: 1.4;
-}
-
 /* 미니미 박스 */
 .hw-minimi-box { display: grid; justify-items: center; gap: 6px; }
 .hw-minimi-avatar {
@@ -4019,9 +4033,6 @@ html body { overflow-x: hidden; }
   font-weight: 700; color: var(--text-soft) !important; line-height: 1.5 !important;
   overflow-wrap: anywhere;
 }
-#hwTitle::before { content: "✧ "; color: var(--accent); font-weight: 700; }
-#hwTitle::after { content: " ✧"; color: var(--accent); font-weight: 700; }
-
 .hw-cy-editrow { margin-top: 8px; display: flex; justify-content: center; gap: 6px; }
 #hwEditOpenBtn { font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; padding: 5px 14px !important; min-height: 32px !important; border-radius: 999px !important; }
 html.hw-preview #hwEditOpenBtn, html.hw-preview .hw-cy-editrow { display: none !important; }
@@ -4044,6 +4055,18 @@ html.hw-preview .hw-bgm-editlink { display: none !important; }
   user-select: text !important; -webkit-user-select: text !important;
 }
 .hw-title-row input[type="url"]:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
+/* 🔢 TODAY / TOTAL 직접 입력 칸 */
+.hw-visit-row { align-items: flex-end; }
+.hw-visit-row .hw-visit-field { flex: 1 1 130px; min-width: 0; }
+.hw-visit-row input[type="number"] {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  border: 1.5px solid var(--border) !important; border-radius: 12px !important;
+  background: var(--card) !important; color: var(--text) !important;
+  padding: 10px 12px !important; font-size: calc(15px * var(--hw-font-scale, 1)) !important;
+  font-weight: 700; text-align: center;
+  user-select: text !important; -webkit-user-select: text !important;
+}
+.hw-visit-row input[type="number"]:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
 .hw-char-count { margin: 0; text-align: right; font-size: calc(12px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; font-weight: 700; }
 .hw-char-count b { color: var(--accent-hover); }
 
@@ -4128,7 +4151,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
 @media (max-width: 1023px) {
   #hwCyStage { max-width: 100%; padding: 12px 10px 24px; }
   #hwCyFrame { padding: 12px 12px 10px; border-radius: 20px; }
-  .hw-cy-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "left right" "center center"; gap: 10px; }
+  .hw-cy-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "left right" "center center"; gap: 10px; align-items: stretch; }
   .hw-cy-left { grid-area: left; }
   .hw-cy-right { grid-area: right; }
   .hw-cy-center { grid-area: center; }
@@ -4176,7 +4199,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
         '</div>' +
         '<div class="hw-cy-grid">' +
           '<aside class="hw-cy-side hw-cy-left" aria-label="왼쪽 꾸미기 공간">' +
-            '<div class="hw-cy-welcome">♡ WELCOME ♡</div>' +
             '<div class="hw-cy-widget hw-minimi-box" id="hwMinimiBox">' +
               '<div class="hw-minimi-avatar" id="hwMinimiAvatar"><span class="hw-minimi-empty" aria-hidden="true">👤</span></div>' +
               '<div class="hw-minimi-name" id="hwMinimiName">환영 미니미</div>' +
@@ -4185,8 +4207,8 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
                 '<label class="hw-mini-btn" id="hwMinimiUpload">📷 사진 올리기<input type="file" id="hwMinimiFile" accept="image/*" aria-label="미니미 사진 올리기"></label>' +
                 '<button type="button" id="hwMinimiDeleteBtn" class="hw-mini-btn" hidden>🗑 사진 삭제</button>' +
               '</div>' +
+              '<div class="hw-cy-side-note">양옆 여백에 스티커를 붙여 꾸밀 수 있어요 ✧</div>' +
             '</div>' +
-            '<div class="hw-cy-side-note">양옆 여백에 스티커를 붙여 꾸밀 수 있어요 ✧</div>' +
           '</aside>' +
           '<div class="hw-cy-center" id="hwCyCenter"></div>' +
           '<aside class="hw-cy-side hw-cy-right" aria-label="오른쪽 꾸미기 공간">' +
@@ -4225,10 +4247,11 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   }
 
   /* ============================================================
-     2) TODAY / TOTAL 방문 카운터 · TODAY IS...
+     2) TODAY / TOTAL 방문 카운터 · TODAY IS... (+ 직접 입력한 숫자)
      ============================================================ */
+  var VISIT_KEY = 'myhomeHwVisit', VISIT_MANUAL_KEY = 'myhomeHwVisitManual';
+  var visitAuto = { today: 0, total: 0 };
   (function initVisit() {
-    var VISIT_KEY = 'myhomeHwVisit';
     var d = new Date();
     var ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     var v = readLS(VISIT_KEY, null);
@@ -4237,12 +4260,72 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     v.today = (Number(v.today) || 0) + 1;
     v.total = (Number(v.total) || 0) + 1;
     writeLS(VISIT_KEY, v);
-    var tEl = $('hwTodayCount'), totEl = $('hwTotalCount');
-    if (tEl) tEl.innerHTML = 'TODAY <b>' + v.today + '</b>';
-    if (totEl) totEl.innerHTML = 'TOTAL <b>' + v.total + '</b>';
+    visitAuto.today = v.today;
+    visitAuto.total = v.total;
     var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
     var isEl = $('hwTodayIs');
     if (isEl) isEl.textContent = 'TODAY IS... ' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + days[d.getDay()] + ' ♡';
+  })();
+
+  /* 직접 입력한 TODAY / TOTAL (localStorage 'myhomeHwVisitManual') — 없으면 자동 카운트 표시 */
+  function readVisitManual() {
+    var m = readLS(VISIT_MANUAL_KEY, null), out = { today: null, total: null };
+    if (m && typeof m === 'object') {
+      if (typeof m.today === 'number' && isFinite(m.today) && m.today >= 0) out.today = Math.floor(m.today);
+      if (typeof m.total === 'number' && isFinite(m.total) && m.total >= 0) out.total = Math.floor(m.total);
+    }
+    return out;
+  }
+  function renderVisitCounts() {
+    var m = readVisitManual();
+    var tEl = $('hwTodayCount'), totEl = $('hwTotalCount');
+    if (tEl) tEl.innerHTML = 'TODAY <b>' + (m.today != null ? m.today : visitAuto.today) + '</b>';
+    if (totEl) totEl.innerHTML = 'TOTAL <b>' + (m.total != null ? m.total : visitAuto.total) + '</b>';
+  }
+  renderVisitCounts();
+
+  /* 🔢 TODAY / TOTAL 숫자 직접 입력 (스킨 편집 패널 · 잠금 해제 후 사용) */
+  (function initVisitOverride() {
+    var tInp = $('hwTodayInput'), totInp = $('hwTotalInput'), applyBtn = $('hwVisitApply'), resetBtn = $('hwVisitReset'), st = $('hwVisitStatus');
+    function setStatus(m) { if (st) st.textContent = m || ''; }
+    function fillInputs() {
+      var m = readVisitManual();
+      if (tInp && document.activeElement !== tInp) tInp.value = m.today != null ? String(m.today) : '';
+      if (totInp && document.activeElement !== totInp) totInp.value = m.total != null ? String(m.total) : '';
+    }
+    function parseVal(inp) {
+      var raw = inp && inp.value != null ? String(inp.value).trim() : '';
+      if (!raw) return { empty: true };
+      if (!/^\d+$/.test(raw)) return { error: true };
+      var n = parseInt(raw, 10);
+      if (!isFinite(n) || n < 0) return { error: true };
+      return { value: Math.min(n, 999999999) };
+    }
+    function applyManual() {
+      var a = parseVal(tInp), b = parseVal(totInp);
+      if (a.error || b.error) { setStatus('⚠️ 0 이상의 정수(숫자)만 입력할 수 있어요.'); return; }
+      var manual = {};
+      if (!a.empty) manual.today = a.value;
+      if (!b.empty) manual.total = b.value;
+      if (a.empty && b.empty) { try { localStorage.removeItem(VISIT_MANUAL_KEY); } catch (e) { } }
+      else writeLS(VISIT_MANUAL_KEY, manual);
+      renderVisitCounts();
+      fillInputs();
+      if (a.empty && b.empty) setStatus('↺ 비워 두어서 자동 방문자 카운트로 표시돼요.');
+      else setStatus('✅ TODAY / TOTAL 숫자를 적용했어요. 새로고침 후에도 유지돼요.');
+      showCyToast('🔢 TODAY / TOTAL 숫자를 적용했어요.');
+    }
+    if (applyBtn) applyBtn.addEventListener('click', applyManual);
+    if (tInp) tInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyManual(); } });
+    if (totInp) totInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyManual(); } });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      try { localStorage.removeItem(VISIT_MANUAL_KEY); } catch (e) { }
+      renderVisitCounts();
+      fillInputs();
+      setStatus('↺ 자동 방문자 카운트로 되돌렸어요.');
+      showCyToast('↺ 자동 방문자 카운트로 되돌렸어요.');
+    });
+    fillInputs();
   })();
 
   /* ============================================================
