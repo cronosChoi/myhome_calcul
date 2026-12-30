@@ -76,7 +76,10 @@ body > main { padding-top: 16px !important; }
     <div class="max-w-xl mx-auto flex flex-col items-center text-center">
       <!-- 상단 배너 아이콘 -->
       <div class="seoha-banner-icon">
-        <img src="assets/seoha-icon.png" alt="서하의 계산기 아이콘" width="84" height="84" decoding="async" />
+        <span class="seoha-banner-imgwrap">
+          <img src="assets/seoha-icon.png" alt="서하의 계산기 아이콘" width="84" height="84" decoding="async" />
+        </span>
+        <img class="seoha-banner-star" src="assets/seoha-profile-star.png" alt="" aria-hidden="true" width="21" height="21" decoding="async" />
       </div>
       <!-- 메인 타이틀 -->
       <h1 class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
@@ -1606,15 +1609,27 @@ header {
 header .max-w-xl { position: relative; }
 /* ---------- 상단 배너 아이콘 (서하님 검은 고양이) ---------- */
 .seoha-banner-icon {
+  position: relative;
   width: 84px;
   height: 84px;
   margin: 0 auto 12px;
+  border-radius: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.seoha-banner-imgwrap {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid var(--border-strong);
   background: var(--sub);
   box-shadow: 0 12px 24px -16px var(--shadow), 0 2px 0 var(--border-soft);
-  flex-shrink: 0;
 }
 .seoha-banner-icon img {
   display: block;
@@ -1622,6 +1637,33 @@ header .max-w-xl { position: relative; }
   height: 100%;
   object-fit: cover;
   filter: none !important;
+}
+/* 오른쪽 위 작은 반짝이는 별 (GIF처럼 통통·살짝 흔들림) */
+.seoha-banner-icon .seoha-banner-star {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  width: 21px;
+  height: 21px;
+  max-width: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  transform-origin: 50% 55%;
+  animation: seohaStarTwinkle 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)) !important;
+  z-index: 2;
+}
+@keyframes seohaStarTwinkle {
+  0%, 100% { transform: translateY(0) rotate(-10deg) scale(1); }
+  22% { transform: translateY(-2px) rotate(8deg) scale(1.14); }
+  45% { transform: translateY(0) rotate(-6deg) scale(0.94); }
+  68% { transform: translateY(-1px) rotate(10deg) scale(1.1); }
+  85% { transform: translateY(0) rotate(-4deg) scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seoha-banner-icon .seoha-banner-star { animation: none; }
 }
 header h1 {
   font-size: clamp(22px, 6.2vw, 29px) !important;
@@ -1990,6 +2032,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
   .hw-theme-panel { padding: 0 !important; }
   header { padding-top: 20px !important; padding-bottom: 16px !important; }
   .seoha-banner-icon { width: 72px; height: 72px; margin-bottom: 10px; }
+  .seoha-banner-icon .seoha-banner-star { width: 19px; height: 19px; top: -6px; right: -7px; }
 }
 
 </style>
@@ -2162,6 +2205,185 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
   apply(false);
 })();
 
+</script>
+<style id="seoha-cursor-style">
+/* ============================================================
+   🐇 서하님 요청: 마우스 커서 옆 토끼 + 반짝이/비눗방울 잔상
+   ============================================================ */
+#seohaCursorRabbit {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 44px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 9998;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  will-change: transform;
+  transform: translate3d(-200px, -200px, 0);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)) !important;
+}
+#seohaCursorRabbit.seoha-show { opacity: 1; }
+.seoha-trail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 9997;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)) !important;
+}
+@media (max-width: 420px) {
+  #seohaCursorRabbit { width: 26px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #seohaCursorRabbit { display: none; }
+}
+</style>
+<img id="seohaCursorRabbit" src="assets/seoha-cursor-rabbit.png" alt="" aria-hidden="true" width="30" height="44" decoding="async" draggable="false" />
+<script id="seoha-cursor-js">
+(function () {
+  'use strict';
+  var rabbit = document.getElementById('seohaCursorRabbit');
+  if (!rabbit) return;
+  // 터치 전용 기기(마우스 호버 없음)는 커서 자체가 없어서 건너뛰어요.
+  var coarse = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (coarse) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var SPARK = 'assets/seoha-trail-sparkle.png';
+  var BUBBLE = 'assets/seoha-trail-bubble.png';
+  var MAX_TRAIL = 20;
+  var trailCount = 0;
+  var toggle = 0;
+
+  // 이미지 미리 받아두기
+  [SPARK, BUBBLE].forEach(function (src) { var i = new Image(); i.src = src; });
+
+  function spawnTrail(x, y) {
+    if (trailCount >= MAX_TRAIL) return;
+    var el = document.createElement('img');
+    var isSpark = (toggle++ % 2 === 0);
+    el.src = isSpark ? SPARK : BUBBLE;
+    el.alt = '';
+    el.setAttribute('aria-hidden', 'true');
+    el.draggable = false;
+    el.className = 'seoha-trail';
+    var w = isSpark ? (18 + Math.random() * 5) : (15 + Math.random() * 5);
+    var h = w * (isSpark ? (29 / 26) : (26 / 23));
+    el.style.width = w.toFixed(1) + 'px';
+    el.style.height = h.toFixed(1) + 'px';
+    var offX = (Math.random() * 26 - 13);
+    var offY = (Math.random() * 20 - 10);
+    var rot = (Math.random() * 46 - 23);
+    var driftX = (Math.random() * 16 - 8);
+    var driftY = -6 - Math.random() * 12;
+    var x0 = x + offX, y0 = y + offY;
+    el.style.transform = 'translate3d(' + x0.toFixed(1) + 'px,' + y0.toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(0.45)';
+    el.style.opacity = '0.95';
+    document.body.appendChild(el);
+    trailCount++;
+    var dur = 600 + Math.random() * 220;
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      if (el.parentNode) el.parentNode.removeChild(el);
+      trailCount--;
+    }
+    if (el.animate) {
+      var anim = el.animate([
+        { transform: 'translate3d(' + x0.toFixed(1) + 'px,' + y0.toFixed(1) + 'px,0) rotate(' + rot.toFixed(1) + 'deg) scale(0.45)', opacity: 0.95 },
+        { transform: 'translate3d(' + (x0 + driftX * 0.45).toFixed(1) + 'px,' + (y0 + driftY * 0.55).toFixed(1) + 'px,0) rotate(' + (rot * 0.4).toFixed(1) + 'deg) scale(1)', opacity: 0.82, offset: 0.34 },
+        { transform: 'translate3d(' + (x0 + driftX).toFixed(1) + 'px,' + (y0 + driftY).toFixed(1) + 'px,0) rotate(' + (-rot).toFixed(1) + 'deg) scale(0.78)', opacity: 0 }
+      ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
+      anim.onfinish = finish;
+      setTimeout(finish, dur + 200);
+    } else {
+      el.style.transition = 'transform ' + dur + 'ms ease-out, opacity ' + dur + 'ms ease-out';
+      requestAnimationFrame(function () {
+        el.style.transform = 'translate3d(' + (x0 + driftX).toFixed(1) + 'px,' + (y0 + driftY).toFixed(1) + 'px,0) rotate(' + (-rot).toFixed(1) + 'deg) scale(0.78)';
+        el.style.opacity = '0';
+      });
+      setTimeout(finish, dur + 80);
+    }
+  }
+
+  var shown = false;
+  var curX = -200, curY = -200, targetX = -200, targetY = -200;
+  var rafId = 0, lastFrame = 0, hopPhase = 0;
+  var lastSpawnX = -999, lastSpawnY = -999, lastSpawnT = 0;
+
+  function frame(now) {
+    rafId = 0;
+    if (!shown) return;
+    var dt = lastFrame ? Math.min(60, now - lastFrame) : 16;
+    lastFrame = now;
+    curX += (targetX - curX) * 0.38;
+    curY += (targetY - curY) * 0.38;
+    var dist = Math.sqrt((targetX - curX) * (targetX - curX) + (targetY - curY) * (targetY - curY));
+    var speed = Math.min(1, dist / 16);
+    hopPhase += dt * (0.004 + speed * 0.022);
+    var bob = -Math.abs(Math.sin(hopPhase)) * 3.4 * speed;
+    var tilt = Math.sin(hopPhase * 2) * 5 * speed;
+    rabbit.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,' + (curY + bob).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(1) + 'deg)';
+    if (dist > 0.35) rafId = requestAnimationFrame(frame);
+  }
+
+  function ensureLoop() {
+    if (!rafId && shown) rafId = requestAnimationFrame(frame);
+  }
+
+  function onMove(e) {
+    var x = e.clientX, y = e.clientY;
+    targetX = x + 14;
+    targetY = y + 8;
+    if (!shown) {
+      shown = true;
+      curX = targetX; curY = targetY;
+      rabbit.classList.add('seoha-show');
+      lastSpawnX = x; lastSpawnY = y; lastSpawnT = Date.now();
+    }
+    var dx = x - lastSpawnX, dy = y - lastSpawnY;
+    var now = Date.now();
+    if (now - lastSpawnT >= 55 && (dx * dx + dy * dy) >= 18 * 18) {
+      spawnTrail(x + 8, y + 14);
+      lastSpawnX = x; lastSpawnY = y; lastSpawnT = now;
+    }
+    ensureLoop();
+  }
+
+  function onLeave() {
+    shown = false;
+    rabbit.classList.remove('seoha-show');
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  window.addEventListener('mousemove', onMove, { passive: true });
+  document.addEventListener('mouseleave', onLeave);
+  window.addEventListener('blur', onLeave);
+  // 페이지를 떠날 때 남은 잔상 정리
+  window.addEventListener('pagehide', function () {
+    document.querySelectorAll('.seoha-trail').forEach(function (el) { el.remove(); });
+    trailCount = 0;
+  });
+})();
 </script>
 </body>
 </html>
