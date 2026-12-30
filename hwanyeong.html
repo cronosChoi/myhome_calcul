@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FDEBF0" id="hwThemeColor" />
-  <title>♥환영이꺼♥ · 놀러와! 마이홈</title>
+  <title>환영이꺼 · 놀러와! 마이홈</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -128,8 +128,8 @@ body > main { padding-top: 16px !important; }
 
 
       <!-- 메인 타이틀 -->
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
-        ♥환영이꺼♥
+      <h1 id="hwTitle" class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
+        환영이꺼
       </h1>
       <p class="header-subtitle text-sm text-[#294D3D] mt-1.5 font-semibold">
         시세표 단가 (1.0 = 10,000원) · 1뭉 = 99개 · 초성 검색 지원
@@ -161,6 +161,16 @@ body > main { padding-top: 16px !important; }
         <span id="hwThemeArrow" aria-hidden="true">▾</span>
       </button>
       <div id="hwThemeBody" class="hw-theme-body" hidden>
+        <!-- ✏️ 계산기 제목 -->
+        <div class="hw-title-sec" id="hwTitleSec">
+          <h3 class="hw-ext-title">✏️ 계산기 제목</h3>
+          <p class="hw-ext-hint">맨 위에 표시되는 계산기 제목을 직접 정할 수 있어요. 입력하는 즉시 반영되고 이 기기에 자동 저장돼요. (비워 두면 기본값 '환영이꺼')</p>
+          <div class="hw-title-row">
+            <input type="text" id="hwTitleInput" maxlength="30" placeholder="환영이꺼" aria-label="계산기 제목" autocomplete="off" spellcheck="false">
+            <button type="button" id="hwTitleReset" class="hw-ext-btn">↺ 기본값(환영이꺼)</button>
+          </div>
+          <p id="hwTitleStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        </div>
         <p class="hw-theme-hint">HEX 색상 코드를 직접 입력하거나 팔레트를 눌러 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색을 바꿔 보세요. 바꾼 색은 이 기기에 자동 저장돼요.</p>
         <div class="hw-color-grid">
           <label class="hw-color-row">
@@ -212,7 +222,7 @@ body > main { padding-top: 16px !important; }
         <!-- 🔤 폰트 & 글씨 설정 -->
         <div class="hw-ext-sec" id="hwFontSec">
           <h3 class="hw-ext-title">🔤 폰트 &amp; 글씨 설정</h3>
-          <p class="hw-ext-hint">마음에 드는 폰트로 바꾸고 굵기 · 기울기 · 글자 크기를 조절해 보세요. 설정은 이 기기에 자동 저장돼요.</p>
+          <p class="hw-ext-hint">마음에 드는 폰트로 바꾸고 굵기 · 기울기 · 글자 크기를 조절해 보세요. 글자 크기를 바꾸면 버튼·칸 크기는 그대로 두고 글씨만 커져요. 설정은 이 기기에 자동 저장돼요.</p>
           <label class="hw-ext-field">
             <span>폰트</span>
             <select id="hwFontSelect" aria-label="폰트 선택"></select>
@@ -1491,7 +1501,7 @@ html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
   font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important;
-  font-size: 17px !important;
+  font-size: calc(17px * var(--hw-font-scale, 1)) !important;
   line-height: 1.68 !important;
   letter-spacing: 0.012em !important;
   color: var(--text) !important;
@@ -1511,16 +1521,16 @@ button, input, select, textarea, dialog { font-family: 'OngleipParkDahyeon', 'No
 ::-webkit-scrollbar-thumb { background: var(--border) !important; }
 
 /* 글씨 크기 — 손글씨체 가독성 보정 */
-.text-xs { font-size: 13px !important; line-height: 1.55 !important; }
-.text-\[11px\] { font-size: 12.5px !important; line-height: 1.45 !important; }
-.text-\[10px\] { font-size: 11.5px !important; line-height: 1.45 !important; }
-.text-sm { font-size: 15px !important; line-height: 1.6 !important; }
-.text-base { font-size: 17px !important; }
-.text-lg { font-size: 19px !important; }
-.text-xl { font-size: 21px !important; }
-.text-2xl { font-size: 25px !important; }
-.text-3xl { font-size: 29px !important; }
-input, select, textarea { font-size: 15px !important; }
+.text-xs { font-size: calc(13px * var(--hw-font-scale, 1)) !important; line-height: 1.55 !important; }
+.text-\[11px\] { font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; line-height: 1.45 !important; }
+.text-\[10px\] { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; line-height: 1.45 !important; }
+.text-sm { font-size: calc(15px * var(--hw-font-scale, 1)) !important; line-height: 1.6 !important; }
+.text-base { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+.text-lg { font-size: calc(19px * var(--hw-font-scale, 1)) !important; }
+.text-xl { font-size: calc(21px * var(--hw-font-scale, 1)) !important; }
+.text-2xl { font-size: calc(25px * var(--hw-font-scale, 1)) !important; }
+.text-3xl { font-size: calc(29px * var(--hw-font-scale, 1)) !important; }
+input, select, textarea { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
 input::placeholder, textarea::placeholder { color: var(--text-soft) !important; opacity: 0.85; }
 
 /* ---------- 테마 색 토큰 매핑 (기존 Tailwind 임의색 클래스 덮어쓰기) ---------- */
@@ -1588,7 +1598,7 @@ header {
 }
 header .hw-shell { position: relative; }
 header h1 {
-  font-size: clamp(21px, 5.8vw, 28px) !important;
+  font-size: calc(clamp(21px, 5.8vw, 28px) * var(--hw-font-scale, 1)) !important;
   line-height: 1.35 !important;
   color: var(--text) !important;
   text-shadow: 0 1.5px 0 var(--card);
@@ -1597,7 +1607,7 @@ header h1 {
 }
 .header-subtitle {
   white-space: normal !important;
-  font-size: clamp(11px, 3vw, 14px) !important;
+  font-size: calc(clamp(11px, 3vw, 14px) * var(--hw-font-scale, 1)) !important;
   letter-spacing: 0.01em !important;
   color: var(--text-soft) !important;
   line-height: 1.55 !important;
@@ -1676,7 +1686,7 @@ header button:active, header a:active { transform: translateY(1px); }
   border: 1.5px solid var(--border-strong) !important;
   border-radius: 16px !important;
   box-shadow: 0 2px 0 var(--border-soft) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
 }
 .wood-panel button span, .wood-panel button b { color: var(--text) !important; }
 .wood-panel button:hover { background-color: var(--paper-2) !important; }
@@ -1689,7 +1699,7 @@ header button:active, header a:active { transform: translateY(1px); }
   border-radius: 16px !important;
   color: var(--text) !important;
   padding: 10px 8px !important;
-  font-size: 15px !important;
+  font-size: calc(15px * var(--hw-font-scale, 1)) !important;
   font-weight: 700;
   box-shadow: 0 2px 0 var(--border-soft);
 }
@@ -1709,19 +1719,19 @@ input[type="range"] { accent-color: var(--accent) !important; }
   color: var(--text) !important;
   padding: 8px !important;
 }
-.pairQty label { font-size: 13.5px !important; color: var(--text) !important; }
+.pairQty label { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; color: var(--text) !important; }
 .pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink {
   background-color: var(--paper-2) !important;
   border: 1.5px solid var(--border) !important;
   border-radius: 12px !important;
   color: var(--text) !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--hw-font-scale, 1)) !important;
   font-weight: 700;
   padding: 8px 6px !important;
 }
 .pairQty button:hover, #goldCalc button:hover, .freeLine button:hover, .freeSides button:hover { background-color: var(--paper-3) !important; }
 .freeSides > div { border: 1.5px dashed var(--border) !important; border-radius: 18px !important; background: var(--paper-2) !important; }
-.freeSides h3 { color: var(--text) !important; font-size: 14.5px !important; }
+.freeSides h3 { color: var(--text) !important; font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; }
 .freeLine img, .freePreviewIcon { background: var(--paper-2) !important; border-radius: 10px !important; border: 1px solid var(--border-soft) !important; }
 .freeValue, #freeValue { color: var(--text) !important; }
 .pairQty .extraLine button, .pairQty .extraLine select { border-radius: 10px !important; }
@@ -1742,7 +1752,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 1.5px solid var(--border) !important;
   border-radius: 14px !important;
   color: var(--text) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
   box-shadow: 0 2px 0 var(--border-soft);
 }
 .extraPanel button:hover, #extraDialog button:hover { background-color: var(--paper-3) !important; }
@@ -1752,7 +1762,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 1.5px dashed var(--border) !important;
   border-radius: 16px !important;
   padding: 12px !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
 }
 #extraDialog { border-radius: 26px !important; }
 #extraDialog::backdrop, #feedbackDialog::backdrop, #noticeDialog::backdrop { background: var(--overlay) !important; }
@@ -1767,11 +1777,11 @@ input[type="range"] { accent-color: var(--accent) !important; }
 }
 #helpModal > div p { border: 1.5px dashed var(--border) !important; }
 #selectItemList button:not(.favstar) > span:first-child {
-  font-size: clamp(11.5px, 3.2vw, 14px) !important;
+  font-size: calc(clamp(11.5px, 3.2vw, 14px) * var(--hw-font-scale, 1)) !important;
   color: var(--text) !important;
 }
 #selectItemList button.rounded-2xl { border-radius: 18px !important; }
-#mineCat, #wantCat { font-size: 11.5px !important; color: var(--text-soft) !important; }
+#mineCat, #wantCat { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; }
 #categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
 .favstar { background: transparent !important; color: var(--text-soft) !important; line-height: 1.1; }
 .favstar[aria-pressed="true"] { color: #D99A2B !important; }
@@ -1791,7 +1801,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 1.5px solid var(--border) !important;
   border-radius: 12px !important;
   color: var(--text) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
 }
 #noticeDialog article {
   border: 1.5px solid var(--border) !important;
@@ -1799,7 +1809,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   background: var(--card) !important;
 }
 #noticeDialog article p, #noticeDialog article div { color: var(--text) !important; }
-#noticeDialog summary { font-size: 15px !important; color: var(--text) !important; }
+#noticeDialog summary { font-size: calc(15px * var(--hw-font-scale, 1)) !important; color: var(--text) !important; }
 
 #feedbackDialog {
   border: 1.5px solid var(--border) !important;
@@ -1828,7 +1838,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-radius: 999px !important;
   background-color: var(--accent) !important;
   color: var(--on-accent) !important;
-  font-size: 13.5px !important;
+  font-size: calc(13.5px * var(--hw-font-scale, 1)) !important;
 }
 #machineNotice {
   background-color: var(--accent) !important;
@@ -1837,7 +1847,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-bottom: 0 !important;
   border-radius: 16px 16px 0 0 !important;
   padding: 6px 14px !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
   box-shadow: 0 -6px 16px -10px var(--shadow) !important;
 }
 
@@ -1853,15 +1863,15 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 0 !important;
   box-shadow: none !important;
   color: var(--text) !important;
-  font-size: 16px !important;
+  font-size: calc(16px * var(--hw-font-scale, 1)) !important;
   font-weight: 700 !important;
   cursor: pointer;
   text-align: left;
 }
-#hwThemeArrow { font-size: 14px; color: var(--accent-hover); }
+#hwThemeArrow { font-size: calc(14px * var(--hw-font-scale, 1)); color: var(--accent-hover); }
 .hw-theme-body { padding: 0 16px 16px; display: grid; gap: 10px; }
 .hw-theme-body[hidden] { display: none !important; }
-.hw-theme-hint { margin: 0; font-size: 13px !important; color: var(--text-soft) !important; line-height: 1.55; }
+.hw-theme-hint { margin: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; line-height: 1.55; }
 .hw-color-grid { display: grid; gap: 8px; }
 .hw-color-row {
   display: grid;
@@ -1873,7 +1883,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-radius: 16px;
   background: var(--paper-2);
 }
-.hw-color-row > span { font-size: 14px !important; font-weight: 700; color: var(--text) !important; white-space: nowrap; }
+.hw-color-row > span { font-size: calc(14px * var(--hw-font-scale, 1)) !important; font-weight: 700; color: var(--text) !important; white-space: nowrap; }
 .hw-color-row input[type="color"] {
   width: 46px;
   height: 34px;
@@ -1890,7 +1900,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-radius: 10px !important;
   background: var(--card) !important;
   color: var(--text) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
   letter-spacing: 0.04em !important;
   text-transform: uppercase;
   text-align: center;
@@ -1905,7 +1915,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   color: var(--text) !important;
   border-radius: 14px !important;
   padding: 9px 10px !important;
-  font-size: 13.5px !important;
+  font-size: calc(13.5px * var(--hw-font-scale, 1)) !important;
   font-weight: 700 !important;
   cursor: pointer;
   box-shadow: 0 2px 0 var(--border-soft) !important;
@@ -1932,7 +1942,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   border-radius: 14px;
   background: var(--paper-2);
   color: var(--text-soft);
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
   line-height: 1.55 !important;
 }
 .hw-footer-badge {
@@ -1944,15 +1954,15 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   color: var(--text-soft) !important;
   border-radius: 999px !important;
   padding: 4px 14px !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
 }
 
 /* ---------- 좁은 화면 보정 ---------- */
 @media (max-width: 420px) {
   .hw-color-row { grid-template-columns: minmax(0, 1fr) 44px 98px; padding: 6px 8px; gap: 6px; }
-  .hw-color-row > span { font-size: 13px !important; }
-  .hw-color-row input[type="text"] { font-size: 13px !important; }
-  body { font-size: 16.5px !important; }
+  .hw-color-row > span { font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+  .hw-color-row input[type="text"] { font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+  body { font-size: calc(16.5px * var(--hw-font-scale, 1)) !important; }
 }
 
 
@@ -1968,7 +1978,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   flex-wrap: wrap;
   gap: 6px 12px;
   padding: 8px 12px;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--hw-font-scale, 1)) !important;
   line-height: 1.5;
   color: var(--text) !important;
   background: var(--paper-2) !important;
@@ -1981,7 +1991,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   color: var(--text) !important;
   border-radius: 999px !important;
   padding: 4px 14px !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
   font-weight: 700 !important;
   cursor: pointer;
   box-shadow: 0 2px 0 var(--border-soft) !important;
@@ -1991,56 +2001,122 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
 
 
 /* ---------- 전체 폰트 확대 (v2 · 가독성 보정) ---------- */
-body { font-size: 19px !important; }
-.text-xs { font-size: 15px !important; line-height: 1.58 !important; }
-.text-\[11px\] { font-size: 14.5px !important; line-height: 1.5 !important; }
-.text-\[10px\] { font-size: 13.5px !important; line-height: 1.5 !important; }
-.text-sm { font-size: 17px !important; line-height: 1.65 !important; }
-.text-base { font-size: 19px !important; }
-.text-lg { font-size: 22px !important; }
-.text-xl { font-size: 24px !important; }
-.text-2xl { font-size: 29px !important; }
-.text-3xl { font-size: 34px !important; }
-input, select, textarea { font-size: 17px !important; }
-header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw, 36px) !important; padding: 0 36px; }
-.header-subtitle { font-size: clamp(13px, 3.4vw, 16.5px) !important; white-space: normal !important; }
-.header-actions > a, .header-actions > button { font-size: clamp(12px, 3.5vw, 15.5px) !important; }
-.hw-theme-hint { font-size: 15px !important; }
-.hw-theme-toggle { font-size: 18px !important; }
-.hw-color-row > span { font-size: 16px !important; }
-.hw-color-row input[type="text"] { font-size: 16px !important; }
-.hw-presets button { font-size: 15.5px !important; }
-.pairQty label { font-size: 15.5px !important; }
-.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink { font-size: 15px !important; }
-.freeTabs button { font-size: 17px !important; }
-.wood-panel button { font-size: 16px !important; }
-.extraPanel button, #extraDialog button { font-size: 16px !important; }
-.extraResult { font-size: 16px !important; }
-.freeSides h3 { font-size: 16.5px !important; }
-#selectItemList button:not(.favstar) > span:first-child { font-size: clamp(13.5px, 3.6vw, 16px) !important; }
-#mineName, #wantName { font-size: clamp(16px, 4.2vw, 23px) !important; }
-#mineCat, #wantCat { font-size: 13.5px !important; }
-#noticeDialog button { font-size: 16px !important; }
-#noticeDialog summary { font-size: 17px !important; }
-#toast { font-size: 15px !important; }
-#machineNotice { font-size: 14px !important; }
-.hw-share-note { font-size: 14px !important; }
-.hw-footer-badge { font-size: 14px !important; }
-#feedbackDialog h2 { font-size: 22px !important; }
-#feedbackDialog p { font-size: 15px !important; }
-#feedbackDialog label { font-size: 16px !important; }
-#feedbackDialog #feedbackStatus { font-size: 15px !important; }
-#feedbackDialog #feedbackSend { font-size: 17px !important; }
-#feedbackDialog input[type="file"] { font-size: 14px !important; }
-#feedbackDialog #feedbackFileName { font-size: 14.5px !important; }
-#feedbackDialog #feedbackFileMeta { font-size: 13px !important; }
-#feedbackDialog #feedbackAttachmentRemove { font-size: 14px !important; }
+body { font-size: calc(19px * var(--hw-font-scale, 1)) !important; }
+.text-xs { font-size: calc(15px * var(--hw-font-scale, 1)) !important; line-height: 1.58 !important; }
+.text-\[11px\] { font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; line-height: 1.5 !important; }
+.text-\[10px\] { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; line-height: 1.5 !important; }
+.text-sm { font-size: calc(17px * var(--hw-font-scale, 1)) !important; line-height: 1.65 !important; }
+.text-base { font-size: calc(19px * var(--hw-font-scale, 1)) !important; }
+.text-lg { font-size: calc(22px * var(--hw-font-scale, 1)) !important; }
+.text-xl { font-size: calc(24px * var(--hw-font-scale, 1)) !important; }
+.text-2xl { font-size: calc(29px * var(--hw-font-scale, 1)) !important; }
+.text-3xl { font-size: calc(34px * var(--hw-font-scale, 1)) !important; }
+input, select, textarea { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+header h1, header h1.text-2xl, header h1.text-3xl { font-size: calc(clamp(26px, 6.6vw, 36px) * var(--hw-font-scale, 1)) !important; padding: 0 36px; }
+.header-subtitle { font-size: calc(clamp(13px, 3.4vw, 16.5px) * var(--hw-font-scale, 1)) !important; white-space: normal !important; }
+.header-actions > a, .header-actions > button { font-size: calc(clamp(12px, 3.5vw, 15.5px) * var(--hw-font-scale, 1)) !important; }
+.hw-theme-hint { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+.hw-theme-toggle { font-size: calc(18px * var(--hw-font-scale, 1)) !important; }
+.hw-color-row > span { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.hw-color-row input[type="text"] { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.hw-presets button { font-size: calc(15.5px * var(--hw-font-scale, 1)) !important; }
+.pairQty label { font-size: calc(15.5px * var(--hw-font-scale, 1)) !important; }
+.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+.freeTabs button { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+.wood-panel button { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.extraPanel button, #extraDialog button { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.extraResult { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.freeSides h3 { font-size: calc(16.5px * var(--hw-font-scale, 1)) !important; }
+#selectItemList button:not(.favstar) > span:first-child { font-size: calc(clamp(13.5px, 3.6vw, 16px) * var(--hw-font-scale, 1)) !important; }
+#mineName, #wantName { font-size: calc(clamp(16px, 4.2vw, 23px) * var(--hw-font-scale, 1)) !important; }
+#mineCat, #wantCat { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; }
+#noticeDialog button { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+#noticeDialog summary { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+#toast { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+#machineNotice { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+.hw-share-note { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+.hw-footer-badge { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog h2 { font-size: calc(22px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog p { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog label { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackStatus { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackSend { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog input[type="file"] { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackFileName { font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackFileMeta { font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackAttachmentRemove { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
 #feedbackDialog { width: min(94vw, 520px) !important; }
 @media (max-width: 420px) {
-  body { font-size: 18px !important; }
-  .hw-color-row > span { font-size: 15px !important; }
-  .hw-color-row input[type="text"] { font-size: 15px !important; }
+  body { font-size: calc(18px * var(--hw-font-scale, 1)) !important; }
+  .hw-color-row > span { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+  .hw-color-row input[type="text"] { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
   header h1 { padding: 0 26px; }
+}
+
+/* ---------- v3 · 글씨 크기 분리 & 넉넉한 UI (2026-12-30) ---------- */
+/* UI 폭·여백을 넉넉하게 */
+.hw-shell { max-width: 920px !important; }
+main.hw-shell { padding-left: 18px !important; padding-right: 18px !important; }
+header { padding-left: 18px !important; padding-right: 18px !important; }
+.soft-card { padding: 20px 18px !important; height: auto !important; }
+.soft-card.hw-theme-panel { padding: 0 !important; }
+.wood-panel { padding: 22px 18px !important; height: auto !important; }
+.extraPanel { padding: 20px 18px !important; }
+.extraPanel h2, #extraDialog h2 { font-size: calc(20px * var(--hw-font-scale, 1)) !important; }
+.wood-panel button { padding: 11px 10px !important; min-height: 46px; height: auto !important; line-height: 1.35; }
+.extraPanel button { padding: 12px 10px !important; line-height: 1.35; height: auto !important; }
+.freeTabs button { padding: 12px 8px !important; line-height: 1.35; }
+.freeSides > div { padding: 14px 12px !important; }
+.pairQty { gap: 12px 10px !important; }
+.pairQty input, #goldCalc select, .freeLine select, .freeLine input, .extraLine select, .extraLine input { padding: 10px 9px !important; }
+.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink { padding: 10px 8px !important; line-height: 1.3; }
+#noticeCount { font-size: calc(12px * var(--hw-font-scale, 1)) !important; }
+
+/* 줄바꿈·높이 자동으로 글자 잘림 방지 */
+body { line-height: 1.55 !important; }
+body, button, a, label, summary, h1, h2, h3, h4, p, span, div { word-break: keep-all; }
+header h1 { overflow-wrap: anywhere; line-height: 1.35 !important; }
+.header-actions > a, .header-actions > button { white-space: normal !important; flex-wrap: wrap !important; height: auto !important; min-height: 44px; padding: 9px 6px !important; line-height: 1.3 !important; }
+.header-actions > button > span:last-child { white-space: normal !important; }
+header button, header a { height: auto !important; }
+#mineName, #wantName { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.25 !important; }
+#mineCat, #wantCat { white-space: normal !important; line-height: 1.3 !important; }
+.hw-share-note { line-height: 1.5 !important; }
+
+/* 재료 선택 · 시세표 모달 */
+#selectModal > div, #priceModal > div { max-width: 620px !important; max-height: 88dvh !important; }
+#helpModal > div { max-width: 480px !important; }
+#itemSearchInput, #priceSearchInput { padding: 11px 14px !important; }
+#categoryTabs { gap: 8px; padding-top: 12px; padding-bottom: 8px; }
+#categoryTabs button { padding: 8px 14px !important; }
+#selectItemList .grid { gap: 10px; }
+#selectItemList button.rounded-2xl { height: auto !important; }
+#selectItemList button:not(.favstar) > span:first-child { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.22 !important; padding: 24px 2px 6px !important; min-height: 56px; }
+#selectItemList button > span:last-child { line-height: 1.3 !important; padding: 4px 2px !important; }
+#priceTableBody div[onclick^="selectFromPriceTable"] { flex-wrap: wrap !important; gap: 2px 10px; height: auto !important; padding: 10px 12px !important; }
+#priceTableBody div[onclick^="selectFromPriceTable"] > span:first-child { flex-wrap: wrap; }
+.price-values { flex-wrap: wrap !important; white-space: normal !important; row-gap: 2px; }
+.price-values { font-size: calc(clamp(11px, 3vw, 15px) * var(--hw-font-scale, 1)) !important; }
+.price-values > span { white-space: nowrap !important; width: auto !important; }
+#priceTableBody h4 { padding: 7px 12px !important; }
+
+/* 꾸미기 패널 */
+.hw-theme-body { gap: 12px; }
+.hw-color-row { grid-template-columns: minmax(0, 1fr) 52px 122px !important; gap: 8px; padding: 8px 12px !important; }
+.hw-color-row > span { white-space: normal !important; line-height: 1.3; }
+.hw-presets button { padding: 11px 10px !important; }
+
+/* 대화상자 */
+#feedbackDialog { width: min(94vw, 560px) !important; max-height: 88dvh !important; padding: 24px !important; overflow: auto; }
+#noticeDialog { width: min(92vw, 520px) !important; padding: 20px !important; }
+#extraDialog { width: min(94vw, 560px) !important; padding: 20px !important; }
+.extraLine { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.9fr) auto !important; gap: 6px !important; }
+#machineNotice, #toast { max-width: 92vw; white-space: normal; }
+
+@media (max-width: 520px) {
+  .extraLine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .hw-color-row { grid-template-columns: minmax(0, 1fr) 48px 112px !important; padding: 8px 10px !important; }
+  #selectItemList .grid { gap: 8px; }
 }
 </style>
 <script id="hw-preview-js">
@@ -2140,7 +2216,7 @@ html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
   font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important;
-  font-size: 17px !important;
+  font-size: calc(17px * var(--hw-font-scale, 1)) !important;
   line-height: 1.68 !important;
   letter-spacing: 0.012em !important;
   color: var(--text) !important;
@@ -2160,16 +2236,16 @@ button, input, select, textarea, dialog { font-family: 'OngleipParkDahyeon', 'No
 ::-webkit-scrollbar-thumb { background: var(--border) !important; }
 
 /* 글씨 크기 — 손글씨체 가독성 보정 */
-.text-xs { font-size: 13px !important; line-height: 1.55 !important; }
-.text-\[11px\] { font-size: 12.5px !important; line-height: 1.45 !important; }
-.text-\[10px\] { font-size: 11.5px !important; line-height: 1.45 !important; }
-.text-sm { font-size: 15px !important; line-height: 1.6 !important; }
-.text-base { font-size: 17px !important; }
-.text-lg { font-size: 19px !important; }
-.text-xl { font-size: 21px !important; }
-.text-2xl { font-size: 25px !important; }
-.text-3xl { font-size: 29px !important; }
-input, select, textarea { font-size: 15px !important; }
+.text-xs { font-size: calc(13px * var(--hw-font-scale, 1)) !important; line-height: 1.55 !important; }
+.text-\[11px\] { font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; line-height: 1.45 !important; }
+.text-\[10px\] { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; line-height: 1.45 !important; }
+.text-sm { font-size: calc(15px * var(--hw-font-scale, 1)) !important; line-height: 1.6 !important; }
+.text-base { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+.text-lg { font-size: calc(19px * var(--hw-font-scale, 1)) !important; }
+.text-xl { font-size: calc(21px * var(--hw-font-scale, 1)) !important; }
+.text-2xl { font-size: calc(25px * var(--hw-font-scale, 1)) !important; }
+.text-3xl { font-size: calc(29px * var(--hw-font-scale, 1)) !important; }
+input, select, textarea { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
 input::placeholder, textarea::placeholder { color: var(--text-soft) !important; opacity: 0.85; }
 
 /* ---------- 테마 색 토큰 매핑 (기존 Tailwind 임의색 클래스 덮어쓰기) ---------- */
@@ -2237,7 +2313,7 @@ header {
 }
 header .hw-shell { position: relative; }
 header h1 {
-  font-size: clamp(21px, 5.8vw, 28px) !important;
+  font-size: calc(clamp(21px, 5.8vw, 28px) * var(--hw-font-scale, 1)) !important;
   line-height: 1.35 !important;
   color: var(--text) !important;
   text-shadow: 0 1.5px 0 var(--card);
@@ -2246,7 +2322,7 @@ header h1 {
 }
 .header-subtitle {
   white-space: normal !important;
-  font-size: clamp(11px, 3vw, 14px) !important;
+  font-size: calc(clamp(11px, 3vw, 14px) * var(--hw-font-scale, 1)) !important;
   letter-spacing: 0.01em !important;
   color: var(--text-soft) !important;
   line-height: 1.55 !important;
@@ -2325,7 +2401,7 @@ header button:active, header a:active { transform: translateY(1px); }
   border: 1.5px solid var(--border-strong) !important;
   border-radius: 16px !important;
   box-shadow: 0 2px 0 var(--border-soft) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
 }
 .wood-panel button span, .wood-panel button b { color: var(--text) !important; }
 .wood-panel button:hover { background-color: var(--paper-2) !important; }
@@ -2338,7 +2414,7 @@ header button:active, header a:active { transform: translateY(1px); }
   border-radius: 16px !important;
   color: var(--text) !important;
   padding: 10px 8px !important;
-  font-size: 15px !important;
+  font-size: calc(15px * var(--hw-font-scale, 1)) !important;
   font-weight: 700;
   box-shadow: 0 2px 0 var(--border-soft);
 }
@@ -2358,19 +2434,19 @@ input[type="range"] { accent-color: var(--accent) !important; }
   color: var(--text) !important;
   padding: 8px !important;
 }
-.pairQty label { font-size: 13.5px !important; color: var(--text) !important; }
+.pairQty label { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; color: var(--text) !important; }
 .pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink {
   background-color: var(--paper-2) !important;
   border: 1.5px solid var(--border) !important;
   border-radius: 12px !important;
   color: var(--text) !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--hw-font-scale, 1)) !important;
   font-weight: 700;
   padding: 8px 6px !important;
 }
 .pairQty button:hover, #goldCalc button:hover, .freeLine button:hover, .freeSides button:hover { background-color: var(--paper-3) !important; }
 .freeSides > div { border: 1.5px dashed var(--border) !important; border-radius: 18px !important; background: var(--paper-2) !important; }
-.freeSides h3 { color: var(--text) !important; font-size: 14.5px !important; }
+.freeSides h3 { color: var(--text) !important; font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; }
 .freeLine img, .freePreviewIcon { background: var(--paper-2) !important; border-radius: 10px !important; border: 1px solid var(--border-soft) !important; }
 .freeValue, #freeValue { color: var(--text) !important; }
 .pairQty .extraLine button, .pairQty .extraLine select { border-radius: 10px !important; }
@@ -2391,7 +2467,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 1.5px solid var(--border) !important;
   border-radius: 14px !important;
   color: var(--text) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
   box-shadow: 0 2px 0 var(--border-soft);
 }
 .extraPanel button:hover, #extraDialog button:hover { background-color: var(--paper-3) !important; }
@@ -2401,7 +2477,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 1.5px dashed var(--border) !important;
   border-radius: 16px !important;
   padding: 12px !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
 }
 #extraDialog { border-radius: 26px !important; }
 #extraDialog::backdrop, #feedbackDialog::backdrop, #noticeDialog::backdrop { background: var(--overlay) !important; }
@@ -2416,11 +2492,11 @@ input[type="range"] { accent-color: var(--accent) !important; }
 }
 #helpModal > div p { border: 1.5px dashed var(--border) !important; }
 #selectItemList button:not(.favstar) > span:first-child {
-  font-size: clamp(11.5px, 3.2vw, 14px) !important;
+  font-size: calc(clamp(11.5px, 3.2vw, 14px) * var(--hw-font-scale, 1)) !important;
   color: var(--text) !important;
 }
 #selectItemList button.rounded-2xl { border-radius: 18px !important; }
-#mineCat, #wantCat { font-size: 11.5px !important; color: var(--text-soft) !important; }
+#mineCat, #wantCat { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; }
 #categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
 .favstar { background: transparent !important; color: var(--text-soft) !important; line-height: 1.1; }
 .favstar[aria-pressed="true"] { color: #D99A2B !important; }
@@ -2440,7 +2516,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 1.5px solid var(--border) !important;
   border-radius: 12px !important;
   color: var(--text) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
 }
 #noticeDialog article {
   border: 1.5px solid var(--border) !important;
@@ -2448,7 +2524,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   background: var(--card) !important;
 }
 #noticeDialog article p, #noticeDialog article div { color: var(--text) !important; }
-#noticeDialog summary { font-size: 15px !important; color: var(--text) !important; }
+#noticeDialog summary { font-size: calc(15px * var(--hw-font-scale, 1)) !important; color: var(--text) !important; }
 
 #feedbackDialog {
   border: 1.5px solid var(--border) !important;
@@ -2477,7 +2553,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-radius: 999px !important;
   background-color: var(--accent) !important;
   color: var(--on-accent) !important;
-  font-size: 13.5px !important;
+  font-size: calc(13.5px * var(--hw-font-scale, 1)) !important;
 }
 #machineNotice {
   background-color: var(--accent) !important;
@@ -2486,7 +2562,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-bottom: 0 !important;
   border-radius: 16px 16px 0 0 !important;
   padding: 6px 14px !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
   box-shadow: 0 -6px 16px -10px var(--shadow) !important;
 }
 
@@ -2502,15 +2578,15 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border: 0 !important;
   box-shadow: none !important;
   color: var(--text) !important;
-  font-size: 16px !important;
+  font-size: calc(16px * var(--hw-font-scale, 1)) !important;
   font-weight: 700 !important;
   cursor: pointer;
   text-align: left;
 }
-#hwThemeArrow { font-size: 14px; color: var(--accent-hover); }
+#hwThemeArrow { font-size: calc(14px * var(--hw-font-scale, 1)); color: var(--accent-hover); }
 .hw-theme-body { padding: 0 16px 16px; display: grid; gap: 10px; }
 .hw-theme-body[hidden] { display: none !important; }
-.hw-theme-hint { margin: 0; font-size: 13px !important; color: var(--text-soft) !important; line-height: 1.55; }
+.hw-theme-hint { margin: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; line-height: 1.55; }
 .hw-color-grid { display: grid; gap: 8px; }
 .hw-color-row {
   display: grid;
@@ -2522,7 +2598,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-radius: 16px;
   background: var(--paper-2);
 }
-.hw-color-row > span { font-size: 14px !important; font-weight: 700; color: var(--text) !important; white-space: nowrap; }
+.hw-color-row > span { font-size: calc(14px * var(--hw-font-scale, 1)) !important; font-weight: 700; color: var(--text) !important; white-space: nowrap; }
 .hw-color-row input[type="color"] {
   width: 46px;
   height: 34px;
@@ -2539,7 +2615,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   border-radius: 10px !important;
   background: var(--card) !important;
   color: var(--text) !important;
-  font-size: 14px !important;
+  font-size: calc(14px * var(--hw-font-scale, 1)) !important;
   letter-spacing: 0.04em !important;
   text-transform: uppercase;
   text-align: center;
@@ -2554,7 +2630,7 @@ input[type="range"] { accent-color: var(--accent) !important; }
   color: var(--text) !important;
   border-radius: 14px !important;
   padding: 9px 10px !important;
-  font-size: 13.5px !important;
+  font-size: calc(13.5px * var(--hw-font-scale, 1)) !important;
   font-weight: 700 !important;
   cursor: pointer;
   box-shadow: 0 2px 0 var(--border-soft) !important;
@@ -2581,7 +2657,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   border-radius: 14px;
   background: var(--paper-2);
   color: var(--text-soft);
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
   line-height: 1.55 !important;
 }
 .hw-footer-badge {
@@ -2593,70 +2669,136 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   color: var(--text-soft) !important;
   border-radius: 999px !important;
   padding: 4px 14px !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important;
 }
 
 /* ---------- 좁은 화면 보정 ---------- */
 @media (max-width: 420px) {
   .hw-color-row { grid-template-columns: minmax(0, 1fr) 44px 98px; padding: 6px 8px; gap: 6px; }
-  .hw-color-row > span { font-size: 13px !important; }
-  .hw-color-row input[type="text"] { font-size: 13px !important; }
-  body { font-size: 16.5px !important; }
+  .hw-color-row > span { font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+  .hw-color-row input[type="text"] { font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+  body { font-size: calc(16.5px * var(--hw-font-scale, 1)) !important; }
 }
 
 
 
 /* ---------- 전체 폰트 확대 (v2 · 가독성 보정) ---------- */
-body { font-size: 19px !important; }
-.text-xs { font-size: 15px !important; line-height: 1.58 !important; }
-.text-\[11px\] { font-size: 14.5px !important; line-height: 1.5 !important; }
-.text-\[10px\] { font-size: 13.5px !important; line-height: 1.5 !important; }
-.text-sm { font-size: 17px !important; line-height: 1.65 !important; }
-.text-base { font-size: 19px !important; }
-.text-lg { font-size: 22px !important; }
-.text-xl { font-size: 24px !important; }
-.text-2xl { font-size: 29px !important; }
-.text-3xl { font-size: 34px !important; }
-input, select, textarea { font-size: 17px !important; }
-header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw, 36px) !important; padding: 0 36px; }
-.header-subtitle { font-size: clamp(13px, 3.4vw, 16.5px) !important; white-space: normal !important; }
-.header-actions > a, .header-actions > button { font-size: clamp(12px, 3.5vw, 15.5px) !important; }
-.hw-theme-hint { font-size: 15px !important; }
-.hw-theme-toggle { font-size: 18px !important; }
-.hw-color-row > span { font-size: 16px !important; }
-.hw-color-row input[type="text"] { font-size: 16px !important; }
-.hw-presets button { font-size: 15.5px !important; }
-.pairQty label { font-size: 15.5px !important; }
-.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink { font-size: 15px !important; }
-.freeTabs button { font-size: 17px !important; }
-.wood-panel button { font-size: 16px !important; }
-.extraPanel button, #extraDialog button { font-size: 16px !important; }
-.extraResult { font-size: 16px !important; }
-.freeSides h3 { font-size: 16.5px !important; }
-#selectItemList button:not(.favstar) > span:first-child { font-size: clamp(13.5px, 3.6vw, 16px) !important; }
-#mineName, #wantName { font-size: clamp(16px, 4.2vw, 23px) !important; }
-#mineCat, #wantCat { font-size: 13.5px !important; }
-#noticeDialog button { font-size: 16px !important; }
-#noticeDialog summary { font-size: 17px !important; }
-#toast { font-size: 15px !important; }
-#machineNotice { font-size: 14px !important; }
-.hw-share-note { font-size: 14px !important; }
-.hw-footer-badge { font-size: 14px !important; }
-#feedbackDialog h2 { font-size: 22px !important; }
-#feedbackDialog p { font-size: 15px !important; }
-#feedbackDialog label { font-size: 16px !important; }
-#feedbackDialog #feedbackStatus { font-size: 15px !important; }
-#feedbackDialog #feedbackSend { font-size: 17px !important; }
-#feedbackDialog input[type="file"] { font-size: 14px !important; }
-#feedbackDialog #feedbackFileName { font-size: 14.5px !important; }
-#feedbackDialog #feedbackFileMeta { font-size: 13px !important; }
-#feedbackDialog #feedbackAttachmentRemove { font-size: 14px !important; }
+body { font-size: calc(19px * var(--hw-font-scale, 1)) !important; }
+.text-xs { font-size: calc(15px * var(--hw-font-scale, 1)) !important; line-height: 1.58 !important; }
+.text-\[11px\] { font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; line-height: 1.5 !important; }
+.text-\[10px\] { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; line-height: 1.5 !important; }
+.text-sm { font-size: calc(17px * var(--hw-font-scale, 1)) !important; line-height: 1.65 !important; }
+.text-base { font-size: calc(19px * var(--hw-font-scale, 1)) !important; }
+.text-lg { font-size: calc(22px * var(--hw-font-scale, 1)) !important; }
+.text-xl { font-size: calc(24px * var(--hw-font-scale, 1)) !important; }
+.text-2xl { font-size: calc(29px * var(--hw-font-scale, 1)) !important; }
+.text-3xl { font-size: calc(34px * var(--hw-font-scale, 1)) !important; }
+input, select, textarea { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+header h1, header h1.text-2xl, header h1.text-3xl { font-size: calc(clamp(26px, 6.6vw, 36px) * var(--hw-font-scale, 1)) !important; padding: 0 36px; }
+.header-subtitle { font-size: calc(clamp(13px, 3.4vw, 16.5px) * var(--hw-font-scale, 1)) !important; white-space: normal !important; }
+.header-actions > a, .header-actions > button { font-size: calc(clamp(12px, 3.5vw, 15.5px) * var(--hw-font-scale, 1)) !important; }
+.hw-theme-hint { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+.hw-theme-toggle { font-size: calc(18px * var(--hw-font-scale, 1)) !important; }
+.hw-color-row > span { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.hw-color-row input[type="text"] { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.hw-presets button { font-size: calc(15.5px * var(--hw-font-scale, 1)) !important; }
+.pairQty label { font-size: calc(15.5px * var(--hw-font-scale, 1)) !important; }
+.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+.freeTabs button { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+.wood-panel button { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.extraPanel button, #extraDialog button { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.extraResult { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+.freeSides h3 { font-size: calc(16.5px * var(--hw-font-scale, 1)) !important; }
+#selectItemList button:not(.favstar) > span:first-child { font-size: calc(clamp(13.5px, 3.6vw, 16px) * var(--hw-font-scale, 1)) !important; }
+#mineName, #wantName { font-size: calc(clamp(16px, 4.2vw, 23px) * var(--hw-font-scale, 1)) !important; }
+#mineCat, #wantCat { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; }
+#noticeDialog button { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+#noticeDialog summary { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+#toast { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+#machineNotice { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+.hw-share-note { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+.hw-footer-badge { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog h2 { font-size: calc(22px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog p { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog label { font-size: calc(16px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackStatus { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackSend { font-size: calc(17px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog input[type="file"] { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackFileName { font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackFileMeta { font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+#feedbackDialog #feedbackAttachmentRemove { font-size: calc(14px * var(--hw-font-scale, 1)) !important; }
 #feedbackDialog { width: min(94vw, 520px) !important; }
 @media (max-width: 420px) {
-  body { font-size: 18px !important; }
-  .hw-color-row > span { font-size: 15px !important; }
-  .hw-color-row input[type="text"] { font-size: 15px !important; }
+  body { font-size: calc(18px * var(--hw-font-scale, 1)) !important; }
+  .hw-color-row > span { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
+  .hw-color-row input[type="text"] { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
   header h1 { padding: 0 26px; }
+}
+
+/* ---------- v3 · 글씨 크기 분리 & 넉넉한 UI (2026-12-30) ---------- */
+/* UI 폭·여백을 넉넉하게 */
+.hw-shell { max-width: 920px !important; }
+main.hw-shell { padding-left: 18px !important; padding-right: 18px !important; }
+header { padding-left: 18px !important; padding-right: 18px !important; }
+.soft-card { padding: 20px 18px !important; height: auto !important; }
+.soft-card.hw-theme-panel { padding: 0 !important; }
+.wood-panel { padding: 22px 18px !important; height: auto !important; }
+.extraPanel { padding: 20px 18px !important; }
+.extraPanel h2, #extraDialog h2 { font-size: calc(20px * var(--hw-font-scale, 1)) !important; }
+.wood-panel button { padding: 11px 10px !important; min-height: 46px; height: auto !important; line-height: 1.35; }
+.extraPanel button { padding: 12px 10px !important; line-height: 1.35; height: auto !important; }
+.freeTabs button { padding: 12px 8px !important; line-height: 1.35; }
+.freeSides > div { padding: 14px 12px !important; }
+.pairQty { gap: 12px 10px !important; }
+.pairQty input, #goldCalc select, .freeLine select, .freeLine input, .extraLine select, .extraLine input { padding: 10px 9px !important; }
+.pairQty button, #goldCalc button, .freeLine button, .freeSides button, .roomLink { padding: 10px 8px !important; line-height: 1.3; }
+#noticeCount { font-size: calc(12px * var(--hw-font-scale, 1)) !important; }
+
+/* 줄바꿈·높이 자동으로 글자 잘림 방지 */
+body { line-height: 1.55 !important; }
+body, button, a, label, summary, h1, h2, h3, h4, p, span, div { word-break: keep-all; }
+header h1 { overflow-wrap: anywhere; line-height: 1.35 !important; }
+.header-actions > a, .header-actions > button { white-space: normal !important; flex-wrap: wrap !important; height: auto !important; min-height: 44px; padding: 9px 6px !important; line-height: 1.3 !important; }
+.header-actions > button > span:last-child { white-space: normal !important; }
+header button, header a { height: auto !important; }
+#mineName, #wantName { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.25 !important; }
+#mineCat, #wantCat { white-space: normal !important; line-height: 1.3 !important; }
+.hw-share-note { line-height: 1.5 !important; }
+
+/* 재료 선택 · 시세표 모달 */
+#selectModal > div, #priceModal > div { max-width: 620px !important; max-height: 88dvh !important; }
+#helpModal > div { max-width: 480px !important; }
+#itemSearchInput, #priceSearchInput { padding: 11px 14px !important; }
+#categoryTabs { gap: 8px; padding-top: 12px; padding-bottom: 8px; }
+#categoryTabs button { padding: 8px 14px !important; }
+#selectItemList .grid { gap: 10px; }
+#selectItemList button.rounded-2xl { height: auto !important; }
+#selectItemList button:not(.favstar) > span:first-child { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.22 !important; padding: 24px 2px 6px !important; min-height: 56px; }
+#selectItemList button > span:last-child { line-height: 1.3 !important; padding: 4px 2px !important; }
+#priceTableBody div[onclick^="selectFromPriceTable"] { flex-wrap: wrap !important; gap: 2px 10px; height: auto !important; padding: 10px 12px !important; }
+#priceTableBody div[onclick^="selectFromPriceTable"] > span:first-child { flex-wrap: wrap; }
+.price-values { flex-wrap: wrap !important; white-space: normal !important; row-gap: 2px; }
+.price-values { font-size: calc(clamp(11px, 3vw, 15px) * var(--hw-font-scale, 1)) !important; }
+.price-values > span { white-space: nowrap !important; width: auto !important; }
+#priceTableBody h4 { padding: 7px 12px !important; }
+
+/* 꾸미기 패널 */
+.hw-theme-body { gap: 12px; }
+.hw-color-row { grid-template-columns: minmax(0, 1fr) 52px 122px !important; gap: 8px; padding: 8px 12px !important; }
+.hw-color-row > span { white-space: normal !important; line-height: 1.3; }
+.hw-presets button { padding: 11px 10px !important; }
+
+/* 대화상자 */
+#feedbackDialog { width: min(94vw, 560px) !important; max-height: 88dvh !important; padding: 24px !important; overflow: auto; }
+#noticeDialog { width: min(92vw, 520px) !important; padding: 20px !important; }
+#extraDialog { width: min(94vw, 560px) !important; padding: 20px !important; }
+.extraLine { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.9fr) auto !important; gap: 6px !important; }
+#machineNotice, #toast { max-width: 92vw; white-space: normal; }
+
+@media (max-width: 520px) {
+  .extraLine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .hw-color-row { grid-template-columns: minmax(0, 1fr) 48px 112px !important; padding: 8px 10px !important; }
+  #selectItemList .grid { gap: 8px; }
 }
 </style>
 <div id="hwStickerLayer"></div>
@@ -2674,26 +2816,26 @@ header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw
   </div>
 </div>
 <style id="hw-ext-style">
-  :root { --hw-font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif; --hw-zoom: 1; }
+  :root { --hw-font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif; --hw-font-scale: 1; }
   html body, html body button, html body input, html body select, html body textarea, html body dialog, html #hwPreviewBar { font-family: var(--hw-font-family) !important; }
   html[data-hw-fw="400"] body, html[data-hw-fw="400"] body * { font-weight: 400 !important; }
   html[data-hw-fw="500"] body, html[data-hw-fw="500"] body * { font-weight: 500 !important; }
   html[data-hw-fw="700"] body, html[data-hw-fw="700"] body * { font-weight: 700 !important; }
   html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
-  html body { min-height: calc(100vh / var(--hw-zoom, 1)) !important; }
-  #extraDialog { width: min(calc(94vw / var(--hw-zoom, 1)), 480px) !important; max-height: calc(85dvh / var(--hw-zoom, 1)) !important; }
-  #noticeDialog { width: min(calc(92vw / var(--hw-zoom, 1)), 480px) !important; max-height: calc(85vh / var(--hw-zoom, 1)) !important; }
-  #feedbackDialog { width: min(calc(94vw / var(--hw-zoom, 1)), 520px) !important; max-height: calc(85vh / var(--hw-zoom, 1)) !important; }
+  html body { min-height: 100vh !important; }
+  #extraDialog { width: min(94vw, 560px) !important; max-height: 85dvh !important; }
+  #noticeDialog { width: min(92vw, 520px) !important; max-height: 85vh !important; }
+  #feedbackDialog { width: min(94vw, 560px) !important; max-height: 85vh !important; }
 
   /* ---------- 🎀 스티커 꾸미기 · 🔤 폰트 설정 섹션 ---------- */
   .hw-ext-sec { border-top: 1.5px dashed var(--border); padding-top: 12px; display: grid; gap: 9px; }
-  .hw-ext-title { margin: 0; font-size: 16px !important; font-weight: 800; color: var(--text); }
-  .hw-ext-hint { margin: 0; font-size: 13px !important; line-height: 1.55; color: var(--text-soft) !important; }
+  .hw-ext-title { margin: 0; font-size: calc(16px * var(--hw-font-scale, 1)) !important; font-weight: 800; color: var(--text); }
+  .hw-ext-hint { margin: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; line-height: 1.55; color: var(--text-soft) !important; }
   .hw-ext-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .hw-ext-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     border: 1.5px solid var(--border) !important; background: var(--paper-2) !important; color: var(--text) !important;
-    border-radius: 14px !important; padding: 9px 12px !important; font-size: 13.5px !important; font-weight: 700 !important;
+    border-radius: 14px !important; padding: 9px 12px !important; font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important;
     cursor: pointer; box-shadow: 0 2px 0 var(--border-soft) !important; flex: 1 1 auto; text-align: center; line-height: 1.35;
   }
   .hw-ext-btn:hover { background: var(--paper-3) !important; }
@@ -2701,25 +2843,25 @@ header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw
   .hw-ext-filebtn { position: relative; overflow: hidden; }
   .hw-ext-filebtn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0 !important; border: 0 !important; }
   .hw-ext-danger { border-color: #E3B4BC !important; }
-  .hw-ext-status { margin: 0; font-size: 12.5px !important; line-height: 1.5; color: var(--accent-hover) !important; }
+  .hw-ext-status { margin: 0; font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; line-height: 1.5; color: var(--accent-hover) !important; }
   .hw-ext-status:empty { display: none; }
   .hw-ext-field { display: grid; gap: 5px; }
-  .hw-ext-field > span { font-size: 13.5px !important; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .hw-ext-field > span { font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .hw-ext-field select, .hw-ext-details input[type="text"], .hw-ext-details input[type="url"] {
     width: 100%; min-width: 0; box-sizing: border-box; border: 1.5px solid var(--border) !important; border-radius: 12px !important;
-    background: var(--card) !important; color: var(--text) !important; padding: 9px 10px !important; font-size: 14px !important;
+    background: var(--card) !important; color: var(--text) !important; padding: 9px 10px !important; font-size: calc(14px * var(--hw-font-scale, 1)) !important;
   }
-  .hw-ext-details input[type="file"] { width: 100%; min-width: 0; box-sizing: border-box; font-size: 13px !important; color: var(--text); border: 1.5px dashed var(--border); border-radius: 12px; padding: 8px; background: var(--card); }
+  .hw-ext-details input[type="file"] { width: 100%; min-width: 0; box-sizing: border-box; font-size: calc(13px * var(--hw-font-scale, 1)) !important; color: var(--text); border: 1.5px dashed var(--border); border-radius: 12px; padding: 8px; background: var(--card); }
   .hw-ext-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .hw-ext-chips button {
     flex: 1 1 auto; border: 1.5px solid var(--border) !important; background: var(--paper-2) !important; color: var(--text) !important;
-    border-radius: 999px !important; padding: 7px 13px !important; font-size: 13px !important; font-weight: 700 !important; cursor: pointer;
+    border-radius: 999px !important; padding: 7px 13px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; cursor: pointer;
   }
   .hw-ext-chips button[aria-pressed="true"] { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--border-strong) !important; }
   .hw-ext-range input[type="range"] { width: 100%; }
-  .hw-ext-range output { font-size: 12.5px !important; color: var(--accent-hover) !important; font-weight: 800; }
+  .hw-ext-range output { font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; color: var(--accent-hover) !important; font-weight: 800; }
   .hw-ext-details { border: 1.5px dashed var(--border); border-radius: 14px; background: var(--paper-2); padding: 8px 12px; }
-  .hw-ext-details summary { cursor: pointer; font-size: 13.5px !important; font-weight: 700; color: var(--text); line-height: 1.45; }
+  .hw-ext-details summary { cursor: pointer; font-size: calc(13.5px * var(--hw-font-scale, 1)) !important; font-weight: 700; color: var(--text); line-height: 1.45; }
   .hw-ext-details[open] { display: grid; gap: 8px; }
   .hw-ext-details[open] summary { margin-bottom: 2px; }
 
@@ -2737,24 +2879,46 @@ header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw
   /* ---------- 스티커 편집 바 ---------- */
   #hwStickerBar {
     position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 9990;
-    width: min(calc(94vw / var(--hw-zoom, 1)), 560px); box-sizing: border-box;
+    width: min(94vw, 560px); box-sizing: border-box;
     background: var(--card); color: var(--text); border: 1.5px solid var(--border-strong); border-radius: 20px;
-    box-shadow: 0 12px 30px -12px var(--shadow); padding: 12px 14px; display: grid; gap: 8px;
+    box-shadow: 0 12px 30px -12px var(--shadow); padding: 14px 16px; display: grid; gap: 10px;
   }
   #hwStickerBar[hidden] { display: none !important; }
   .hw-sb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .hw-sb-top b { font-size: 15px !important; }
+  .hw-sb-top b { font-size: calc(15px * var(--hw-font-scale, 1)) !important; }
   #hwStickerDoneBtn {
     border: 1.5px solid var(--border) !important; background: var(--accent) !important; color: var(--on-accent) !important;
-    border-radius: 999px !important; padding: 6px 12px !important; font-size: 13px !important; font-weight: 800 !important; cursor: pointer;
+    border-radius: 999px !important; padding: 6px 12px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; cursor: pointer;
   }
-  .hw-sb-msg { margin: 0; font-size: 13px !important; color: var(--text-soft) !important; }
+  .hw-sb-msg { margin: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; }
   #hwStickerControls { display: grid; gap: 6px; }
   #hwStickerControls[hidden] { display: none !important; }
-  .hw-sb-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 13px !important; font-weight: 700; }
+  .hw-sb-row { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); align-items: center; gap: 10px; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 700; }
   .hw-sb-row output { font-weight: 800; color: var(--accent-hover); }
   .hw-sb-row input[type="range"] { width: 100%; }
-  #hwStickerDeleteBtn { flex: initial; justify-self: start; padding: 7px 12px !important; font-size: 13px !important; }
+  #hwStickerDeleteBtn { flex: initial; justify-self: start; padding: 7px 12px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; }
+
+  /* ---------- ✏️ 계산기 제목 ---------- */
+  .hw-title-sec { display: grid; gap: 9px; padding-bottom: 6px; }
+  .hw-title-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+  .hw-title-row input[type="text"] {
+    flex: 1 1 210px; min-width: 0; box-sizing: border-box;
+    border: 1.5px solid var(--border) !important; border-radius: 12px !important;
+    background: var(--card) !important; color: var(--text) !important;
+    padding: 10px 12px !important; font-size: calc(15px * var(--hw-font-scale, 1)) !important;
+    font-weight: 700; user-select: text !important; -webkit-user-select: text !important;
+  }
+  .hw-title-row input[type="text"]:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
+  .hw-title-row .hw-ext-btn { flex: 0 1 auto; }
+
+  /* 넉넉한 꾸미기 UI */
+  .hw-ext-sec { gap: 10px; padding-top: 14px; }
+  .hw-ext-btn { padding: 11px 14px !important; }
+  .hw-ext-chips button { padding: 9px 14px !important; }
+  .hw-ext-field select, .hw-ext-details input[type="text"], .hw-ext-details input[type="url"] { padding: 10px 12px !important; }
+  .hw-ext-details { padding: 10px 14px; }
+  .hw-theme-body { padding: 0 18px 18px; gap: 12px; }
+  .hw-theme-toggle { padding: 15px 20px !important; }
 </style>
 <script id="hw-ext-js">
 (function () {
@@ -2762,6 +2926,46 @@ header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw
   function $(id) { return document.getElementById(id); }
   function readJSON(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  /* ============================================================
+     ✏️ 계산기 제목
+     ============================================================ */
+  var TITLE_KEY = 'myhomeHwTitle', DEFAULT_TITLE = '환영이꺼', TITLE_SUFFIX = ' · 놀러와! 마이홈';
+  var titleText = '';
+  try { var savedTitle = localStorage.getItem(TITLE_KEY); if (typeof savedTitle === 'string') titleText = savedTitle; } catch (e) { }
+  function currentTitle() {
+    var v = String(titleText || '').replace(/\s+/g, ' ').trim();
+    return v || DEFAULT_TITLE;
+  }
+  function setTitleStatus(msg) { var el = $('hwTitleStatus'); if (el) el.textContent = msg || ''; }
+  function applyTitle(persist) {
+    var t = currentTitle();
+    var h1 = $('hwTitle'); if (h1) h1.textContent = t;
+    document.title = t + TITLE_SUFFIX;
+    if (persist) {
+      try {
+        if (String(titleText || '').trim()) localStorage.setItem(TITLE_KEY, titleText);
+        else localStorage.removeItem(TITLE_KEY);
+      } catch (e) { }
+    }
+  }
+  (function initTitle() {
+    var inp = $('hwTitleInput'), btn = $('hwTitleReset');
+    if (inp) {
+      inp.value = titleText;
+      inp.addEventListener('input', function () {
+        titleText = inp.value;
+        applyTitle(true);
+        setTitleStatus('');
+      });
+    }
+    if (btn) btn.addEventListener('click', function () {
+      titleText = '';
+      if (inp) inp.value = '';
+      applyTitle(true);
+      setTitleStatus('↺ 제목을 기본값(환영이꺼)으로 되돌렸어요.');
+    });
+  })();
 
   /* ============================================================
      🔤 폰트 & 글씨 설정
@@ -2892,10 +3096,11 @@ header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw
     else rootEl.setAttribute('data-hw-fw', fontState.weight);
     rootEl.classList.toggle('hw-italic', !!fontState.italic);
     var z = Math.max(0.8, Math.min(1.35, fontState.scale / 100));
-    rootEl.style.zoom = z === 1 ? '' : String(z);
-    rootEl.style.setProperty('--hw-zoom', String(z));
+    /* 글씨 크기는 font-size만 바꿔요 (UI 박스는 그대로 · zoom 미사용) */
+    rootEl.style.setProperty('--hw-font-scale', String(z));
+    if (rootEl.style.zoom) rootEl.style.zoom = '';
     var layer = $('hwStickerLayer');
-    if (layer) layer.style.zoom = z === 1 ? '' : String(1 / z);
+    if (layer && layer.style.zoom) layer.style.zoom = '';
     syncFontUI();
     if (persist) writeJSON(FONT_KEY, fontState);
     if (!skipLoad) loadCurrentFont();
@@ -3258,6 +3463,7 @@ header h1, header h1.text-2xl, header h1.text-3xl { font-size: clamp(26px, 6.6vw
   /* ============================================================
      초기화
      ============================================================ */
+  applyTitle(false);
   applyFont(false);
   renderStickers();
 })();
