@@ -5,7 +5,7 @@ SRC=/workspace/i_really_hate_skywalk
 OUT=/workspace/work_cloudflare/site
 rm -rf "$OUT"
 mkdir -p "$OUT/functions/api"
-cp "$SRC/index.html" "$SRC/hwanyeong.html" "$SRC/seoha.html" "$SRC/board.html" "$SRC/admin.html" "$SRC/catalog-base.json" "$SRC/notices.json" "$SRC/feedback-thanks.html" "$OUT/"
+cp "$SRC/index.html" "$SRC/hwanyeong.html" "$SRC/hw-u6wb7u.html" "$SRC/seoha.html" "$SRC/board.html" "$SRC/admin.html" "$SRC/catalog-base.json" "$SRC/notices.json" "$SRC/feedback-thanks.html" "$OUT/"
 cp -r "$SRC/myhome_material_icons" "$OUT/"
 cp -r "$SRC/assets" "$OUT/"
 cp "$SRC/functions/api/market.js" "$OUT/functions/api/market.js"
