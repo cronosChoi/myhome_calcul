@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>마이홈 계산기 관리자</title><style>body{background:#faf8f2;color:#294d3d;font:16px sans-serif;max-width:680px;margin:auto;padding:20px}input,button,select{font:inherit;padding:10px;margin:5px;max-width:95%;border:1px solid #b9c8b6;border-radius:8px}button{background:#294d3d;color:white}section{border:1px solid #b9c8b6;border-radius:12px;padding:12px;margin:12px 0}table{width:100%}td input{width:65px}td select{width:100%}*{box-sizing:border-box}body{padding:16px}h1{font-size:26px}input,select,button{min-width:0;max-width:100%;margin:0}#pw,#pics,#until{width:100%;margin-bottom:10px}.reward{background:#fff;border:1px solid #d7dfd0;border-radius:12px;padding:12px;margin:10px 0}.rewardhead{display:flex;gap:8px;align-items:center}.rewardhead img{width:42px;height:42px;object-fit:contain}.rewardhead select{flex:1;width:0;color:#294d3d;font-weight:bold}.rewardhead button{padding:8px 12px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.fields label{font-size:12px}.fields input{width:100%;display:block;margin-top:5px;padding:8px}.apply{width:100%;margin-top:8px}#msg{overflow-wrap:anywhere}
-#catalogSection h2,h2{font-size:20px;margin:4px 0 12px}h3{font-size:18px;margin:0 0 12px}.hint,small{font-size:13px;line-height:1.55;color:#526c5e}.catalogToolbar,.priceFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{display:block;font-size:13px;font-weight:600;margin:10px 0}.field input,.field select{display:block;width:100%;margin-top:5px;background:white;color:#294d3d}.field input[readonly]{background:#e9ede6}.editCard{border:1px solid #d7dfd0;background:#fff;border-radius:12px;padding:12px}.imageField{display:flex;gap:10px;align-items:center}.imageField img{width:60px;height:60px;object-fit:contain;background:#f3eddf;border-radius:10px}.imageField .field{flex:1;min-width:0}.field small{display:block;font-weight:400;margin-top:5px}.secondary{background:#e7eee2;color:#294d3d}button:disabled{opacity:.5;cursor:not-allowed}details{border-top:1px solid #d7dfd0;margin-top:12px;padding-top:12px}summary{font-weight:bold;cursor:pointer}.ingredientRow{display:grid;grid-template-columns:34px minmax(0,1fr) 64px 34px;gap:6px;align-items:center;background:#faf8f2;border:1px solid #d7dfd0;border-radius:10px;padding:8px;margin:8px 0}.ingredientRow img{width:34px;height:34px;object-fit:contain;grid-column:1}.ingredientRow select{grid-column:2;width:100%;padding:8px 4px;font-size:14px}.ingredientRow input{grid-column:3;width:100%;padding:8px 4px}.ingredientRow button{grid-column:4;padding:8px 4px}.ingredientDetail{grid-column:2/-1}.costResult{background:#efe7d8;padding:12px;border-radius:10px;font-size:14px;line-height:1.7;margin:8px 0}.costResult div:last-child{font-weight:bold}#itemMsg,#catalogStatus{overflow-wrap:anywhere}#catalogSection input[type=file]{font-size:13px;padding:8px}#catalogSection button{font-size:14px}.adminNav a{display:block;text-align:center;background:#e7eee2;color:#294d3d;border:1px solid #b9c8b6;border-radius:8px;padding:10px 4px;text-decoration:none;font-size:13px;font-weight:bold}</style><h1>마이홈 계산기 관리자</h1><p class="hint">관리자 비밀번호는 아래 두 기능에 공통으로 사용됩니다.</p><input id="pw" type="password" placeholder="관리자 비밀번호" autocomplete="current-password"><nav class="catalogToolbar adminNav"><a href="#machineSection">🎰 깜짝머신 관리</a><a href="#catalogSection">📦 재료 및 시세 관리</a></nav><section id="machineSection"><h2>🎰 깜짝머신 관리</h2><input id="pics" type="file" accept="image/*" multiple><button onclick="analyze()">사진 분석</button><p id="msg" role="status"></p></section><section><p>인식 결과를 확인하고 보정률을 수정하세요. 기존 특별 교환 비율은 유지됩니다.</p><div id="rows"></div><button onclick="add({})">재료 추가</button><p>적용 종료 <input id="until" type="datetime-local"></p><button class="apply" onclick="save()">전체 이용자에게 적용</button></section><section id="catalogSection">
+#catalogSection h2,h2{font-size:20px;margin:4px 0 12px}h3{font-size:18px;margin:0 0 12px}.hint,small{font-size:13px;line-height:1.55;color:#526c5e}.catalogToolbar,.priceFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{display:block;font-size:13px;font-weight:600;margin:10px 0}.field input,.field select{display:block;width:100%;margin-top:5px;background:white;color:#294d3d}.field input[readonly]{background:#e9ede6}.editCard{border:1px solid #d7dfd0;background:#fff;border-radius:12px;padding:12px}.imageField{display:flex;gap:10px;align-items:center}.imageField img{width:60px;height:60px;object-fit:contain;background:#f3eddf;border-radius:10px}.imageField .field{flex:1;min-width:0}.field small{display:block;font-weight:400;margin-top:5px}.secondary{background:#e7eee2;color:#294d3d}button:disabled{opacity:.5;cursor:not-allowed}details{border-top:1px solid #d7dfd0;margin-top:12px;padding-top:12px}summary{font-weight:bold;cursor:pointer}.ingredientRow{display:grid;grid-template-columns:34px minmax(0,1fr) 64px 34px;gap:6px;align-items:center;background:#faf8f2;border:1px solid #d7dfd0;border-radius:10px;padding:8px;margin:8px 0}.ingredientRow img{width:34px;height:34px;object-fit:contain;grid-column:1}.ingredientRow select{grid-column:2;width:100%;padding:8px 4px;font-size:14px}.ingredientRow input{grid-column:3;width:100%;padding:8px 4px}.ingredientRow button{grid-column:4;padding:8px 4px}.ingredientDetail{grid-column:2/-1}.costResult{background:#efe7d8;padding:12px;border-radius:10px;font-size:14px;line-height:1.7;margin:8px 0}.costResult div:last-child{font-weight:bold}#itemMsg,#catalogStatus{overflow-wrap:anywhere}#catalogSection input[type=file]{font-size:13px;padding:8px}#catalogSection button{font-size:14px}.adminNav a{display:block;text-align:center;background:#e7eee2;color:#294d3d;border:1px solid #b9c8b6;border-radius:8px;padding:10px 4px;text-decoration:none;font-size:13px;font-weight:bold}.adminNav{grid-template-columns:repeat(3,minmax(0,1fr))}#feedbackSection .fbCard{background:#fff;border:1px solid #d7dfd0;border-radius:12px;padding:12px;margin:10px 0}.fbHead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.fbBadge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #b9c8b6;background:#e7eee2;white-space:nowrap}.fbBadge.done{background:#d7e8d0;color:#1e5a2a;border-color:#a9cba0}.fbBadge.open{background:#fff1d6;color:#8a5a00;border-color:#e6c98a}.fbContent{white-space:pre-wrap;overflow-wrap:anywhere;background:#faf8f2;border:1px solid #d7dfd0;border-radius:10px;padding:10px;margin:8px 0;font-size:14px;line-height:1.55}.fbImages{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.fbImages img{width:96px;height:96px;object-fit:cover;border:1px solid #d7dfd0;border-radius:8px;cursor:zoom-in;background:#faf8f2}.fbActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.fbActions button{padding:8px 12px;font-size:13px}.fbMeta{color:#526c5e;font-size:12px}.fbMeta a{color:#294d3d;overflow-wrap:anywhere}#fbViewer{max-width:92vw;max-height:92dvh;border:1px solid #b9c8b6;border-radius:14px;padding:12px;background:#faf8f2;color:#294d3d}#fbViewer img{display:block;max-width:min(86vw,900px);max-height:78dvh;margin:0 auto 10px;border-radius:8px}#fbViewer button{display:block;margin:0 auto}</style><h1>마이홈 계산기 관리자</h1><p class="hint">관리자 비밀번호는 아래 두 기능에 공통으로 사용됩니다.</p><input id="pw" type="password" placeholder="관리자 비밀번호" autocomplete="current-password"><nav class="catalogToolbar adminNav"><a href="#machineSection">🎰 깜짝머신 관리</a><a href="#catalogSection">📦 재료 및 시세 관리</a><a href="#feedbackSection">📬 건의/문의 함</a></nav><section id="machineSection"><h2>🎰 깜짝머신 관리</h2><input id="pics" type="file" accept="image/*" multiple><button onclick="analyze()">사진 분석</button><p id="msg" role="status"></p></section><section><p>인식 결과를 확인하고 보정률을 수정하세요. 기존 특별 교환 비율은 유지됩니다.</p><div id="rows"></div><button onclick="add({})">재료 추가</button><p>적용 종료 <input id="until" type="datetime-local"></p><button class="apply" onclick="save()">전체 이용자에게 적용</button></section><section id="catalogSection">
 <h2>📦 재료 및 시세 관리</h2>
 <p class="hint">기본 시세와 신규 재료를 관리합니다. 저장하면 전체 이용자에게 반영됩니다.</p>
 <div class="catalogToolbar"><button type="button" id="newItemBtn">＋ 신규 등록</button><button type="button" id="reloadCatalogBtn" class="secondary">목록 새로고침</button></div>
@@ -26,6 +26,14 @@
 <p id="itemMsg" role="status"></p>
 </div>
 </section>
+<section id="feedbackSection">
+<h2>📬 건의/문의 함</h2>
+<p class="hint">계산기 이용자들이 보낸 건의/문의를 최신순으로 확인합니다. 처리 완료 표시와 삭제는 관리자 비밀번호가 필요합니다.</p>
+<div class="catalogToolbar"><button type="button" id="fbReloadBtn" class="secondary">🔄 새로고침</button></div>
+<p id="fbStatus" class="hint" role="status">관리자 비밀번호를 입력한 뒤 「🔄 새로고침」을 눌러 주세요.</p>
+<div id="fbList"></div>
+</section>
+<dialog id="fbViewer"><img id="fbViewerImg" alt="첨부 이미지 원본"><button type="button" onclick="this.closest('dialog').close()">닫기</button></dialog>
 <a href="/">계산기로 돌아가기</a><script>const names=["강철","밀", "딸기", "토마토", "솜", "당근", "감자", "옥수수", "사탕수수", "포도", "라벤더", "양배추", "바닐라", "씨앗", "자갈", "묘목", "블루베리", "나무넝쿨", "노란장미", "찻잎", "흙", "광천수", "철", "소금", "석회석", "은", "금", "알루미늄", "백금원석", "조개", "빨간산호", "흰산호", "빨간별", "노란별", "초록별", "파란별", "바나나", "야자열매", "사과", "오렌지", "복숭아", "고무", "커피", "카카오", "체리", "레몬", "전나무", "단풍나무", "오동나무", "호두나무", "우유", "양털", "꿀", "달걀", "토끼털", "누에", "거위털", "꽁치", "새우", "랍스터", "연어", "참치", "상어", "고래", "양가죽", "소고기", "아스파라거스", "소가죽", "말가죽", "동화 나라 깜짝 티켓", "파란 톱니 물약", "초콜릿", "닭고기"];const icons={"강철":"./myhome_material_icons/item_073.png","밀": "./myhome_material_icons/item_001.png", "딸기": "./myhome_material_icons/item_002.png", "토마토": "./myhome_material_icons/item_003.png", "솜": "./myhome_material_icons/item_004.png", "당근": "./myhome_material_icons/item_005.png", "감자": "./myhome_material_icons/item_006.png", "옥수수": "./myhome_material_icons/item_007.png", "사탕수수": "./myhome_material_icons/item_008.png", "포도": "./myhome_material_icons/item_009.png", "라벤더": "./myhome_material_icons/item_010.png", "양배추": "./myhome_material_icons/item_011.png", "바닐라": "./myhome_material_icons/item_012.png", "씨앗": "./myhome_material_icons/item_013.png", "자갈": "./myhome_material_icons/item_014.png", "묘목": "./myhome_material_icons/item_015.png", "블루베리": "./myhome_material_icons/item_016.png", "나무넝쿨": "./myhome_material_icons/item_017.png", "노란장미": "./myhome_material_icons/item_018.png", "찻잎": "./myhome_material_icons/item_019.png", "흙": "./myhome_material_icons/item_020.png", "광천수": "./myhome_material_icons/item_021.png", "철": "./myhome_material_icons/item_022.png", "소금": "./myhome_material_icons/item_023.png", "석회석": "./myhome_material_icons/item_024.png", "은": "./myhome_material_icons/item_025.png", "금": "./myhome_material_icons/item_026.png", "알루미늄": "./myhome_material_icons/item_027.png", "백금원석": "./myhome_material_icons/item_028.png", "조개": "./myhome_material_icons/item_029.png", "빨간산호": "./myhome_material_icons/item_030.png", "흰산호": "./myhome_material_icons/item_031.png", "빨간별": "./myhome_material_icons/item_032.png", "노란별": "./myhome_material_icons/item_033.png", "초록별": "./myhome_material_icons/item_034.png", "파란별": "./myhome_material_icons/item_035.png", "바나나": "./myhome_material_icons/item_036.png", "야자열매": "./myhome_material_icons/item_037.png", "사과": "./myhome_material_icons/item_038.png", "오렌지": "./myhome_material_icons/item_039.png", "복숭아": "./myhome_material_icons/item_040.png", "고무": "./myhome_material_icons/item_041.png", "커피": "./myhome_material_icons/item_042.png", "카카오": "./myhome_material_icons/item_043.png", "초콜릿": "./myhome_material_icons/item_044.png", "체리": "./myhome_material_icons/item_045.png", "레몬": "./myhome_material_icons/item_046.png", "전나무": "./myhome_material_icons/item_047.png", "단풍나무": "./myhome_material_icons/item_048.png", "오동나무": "./myhome_material_icons/item_049.png", "호두나무": "./myhome_material_icons/item_050.png", "우유": "./myhome_material_icons/item_051.png", "양털": "./myhome_material_icons/item_052.png", "꿀": "./myhome_material_icons/item_053.png", "달걀": "./myhome_material_icons/item_054.png", "토끼털": "./myhome_material_icons/item_055.png", "누에": "./myhome_material_icons/item_056.png", "거위털": "./myhome_material_icons/item_057.png", "꽁치": "./myhome_material_icons/item_058.png", "새우": "./myhome_material_icons/item_059.png", "랍스터": "./myhome_material_icons/item_060.png", "연어": "./myhome_material_icons/item_061.png", "참치": "./myhome_material_icons/item_062.png", "상어": "./myhome_material_icons/item_063.png", "고래": "./myhome_material_icons/item_064.png", "양가죽": "./myhome_material_icons/item_065.png", "소고기": "./myhome_material_icons/item_066.png", "아스파라거스": "./myhome_material_icons/item_067.png", "소가죽": "./myhome_material_icons/item_068.png", "말가죽": "./myhome_material_icons/item_069.png", "닭고기": "./myhome_material_icons/item_070.png", "파란 톱니 물약": "./myhome_material_icons/item_071.png", "동화 나라 깜짝 티켓": "./myhome_material_icons/item_072.png"};const $=id=>document.getElementById(id);function add(r){const tr=document.createElement('article');tr.className='reward';const head=document.createElement('div');head.className='rewardhead';const pic=document.createElement('img');pic.alt='';const sel=document.createElement('select');for(const n of names)sel.add(new Option(n,n));sel.value=names.includes(r.name)?r.name:names[0];function update(){pic.src=icons[sel.value]||'';pic.hidden=!icons[sel.value]}sel.onchange=update;update();const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','재료 삭제');b.onclick=()=>tr.remove();head.append(pic,sel,b);tr.append(head);const fields=document.createElement('div');fields.className='fields';const vals=[r.gold||0,r.heart||0,r.rate??Math.min(30,(r.gold>=10?30:r.gold>=5?20:r.gold>0?10:0)+(r.heart>0?10:0))];['골드뽑기 수량','하트뽑기 수량','시세 인하 %'].forEach((s,j)=>{const l=document.createElement('label');l.textContent=s;const i=document.createElement('input');i.type='number';i.min=0;i.value=vals[j];if(j===2)i.max=50;l.append(i);fields.append(l)});tr.append(fields);$('rows').append(tr)}async function call(b){const r=await fetch('/api/market',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+$('pw').value},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error||'요청 실패');return d}async function img(f){const bitmap=await createImageBitmap(f);const c=document.createElement('canvas');const k=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));c.width=bitmap.width*k;c.height=bitmap.height*k;c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}async function analyze(){try{$('msg').textContent='분석 중…';const fs=[...$('pics').files];if(!fs.length||fs.length>4)throw Error('사진 1~4장 선택');const d=await call({action:'analyze',images:await Promise.all(fs.map(img))});$('rows').replaceChildren();for(const r of d.rows||[])if(names.includes(r.name)&&Math.max(Number(r.gold)||0,Number(r.heart)||0)<=99)add(r);$('msg').textContent='분석 완료. 수량과 재료를 확인하세요.'}catch(e){$('msg').textContent=e.message}}async function save(){try{const rates={};for(const tr of $('rows').children){const [g,h,p]=tr.querySelectorAll('input');if(+p.value<0||+p.value>50)throw Error('보정률 0~50%');rates[tr.querySelector('select').value]=+p.value}if(!Object.keys(rates).length)throw Error('재료를 추가하세요');if(!$('until').value||new Date($('until').value)<=new Date())throw Error('미래의 종료일을 선택하세요');if(!confirm('전체 이용자 시세에 적용할까요?'))return;await call({action:'save',rates,until:new Date($('until').value).toISOString()});$('msg').textContent='적용 완료'}catch(e){$('msg').textContent=e.message}}let baseItems=[], catalogItems=[], editingName=null, pendingImage='', imageBusy=false, catalogReady=false, costSuggestion=null, catalogBusy=false, imageVersion=0;
 const catalogMap=()=>new Map(catalogItems.map(i=>[i.name,i]));
 const formatValue=v=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:8});
@@ -47,4 +55,101 @@ function updateCost(){const map=catalogMap();for(const row of $('recipeRows').ch
 async function prepareImage(){const version=++imageVersion;pendingImage='';const f=$('newImage').files[0];if(!f){setPreview(catalogMap().get(editingName)?.image);imageBusy=false;updateSaveButton();return;}imageBusy=true;updateSaveButton();try{const bitmap=await createImageBitmap(f);const c=document.createElement('canvas');const k=Math.min(1,160/Math.max(bitmap.width,bitmap.height));c.width=Math.max(1,Math.round(bitmap.width*k));c.height=Math.max(1,Math.round(bitmap.height*k));c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);bitmap.close();let data=c.toDataURL('image/png');if(data.length>80000)data=c.toDataURL('image/jpeg',.85);if(data.length>80000)throw Error('이미지가 너무 복잡합니다. 작은 아이콘을 사용하세요.');if(version!==imageVersion)return;pendingImage=data;setPreview(data);$('itemMsg').textContent='';}catch(e){if(version!==imageVersion)return;$('newImage').value='';setPreview(catalogMap().get(editingName)?.image);$('itemMsg').textContent=e.message;}finally{if(version===imageVersion){imageBusy=false;updateSaveButton();}}}
 async function registerItem(){if(catalogBusy||!catalogReady||imageBusy)return;try{if(!$('pw').value)throw Error('상단에 관리자 비밀번호를 입력하세요.');const name=$('newName').value.trim(),category=$('newCategory').value.trim(),normal=Number($('newNormal').value),high=Number($('newHigh').value);if(!name||!category||!Number.isFinite(normal)||!Number.isFinite(high)||normal<=0||high<normal||high>100000)throw Error('재료명, 분류, 기본가 및 상한가를 확인하세요.');if(!editingName&&!pendingImage)throw Error('이미지를 선택하세요.');const recipe=getRecipe();if(!confirm(`${name} ${editingName?'수정':'등록'} 내용을 전체 이용자에게 적용할까요?`))return;catalogBusy=true;updateSaveButton();$('itemMsg').textContent='저장 중…';const d=await call({action:editingName?'updateItem':'addItem',name,category,normal,high,image:pendingImage,recipe});const map=catalogMap();map.set(name,d.item);catalogItems=[...map.values()];syncRewardOptions();openItem(name);$('itemMsg').textContent='저장 완료. 계산기를 새로고침하면 변경된 시세가 반영됩니다.';try{await loadCatalog();}catch(e){$('catalogStatus').textContent='저장 완료 · 목록 재조회 실패. 새로고침하세요.';}}catch(e){$('itemMsg').textContent=e.message;}finally{catalogBusy=false;updateSaveButton();}}
 $('catalogSearch').oninput=refreshEditList;$('catalogSelect').onchange=()=>openItem($('catalogSelect').value);$('newItemBtn').onclick=()=>{$('catalogSearch').value='';openItem('');};$('reloadCatalogBtn').onclick=async()=>{try{await loadCatalog();if(editingName)openItem(editingName);}catch(e){$('catalogStatus').textContent=e.message;}};$('newImage').onchange=prepareImage;$('addIngredient').onclick=()=>addIngredientRow();for(const id of ['recipeOutput','recipeRounding','normalMarkup','highMarkup','newName'])$(id).addEventListener('input',updateCost);$('applyCost').onclick=()=>{if(costSuggestion){$('newNormal').value=costSuggestion.normal;$('newHigh').value=costSuggestion.high;$('itemMsg').textContent='추천 시세를 입력했습니다. 필요하면 수정한 후 저장하세요.';}};$('saveItemBtn').onclick=registerItem;loadCatalog().catch(e=>{$('catalogStatus').textContent=e.message;updateSaveButton();});
+const FB_PAGE_LABELS={index:'기본 계산기',hwanyeong:'환영님 계산기',seoha:'서하님 계산기',other:'기타'};
+let fbItems=[], fbBusy=false;
+async function fbCall(url,opts={}){
+ const headers=Object.assign({},opts.headers||{},{Authorization:'Bearer '+$('pw').value});
+ const r=await fetch(url,Object.assign({},opts,{headers,cache:'no-store'}));
+ let d={};try{d=await r.json();}catch(_){}
+ if(!r.ok||d.ok===false)throw Error(d.error||('요청 실패 ('+r.status+')'));
+ return d;
+}
+function fbFmtDate(iso){try{const d=new Date(iso);if(isNaN(d))return iso||'';return d.toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(_){return iso||'';}}
+function fbBadge(text,cls){const b=document.createElement('span');b.className='fbBadge'+(cls?' '+cls:'');b.textContent=text;return b;}
+function fbFillImages(it,wrap){
+ wrap.replaceChildren();
+ const imgs=it._images||[];
+ for(const im of imgs){
+  if(!im.data)continue;
+  const img=document.createElement('img');img.src=im.data;img.alt=im.name||'첨부 이미지';img.title=im.name||'';
+  img.onclick=()=>{$('fbViewerImg').src=im.data;const dlg=$('fbViewer');if(dlg.showModal)dlg.showModal();else window.open(im.data,'_blank');};
+  wrap.append(img);
+ }
+ if(!wrap.children.length){const e=document.createElement('span');e.className='fbMeta';e.textContent='(이미지를 불러오지 못했습니다)';wrap.append(e);}
+}
+async function fbLoadImages(it,wrap){
+ try{
+  const d=await fbCall('/api/feedback?id='+encodeURIComponent(it.id));
+  it._images=(d.item&&d.item.images)||[];
+  fbFillImages(it,wrap);
+ }catch(e){
+  wrap.replaceChildren();
+  const err=document.createElement('span');err.className='fbMeta';err.textContent='이미지 불러오기 실패: '+e.message;wrap.append(err);
+ }
+}
+function fbRender(){
+ const box=$('fbList');box.replaceChildren();
+ if(!fbItems.length){const p=document.createElement('p');p.className='hint';p.textContent='아직 접수된 건의/문의가 없습니다.';box.append(p);return;}
+ for(const it of fbItems){
+  const card=document.createElement('article');card.className='fbCard';
+  const head=document.createElement('div');head.className='fbHead';
+  head.append(fbBadge(it.status==='done'?'✅ 처리완료':'🕒 미처리',it.status==='done'?'done':'open'));
+  head.append(fbBadge('📄 '+(FB_PAGE_LABELS[it.page]||it.page||'기타')));
+  head.append(fbBadge(it.type||'기타'));
+  const nick=document.createElement('strong');nick.textContent=it.nickname||'(닉네임 없음)';head.append(nick);
+  const date=document.createElement('span');date.className='fbMeta';date.textContent=fbFmtDate(it.created);head.append(date);
+  card.append(head);
+  const meta=document.createElement('div');meta.className='fbMeta';meta.style.marginTop='4px';
+  if(it.email){const a=document.createElement('a');a.href='mailto:'+it.email;a.textContent='✉️ '+it.email;meta.append(a);}else meta.textContent='✉️ 답변 이메일 없음';
+  card.append(meta);
+  const content=document.createElement('div');content.className='fbContent';content.textContent=it.content||'';card.append(content);
+  if(it.imageCount>0){
+   const wrap=document.createElement('div');wrap.className='fbImages';
+   if(it._images)fbFillImages(it,wrap);else{const loading=document.createElement('span');loading.className='fbMeta';loading.textContent='🖼 이미지 '+it.imageCount+'장 불러오는 중…';wrap.append(loading);}
+   card.append(wrap);
+   if(!it._images)fbLoadImages(it,wrap);
+  }
+  const actions=document.createElement('div');actions.className='fbActions';
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='secondary';toggle.textContent=it.status==='done'?'↩️ 미처리로 되돌리기':'✅ 처리완료 표시';
+  toggle.onclick=()=>fbSetStatus(it,it.status==='done'?'open':'done',toggle);
+  const del=document.createElement('button');del.type='button';del.textContent='🗑 삭제';del.onclick=()=>fbDelete(it,del);
+  actions.append(toggle,del);card.append(actions);
+  box.append(card);
+ }
+}
+async function fbLoad(){
+ if(fbBusy)return;
+ if(!$('pw').value){$('fbStatus').textContent='상단에 관리자 비밀번호를 입력하세요.';return;}
+ fbBusy=true;$('fbStatus').textContent='목록 불러오는 중…';
+ try{
+  const d=await fbCall('/api/feedback?limit=100');
+  fbItems=(d.items||[]);
+  fbRender();
+  const total=Number(d.total)||fbItems.length;
+  $('fbStatus').textContent='총 '+total+'건 · 최신순'+(fbItems.length<total?' (최근 '+fbItems.length+'건 표시)':'');
+ }catch(e){$('fbStatus').textContent=(e.message==='관리자 인증 실패'?'관리자 비밀번호가 맞지 않습니다.':e.message);}
+ finally{fbBusy=false;}
+}
+async function fbSetStatus(it,next,btn){
+ btn.disabled=true;
+ try{
+  const d=await fbCall('/api/feedback',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,status:next})});
+  it.status=(d.item&&d.item.status)||next;
+  fbRender();
+  $('fbStatus').textContent='처리 상태를 변경했어요: '+(it.nickname||'')+' · '+(it.status==='done'?'처리완료':'미처리');
+ }catch(e){$('fbStatus').textContent=e.message;btn.disabled=false;}
+}
+async function fbDelete(it,btn){
+ if(!confirm('['+(it.nickname||'')+'] 건의를 첨부 이미지와 함께 완전히 삭제할까요?'))return;
+ btn.disabled=true;
+ try{
+  await fbCall('/api/feedback?id='+encodeURIComponent(it.id),{method:'DELETE'});
+  fbItems=fbItems.filter(x=>x.id!==it.id);
+  fbRender();
+  $('fbStatus').textContent='건의를 삭제했어요.';
+ }catch(e){$('fbStatus').textContent=e.message;btn.disabled=false;}
+}
+$('fbReloadBtn').onclick=fbLoad;
+$('pw').addEventListener('change',()=>{if($('pw').value&&!fbItems.length)fbLoad();});
+
 </script></html>

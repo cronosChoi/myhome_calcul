@@ -13,7 +13,7 @@
 - `admin.html` — 관리자 페이지 (Cloudflare Pages 기본 설정에서 `/admin` 으로 서빙됩니다)
 - `catalog-base.json` — 기본 재료 73종과 기본 시세
 - `feedback-thanks.html` — 피드백 접수 안내 페이지
-- 「💌 개선 & 요구사항 보내기」 폼(`index.html`·`hwanyeong.html`·`seoha.html` 공통) — 닉네임(필수)·답변 받을 이메일(선택, `답변_이메일`)·문의 유형·내용(필수)·이미지 첨부(선택, `attachment`, `accept="image/*"`, 10MB 이하) 입력. 이미지가 없으면 FormSubmit AJAX(`/ajax/`)로 페이지 이동 없이 전송하고, 이미지가 있으면 `enctype="multipart/form-data"` 정식 POST로 `_next`=`https://myhome-calculator.pages.dev/feedback-thanks.html`로 전송합니다.
+- 「💌 개선 & 요구사항 보내기」 폼(`index.html`·`hwanyeong.html`·`seoha.html` 공통) — 닉네임(필수)·답변 받을 이메일(선택, `답변_이메일`)·문의 유형·내용(필수)·이미지 첨부(선택, `accept="image/*"`, 최대 8장) 입력. 첨부 이미지는 전송 전에 브라우저에서 긴 변 1280px 이하·WebP(미지원 시 JPEG)로 자동 압축되고, 압축 후 합계 3.0MB 이하까지 첨부할 수 있습니다. 전송은 자체 서버 `POST /api/feedback`(JSON, `images: [{ name, data: dataURL }]`)으로 하며 성공 시 폼이 초기화됩니다.
 - `myhome_material_icons/` — 재료 아이콘 73종
 - `assets/seoha-icon.png` — 서하님 계산기 상단 배너 아이콘(검은 고양이, 256×256)
 - `functions/api/market.js` — Cloudflare Pages Function (`/api/market`)
@@ -22,6 +22,12 @@
 - `functions/api/hwanyeong.js` — Cloudflare Pages Function (`/api/hwanyeong`, 환영님 미니홈피 공개 프로필)
   - `GET` — Redis `myhome:hwanyeong:profile`의 공개 프로필 JSON 반환(없으면 `{ ok: true, profile: null }`, `Cache-Control: no-store`).
   - `POST` — 바디 `{ password: "0918", profile: {...} }`. 암호가 틀리면 `401`, 바디가 2MB를 넘으면 `413`. 허용 필드(`title`, `momdi`, `visitManual`, `theme`, `font`, `fontScale`, `fontWeight`, `fontItalic`, `titleImage`, `minimiImage`, `stickers`, `bgmUrl`, `cursorMode`, `cursorImage`, `updatedAt`)만 검증해 저장하고 `{ ok: true, updatedAt }`를 반환합니다.
+- `functions/api/feedback.js` — Cloudflare Pages Function (`/api/feedback`, 건의/문의 함)
+  - `POST` — 공개 제출(인증 없음). JSON `{ nickname, type, email, content, page, images: [{ name, data(dataURL) }] }`. `nickname`·`content` 필수, `type`은 「개선 요청/기능 추가/오류 신고/시세 수정/기타」 외에는 `기타`, `page`는 `index`·`hwanyeong`·`seoha`(그 외 `other`), `images`는 PNG·JPG·WebP dataURL 최대 8장·장당 900,000자·합계 약 3.2MB. 형식 오류는 `400`, 용량 초과(본문 4MB 초과 포함)는 `413`. 성공 시 `201 { ok: true, id, created }` (`id` 형식 `{timestamp}_{random}`).
+  - `GET` — **관리자 인증 필수**(`Authorization: Bearer <ADMIN_PASSWORD>`, 없거나 틀리면 `401`). `?limit=100`(최대 200)·`?status=open|done` 목록(최신순, 이미지 데이터 제외 `images: [{ name, type, size }]` 메타만) → `{ ok: true, total, count, items }`. `?include_images=1` 이면 목록에 이미지 dataURL 포함. `?id={id}` 이면 단건 상세 `{ ok: true, item }`(이미지 dataURL 포함).
+  - `PATCH` — 관리자 인증 필수. JSON `{ id, status: "done" | "open" }` → `{ ok: true, item }`.
+  - `DELETE` — 관리자 인증 필수. `?id={id}`(또는 JSON `{ id }`) → 건의·첨부 이미지 키 삭제 + 목록에서 제거 → `{ ok: true, deleted, removedIndex }`.
+  - Redis 키: `myhome:feedback:ids`(최신순 ID 목록, LPUSH), `myhome:feedback:item:{id}`(메타데이터 JSON), `myhome:feedback:img:{id}:{i}`(이미지 dataURL, 0-based).
 
 ## Cloudflare Pages 환경변수 (Production 및 Preview)
 
@@ -45,4 +51,4 @@ wrangler pages deploy . --project-name=myhome-calculator --branch=main
 ## 참고
 
 - 이전 Vercel 배포(`api/market.js`, Vercel Node Functions)는 더 이상 사용하지 않습니다.
-- 시세 데이터는 기존 Upstash Redis의 `myhome:machine`, `myhome:catalog` 키를 그대로 사용합니다. 환영님 미니홈피 공개 프로필은 `myhome:hwanyeong:profile` 키에 저장합니다.
+- 시세 데이터는 기존 Upstash Redis의 `myhome:machine`, `myhome:catalog` 키를 그대로 사용합니다. 환영님 미니홈피 공개 프로필은 `myhome:hwanyeong:profile` 키에 저장하고, 건의/문의는 `myhome:feedback:*` 키에 저장합니다. `/admin` 의 「📬 건의/문의 함」에서 확인·처리완료 표시·삭제할 수 있습니다.

@@ -1307,30 +1307,25 @@ body > main { padding-top: 16px !important; }
   </script>
 
   <dialog id="feedbackDialog" style="width:min(92vw,440px);max-height:85vh;overflow:auto;margin:auto;padding:22px;border:2px solid var(--border);border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 12px 48px rgba(90,60,80,.25)">
-    <form id="feedbackForm" action="https://formsubmit.co/time080385@gmail.com" method="POST" enctype="multipart/form-data" novalidate style="display:grid;gap:12px">
+    <form id="feedbackForm" action="/api/feedback" method="POST" novalidate style="display:grid;gap:12px">
       <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:18px;font-weight:800">💌 개선 &amp; 요구사항</h2><button type="button" aria-label="닫기" onclick="document.getElementById('feedbackDialog').close()" style="font-size:26px">×</button></div>
       <p style="font-size:13px">계산기 사용 중 불편한 점이나 원하는 기능을 알려주세요.<br><strong>제보·문의 시 닉네임을 꼭 입력해 주세요.</strong></p>
-      <input type="hidden" name="_next" id="feedbackNext">
-      <input type="hidden" name="_subject" value="마이홈 계산기 개선 및 요구사항">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
       <label style="font-size:14px;font-weight:700">닉네임 (필수)<input name="닉네임" required maxlength="60" placeholder="인게임 또는 커뮤니티 닉네임을 꼭 입력해 주세요." style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></label>
       <label style="font-size:14px;font-weight:700">답변 받을 이메일 (선택)<input name="답변_이메일" type="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="답변을 원하시면 이메일을 적어주세요 (선택)" style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></label>
       <label style="font-size:14px;font-weight:700">문의 유형<select name="문의 유형" style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"><option>개선 요청</option><option>기능 추가</option><option>오류 신고</option><option>시세 수정</option><option>기타</option></select></label>
       <label style="font-size:14px;font-weight:700">내용 (필수)<textarea name="내용" required maxlength="3000" rows="5" placeholder="개선할 점이나 요청사항을 입력해주세요." style="display:block;width:100%;padding:10px;border:1.5px solid var(--border);border-radius:14px;background:var(--card);color:var(--text)"></textarea></label>
       <div id="feedbackAttachBox" style="display:grid;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-size:14px;font-weight:700">이미지 첨부 (선택 · 합계 10MB 이하)</span>
-          <span id="feedbackTotal" aria-live="polite" style="font-size:12px;font-weight:700;color:var(--text-soft)">0.0MB / 10.0MB · 0장</span>
+          <span style="font-size:14px;font-weight:700">이미지 첨부 (선택 · 최대 8장 · 자동 압축)</span>
+          <span id="feedbackTotal" aria-live="polite" style="font-size:12px;font-weight:700;color:var(--text-soft)">0.0MB / 3.0MB · 0장</span>
         </div>
         <label for="feedbackAttachment" id="feedbackAddLabel" style="display:block;width:100%;box-sizing:border-box;text-align:center;padding:10px;border:1.5px dashed var(--border);border-radius:14px;background:var(--card);color:var(--text);font-size:14px;font-weight:800;cursor:pointer">＋ 이미지 추가 (여러 장 선택 가능)</label>
         <input type="file" id="feedbackAttachment" accept="image/*" multiple aria-label="첨부할 이미지 선택" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
         <div id="feedbackFileList" style="display:none;gap:8px"></div>
-        <div id="feedbackFileInputs" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"></div>
         <p id="feedbackAttachNotice" role="status" aria-live="polite" style="display:none;font-size:12px;font-weight:700;color:#b02a2a;margin:0"></p>
       </div>
-      <p style="font-size:12px;color:var(--text-soft);margin:0">스크린샷 같은 이미지를 여러 장 추가할 수 있어요. 추가한 이미지의 <strong>합계가 10MB를 넘지 않으면 계속 추가</strong>할 수 있고, 합계 10MB를 넘는 이미지는 추가되지 않아요.</p>
-      <p style="font-size:12px;color:var(--text-soft)">입력 내용은 FormSubmit을 통해 운영자 이메일로 전달됩니다. 개인정보는 입력하지 말아주세요.</p>
+      <p style="font-size:12px;color:var(--text-soft);margin:0">스크린샷 같은 이미지를 여러 장 추가할 수 있어요. 이미지는 전송 전에 <strong>긴 변 1280px 이하로 자동 압축</strong>되며, 최대 8장·압축 후 합계 3.0MB 이하까지 첨부할 수 있어요.</p>
+      <p style="font-size:12px;color:var(--text-soft)">입력 내용은 마이홈 계산기 서버에 안전하게 저장되며 운영자만 확인합니다. 개인정보는 입력하지 말아주세요.</p>
       <p id="feedbackStatus" role="status" aria-live="polite" style="font-size:13px;white-space:pre-wrap"></p><button id="feedbackSend" type="submit" style="padding:12px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-weight:800;border:1.5px solid var(--border-strong)">의견 보내기</button>
     </form>
   </dialog>
@@ -1347,26 +1342,30 @@ body > main { padding-top: 16px !important; }
 </style>
 <script id="feedbackFormScript">
 (() => {
+ const PAGE_NAME = 'hwanyeong';
  const form = document.getElementById('feedbackForm');
  const status = document.getElementById('feedbackStatus');
  const button = document.getElementById('feedbackSend');
  const nickInput = form.elements['닉네임'];
  const contentInput = form.elements['내용'];
  const emailInput = form.elements['답변_이메일'];
+ const typeInput = form.elements['문의 유형'];
  const fileInput = document.getElementById('feedbackAttachment');
  const fileListEl = document.getElementById('feedbackFileList');
  const totalEl = document.getElementById('feedbackTotal');
- const hiddenHolder = document.getElementById('feedbackFileInputs');
  const noticeEl = document.getElementById('feedbackAttachNotice');
  const OK_COLOR = 'var(--text)';
- const MAX_SIZE = 10 * 1024 * 1024;
- const MAX_COUNT = 30;
- const THANKS_URL = 'https://myhome-calculator.pages.dev/feedback-thanks.html';
+ const API_URL = '/api/feedback';
+ const MAX_COUNT = 8;
+ const MAX_TOTAL_CHARS = 3 * 1024 * 1024;
+ const MAX_IMAGE_CHARS = 850000;
+ const MAX_SIDE = 1280;
  let attachments = [];
- let hiddenSyncOk = true;
+ let compressing = 0;
  const clearFeedbackError = () => { if (status.dataset.error === '1') { status.textContent = ''; delete status.dataset.error; } };
  const sizeText = (n) => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
  const formatMB = (n) => (n / 1024 / 1024).toFixed(1) + 'MB';
+ const dataUrlBytes = (d) => Math.max(0, Math.floor((d.length - (d.indexOf(',') + 1)) * 3 / 4));
  const showError = (msg) => { status.dataset.error = '1'; status.style.color = '#b02a2a'; status.textContent = msg; };
  const setNotice = (msg, isError) => {
   if (!noticeEl) return;
@@ -1374,27 +1373,50 @@ body > main { padding-top: 16px !important; }
   noticeEl.style.display = msg ? 'block' : 'none';
   noticeEl.style.color = isError ? '#b02a2a' : OK_COLOR;
  };
- const totalSize = () => attachments.reduce((sum, item) => sum + item.file.size, 0);
- const updateTotal = () => { if (totalEl) totalEl.textContent = formatMB(totalSize()) + ' / 10.0MB · ' + attachments.length + '장'; };
- const syncHiddenInputs = () => {
-  if (!hiddenHolder) { hiddenSyncOk = false; return; }
-  hiddenHolder.innerHTML = '';
-  hiddenSyncOk = true;
-  attachments.forEach((item, i) => {
-   const input = document.createElement('input');
-   input.type = 'file';
-   input.name = 'attachment' + (i + 1);
-   input.tabIndex = -1;
-   input.setAttribute('aria-hidden', 'true');
-   input.hidden = true;
-   try {
-    const dt = new DataTransfer();
-    dt.items.add(item.file);
-    input.files = dt.files;
-    if (!input.files || input.files.length !== 1) hiddenSyncOk = false;
-   } catch (_) { hiddenSyncOk = false; }
-   hiddenHolder.appendChild(input);
+ const totalChars = () => attachments.reduce((sum, item) => sum + item.chars, 0);
+ const updateTotal = () => { if (totalEl) totalEl.textContent = formatMB(totalChars()) + ' / 3.0MB · ' + attachments.length + '장'; };
+ const loadBitmap = async (file) => {
+  if (typeof createImageBitmap === 'function') {
+   try { return await createImageBitmap(file); } catch (_) {}
+  }
+  return await new Promise((resolve, reject) => {
+   const img = new Image();
+   const u = URL.createObjectURL(file);
+   img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
+   img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('decode')); };
+   img.src = u;
   });
+ };
+ const encodeImage = (src, maxSide, mime, quality) => {
+  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+  const k = Math.min(1, maxSide / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+  const c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  const ctx = c.getContext('2d');
+  if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); }
+  ctx.drawImage(src, 0, 0, cw, ch);
+  return c.toDataURL(mime, quality);
+ };
+ const compressImage = async (file) => {
+  const src = await loadBitmap(file);
+  try {
+   let mime = 'image/webp';
+   let out = encodeImage(src, MAX_SIDE, mime, 0.82);
+   if (!/^data:image\/webp;base64,/.test(out)) {
+    mime = 'image/jpeg';
+    out = encodeImage(src, MAX_SIDE, mime, 0.82);
+   }
+   const steps = [[1280, 0.7], [1280, 0.58], [1024, 0.62], [1024, 0.5], [800, 0.55], [640, 0.5], [480, 0.45]];
+   for (const [side, q] of steps) {
+    if (out.length <= MAX_IMAGE_CHARS) break;
+    out = encodeImage(src, side, mime, q);
+   }
+   if (out.length > MAX_IMAGE_CHARS) throw new Error('too-big');
+   return out;
+  } finally {
+   if (typeof src.close === 'function') { try { src.close(); } catch (_) {} }
+  }
  };
  const renderList = () => {
   if (!fileListEl) return;
@@ -1404,21 +1426,21 @@ body > main { padding-top: 16px !important; }
    row.className = 'feedback-item';
    const img = document.createElement('img');
    img.alt = '첨부 이미지 미리보기';
-   img.src = item.url;
+   img.src = item.data;
    const info = document.createElement('div');
    info.className = 'feedback-item-info';
    const nameEl = document.createElement('div');
    nameEl.className = 'feedback-item-name';
-   nameEl.textContent = item.file.name;
+   nameEl.textContent = item.name;
    const metaEl = document.createElement('div');
    metaEl.className = 'feedback-item-meta';
-   metaEl.textContent = sizeText(item.file.size);
+   metaEl.textContent = sizeText(item.bytes) + ' (자동 압축됨)';
    info.appendChild(nameEl);
    info.appendChild(metaEl);
    const removeBtn = document.createElement('button');
    removeBtn.type = 'button';
    removeBtn.className = 'feedback-item-remove';
-   removeBtn.setAttribute('aria-label', item.file.name + ' 삭제');
+   removeBtn.setAttribute('aria-label', item.name + ' 삭제');
    removeBtn.textContent = '✕';
    removeBtn.addEventListener('click', () => { removeAttachment(i); });
    row.appendChild(img);
@@ -1428,43 +1450,49 @@ body > main { padding-top: 16px !important; }
   });
   fileListEl.style.display = attachments.length ? 'grid' : 'none';
   updateTotal();
-  syncHiddenInputs();
  };
- const revokeItem = (item) => { if (item && item.url) { try { URL.revokeObjectURL(item.url); } catch (_) {} item.url = ''; } };
  const removeAttachment = (index) => {
   const item = attachments[index];
   if (!item) return;
-  revokeItem(item);
   attachments.splice(index, 1);
   setNotice('');
   renderList();
   clearFeedbackError();
  };
  const resetAttachments = () => {
-  attachments.forEach(revokeItem);
   attachments = [];
   setNotice('');
   renderList();
  };
- const addFiles = (files) => {
+ const addFiles = async (files) => {
   const rejected = [];
   let added = 0;
-  files.forEach((file) => {
-   if (!file) return;
-   if (!/^image\//.test(file.type)) { rejected.push(file.name + ' (이미지 파일 아님)'); return; }
-   if (attachments.some((a) => a.file.name === file.name && a.file.size === file.size)) { rejected.push(file.name + ' (이미 추가된 파일)'); return; }
-   if (attachments.length >= MAX_COUNT) { rejected.push(file.name + ' (최대 ' + MAX_COUNT + '장까지)'); return; }
-   if (totalSize() + file.size > MAX_SIZE) { rejected.push(file.name + ' (' + sizeText(file.size) + ' · 합계 10MB 초과)'); return; }
-   attachments.push({ file: file, url: URL.createObjectURL(file) });
-   added++;
-  });
-  renderList();
-  const remain = MAX_SIZE - totalSize();
+  compressing++;
+  try {
+   for (const file of files) {
+    if (!file) continue;
+    if (!/^image\//.test(file.type)) { rejected.push(file.name + ' (이미지 파일 아님)'); continue; }
+    if (attachments.some((a) => a.name === file.name && a.srcSize === file.size)) { rejected.push(file.name + ' (이미 추가된 파일)'); continue; }
+    if (attachments.length >= MAX_COUNT) { rejected.push(file.name + ' (최대 ' + MAX_COUNT + '장까지)'); continue; }
+    setNotice(file.name + ' 이미지를 압축하는 중…', false);
+    let data = '';
+    try { data = await compressImage(file); } catch (e) { rejected.push(file.name + ' (이미지 변환 실패 또는 용량 초과)'); continue; }
+    if (totalChars() + data.length > MAX_TOTAL_CHARS) { rejected.push(file.name + ' (' + formatMB(data.length) + ' · 합계 3.0MB 초과)'); continue; }
+    attachments.push({ name: file.name, data: data, chars: data.length, bytes: dataUrlBytes(data), srcSize: file.size });
+    added++;
+    renderList();
+   }
+  } finally {
+   compressing--;
+  }
+  const remain = MAX_TOTAL_CHARS - totalChars();
   if (rejected.length) {
-   setNotice('⚠️ 추가하지 못했어요: ' + rejected.join(', ') + ' — 이미지 파일만, 합계 10MB 이하까지 추가할 수 있어요. (현재 ' + formatMB(totalSize()) + ' / 10.0MB)', true);
+   setNotice('⚠️ 추가하지 못했어요: ' + rejected.join(', ') + ' — 이미지 파일만, 최대 8장·압축 후 합계 3.0MB 이하까지 추가할 수 있어요. (현재 ' + formatMB(totalChars()) + ' / 3.0MB)', true);
   } else if (added) {
-   if (remain <= 0) setNotice('이미지 합계가 10.0MB를 꽉 채웠어요. 더 추가하려면 이미지를 삭제해 주세요.', false);
-   else setNotice('✅ ' + added + '장 추가됨 · 남은 용량 ' + sizeText(remain) + ' (합계 10MB 이하까지 계속 추가할 수 있어요)', false);
+   if (remain <= 0) setNotice('압축 후 이미지 합계가 3.0MB를 꽉 채웠어요. 더 추가하려면 이미지를 삭제해 주세요.', false);
+   else setNotice('✅ ' + added + '장 추가됨 (자동 압축) · 남은 용량 ' + sizeText(remain) + ' (최대 8장·합계 3.0MB까지)', false);
+  } else {
+   setNotice('', false);
   }
   clearFeedbackError();
  };
@@ -1473,10 +1501,10 @@ body > main { padding-top: 16px !important; }
  if (emailInput) emailInput.addEventListener('input', () => { emailInput.setCustomValidity(''); clearFeedbackError(); });
  if (fileInput) fileInput.addEventListener('change', () => {
   clearFeedbackError();
-  addFiles(Array.from(fileInput.files || []));
+  const files = Array.from(fileInput.files || []);
   fileInput.value = '';
+  addFiles(files);
  });
- document.getElementById('feedbackNext').value = new URL('feedback-thanks.html', location.href).href;
  form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (button.disabled) return;
@@ -1486,62 +1514,44 @@ body > main { padding-top: 16px !important; }
    showError(!nickInput.value.trim() ? '⚠️ 닉네임을 꼭 입력해 주세요. (공백만 입력할 수 없습니다.)' : !contentInput.value.trim() ? '⚠️ 내용을 입력해 주세요. (공백만 입력할 수 없습니다.)' : '⚠️ 이메일 주소 형식이 올바르지 않아요. (선택 항목이라 비워 두셔도 됩니다.)');
    return;
   }
-  if (attachments.length) {
-   for (const item of attachments) {
-    if (!/^image\//.test(item.file.type)) { showError('⚠️ 이미지 파일만 첨부할 수 있어요. (JPG · PNG · GIF 등)'); return; }
-   }
-   if (totalSize() > MAX_SIZE) {
-    showError('⚠️ 첨부 이미지 합계가 10MB를 넘어 보낼 수 없어요. (' + formatMB(totalSize()) + ') 일부 이미지를 삭제하거나 더 작은 이미지로 다시 시도해 주세요.');
-    return;
-   }
-   syncHiddenInputs();
-   if (!hiddenSyncOk) {
-    showError('⚠️ 이 브라우저에서는 이미지 다중 첨부를 보낼 수 없어요. 크롬·사파리 같은 최신 브라우저에서 다시 시도해 주세요.');
-    return;
-   }
-  }
+  if (compressing > 0) { showError('⚠️ 이미지를 압축하는 중이에요. 잠시만 기다렸다가 다시 눌러 주세요.'); return; }
+  if (attachments.length > MAX_COUNT) { showError('⚠️ 이미지는 최대 ' + MAX_COUNT + '장까지 첨부할 수 있어요.'); return; }
+  if (totalChars() > MAX_TOTAL_CHARS) { showError('⚠️ 첨부 이미지 합계가 3.0MB를 넘어 보낼 수 없어요. 일부 이미지를 삭제해 주세요.'); return; }
   clearFeedbackError();
   nickInput.value = nickInput.value.trim();
   contentInput.value = contentInput.value.trim();
   if (emailInput) emailInput.value = emailInput.value.trim();
-  if (attachments.length) {
-   // 이미지가 첨부되면 FormSubmit AJAX가 파일을 지원하지 않으므로 정식 multipart POST로 전송합니다. (attachment1, attachment2, ... 로 함께 전송)
-   document.getElementById('feedbackNext').value = THANKS_URL;
-   try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
-   button.disabled = true;
-   button.textContent = '전송 중…';
-   status.style.color = OK_COLOR;
-   status.textContent = '이미지 ' + attachments.length + '장과 함께 의견을 전송하고 있어요…';
-   form.submit();
-   return;
-  }
-  const data = new FormData(form);
-  data.delete('_next');
-  data.delete('attachment');
-  data.set('닉네임', nickInput.value);
-  data.set('내용', contentInput.value);
-  if (emailInput) data.set('답변_이메일', emailInput.value);
   button.disabled = true;
   button.textContent = '전송 중…';
   status.style.color = OK_COLOR;
-  status.textContent = '의견을 전송하고 있어요…';
+  status.textContent = attachments.length ? ('이미지 ' + attachments.length + '장과 함께 건의를 전송하고 있어요…') : '건의를 전송하고 있어요…';
   try {
-   const res = await fetch('https://formsubmit.co/ajax/time080385@gmail.com', {
+   const payload = {
+    nickname: nickInput.value,
+    type: typeInput ? typeInput.value : '기타',
+    email: emailInput ? emailInput.value : '',
+    content: contentInput.value,
+    page: PAGE_NAME,
+    images: attachments.map((a) => ({ name: a.name, data: a.data }))
+   };
+   const res = await fetch(API_URL, {
     method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: data
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload)
    });
    let result = {};
    try { result = await res.json(); } catch (_) {}
-   if (!res.ok || String(result.success) === 'false') throw new Error(result.message || ('HTTP ' + res.status));
-   try { sessionStorage.setItem('myhomeFeedbackReturn', location.pathname + location.search + location.hash); } catch (_) {}
+   if (!res.ok || result.ok !== true) {
+    throw new Error(result.error || ('HTTP ' + res.status));
+   }
    form.reset();
    resetAttachments();
    delete status.dataset.error;
    status.style.color = OK_COLOR;
-   status.textContent = '✅ 의견이 개발자에게 정상적으로 전송되었어요! 소중한 의견 감사합니다.';
+   status.textContent = '✅ 건의가 정상적으로 접수되었어요! 소중한 의견 감사합니다.';
   } catch (err) {
-   showError('⚠️ 전송에 실패했어요. 잠시 후 다시 시도해 주세요. 카카오톡 등 앱 안에서 열었다면 크롬·사파리 같은 기본 브라우저에서 다시 시도해 주세요.');
+   const detail = err && err.message ? err.message : '';
+   showError('⚠️ 전송에 실패했어요' + (detail ? ': ' + detail : '') + ' 잠시 후 다시 시도해 주세요.');
   } finally {
    button.disabled = false;
    button.textContent = '의견 보내기';
