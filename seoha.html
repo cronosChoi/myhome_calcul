@@ -161,10 +161,14 @@ body > main { padding-top: 16px !important; }
     <!-- 🎨 서하님 전용: 색상 커스텀 패널 -->
     <section id="hwThemePanel" class="soft-card hw-theme-panel" aria-label="색상 커스텀">
       <button type="button" id="hwThemeToggle" class="hw-theme-toggle" aria-expanded="false" aria-controls="hwThemeBody">
-        <span>🎨 색상 커스텀 · 나만의 무드 꾸미기</span>
+        <span id="hwThemeLabel">🔒 색상 커스텀 · 나만의 무드 꾸미기</span>
         <span id="hwThemeArrow" aria-hidden="true">▾</span>
       </button>
       <div id="hwThemeBody" class="hw-theme-body" hidden>
+        <div class="hw-panel-lockrow">
+          <span class="hw-panel-unlocked-tag">🔓 편집 잠금 해제됨 · 바꾼 색은 이 기기에 자동 저장돼요</span>
+          <button type="button" id="hwRelockBtn" class="hw-relock-btn">🔒 다시 잠그기</button>
+        </div>
         <p class="hw-theme-hint">HEX 색상 코드를 직접 입력하거나 컬러 피커를 눌러 배경 · 카드 · 글씨 · 강조 · 서브 버튼 · 외곽선 색을 바꿔 보세요. 바꾼 색은 이 기기에 자동 저장돼요.</p>
         <div class="hw-color-grid">
           <label class="hw-color-row">
@@ -419,6 +423,21 @@ body > main { padding-top: 16px !important; }
       </span></div></footer>
 
   </main>
+
+  <!-- 🔒 색상 커스텀 암호 잠금 모달 -->
+  <dialog id="hwLockDialog" class="seoha-lock-dialog" aria-labelledby="hwLockTitle">
+    <form id="hwLockForm" class="seoha-lock-form" novalidate>
+      <h2 id="hwLockTitle">🔒 색상 커스텀 잠금</h2>
+      <p class="seoha-lock-desc">색상 커스텀 편집은 정해진 암호를 입력해야 열려요.<br>(한 번 풀면 새로고침하거나 창을 닫을 때까지 유지돼요)</p>
+      <label class="seoha-lock-label" for="hwLockInput">암호</label>
+      <input type="password" id="hwLockInput" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="암호 입력" aria-label="색상 커스텀 암호">
+      <p id="hwLockMsg" class="seoha-lock-msg" role="alert" aria-live="assertive"></p>
+      <div class="seoha-lock-actions">
+        <button type="button" id="hwLockCancel" class="seoha-lock-btn">취소</button>
+        <button type="submit" id="hwLockOk" class="seoha-lock-btn seoha-lock-btn-primary">잠금 해제</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- 토스트 알림 -->
   <div
@@ -2054,6 +2073,85 @@ button.favstar:focus-visible { outline: 2px solid var(--accent, #d99ab0); outlin
 .hw-presets button[aria-pressed="true"] { outline: 2px solid var(--accent-hover); outline-offset: 1px; background: var(--accent) !important; color: var(--on-accent) !important; }
 #hwThemeReset { flex: 1 1 100%; background: var(--card) !important; border-style: dashed !important; }
 
+/* ---------- 색상 커스텀 잠금 ---------- */
+.hw-panel-lockrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 2px 2px 0;
+}
+.hw-panel-unlocked-tag {
+  font-size: 12px !important;
+  font-weight: 700;
+  color: var(--accent-text);
+  line-height: 1.5;
+}
+.hw-relock-btn {
+  flex: 0 0 auto;
+  padding: 6px 12px !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--sub) !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--border-soft) !important;
+}
+.hw-relock-btn:hover { background: var(--accent-mid) !important; }
+body:not(.hw-unlocked) #hwThemeBody { display: none !important; }
+.seoha-lock-dialog {
+  width: min(92vw, 400px);
+  max-height: 85dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 22px;
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 12px 48px var(--shadow);
+}
+.seoha-lock-dialog::backdrop { background: rgba(45, 30, 20, 0.55); }
+.seoha-lock-dialog[open] { animation: seohaLockPop 0.18s ease-out; }
+@keyframes seohaLockPop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+.seoha-lock-dialog.shake { animation: seohaLockShake 0.32s ease; }
+@keyframes seohaLockShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.seoha-lock-form { display: grid; gap: 10px; margin: 0; }
+.seoha-lock-form h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--text-strong); }
+.seoha-lock-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-soft); }
+.seoha-lock-label { font-size: 13px; font-weight: 700; color: var(--text); }
+#hwLockInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+#hwLockInput:focus { outline: none; border-color: var(--accent-hover); box-shadow: 0 0 0 3px var(--accent-mid); }
+.seoha-lock-msg { margin: 0; min-height: 18px; font-size: 13px; font-weight: 700; color: #C2455F; }
+.seoha-lock-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
+.seoha-lock-btn {
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--sub);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.seoha-lock-btn:hover { background: var(--accent-mid); }
+.seoha-lock-btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--border-strong); }
+.seoha-lock-btn-primary:hover { background: var(--accent-hover); }
+
 /* ---------- 푸터 ---------- */
 footer.hw-footer, body > main > footer { color: var(--text) !important; }
 footer button[onclick*="feedbackDialog"] {
@@ -2236,22 +2334,147 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
     });
   });
 
-  // 접이식 패널
+  // 접이식 패널 + 🔒 색상 커스텀 잠금 (암호 0503 · salt+SHA-256 · 해제 상태는 메모리에만 유지)
   const toggle = document.getElementById('hwThemeToggle');
   const bodyEl = document.getElementById('hwThemeBody');
   const arrow = document.getElementById('hwThemeArrow');
+  const labelEl = document.getElementById('hwThemeLabel');
+  const lockDialog = document.getElementById('hwLockDialog');
+  const lockForm = document.getElementById('hwLockForm');
+  const lockInput = document.getElementById('hwLockInput');
+  const lockMsg = document.getElementById('hwLockMsg');
+  const LOCK_SALT = 'myhome-seoha-mood-v1:';
+  const LOCK_HASH = '42456733144a458e24195da2b24f4420a3350e29b4dd481ad10fefef25094765';
+  let unlocked = false;
+
+  function sha256Hex(msg) {
+    function utf8(s) {
+      const a = [];
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        if (c < 128) a.push(c);
+        else if (c < 2048) a.push(192 | (c >> 6), 128 | (c & 63));
+        else a.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+      }
+      return a;
+    }
+    const K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const bytes = utf8(msg);
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0);
+    bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    const w = new Array(64);
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (let off = 0; off < bytes.length; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        w[i] = (bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3];
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return (x >>> 0).toString(16).padStart(8, '0'); }).join('');
+  }
+
   function setOpen(open) {
     if (!bodyEl) return;
     bodyEl.hidden = !open;
-    if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    if (toggle) toggle.setAttribute('aria-expanded', String(!!open));
     if (arrow) arrow.textContent = open ? '▴' : '▾';
   }
-  if (toggle && bodyEl) toggle.addEventListener('click', function () { setOpen(bodyEl.hidden); });
-  window.openHwTheme = function () {
+  function notify(msg) {
+    try {
+      if (typeof window.showToast === 'function') { window.showToast(msg); return; }
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(notify._t);
+      notify._t = setTimeout(function () { el.classList.add('opacity-0'); }, 2200);
+    } catch (e) { }
+  }
+  function applyLockUi() {
+    document.body.classList.toggle('hw-unlocked', unlocked);
+    if (labelEl) labelEl.textContent = unlocked ? '🎨 색상 커스텀 · 나만의 무드 꾸미기' : '🔒 색상 커스텀 · 나만의 무드 꾸미기';
+    if (!unlocked) setOpen(false);
+  }
+  function openLockDialog() {
+    if (!lockDialog) return;
+    if (lockMsg) lockMsg.textContent = '';
+    if (lockInput) lockInput.value = '';
+    try {
+      if (typeof lockDialog.showModal === 'function') { if (!lockDialog.open) lockDialog.showModal(); }
+    } catch (e) { }
+    setTimeout(function () { try { if (lockInput) lockInput.focus(); } catch (e) { } }, 60);
+  }
+  function openPanel() {
     setOpen(true);
     const panel = document.getElementById('hwThemePanel');
     if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (toggle && bodyEl) toggle.addEventListener('click', function () {
+    if (!unlocked) { openLockDialog(); return; }
+    setOpen(bodyEl.hidden);
+  });
+  if (lockForm) lockForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const v = (lockInput && lockInput.value ? lockInput.value : '').trim();
+    if (sha256Hex(LOCK_SALT + v) === LOCK_HASH) {
+      unlocked = true;
+      if (lockDialog && lockDialog.open) lockDialog.close();
+      applyLockUi();
+      openPanel();
+      notify('🔓 잠금이 해제됐어요! 이제 자유롭게 꾸며 보세요.');
+    } else {
+      if (lockMsg) lockMsg.textContent = '암호가 맞지 않아요.';
+      if (lockDialog) { lockDialog.classList.remove('shake'); void lockDialog.offsetWidth; lockDialog.classList.add('shake'); }
+      if (lockInput) { try { lockInput.focus(); lockInput.select(); } catch (e) { } }
+    }
+  });
+  const lockCancel = document.getElementById('hwLockCancel');
+  if (lockCancel) lockCancel.addEventListener('click', function () {
+    if (lockDialog && lockDialog.open) lockDialog.close();
+  });
+  if (lockDialog) lockDialog.addEventListener('close', function () {
+    if (!unlocked) setOpen(false);
+  });
+  const relockBtn = document.getElementById('hwRelockBtn');
+  if (relockBtn) relockBtn.addEventListener('click', function () {
+    unlocked = false;
+    applyLockUi();
+    notify('🔒 색상 커스텀을 다시 잠갔어요.');
+  });
+  window.openHwTheme = function () {
+    if (!unlocked) { openLockDialog(); return; }
+    openPanel();
   };
+  applyLockUi();
   window.hwThemeParam = function () {
     return KEYS.map(function (k) { return colors[k].replace('#', ''); }).join(',');
   };
