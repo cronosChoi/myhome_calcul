@@ -58,12 +58,12 @@ body > main { padding-top: 16px !important; }
 @media(max-width:350px){.header-actions{gap:4px}.header-actions > a,.header-actions > button{gap:2px;padding-inline:2px;font-size:clamp(8px,3vw,11px)}.header-actions svg,.header-actions button > span:first-child:not(:last-child){width:12px;height:12px}.price-values{gap:4px}}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryurue-Rg.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/OkDanDan-Bold.woff2" crossorigin />
 <style id="seoha-font">
-/* 눈누 '온글잎 류류체' (Ownglyph_ryurue-Rg) — 상업용 무료 웹폰트 (웹사이트·임베딩 허용) */
+/* 눈누 'Ok단단체' (OkDanDan-Bold) — 무료 웹폰트 (웹사이트·임베딩 허용, 파일 재배포 금지 → 눈누 CDN URL 사용) */
 @font-face {
-  font-family: 'Ownglyph_ryurue-Rg';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryurue-Rg.woff2') format('woff2');
+  font-family: 'Ok단단체';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/OkDanDan-Bold.woff2') format('woff2');
   font-weight: normal;
   font-display: swap;
 }
@@ -1534,7 +1534,7 @@ html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
-  font-family: 'Ownglyph_ryurue-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  font-family: 'Ok단단체', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
   font-size: 16px !important;
   line-height: 1.7 !important;
   letter-spacing: -0.01em !important;
@@ -1549,7 +1549,7 @@ body {
   background-repeat: no-repeat !important;
   min-height: 100vh;
 }
-button, input, select, textarea, dialog { font-family: 'Ownglyph_ryurue-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
+button, input, select, textarea, dialog { font-family: 'Ok단단체', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
 ::selection { background: var(--accent-2); color: var(--text-strong); }
 ::-webkit-scrollbar-track { background: var(--paper-2) !important; }
 ::-webkit-scrollbar-thumb { background: var(--border) !important; border-radius: 999px; }
@@ -1830,7 +1830,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 #selectItemList button.rounded-2xl { border-radius: 18px !important; }
 #mineCat, #wantCat { font-size: 11.5px !important; color: var(--text-soft) !important; }
 #categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
-/* 즐겨찾기 아이콘 — 하트 (미클릭: 진한 핑크 유리 하트 / 클릭됨: 연한 파스텔 핑크 유리 하트).
+/* 즐겨찾기 아이콘 — 하트 (미클릭: 연한 파스텔 핑크 유리 하트 / 클릭됨: 진한 핑크 유리 하트). 2026-12-31 서하님 피드백으로 클릭/미클릭 이미지 반대로 적용.
    두 이미지는 128×128 투명 PNG로, 하트 바운딩 박스(118×104)·중심이 완전히 동일하다. */
 button.favstar {
   position: absolute !important;
@@ -1845,7 +1845,7 @@ button.favstar {
   border: 0;
   border-radius: 0;
   background-color: transparent !important;
-  background-image: url("assets/seoha-fav-off.png") !important;
+  background-image: url("assets/seoha-fav-on.png") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   background-size: 22px 22px !important;
@@ -1859,7 +1859,7 @@ button.favstar {
   transition: transform 0.12s ease;
 }
 button.favstar[aria-pressed="true"] {
-  background-image: url("assets/seoha-fav-on.png") !important;
+  background-image: url("assets/seoha-fav-off.png") !important;
 }
 button.favstar:active { transform: scale(0.88); }
 button.favstar:focus-visible { outline: 2px solid var(--accent, #d99ab0); outline-offset: 1px; border-radius: 50%; }
