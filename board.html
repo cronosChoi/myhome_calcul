@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#294D3D" />
+  <title>📋 품목 교환 게시판 - 놀러와! 마이홈 계산기</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F2;
+      --card: #FFFFFF;
+      --text: #294D3D;
+      --border: #C4D2BF;
+      --soft: #E3EBDD;
+      --soft2: #EFE7D8;
+      --accent: #294D3D;
+      --gold: #8A6200;
+      --red: #B23B3B;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+    input, textarea { font-family: inherit; }
+    [hidden] { display: none !important; }
+
+    /* ---------- 상단 ---------- */
+    .top {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1.5px solid var(--soft);
+      backdrop-filter: blur(8px);
+    }
+    .top-inner { max-width: 660px; margin: 0 auto; padding: 10px 14px 12px; }
+    .back {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+      color: var(--text); opacity: .85;
+      padding: 4px 2px;
+    }
+    .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .top-row h1 { font-size: 20px; margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+    .top-row .sub { margin: 3px 0 0; font-size: 12px; font-weight: 600; opacity: .75; }
+
+    main { max-width: 660px; margin: 0 auto; padding: 14px 14px 90px; }
+
+    /* ---------- 버튼 ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 12px; padding: 9px 13px; font-size: 13px; font-weight: 800;
+      transition: transform .08s ease, background .15s ease; white-space: nowrap;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.ghost { background: var(--bg); }
+    .btn.danger { color: var(--red); border-color: #E7C3C3; background: #FFF7F7; }
+    .btn.dashed { width: 100%; border-style: dashed; background: var(--bg); margin-top: 6px; }
+    .btn.small { padding: 6px 9px; font-size: 12px; border-radius: 10px; }
+    .btn:disabled { opacity: .5; }
+
+    /* ---------- 필터 패널 ---------- */
+    .panel {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 12px; box-shadow: 0 4px 14px rgba(60,40,20,.05);
+    }
+    .search-input, .text-input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 16px; background: var(--bg); color: var(--text);
+      outline: none;
+    }
+    .search-input:focus, .text-input:focus { border-color: var(--accent); }
+    .slicer-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .slicer-label { flex: 0 0 auto; font-size: 11px; font-weight: 800; opacity: .6; width: 52px; }
+    .slicer { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; flex: 1; }
+    .slicer::-webkit-scrollbar { display: none; }
+    .slicer button {
+      flex: 0 0 auto; border: 1.5px solid var(--border); background: var(--bg);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800;
+      white-space: nowrap;
+    }
+    .slicer button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .filter-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 8px; }
+    .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .count-label { font-size: 11px; font-weight: 700; opacity: .65; }
+
+    .machine-note {
+      margin-top: 10px; font-size: 12px; font-weight: 700; background: #FFF6DA;
+      border: 1px solid #EBD383; color: var(--gold); border-radius: 12px; padding: 8px 11px;
+    }
+
+    /* ---------- 카드 목록 ---------- */
+    .cards { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 12px 12px 11px; box-shadow: 0 4px 14px rgba(60,40,20,.05);
+    }
+    .card.is-reserved { border-color: #E8C86A; }
+    .card.is-done { opacity: .78; }
+    .card-top { display: flex; align-items: flex-start; gap: 6px; }
+    .who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .nick { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+    .time { font-size: 11px; opacity: .55; font-weight: 600; margin-top: 1px; }
+    .fav {
+      border: none; background: transparent; font-size: 22px; line-height: 1;
+      padding: 2px 4px; color: #C9C2B4; flex: 0 0 auto;
+    }
+    .fav.on { color: #EAB308; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg); white-space: nowrap;
+    }
+    .badge.st-open { background: var(--soft); border-color: var(--border); color: var(--text); }
+    .badge.st-reserved { background: #FFF3CE; border-color: #E8C86A; color: var(--gold); }
+    .badge.st-done { background: #ECECEC; border-color: #D5D5D5; color: #777; }
+    .badge.b-normal { background: #F4F2EA; }
+    .badge.b-high { background: #FFE9DF; border-color: #F0BFAA; color: #A94A22; }
+    .badge.c-even { background: #E3EBDD; }
+    .badge.c-plus { background: #E4F5E6; border-color: #B4DDBB; color: #1F6B3A; }
+    .badge.c-minus { background: #FDECEC; border-color: #EDC2C2; color: var(--red); }
+
+    .side { margin-top: 9px; border-radius: 13px; padding: 8px 9px; }
+    .side.offer { background: #F2F6EE; border: 1px solid #D8E4D2; }
+    .side.want { background: #FBF5EA; border: 1px solid #EBDFC8; }
+    .side-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .side-title { font-size: 12px; font-weight: 800; }
+    .side-title small { font-weight: 600; opacity: .6; font-size: 11px; margin-left: 3px; }
+    .side-total { font-size: 11px; font-weight: 800; opacity: .75; white-space: nowrap; }
+    .swap-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 0; font-size: 11px; font-weight: 800; opacity: .55; }
+    .swap-line::before, .swap-line::after { content: ""; height: 1px; flex: 1; background: var(--soft); }
+
+    .irow { display: flex; align-items: center; gap: 7px; padding: 3px 0; min-width: 0; }
+    .ico {
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+      border: 1px solid var(--border); background: var(--soft2); font-size: 18px;
+    }
+    .ico img { width: 88%; height: 88%; object-fit: contain; display: block; }
+    .iinfo { flex: 1; min-width: 0; }
+    .iname { font-size: 13px; font-weight: 800; overflow-wrap: anywhere; line-height: 1.3; }
+    .iprice { font-size: 11px; font-weight: 600; opacity: .68; margin-top: 1px; }
+    .iqty-tag { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .iqty-tag small { font-weight: 700; opacity: .65; font-size: 11px; }
+
+    .note {
+      margin: 9px 0 0; font-size: 12.5px; font-weight: 600; background: var(--bg);
+      border-radius: 10px; padding: 7px 10px; border: 1px dashed var(--border);
+      overflow-wrap: anywhere; white-space: pre-wrap;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .card-actions .btn { flex: 1 1 auto; }
+    .card-actions .btn.apply { flex: 2 1 140px; }
+
+    .empty {
+      text-align: center; padding: 42px 16px; border: 1.5px dashed var(--border);
+      border-radius: 18px; background: var(--card); margin-top: 12px;
+      font-size: 13px; font-weight: 700; opacity: .75;
+    }
+    .empty .big { font-size: 32px; display: block; margin-bottom: 8px; }
+
+    /* ---------- 내 신청 ---------- */
+    .apps-panel { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .app-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 11px 12px;
+    }
+    .app-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .app-title { font-size: 14px; font-weight: 800; }
+    .app-meta { font-size: 11px; opacity: .6; font-weight: 600; margin-top: 2px; }
+    .app-lines { font-size: 12px; font-weight: 600; margin-top: 6px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .app-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+    .footnote { font-size: 11px; font-weight: 600; opacity: .55; text-align: center; margin: 22px 6px 0; line-height: 1.6; }
+
+    /* ---------- FAB ---------- */
+    .fab {
+      position: fixed; right: max(14px, calc(50% - 316px)); bottom: 18px; z-index: 25;
+      border: none; border-radius: 999px; padding: 13px 18px; font-size: 14px; font-weight: 800;
+      background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(41,77,61,.32);
+    }
+    .fab:active { transform: scale(.96); }
+
+    /* ---------- 모달 ---------- */
+    .modal {
+      position: fixed; inset: 0; z-index: 100; background: rgba(20, 30, 25, 0.48);
+      display: flex; align-items: center; justify-content: center; padding: 10px;
+    }
+    .modal-card {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 20px;
+      width: min(100%, 560px); max-height: 92vh; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.22);
+    }
+    .modal-card.small { width: min(100%, 400px); }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px 15px 11px; border-bottom: 1.5px solid var(--soft); background: var(--card);
+    }
+    .modal-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .modal-head .x {
+      border: none; background: transparent; font-size: 19px; font-weight: 700;
+      padding: 2px 6px; opacity: .65;
+    }
+    .modal-body { padding: 13px 15px 16px; overflow-y: auto; }
+    .field { display: block; margin-bottom: 13px; }
+    .field + .field { margin-top: 2px; }
+    .fl { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 5px; }
+    .fl b { color: #C04747; }
+    .fl small { font-weight: 600; opacity: .6; font-size: 11px; margin-left: 3px; }
+    .hint { font-size: 11.5px; font-weight: 600; opacity: .7; margin: 5px 0 0; line-height: 1.5; }
+    .error { font-size: 12.5px; font-weight: 800; color: var(--red); margin: 4px 0 0; }
+    .seg { display: flex; gap: 6px; }
+    .seg button {
+      flex: 1; border: 1.5px solid var(--border); background: var(--card); border-radius: 11px;
+      padding: 9px 4px; font-size: 12.5px; font-weight: 800; min-width: 0;
+    }
+    .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .rate-wrap { margin-top: 8px; background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .rate-line { display: flex; align-items: center; gap: 9px; }
+    .rate-line input[type=range] { flex: 1; accent-color: var(--accent); min-width: 0; }
+    .rate-val { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .rate-val b { font-size: 15px; }
+
+    .item-rows { display: flex; flex-direction: column; gap: 5px; }
+    .item-rows:empty::before { content: "아직 선택한 품목이 없어요"; display: block; font-size: 12px; font-weight: 600; opacity: .45; padding: 8px 4px; }
+    .item-rows .irow {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 6px 7px;
+    }
+    .qty { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+    .qty button {
+      width: 26px; height: 30px; border: 1.5px solid var(--border); background: var(--bg);
+      border-radius: 8px; font-size: 15px; font-weight: 800; line-height: 1; padding: 0;
+    }
+    .qty input {
+      width: 56px; height: 30px; text-align: center; font-size: 14px; font-weight: 800;
+      border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text);
+      padding: 0 2px; -moz-appearance: textfield;
+    }
+    .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .rm {
+      border: none; background: transparent; font-size: 14px; font-weight: 800; opacity: .5;
+      padding: 4px 3px; flex: 0 0 auto;
+    }
+
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .modal-actions .btn { flex: 1; padding: 11px 10px; font-size: 14px; }
+
+    /* picker */
+    .picker-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+    .pick-item {
+      display: flex; align-items: center; gap: 7px; text-align: left;
+      border: 1.5px solid var(--border); background: var(--card); border-radius: 12px;
+      padding: 6px 7px; min-width: 0;
+    }
+    .pick-item .pick-name { font-size: 12.5px; font-weight: 800; overflow-wrap: anywhere; line-height: 1.25; }
+    .pick-item .pick-price { font-size: 10.5px; font-weight: 600; opacity: .65; margin-top: 1px; }
+
+    /* apply */
+    .apply-info {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 9px 11px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; line-height: 1.55;
+    }
+    .apply-info .ai-nick { font-size: 14px; font-weight: 800; }
+    .summary {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 10px 11px; font-size: 12.5px; font-weight: 700; line-height: 1.7;
+    }
+    .summary .sum-row { display: flex; justify-content: space-between; gap: 8px; }
+    .summary .sum-row b { font-weight: 800; text-align: right; }
+    .summary .diff-pos { color: #1F6B3A; }
+    .summary .diff-neg { color: var(--red); }
+    .verdict {
+      margin-top: 8px; border-radius: 12px; padding: 9px 11px; font-size: 12.5px; font-weight: 800;
+      line-height: 1.5;
+    }
+    .verdict.ok { background: #E4F5E6; border: 1.5px solid #B4DDBB; color: #1F6B3A; }
+    .verdict.bad { background: #FFF1DC; border: 1.5px solid #EBCB96; color: #8A5A00; }
+    .verdict.neutral { background: var(--card); border: 1.5px solid var(--border); }
+    .verdict small { display: block; font-weight: 600; opacity: .8; font-size: 11px; margin-top: 2px; }
+    .text-preview { margin-top: 10px; background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+    .text-preview summary { font-size: 12px; font-weight: 800; cursor: pointer; opacity: .8; }
+    .text-preview pre {
+      margin: 8px 0 0; font-family: inherit; font-size: 12px; font-weight: 600; white-space: pre-wrap;
+      overflow-wrap: anywhere; line-height: 1.55; opacity: .9;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%) translateY(10px);
+      background: #294D3D; color: #fff; font-size: 13px; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; z-index: 200; opacity: 0;
+      transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+      max-width: 88vw; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="back" href="/">← 계산기로 돌아가기</a>
+    <div class="top-row">
+      <div>
+        <h1>📋 품목 교환 게시판</h1>
+        <p class="sub">표준가·상한가 기준으로 품목을 맞바꿔요 · 계산기와 같은 실시간 시세</p>
+      </div>
+      <button type="button" class="btn primary" id="openRegisterTop">＋ 교환글 등록</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" aria-label="검색 및 필터">
+    <input id="searchInput" class="search-input" type="search" placeholder="재료명 또는 초성 검색 (예: 광천수, ㄱㅊ, ㅋㅋㅇ)" autocomplete="off" />
+    <div class="slicer-row">
+      <span class="slicer-label">상태</span>
+      <div class="slicer" id="statusSlicer">
+        <button type="button" data-status="all" class="on">전체</button>
+        <button type="button" data-status="open">모집 중</button>
+        <button type="button" data-status="reserved">진행 중</button>
+        <button type="button" data-status="fav">★ 즐겨찾기</button>
+        <button type="button" data-status="mine">📮 내 신청</button>
+      </div>
+    </div>
+    <div class="slicer-row">
+      <span class="slicer-label">가격 기준</span>
+      <div class="slicer" id="basisSlicer">
+        <button type="button" data-basis="all" class="on">전체</button>
+        <button type="button" data-basis="normal">표준가</button>
+        <button type="button" data-basis="high">상한가</button>
+      </div>
+    </div>
+    <div class="filter-foot">
+      <label class="toggle"><input type="checkbox" id="showDoneToggle" /><span>완료 글 보기</span></label>
+      <span class="count-label" id="countLabel"></span>
+    </div>
+  </section>
+
+  <div id="machineNote" class="machine-note" hidden>🎰 깜짝머신 기간제 시세가 적용된 금액이에요.</div>
+
+  <section id="myAppsSection" class="apps-panel" hidden></section>
+
+  <section id="cardList" class="cards" aria-live="polite"></section>
+
+  <div id="emptyState" class="empty" hidden>
+    <span class="big">🌱</span>
+    <span id="emptyText">아직 등록된 교환 글이 없어요. 첫 교환 글을 남겨 보세요!</span>
+  </div>
+
+  <p class="footnote">
+    · 즐겨찾기와 내 신청 기록은 이 기기(브라우저)에만 저장돼요.<br />
+    · 교환 완료 처리한 글은 기본 목록에서 자동으로 숨겨져요. (상단 「완료 글 보기」로 확인)<br />
+    · 시세는 계산기와 같은 실시간 시세표(/api/market)를 사용해요.
+  </p>
+</main>
+
+<button type="button" class="fab" id="openRegisterFab">＋ 글 등록</button>
+
+<!-- ───────── 교환글 등록 모달 ───────── -->
+<div class="modal" id="registerModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <div class="modal-head">
+      <h2 id="regTitle">📋 교환글 등록</h2>
+      <button type="button" class="x" data-close="registerModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field">
+        <span class="fl">닉네임 <b>*</b></span>
+        <input id="regNickname" class="text-input" maxlength="24" placeholder="카톡 닉네임 (예: 빠차코)" autocomplete="off" />
+      </label>
+
+      <div class="field">
+        <span class="fl">가격 기준 <b>*</b></span>
+        <div class="seg" id="regBasisSeg">
+          <button type="button" data-v="normal" class="on">표준가</button>
+          <button type="button" data-v="high">상한가</button>
+        </div>
+        <p class="hint" id="regBasisHint"></p>
+      </div>
+
+      <div class="field">
+        <span class="fl">교환 조건 <b>*</b></span>
+        <div class="seg" id="regModeSeg">
+          <button type="button" data-v="even" class="on">정가</button>
+          <button type="button" data-v="plus">이익 허용 +</button>
+          <button type="button" data-v="minus">손해 허용 −</button>
+        </div>
+        <div class="rate-wrap" id="regRateWrap" hidden>
+          <div class="rate-line">
+            <input type="range" id="regRateRange" min="1" max="50" step="1" value="5" />
+            <span class="rate-val"><b id="regRateNum">5</b>%</span>
+          </div>
+          <p class="hint" id="regRateHint"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="fl">제공 가능한 품목 <b>*</b> <small>내가 줄 수 있어요</small></span>
+        <div id="regOffers" class="item-rows"></div>
+        <button type="button" class="btn dashed" id="regAddOffer">＋ 제공 품목 추가</button>
+      </div>
+
+      <div class="field">
+        <span class="fl">교환 희망 품목 <b>*</b> <small>받고 싶어요</small></span>
+        <div id="regWants" class="item-rows"></div>
+        <button type="button" class="btn dashed" id="regAddWant">＋ 희망 품목 추가</button>
+      </div>
+
+      <label class="field">
+        <span class="fl">한 줄 메모 <small>선택 · 최대 200자</small></span>
+        <input id="regNote" class="text-input" maxlength="200" placeholder="예: 99개(1뭉) 단위로 교환 원해요" autocomplete="off" />
+      </label>
+
+      <label class="field">
+        <span class="fl">글 관리 암호 <b>*</b> <small>4자리 이상 · 진행/완료/삭제에 사용</small></span>
+        <input id="regPin" class="text-input" type="password" inputmode="numeric" maxlength="32" placeholder="비밀번호 (4자리 이상)" autocomplete="new-password" />
+      </label>
+
+      <p id="regError" class="error" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close="registerModal">취소</button>
+        <button type="button" class="btn primary" id="regSubmit">등록하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── 재료 선택 모달 ───────── -->
+<div class="modal" id="pickerModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal-head">
+      <h2 id="pickerTitle">재료 선택</h2>
+      <button type="button" class="x" data-close="pickerModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <input id="pickerSearch" class="search-input" type="search" placeholder="재료명 또는 초성 검색 (예: 자갈, ㅈㄱ)" autocomplete="off" />
+      <div id="pickerList" class="picker-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── 교환 신청 모달 ───────── -->
+<div class="modal" id="applyModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <div class="modal-head">
+      <h2 id="applyTitle">교환 신청</h2>
+      <button type="button" class="x" data-close="applyModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="applyPostInfo" class="apply-info"></div>
+
+      <div class="field">
+        <span class="fl">내가 드릴 품목 <small>상대가 원하는 품목 · 수량 조절 가능</small></span>
+        <div id="applyMine" class="item-rows"></div>
+        <button type="button" class="btn dashed" id="applyAddMine">＋ 품목 추가</button>
+      </div>
+
+      <div class="field">
+        <span class="fl">내가 받을 품목 <small>상대가 제공하는 품목 · 수량 조절 가능</small></span>
+        <div id="applyTheirs" class="item-rows"></div>
+        <button type="button" class="btn dashed" id="applyAddTheirs">＋ 품목 추가</button>
+      </div>
+
+      <div id="applySummary" class="summary"></div>
+      <div id="applyVerdict" class="verdict neutral"></div>
+
+      <details class="text-preview">
+        <summary>복사될 카톡 텍스트 미리보기</summary>
+        <pre id="applyPreview"></pre>
+      </details>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close="applyModal">닫기</button>
+        <button type="button" class="btn primary" id="applyCopy">📋 카톡용 텍스트 복사</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── 글 관리(암호) 모달 ───────── -->
+<div class="modal" id="pinModal" hidden>
+  <div class="modal-card small" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-head">
+      <h2 id="pinTitle">글 관리</h2>
+      <button type="button" class="x" data-close="pinModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="pinDesc" class="hint" style="margin-top:0;margin-bottom:10px"></p>
+      <label class="field">
+        <span class="fl">글 관리 암호</span>
+        <input id="pinInput" class="text-input" type="password" inputmode="numeric" maxlength="32" placeholder="등록 때 설정한 암호" autocomplete="off" />
+      </label>
+      <p id="pinError" class="error" hidden></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close="pinModal">취소</button>
+        <button type="button" class="btn primary" id="pinConfirm">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     상수 · 상태
+     ========================================================= */
+  const LS_FAVS = "myhomeBoardFavs";
+  const LS_APPS = "myhomeBoardApplications";
+  const STATUS_LABEL = { open: "모집 중", reserved: "진행 중", done: "완료" };
+  const STATUS_ICON = { open: "🟢", reserved: "🟡", done: "⚪" };
+
+  let catalog = [];
+  let machineActive = false;
+  let posts = [];
+  let favs = [];
+  let myApps = [];
+
+  const filters = { q: "", status: "all", basis: "all", showDone: false };
+
+  let draft = null;           // 등록 모달 초안
+  let pickerCb = null;        // 재료 선택 콜백
+  let applyState = null;      // 교환 신청 상태
+  let pinState = null;        // 글 관리 상태
+
+  /* =========================================================
+     유틸
+     ========================================================= */
+  function el(tag, attrs, ...children) {
+    const n = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k === "style") n.style.cssText = v;
+        else if (k.startsWith("on") && typeof v === "function") n.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (v === true) n.setAttribute(k, "");
+        else n.setAttribute(k, String(v));
+      }
+    }
+    for (const c of children.flat()) {
+      if (c === null || c === undefined || c === false) continue;
+      n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return n;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function loadLS(key, fallback) {
+    try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; }
+  }
+  function saveLS(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function openModal(id) { document.getElementById(id).hidden = false; }
+  function closeModal(id) { document.getElementById(id).hidden = true; }
+
+  /* =========================================================
+     초성 검색 · 재료/시세
+     ========================================================= */
+  const CHOSUNG_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  function getChosung(str) {
+    let result = "";
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i) - 44032;
+      if (code >= 0 && code <= 11171) result += CHOSUNG_LIST[Math.floor(code / 588)];
+      else result += str[i];
+    }
+    return result;
+  }
+  function matchKoreanSearch(target, query) {
+    const q = String(query || "").trim().toLowerCase().replace(/\s+/g, "");
+    if (!q) return true;
+    const t = String(target || "").toLowerCase().replace(/\s+/g, "");
+    if (t.includes(q)) return true;
+    return getChosung(t).includes(q);
+  }
+
+  function itemByName(name) {
+    return catalog.find(x => x.name === name) || { name: name, normal: 0, high: null, icon: "📦", bg: "#EFE7D8", border: "#C4D2BF" };
+  }
+  function unitPrice(item, basis) {
+    if (!item) return 0;
+    if (basis === "high" && item.high !== null && item.high !== undefined && Number.isFinite(Number(item.high))) return Number(item.high);
+    return Number(item.normal) || 0;
+  }
+  function fmtPrice(v) {
+    const n = Number(v) || 0;
+    return n.toLocaleString("en-US", { useGrouping: false, minimumFractionDigits: 1, maximumFractionDigits: 4 });
+  }
+  function fmtGold(v) {
+    const n = Math.round((Number(v) || 0) * 10000) || 0;
+    return n.toLocaleString("ko-KR") + "원";
+  }
+  function fmtSigned(v, digits) {
+    const raw = Number(v) || 0;
+    const n = Math.abs(raw) < 0.0005 ? 0 : raw;
+    const s = n > 0 ? "+" : (n < 0 ? "−" : "");
+    return s + Math.abs(n).toFixed(digits == null ? 1 : digits);
+  }
+  function basisLabel(b) { return b === "high" ? "상한가" : "표준가"; }
+  function condShort(p) {
+    if (p.rateMode === "plus") return "+" + p.ratePercent + "% 허용";
+    if (p.rateMode === "minus") return "−" + p.ratePercent + "% 허용";
+    return "정가";
+  }
+  function condLong(p) {
+    if (p.rateMode === "plus") return "이익 허용 +" + p.ratePercent + "% (게시자: 받는 가치가 주는 가치보다 최대 +" + p.ratePercent + "% 많아도 교환)";
+    if (p.rateMode === "minus") return "손해 허용 −" + p.ratePercent + "% (게시자: 받는 가치가 주는 가치보다 최대 −" + p.ratePercent + "% 적어도 교환)";
+    return "정가 (시세 합계가 서로 같아야 교환)";
+  }
+  function timeAgo(ts) {
+    const diff = Date.now() - Number(ts || 0);
+    if (diff < 60 * 1000) return "방금 전";
+    if (diff < 60 * 60 * 1000) return Math.floor(diff / 60000) + "분 전";
+    if (diff < 24 * 60 * 60 * 1000) return Math.floor(diff / 3600000) + "시간 전";
+    const d = new Date(Number(ts));
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+
+  function iconEl(item, size) {
+    const px = size || 34;
+    const box = el("span", { class: "ico", style: "width:" + px + "px;height:" + px + "px;flex-basis:" + px + "px;background:" + (item.bg || "#EFE7D8") + ";border-color:" + (item.border || "#C4D2BF"), "aria-hidden": "true" });
+    if (item.image) {
+      const img = el("img", { src: item.image, alt: "", loading: "lazy", draggable: "false" });
+      img.addEventListener("error", () => { img.remove(); box.textContent = item.icon || "📦"; });
+      box.append(img);
+    } else {
+      box.textContent = item.icon || "📦";
+    }
+    return box;
+  }
+
+  /* =========================================================
+     데이터 로드
+     ========================================================= */
+  async function loadCatalog() {
+    let base = [];
+    try {
+      const r = await fetch("/catalog-base.json", { cache: "no-store" });
+      if (r.ok) base = await r.json();
+    } catch (e) {}
+    catalog = Array.isArray(base) ? base.slice() : [];
+    try {
+      const r = await fetch("/api/market", { cache: "no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        for (const i of (d.catalog || [])) {
+          if (!i || !i.name) continue;
+          const ex = catalog.find(j => j.name === i.name);
+          if (ex) Object.assign(ex, i); else catalog.push(i);
+        }
+        const cotton = catalog.find(j => j.name === "솜");
+        if (cotton && Math.abs(Number(cotton.normal) - 0.1212121212121212) < 1e-6) { cotton.normal = 0.4; cotton.high = 0.4; }
+        machineActive = !!(d.until && Date.parse(d.until) > Date.now());
+        if (machineActive) {
+          for (const i of catalog) {
+            const p = Number(d.rates && d.rates[i.name]);
+            if (p > 0 && p <= 50) {
+              i.normal = i.normal * (1 - p / 100);
+              if (i.high !== null && i.high !== undefined) i.high = i.high * (1 - p / 100);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    document.getElementById("machineNote").hidden = !machineActive;
+  }
+
+  async function loadPosts() {
+    try {
+      const r = await fetch("/api/board?status=all&limit=200", { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      posts = Array.isArray(d.items) ? d.items : [];
+      posts.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+    } catch (e) {
+      posts = [];
+      toast("게시글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+    }
+  }
+
+  /* =========================================================
+     카드 목록 렌더링
+     ========================================================= */
+  function postTotal(list, basis) {
+    let total = 0;
+    for (const r of (list || [])) total += unitPrice(itemByName(r.name), basis) * (Number(r.qty) || 0);
+    return total;
+  }
+
+  function sideRowsEl(list, basis) {
+    const wrap = el("div");
+    for (const r of (list || [])) {
+      const it = itemByName(r.name);
+      const unit = unitPrice(it, basis);
+      const sub = unit * (Number(r.qty) || 0);
+      wrap.append(el("div", { class: "irow" },
+        iconEl(it, 34),
+        el("div", { class: "iinfo" },
+          el("div", { class: "iname", text: r.name }),
+          el("div", { class: "iprice", text: "개당 " + fmtPrice(unit) + " · 합계 " + fmtPrice(sub) })
+        ),
+        el("span", { class: "iqty-tag", text: "×" + r.qty + " " }, el("small", { text: "(" + fmtPrice(sub) + ")" }))
+      ));
+    }
+    return wrap;
+  }
+
+  function cardEl(p) {
+    const basis = p.priceBasis === "high" ? "high" : "normal";
+    const status = STATUS_LABEL[p.status] ? p.status : "open";
+    const isFav = favs.includes(p.id);
+    const offerTotal = postTotal(p.offers, basis);
+    const wantTotal = postTotal(p.wants, basis);
+
+    const card = el("article", { class: "card is-" + status, "data-id": p.id });
+
+    const favBtn = el("button", { type: "button", class: "fav" + (isFav ? " on" : ""), "aria-label": isFav ? "즐겨찾기 해제" : "즐겨찾기", "aria-pressed": isFav ? "true" : "false", text: isFav ? "★" : "☆" });
+    favBtn.addEventListener("click", () => toggleFav(p.id));
+
+    card.append(
+      el("div", { class: "card-top" },
+        el("div", { class: "who" },
+          el("span", { class: "nick", text: p.nickname }),
+          el("span", { class: "time", text: timeAgo(p.ts) + (p.status === "done" ? " · 교환 완료" : "") })
+        ),
+        favBtn
+      )
+    );
+
+    card.append(el("div", { class: "badges" },
+      el("span", { class: "badge st-" + status, text: STATUS_ICON[status] + " " + STATUS_LABEL[status] }),
+      el("span", { class: "badge " + (basis === "high" ? "b-high" : "b-normal"), text: basisLabel(basis) + " 기준" }),
+      el("span", { class: "badge c-" + p.rateMode, text: condShort(p), title: condLong(p) })
+    ));
+
+    card.append(
+      el("div", { class: "side offer" },
+        el("div", { class: "side-head" },
+          el("span", { class: "side-title" }, "제공 ", el("small", { text: "줄 수 있어요" })),
+          el("span", { class: "side-total", text: "합계 " + fmtPrice(offerTotal) })
+        ),
+        sideRowsEl(p.offers, basis)
+      ),
+      el("div", { class: "swap-line", text: "⇅" }),
+      el("div", { class: "side want" },
+        el("div", { class: "side-head" },
+          el("span", { class: "side-title" }, "희망 ", el("small", { text: "받고 싶어요" })),
+          el("span", { class: "side-total", text: "합계 " + fmtPrice(wantTotal) })
+        ),
+        sideRowsEl(p.wants, basis)
+      )
+    );
+
+    if (p.note) card.append(el("p", { class: "note", text: "“" + p.note + "”" }));
+
+    const actions = el("div", { class: "card-actions" });
+    if (status !== "done") {
+      actions.append(el("button", { type: "button", class: "btn primary apply", text: "🤝 교환 신청", onClick: () => openApply(p) }));
+    }
+    if (status === "open") {
+      actions.append(el("button", { type: "button", class: "btn ghost small", text: "▶ 진행 중", onClick: () => askPin("patch", p, "reserved", "「진행 중」으로 바꿀까요?") }));
+    } else if (status === "reserved") {
+      actions.append(el("button", { type: "button", class: "btn ghost small", text: "↩ 모집 중", onClick: () => askPin("patch", p, "open", "다시 「모집 중」으로 바꿀까요?") }));
+    } else if (status === "done") {
+      actions.append(el("button", { type: "button", class: "btn ghost small", text: "↩ 다시 모집", onClick: () => askPin("patch", p, "open", "다시 「모집 중」으로 바꿀까요?") }));
+    }
+    if (status !== "done") {
+      actions.append(el("button", { type: "button", class: "btn ghost small", text: "✔ 교환 완료", onClick: () => askPin("patch", p, "done", "교환 완료 처리하면 기본 목록에서 숨겨져요. 완료할까요?") }));
+    }
+    actions.append(el("button", { type: "button", class: "btn danger small", text: "🗑 삭제", onClick: () => askPin("delete", p, null, "이 글을 삭제할까요? 되돌릴 수 없어요.") }));
+    card.append(actions);
+
+    return card;
+  }
+
+  function filteredPosts() {
+    const q = filters.q;
+    return posts.filter(p => {
+      if (filters.basis !== "all" && p.priceBasis !== filters.basis) return false;
+      if (filters.status === "open") { if (p.status !== "open") return false; }
+      else if (filters.status === "reserved") { if (p.status !== "reserved") return false; }
+      else if (filters.status === "fav") { if (!favs.includes(p.id)) return false; if (p.status === "done" && !filters.showDone) return false; }
+      else { if (p.status === "done" && !filters.showDone) return false; }
+      if (q) {
+        const names = (p.offers || []).concat(p.wants || []).map(x => x.name);
+        if (!names.some(n => matchKoreanSearch(n, q))) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderList() {
+    const listRoot = document.getElementById("cardList");
+    const emptyEl = document.getElementById("emptyState");
+    const emptyText = document.getElementById("emptyText");
+    const countEl = document.getElementById("countLabel");
+    const appsSection = document.getElementById("myAppsSection");
+
+    const active = posts.filter(p => p.status !== "done");
+    countEl.textContent = "모집 중 " + posts.filter(p => p.status === "open").length + " · 진행 중 " + posts.filter(p => p.status === "reserved").length + " · 완료 " + posts.filter(p => p.status === "done").length;
+
+    if (filters.status === "mine") {
+      listRoot.hidden = true;
+      emptyEl.hidden = true;
+      appsSection.hidden = false;
+      renderMyApps();
+      return;
+    }
+    appsSection.hidden = true;
+    listRoot.hidden = false;
+
+    const list = filteredPosts();
+    clear(listRoot);
+    if (!list.length) {
+      emptyEl.hidden = false;
+      if (filters.status === "fav") emptyText.textContent = "즐겨찾기한 글이 없어요. 카드의 ☆를 눌러 저장해 보세요!";
+      else if (filters.status === "reserved") emptyText.textContent = "진행 중인 교환 글이 없어요.";
+      else if (filters.status === "open") emptyText.textContent = "모집 중인 교환 글이 없어요.";
+      else if (filters.q) emptyText.textContent = "검색 결과가 없어요. 다른 재료명이나 초성으로 찾아보세요.";
+      else if (filters.basis !== "all" && posts.some(p => p.status !== "done" || filters.showDone)) emptyText.textContent = "선택한 가격 기준(" + basisLabel(filters.basis) + ")에 맞는 글이 없어요.";
+      else if (posts.some(p => p.status === "done") && !filters.showDone) emptyText.textContent = "모집 중인 글이 없어요. 완료된 글은 「완료 글 보기」로 확인할 수 있어요.";
+      else emptyText.textContent = "아직 등록된 교환 글이 없어요. 첫 교환 글을 남겨 보세요!";
+      return;
+    }
+    emptyEl.hidden = true;
+    for (const p of list) listRoot.append(cardEl(p));
+  }
+
+  function toggleFav(id) {
+    const idx = favs.indexOf(id);
+    if (idx >= 0) favs.splice(idx, 1); else favs.push(id);
+    saveLS(LS_FAVS, favs);
+    renderList();
+  }
+
+  /* =========================================================
+     내 신청(진행 관리)
+     ========================================================= */
+  function saveApplication(rec) {
+    const idx = myApps.findIndex(a => a.boardId === rec.boardId);
+    if (idx >= 0) myApps.splice(idx, 1);
+    myApps.unshift(rec);
+    saveLS(LS_APPS, myApps);
+  }
+
+  function renderMyApps() {
+    const root = document.getElementById("myAppsSection");
+    clear(root);
+    if (!myApps.length) {
+      root.append(el("div", { class: "empty", style: "margin-top:0" },
+        el("span", { class: "big", text: "📮" }),
+        el("span", { text: "아직 신청한 교환이 없어요. 카드의 「🤝 교환 신청」에서 카톡용 텍스트를 복사하면 여기에 기록돼요." })
+      ));
+      return;
+    }
+    for (const a of myApps) {
+      const post = posts.find(p => p.id === a.boardId);
+      const st = post ? post.status : "gone";
+      const stBadge = post
+        ? el("span", { class: "badge st-" + st, text: STATUS_ICON[st] + " " + STATUS_LABEL[st] })
+        : el("span", { class: "badge st-done", text: "삭제된 글" });
+      const card = el("div", { class: "app-card" });
+      card.append(
+        el("div", { class: "app-head" },
+          el("div", {},
+            el("div", { class: "app-title", text: "@" + a.nickname + "님께 보낸 교환 제안" }),
+            el("div", { class: "app-meta", text: timeAgo(a.createdAt) })
+          ),
+          stBadge
+        )
+      );
+      card.append(el("div", { class: "app-lines", text: a.summary }));
+      const acts = el("div", { class: "app-actions" });
+      if (post) {
+        acts.append(el("button", { type: "button", class: "btn ghost small", text: "제안 다시 보기 / 복사", onClick: () => openApplyFromRecord(post, a) }));
+      } else {
+        acts.append(el("button", { type: "button", class: "btn ghost small", text: "기록 삭제", onClick: () => { myApps = myApps.filter(x => x.boardId !== a.boardId); saveLS(LS_APPS, myApps); renderMyApps(); } }));
+      }
+      card.append(acts);
+      root.append(card);
+    }
+  }
+
+  /* =========================================================
+     등록 모달
+     ========================================================= */
+  function newDraft() {
+    return { nickname: "", priceBasis: "normal", rateMode: "even", ratePercent: 5, offers: [], wants: [], note: "" };
+  }
+
+  function openRegister() {
+    draft = newDraft();
+    document.getElementById("regNickname").value = "";
+    document.getElementById("regNote").value = "";
+    document.getElementById("regPin").value = "";
+    document.getElementById("regError").hidden = true;
+    document.getElementById("regRateRange").value = "5";
+    document.getElementById("regRateNum").textContent = "5";
+    syncRegisterUI();
+    openModal("registerModal");
+  }
+
+  function syncRegisterUI() {
+    for (const b of document.querySelectorAll("#regBasisSeg button")) b.classList.toggle("on", b.dataset.v === draft.priceBasis);
+    for (const b of document.querySelectorAll("#regModeSeg button")) b.classList.toggle("on", b.dataset.v === draft.rateMode);
+    document.getElementById("regBasisHint").textContent = draft.priceBasis === "high"
+      ? "상한가 기준 — 계산기의 상한 시세로 교환 가치를 매겨요."
+      : "표준가 기준 — 계산기의 기본(표준) 시세로 교환 가치를 매겨요.";
+    const rateWrap = document.getElementById("regRateWrap");
+    rateWrap.hidden = draft.rateMode === "even";
+    document.getElementById("regRateNum").textContent = String(draft.ratePercent);
+    const hint = document.getElementById("regRateHint");
+    if (draft.rateMode === "plus") hint.textContent = "이익 허용 +" + draft.ratePercent + "% — 내가 받는 가치가 주는 가치보다 최대 +" + draft.ratePercent + "% 많아도 교환해요.";
+    else if (draft.rateMode === "minus") hint.textContent = "손해 허용 −" + draft.ratePercent + "% — 내가 받는 가치가 주는 가치보다 최대 −" + draft.ratePercent + "% 적어도 교환해요.";
+    else hint.textContent = "";
+
+    renderDraftRows("regOffers", draft.offers);
+    renderDraftRows("regWants", draft.wants);
+  }
+
+  function renderDraftRows(containerId, list) {
+    const root = document.getElementById(containerId);
+    clear(root);
+    for (const r of list) {
+      const it = itemByName(r.name);
+      const unit = unitPrice(it, draft.priceBasis);
+      const subEl = el("div", { class: "iprice", text: "개당 " + fmtPrice(unit) + " · 합계 " + fmtPrice(unit * r.qty) });
+      const qtyInput = el("input", { type: "number", min: "1", max: "999999", inputmode: "numeric", value: String(r.qty), "aria-label": r.name + " 수량" });
+      const refresh = () => {
+        const u = unitPrice(itemByName(r.name), draft.priceBasis);
+        subEl.textContent = "개당 " + fmtPrice(u) + " · 합계 " + fmtPrice(u * r.qty);
+      };
+      qtyInput.addEventListener("input", () => {
+        const v = parseInt(qtyInput.value, 10);
+        if (Number.isFinite(v) && v >= 1) { r.qty = Math.min(999999, v); refresh(); }
+      });
+      qtyInput.addEventListener("blur", () => {
+        let v = parseInt(qtyInput.value, 10);
+        if (!Number.isFinite(v) || v < 1) v = 1;
+        v = Math.min(999999, v);
+        r.qty = v; qtyInput.value = String(v); refresh();
+      });
+      const minus = el("button", { type: "button", "aria-label": "수량 줄이기", text: "−" });
+      const plus = el("button", { type: "button", "aria-label": "수량 늘리기", text: "＋" });
+      minus.addEventListener("click", () => { r.qty = Math.max(1, r.qty - 1); qtyInput.value = String(r.qty); refresh(); });
+      plus.addEventListener("click", () => { r.qty = Math.min(999999, r.qty + 1); qtyInput.value = String(r.qty); refresh(); });
+      const rm = el("button", { type: "button", class: "rm", "aria-label": "품목 빼기", text: "✕" });
+      rm.addEventListener("click", () => { const i = list.indexOf(r); if (i >= 0) list.splice(i, 1); renderDraftRows(containerId, list); });
+
+      root.append(el("div", { class: "irow" },
+        iconEl(it, 34),
+        el("div", { class: "iinfo" }, el("div", { class: "iname", text: r.name }), subEl),
+        el("div", { class: "qty" }, minus, qtyInput, plus),
+        rm
+      ));
+    }
+  }
+
+  function draftAddItem(list, name) {
+    const ex = list.find(x => x.name === name);
+    if (ex) ex.qty = Math.min(999999, ex.qty + 1);
+    else list.push({ name: name, qty: 1 });
+  }
+
+  async function submitRegister() {
+    const errEl = document.getElementById("regError");
+    errEl.hidden = true;
+    const fail = (msg) => { errEl.textContent = msg; errEl.hidden = false; };
+
+    draft.nickname = document.getElementById("regNickname").value.trim();
+    draft.note = document.getElementById("regNote").value.trim();
+    const pin = document.getElementById("regPin").value.trim();
+
+    if (!draft.nickname) return fail("닉네임을 입력해 주세요.");
+    if (!draft.offers.length) return fail("제공 가능한 품목을 1개 이상 추가해 주세요.");
+    if (!draft.wants.length) return fail("교환 희망 품목을 1개 이상 추가해 주세요.");
+    if (pin.length < 4) return fail("글 관리 암호는 4자리 이상 입력해 주세요.");
+
+    const payload = {
+      nickname: draft.nickname,
+      priceBasis: draft.priceBasis,
+      rateMode: draft.rateMode,
+      ratePercent: draft.rateMode === "even" ? 0 : draft.ratePercent,
+      offers: draft.offers.map(x => ({ name: x.name, qty: x.qty })),
+      wants: draft.wants.map(x => ({ name: x.name, qty: x.qty })),
+      note: draft.note,
+      pin: pin,
+    };
+
+    const btn = document.getElementById("regSubmit");
+    btn.disabled = true;
+    try {
+      const r = await fetch("/api/board", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) return fail(d.error || "등록하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      closeModal("registerModal");
+      toast("교환 글을 등록했어요! 🎉");
+      await loadPosts();
+      renderList();
+    } catch (e) {
+      fail("네트워크 오류로 등록하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* =========================================================
+     재료 선택 모달
+     ========================================================= */
+  let pickerBasis = "normal";
+  function openPicker(title, basis, cb) {
+    pickerBasis = basis || "normal";
+    pickerCb = cb;
+    document.getElementById("pickerTitle").textContent = title || "재료 선택";
+    const input = document.getElementById("pickerSearch");
+    input.value = "";
+    renderPickerList("");
+    openModal("pickerModal");
+    setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+  }
+  function renderPickerList(q) {
+    const root = document.getElementById("pickerList");
+    clear(root);
+    const list = catalog.filter(it => matchKoreanSearch(it.name, q));
+    if (!list.length) {
+      root.append(el("div", { class: "hint", style: "grid-column:1/-1;text-align:center;padding:18px 0", text: "검색 결과가 없어요." }));
+      return;
+    }
+    for (const it of list) {
+      const btn = el("button", { type: "button", class: "pick-item" },
+        iconEl(it, 32),
+        el("div", { style: "min-width:0" },
+          el("div", { class: "pick-name", text: it.name }),
+          el("div", { class: "pick-price", text: basisLabel(pickerBasis) + " " + fmtPrice(unitPrice(it, pickerBasis)) })
+        )
+      );
+      btn.addEventListener("click", () => {
+        const cb = pickerCb;
+        closeModal("pickerModal");
+        if (cb) cb(it.name);
+      });
+      root.append(btn);
+    }
+  }
+
+  /* =========================================================
+     교환 신청 모달
+     ========================================================= */
+  function applyCalc() {
+    const p = applyState.post;
+    const basis = p.priceBasis === "high" ? "high" : "normal";
+    const mineTotal = applyState.mine.reduce((s, r) => s + unitPrice(itemByName(r.name), basis) * r.qty, 0);
+    const theirsTotal = applyState.theirs.reduce((s, r) => s + unitPrice(itemByName(r.name), basis) * r.qty, 0);
+    const rawDiff = theirsTotal - mineTotal; // 신청자 기준 차익
+    const diff = Math.abs(rawDiff) < 0.00005 ? 0 : rawDiff;
+    const myRate = mineTotal > 0 ? (diff / mineTotal) * 100 : 0;
+    const authorRate = theirsTotal > 0 ? ((mineTotal - theirsTotal) / theirsTotal) * 100 : 0; // 게시자 손익률 (받는−주는)/주는
+    let ok = null;
+    if (applyState.mine.length && applyState.theirs.length && theirsTotal > 0 && mineTotal > 0) {
+      const eps = 0.5;
+      if (p.rateMode === "plus") ok = authorRate >= -eps && authorRate <= p.ratePercent + eps;
+      else if (p.rateMode === "minus") ok = authorRate >= -p.ratePercent - eps && authorRate <= eps;
+      else ok = Math.abs(authorRate) <= eps;
+    }
+    return { mineTotal, theirsTotal, diff, myRate, authorRate, ok };
+  }
+
+  function renderApplyRows(containerId, list, which) {
+    const root = document.getElementById(containerId);
+    clear(root);
+    const p = applyState.post;
+    const basis = p.priceBasis === "high" ? "high" : "normal";
+    for (const r of list) {
+      const it = itemByName(r.name);
+      const unit = unitPrice(it, basis);
+      const subEl = el("div", { class: "iprice", text: "개당 " + fmtPrice(unit) + " · 합계 " + fmtPrice(unit * r.qty) });
+      const qtyInput = el("input", { type: "number", min: "1", max: "999999", inputmode: "numeric", value: String(r.qty), "aria-label": r.name + " 수량" });
+      const refresh = () => {
+        const u = unitPrice(itemByName(r.name), basis);
+        subEl.textContent = "개당 " + fmtPrice(u) + " · 합계 " + fmtPrice(u * r.qty);
+        recalcApply();
+      };
+      qtyInput.addEventListener("input", () => { const v = parseInt(qtyInput.value, 10); if (Number.isFinite(v) && v >= 1) { r.qty = Math.min(999999, v); subEl.textContent = "개당 " + fmtPrice(unit) + " · 합계 " + fmtPrice(unit * r.qty); recalcApply(); } });
+      qtyInput.addEventListener("blur", () => { let v = parseInt(qtyInput.value, 10); if (!Number.isFinite(v) || v < 1) v = 1; v = Math.min(999999, v); r.qty = v; qtyInput.value = String(v); refresh(); });
+      const minus = el("button", { type: "button", "aria-label": "수량 줄이기", text: "−" });
+      const plus = el("button", { type: "button", "aria-label": "수량 늘리기", text: "＋" });
+      minus.addEventListener("click", () => { r.qty = Math.max(1, r.qty - 1); qtyInput.value = String(r.qty); refresh(); });
+      plus.addEventListener("click", () => { r.qty = Math.min(999999, r.qty + 1); qtyInput.value = String(r.qty); refresh(); });
+      const rm = el("button", { type: "button", class: "rm", "aria-label": "품목 빼기", text: "✕" });
+      rm.addEventListener("click", () => { const i = list.indexOf(r); if (i >= 0) list.splice(i, 1); renderApplyRows(containerId, list, which); recalcApply(); });
+
+      root.append(el("div", { class: "irow" },
+        iconEl(it, 34),
+        el("div", { class: "iinfo" }, el("div", { class: "iname", text: r.name }), subEl),
+        el("div", { class: "qty" }, minus, qtyInput, plus),
+        rm
+      ));
+    }
+  }
+
+  function recalcApply() {
+    if (!applyState) return;
+    const p = applyState.post;
+    const c = applyCalc();
+    const basis = p.priceBasis === "high" ? "high" : "normal";
+    const diffCls = c.diff > 0 ? "diff-pos" : (c.diff < 0 ? "diff-neg" : "");
+
+    const sumRoot = document.getElementById("applySummary");
+    clear(sumRoot);
+    sumRoot.append(
+      el("div", { class: "sum-row" }, el("span", { text: "내가 드리는 시세 합계" }), el("b", { text: fmtPrice(c.mineTotal) + " (" + fmtGold(c.mineTotal) + ")" })),
+      el("div", { class: "sum-row" }, el("span", { text: "내가 받는 시세 합계" }), el("b", { text: fmtPrice(c.theirsTotal) + " (" + fmtGold(c.theirsTotal) + ")" })),
+      el("div", { class: "sum-row" }, el("span", { text: "내 차익 (받는 − 주는)" }), el("b", { class: diffCls, text: fmtSigned(c.diff) + " (" + fmtGold(c.diff) + ") · " + fmtSigned(c.myRate) + "%" }))
+    );
+
+    const vRoot = document.getElementById("applyVerdict");
+    vRoot.className = "verdict " + (c.ok === null ? "neutral" : (c.ok ? "ok" : "bad"));
+    clear(vRoot);
+    if (c.ok === null) {
+      vRoot.append(el("div", { text: "품목과 수량을 설정하면 게시자 조건과 비교해 드려요." }));
+    } else {
+      const head = c.ok ? "✅ 게시자 조건 충족" : "⚠️ 게시자 조건 범위 밖";
+      vRoot.append(
+        el("div", { text: head }),
+        el("small", { text: "게시자 기준 손익률 " + fmtSigned(c.authorRate) + "% · 조건: " + condLong(p) + " · 시세 기준: " + basisLabel(basis) })
+      );
+    }
+
+    document.getElementById("applyPreview").textContent = buildApplyText();
+  }
+
+  function buildApplyText() {
+    const p = applyState.post;
+    const c = applyCalc();
+    const basis = p.priceBasis === "high" ? "high" : "normal";
+    const lines = [];
+    lines.push("@" + p.nickname + "님 안녕하세요! 마이홈 교환 게시판 글 보고 연락드려요 :)");
+    lines.push("");
+    lines.push("[제가 드릴게요]");
+    if (applyState.mine.length) {
+      for (const r of applyState.mine) {
+        const u = unitPrice(itemByName(r.name), basis);
+        lines.push("· " + r.name + " " + r.qty + "개 (개당 " + fmtPrice(u) + " · 합계 " + fmtPrice(u * r.qty) + ")");
+      }
+    } else lines.push("· (없음)");
+    lines.push("");
+    lines.push("[제가 받고 싶어요]");
+    if (applyState.theirs.length) {
+      for (const r of applyState.theirs) {
+        const u = unitPrice(itemByName(r.name), basis);
+        lines.push("· " + r.name + " " + r.qty + "개 (개당 " + fmtPrice(u) + " · 합계 " + fmtPrice(u * r.qty) + ")");
+      }
+    } else lines.push("· (없음)");
+    lines.push("");
+    lines.push("· 시세 기준: " + basisLabel(basis));
+    lines.push("· 내가 드림 " + fmtPrice(c.mineTotal) + " / 내가 받음 " + fmtPrice(c.theirsTotal) + " / 내 차익 " + fmtSigned(c.diff) + " (" + fmtSigned(c.myRate) + "%)");
+    const verdict = c.ok === null ? "" : (c.ok ? " → ✅ 조건 충족" : " → ⚠️ 조건 범위 밖");
+    lines.push("· 게시자 조건: " + condShort(p) + verdict + " (게시자 기준 " + fmtSigned(c.authorRate) + "%)");
+    lines.push("");
+    lines.push("가능하실까요? 편하실 때 답장 부탁드려요!");
+    lines.push(location.origin + "/board");
+    return lines.join("\n");
+  }
+
+  function openApply(post) {
+    applyState = {
+      post: post,
+      mine: (post.wants || []).map(x => ({ name: x.name, qty: x.qty })),
+      theirs: (post.offers || []).map(x => ({ name: x.name, qty: x.qty })),
+    };
+    renderApplyUI();
+    openModal("applyModal");
+  }
+  function openApplyFromRecord(post, rec) {
+    applyState = {
+      post: post,
+      mine: (rec.mine || []).map(x => ({ name: x.name, qty: x.qty })),
+      theirs: (rec.theirs || []).map(x => ({ name: x.name, qty: x.qty })),
+    };
+    renderApplyUI();
+    openModal("applyModal");
+  }
+  function renderApplyUI() {
+    const p = applyState.post;
+    document.getElementById("applyTitle").textContent = "🤝 " + p.nickname + "님께 교환 신청";
+    const info = document.getElementById("applyPostInfo");
+    clear(info);
+    info.append(
+      el("div", { class: "ai-nick", text: "@" + p.nickname + "님의 교환글" }),
+      el("div", { text: "가격 기준: " + basisLabel(p.priceBasis) + " · 조건: " + condLong(p) }),
+      el("div", { class: "hint", style: "margin-top:4px", text: "수량과 품목을 자유롭게 조절해 보세요. 아래 시세와 조건 충족 여부가 실시간으로 다시 계산돼요." })
+    );
+    renderApplyRows("applyMine", applyState.mine, "mine");
+    renderApplyRows("applyTheirs", applyState.theirs, "theirs");
+    recalcApply();
+  }
+
+  async function copyApplyText() {
+    if (!applyState) return;
+    const c = applyCalc();
+    if (!applyState.mine.length || !applyState.theirs.length) {
+      toast("드릴 품목과 받을 품목을 각각 1개 이상 넣어 주세요.");
+      return;
+    }
+    const text = buildApplyText();
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) { copied = false; }
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch (e) { copied = false; }
+    }
+    if (!copied) {
+      toast("복사에 실패했어요. 미리보기 텍스트를 길게 눌러 복사해 주세요.");
+      return;
+    }
+    // 내 신청 기록 저장 (진행 상태 확인용)
+    const p = applyState.post;
+    const basis = p.priceBasis === "high" ? "high" : "normal";
+    const summary = "드림: " + applyState.mine.map(r => r.name + " " + r.qty + "개").join(", ")
+      + "\n받음: " + applyState.theirs.map(r => r.name + " " + r.qty + "개").join(", ")
+      + "\n차익: " + fmtSigned(c.diff) + " (" + fmtSigned(c.myRate) + "%) · " + basisLabel(basis) + " 기준 · 조건: " + condShort(p) + (c.ok === null ? "" : (c.ok ? " (조건 충족)" : " (조건 밖)"));
+    saveApplication({
+      boardId: p.id,
+      nickname: p.nickname,
+      mine: applyState.mine.map(r => ({ name: r.name, qty: r.qty })),
+      theirs: applyState.theirs.map(r => ({ name: r.name, qty: r.qty })),
+      summary: summary,
+      text: text,
+      createdAt: Date.now(),
+    });
+    toast("카톡용 텍스트를 복사했어요! 카톡에서 @닉네임 멘션과 함께 붙여넣어 보내세요.");
+  }
+
+  /* =========================================================
+     글 관리(암호) 모달
+     ========================================================= */
+  function askPin(type, post, status, desc) {
+    pinState = { type: type, id: post.id, status: status };
+    document.getElementById("pinTitle").textContent = type === "delete" ? "🗑 글 삭제" : (status === "done" ? "✔ 교환 완료" : (status === "reserved" ? "▶ 진행 중" : "↩ 다시 모집"));
+    document.getElementById("pinDesc").textContent = desc || "";
+    const input = document.getElementById("pinInput");
+    input.value = "";
+    document.getElementById("pinError").hidden = true;
+    openModal("pinModal");
+    setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+  }
+
+  async function confirmPin() {
+    if (!pinState) return;
+    const errEl = document.getElementById("pinError");
+    errEl.hidden = true;
+    const pin = document.getElementById("pinInput").value.trim();
+    if (!pin) { errEl.textContent = "글 관리 암호를 입력해 주세요."; errEl.hidden = false; return; }
+
+    const btn = document.getElementById("pinConfirm");
+    btn.disabled = true;
+    try {
+      let r;
+      if (pinState.type === "patch") {
+        r = await fetch("/api/board", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: pinState.id, status: pinState.status, pin: pin }) });
+      } else {
+        r = await fetch("/api/board?id=" + encodeURIComponent(pinState.id), { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: pinState.id, pin: pin }) });
+      }
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 401) { errEl.textContent = "암호가 맞지 않습니다."; errEl.hidden = false; return; }
+      if (r.status === 404) { errEl.textContent = "이미 삭제된 글이에요."; errEl.hidden = false; return; }
+      if (!r.ok || !d.ok) { errEl.textContent = d.error || "처리하지 못했어요. 잠시 후 다시 시도해 주세요."; errEl.hidden = false; return; }
+      if (pinState.type === "delete") {
+        const fi = favs.indexOf(pinState.id);
+        if (fi >= 0) { favs.splice(fi, 1); saveLS(LS_FAVS, favs); }
+      }
+      closeModal("pinModal");
+      if (pinState.type === "delete") toast("글을 삭제했어요.");
+      else if (pinState.status === "done") toast("교환 완료! 기본 목록에서 숨겼어요.");
+      else if (pinState.status === "reserved") toast("진행 중으로 바꿨어요.");
+      else toast("다시 모집 중으로 바꿨어요.");
+      await loadPosts();
+      renderList();
+    } catch (e) {
+      errEl.textContent = "네트워크 오류로 처리하지 못했어요. 잠시 후 다시 시도해 주세요.";
+      errEl.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* =========================================================
+     이벤트 바인딩
+     ========================================================= */
+  function bindEvents() {
+    document.getElementById("openRegisterTop").addEventListener("click", openRegister);
+    document.getElementById("openRegisterFab").addEventListener("click", openRegister);
+
+    // 검색
+    let searchTimer = null;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      const v = e.target.value;
+      searchTimer = setTimeout(() => { filters.q = v; renderList(); }, 120);
+    });
+
+    // 상태 슬라이서
+    document.getElementById("statusSlicer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-status]");
+      if (!btn) return;
+      filters.status = btn.dataset.status;
+      for (const b of document.querySelectorAll("#statusSlicer button")) b.classList.toggle("on", b === btn);
+      renderList();
+    });
+    // 가격 기준 슬라이서
+    document.getElementById("basisSlicer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-basis]");
+      if (!btn) return;
+      filters.basis = btn.dataset.basis;
+      for (const b of document.querySelectorAll("#basisSlicer button")) b.classList.toggle("on", b === btn);
+      renderList();
+    });
+    // 완료 글 보기
+    document.getElementById("showDoneToggle").addEventListener("change", (e) => {
+      filters.showDone = !!e.target.checked;
+      renderList();
+    });
+
+    // 모달 닫기 (data-close / 배경 클릭 / ESC)
+    document.addEventListener("click", (e) => {
+      const closeBtn = e.target.closest("[data-close]");
+      if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
+      if (e.target.classList && e.target.classList.contains("modal")) closeModal(e.target.id);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      for (const id of ["registerModal", "pickerModal", "applyModal", "pinModal"]) {
+        const m = document.getElementById(id);
+        if (m && !m.hidden) { closeModal(id); return; }
+      }
+    });
+
+    // 등록 모달
+    document.getElementById("regBasisSeg").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-v]");
+      if (!btn) return;
+      draft.priceBasis = btn.dataset.v;
+      syncRegisterUI();
+    });
+    document.getElementById("regModeSeg").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-v]");
+      if (!btn) return;
+      draft.rateMode = btn.dataset.v;
+      syncRegisterUI();
+    });
+    document.getElementById("regRateRange").addEventListener("input", (e) => {
+      draft.ratePercent = Math.max(1, Math.min(50, parseInt(e.target.value, 10) || 1));
+      syncRegisterUI();
+    });
+    document.getElementById("regAddOffer").addEventListener("click", () => {
+      openPicker("제공 품목 선택", draft.priceBasis, (name) => {
+        draftAddItem(draft.offers, name);
+        renderDraftRows("regOffers", draft.offers);
+      });
+    });
+    document.getElementById("regAddWant").addEventListener("click", () => {
+      openPicker("희망 품목 선택", draft.priceBasis, (name) => {
+        draftAddItem(draft.wants, name);
+        renderDraftRows("regWants", draft.wants);
+      });
+    });
+    document.getElementById("regSubmit").addEventListener("click", submitRegister);
+
+    // 재료 선택 검색
+    document.getElementById("pickerSearch").addEventListener("input", (e) => renderPickerList(e.target.value));
+
+    // 교환 신청 모달
+    document.getElementById("applyAddMine").addEventListener("click", () => {
+      if (!applyState) return;
+      openPicker("내가 드릴 품목 추가", applyState.post.priceBasis, (name) => {
+        draftAddItem(applyState.mine, name);
+        renderApplyRows("applyMine", applyState.mine, "mine");
+        recalcApply();
+      });
+    });
+    document.getElementById("applyAddTheirs").addEventListener("click", () => {
+      if (!applyState) return;
+      openPicker("내가 받을 품목 추가", applyState.post.priceBasis, (name) => {
+        draftAddItem(applyState.theirs, name);
+        renderApplyRows("applyTheirs", applyState.theirs, "theirs");
+        recalcApply();
+      });
+    });
+    document.getElementById("applyCopy").addEventListener("click", copyApplyText);
+
+    // 글 관리
+    document.getElementById("pinConfirm").addEventListener("click", confirmPin);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") confirmPin(); });
+    document.getElementById("pinInput").addEventListener("input", () => { document.getElementById("pinError").hidden = true; });
+  }
+
+  /* =========================================================
+     시작
+     ========================================================= */
+  async function init() {
+    favs = loadLS(LS_FAVS, []);
+    if (!Array.isArray(favs)) favs = [];
+    myApps = loadLS(LS_APPS, []);
+    if (!Array.isArray(myApps)) myApps = [];
+    bindEvents();
+    await loadCatalog();
+    await loadPosts();
+    renderList();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

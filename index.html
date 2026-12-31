@@ -180,6 +180,7 @@ body > main { padding-top: 16px !important; }
         <button type="button" onclick="toggleHelpModal(true)" class="inline-flex items-center justify-center gap-1 bg-[#FAF8F2] text-[#294D3D] font-bold text-xs px-3 py-2 rounded-xl border border-[#C4D2BF] shadow-sm"><span class="w-4 h-4 rounded-full bg-[#294D3D] text-white text-[11px] font-extrabold flex items-center justify-center">?</span><span>사용 도움말</span></button>
         <button type="button" onclick="togglePriceModal(true)" class="inline-flex items-center justify-center gap-1 bg-[#FAF8F2] text-[#294D3D] font-bold text-xs px-3 py-2 rounded-xl border border-[#C4D2BF] shadow-sm">📋 전체 시세표</button>
       </div>
+      <a href="/board" class="mt-2 w-full inline-flex items-center justify-center gap-1.5 bg-[#294D3D] hover:bg-[#1F3D30] text-white font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-xl shadow-sm border border-[#294D3D] transition" style="text-decoration:none"><span>📋 품목 교환 게시판</span><span style="background:#EAB308;color:#294D3D;border-radius:99px;padding:1px 6px;font-size:10px;font-weight:800">NEW</span></a>
     </div>
   </header>
 
@@ -2224,6 +2225,66 @@ html.seoha-preview .freeTabs button[aria-pressed="true"] { background-color: var
       var q = sp2.toString();
       location.href = location.pathname + (q ? '?' + q : '');
     } catch (e) { location.href = location.pathname; }
+  });
+})();
+</script>
+<style>
+#boardOpenModal[hidden]{display:none!important}
+#boardOpenModal *{box-sizing:border-box}
+#boardOpenModal button{-webkit-tap-highlight-color:transparent}
+</style>
+<!-- 🎉 새 기능 오픈 팝업 (교환 게시판) -->
+<div id="boardOpenModal" hidden style="position:fixed;inset:0;z-index:70;background:rgba(20,30,25,.5);display:flex;align-items:center;justify-content:center;padding:14px">
+  <div role="dialog" aria-modal="true" aria-labelledby="boardOpenTitle" style="width:min(100%,420px);max-height:88vh;overflow:auto;background:#FAF8F2;border:1.5px solid #C4D2BF;border-radius:22px;padding:20px 18px 16px;box-shadow:0 18px 44px rgba(0,0,0,.25);position:relative;color:#294D3D;text-align:left">
+    <button type="button" id="boardOpenX" aria-label="닫기" style="position:absolute;top:10px;right:12px;border:none;background:transparent;font-size:20px;font-weight:800;color:#294D3D;opacity:.6;padding:4px 6px;cursor:pointer">✕</button>
+    <div style="text-align:center">
+      <div style="font-size:12px;font-weight:800;color:#8A6200;background:#FFF3CE;border:1px solid #E8C86A;border-radius:99px;display:inline-block;padding:3px 10px;letter-spacing:.02em">🎉 새 기능 오픈!</div>
+      <h2 id="boardOpenTitle" style="margin:12px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3">📋 카드형 품목 교환 게시판</h2>
+      <p style="margin:7px 0 0;font-size:13px;font-weight:600;opacity:.75;line-height:1.55">이제 계산기에서 원하는 교환 상대를 게시판에서 찾아보세요!</p>
+    </div>
+    <ul style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700;line-height:1.45">
+      <li style="display:flex;gap:8px;background:#fff;border:1.5px solid #C4D2BF;border-radius:12px;padding:9px 11px"><span>🏷️</span><span>표준가·상한가 기준 교환글 등록 — 정가 또는 이익·손해 허용 비율 설정</span></li>
+      <li style="display:flex;gap:8px;background:#fff;border:1.5px solid #C4D2BF;border-radius:12px;padding:9px 11px"><span>🗂️</span><span>카드형 게시판 · 즐겨찾기 · 슬라이서 필터 · 초성 검색</span></li>
+      <li style="display:flex;gap:8px;background:#fff;border:1.5px solid #C4D2BF;border-radius:12px;padding:9px 11px"><span>✅</span><span>교환 완료 처리 시 기본 목록에서 자동 숨김</span></li>
+      <li style="display:flex;gap:8px;background:#fff;border:1.5px solid #C4D2BF;border-radius:12px;padding:9px 11px"><span>💬</span><span>교환 신청 → 수량 조절 → <b>@닉네임</b> 멘션 포함 카톡용 텍스트 복사!</span></li>
+    </ul>
+    <p style="margin:11px 0 0;font-size:11.5px;font-weight:600;opacity:.65;line-height:1.55;text-align:center">자체 건의함과 환영님·서하님 전용 페이지도 그대로 편하게 이용해 주세요 💌</p>
+    <a href="/board" id="boardOpenGo" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;background:#294D3D;color:#fff;text-decoration:none;font-size:15px;font-weight:800;border-radius:14px;padding:13px 12px">교환 게시판 보러가기 →</a>
+    <div style="display:flex;gap:8px;margin-top:9px">
+      <button type="button" id="boardOpenToday" style="flex:1;border:1.5px solid #C4D2BF;background:#fff;color:#294D3D;border-radius:12px;padding:10px 8px;font-size:13px;font-weight:800;cursor:pointer">오늘 하루 안 보기</button>
+      <button type="button" id="boardOpenClose" style="flex:1;border:1.5px solid #C4D2BF;background:#fff;color:#294D3D;border-radius:12px;padding:10px 8px;font-size:13px;font-weight:800;cursor:pointer">닫기</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='myhomeNoticeBoardV1';
+  var modal=document.getElementById('boardOpenModal');
+  if(!modal) return;
+  function readState(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+  function remember(obj){try{localStorage.setItem(KEY,JSON.stringify(obj))}catch(e){}}
+  function hide(){modal.hidden=true;modal.style.display='none'}
+  function show(){modal.hidden=false;modal.style.display='flex'}
+  var st=readState();
+  var shouldShow=false;
+  if(!st) shouldShow=true;
+  else if(st.hideUntil!=null) shouldShow=!(Number(st.hideUntil)>Date.now());
+  if(shouldShow) setTimeout(show,450);
+  document.getElementById('boardOpenToday').addEventListener('click',function(){
+    var d=new Date(); d.setHours(24,0,0,0);
+    remember({hideUntil:d.getTime()}); hide();
+  });
+  document.getElementById('boardOpenClose').addEventListener('click',function(){
+    remember({dismissed:true,dismissedAt:Date.now()}); hide();
+  });
+  document.getElementById('boardOpenX').addEventListener('click',function(){
+    remember({dismissed:true,dismissedAt:Date.now()}); hide();
+  });
+  document.getElementById('boardOpenGo').addEventListener('click',function(){
+    remember({dismissed:true,dismissedAt:Date.now(),went:true});
+  });
+  modal.addEventListener('click',function(e){
+    if(e.target===modal){remember({dismissed:true,dismissedAt:Date.now()});hide()}
   });
 })();
 </script>
