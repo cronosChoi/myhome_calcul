@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#FDEBF0" />
+<title>환영이의 미니 다이어리</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style id="font-face-cy">
+@font-face{font-family:'OngleipParkDahyeon';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');font-weight:normal;font-display:swap;}
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box;}
+:root{
+  --bg:#FDEBF0; --bg2:#FFF7F9;
+  --card:#FFFDFB; --paper:#FFFFFF;
+  --text:#5B4A54; --text-soft:#A3949A;
+  --border:#F3D3DC; --line:#F8E6EB;
+  --accent:#F6A9BC; --on-accent:#4A2A37;
+  --shadow:rgba(176,126,141,.30);
+  --income:#2F9471; --expense:#D9608A;
+  --locked:#FBEFF3;
+  --title-font:'OngleipParkDahyeon','Noto Sans KR',sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#241B25; --bg2:#2A202C;
+  --card:#2E2430; --paper:#392D3B;
+  --text:#F6EDF3; --text-soft:#B4A3B1;
+  --border:#5B4657; --line:#463645;
+  --shadow:rgba(0,0,0,.55);
+  --income:#6DD3AC; --expense:#F58BAE;
+  --locked:#3B2D3C;
+  color-scheme:dark;
+}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
+body{
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:14.5px; line-height:1.55; color:var(--text);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(60% 42% at 6% 0%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 70%),
+    radial-gradient(52% 40% at 96% 8%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 72%),
+    radial-gradient(56% 42% at 4% 78%, var(--bg2) 0%, transparent 72%),
+    radial-gradient(58% 44% at 98% 96%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 72%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+[hidden]{display:none !important;}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--text);}
+a{color:inherit;}
+
+.shell{width:min(100%,760px);margin:0 auto;padding:12px 12px 48px;}
+.shell-front{width:min(100%,520px);}
+
+/* ── 공통 컴포넌트 ── */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:14px;box-shadow:0 10px 24px -18px var(--shadow);min-width:0;}
+.inp{width:100%;min-width:0;padding:9px 11px;border:1.5px solid var(--border);border-radius:12px;background:var(--paper);outline:none;transition:border-color .15s, box-shadow .15s;}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);}
+textarea.inp{resize:vertical;line-height:1.6;}
+.grow{flex:1 1 auto;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:none;border-radius:12px;padding:9px 14px;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;transition:transform .08s, filter .15s;}
+.btn:active{transform:scale(.97);}
+.btn.primary{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 14px -8px var(--accent);}
+.btn.ghost{background:var(--paper);color:var(--text);border:1.5px solid var(--border);}
+.btn.danger{color:var(--expense);}
+.btn.small{padding:6px 10px;font-size:12.5px;border-radius:10px;}
+.btn:disabled{opacity:.55;cursor:default;}
+.icon-btn{border:none;background:transparent;padding:5px 6px;border-radius:9px;font-size:15px;line-height:1;}
+.icon-btn:hover{background:var(--line);}
+.hint{font-size:12px;color:var(--text-soft);margin:6px 0 0;line-height:1.5;}
+.empty{font-size:13px;color:var(--text-soft);text-align:center;padding:18px 8px;margin:0;}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--border);border-radius:999px;background:var(--paper);color:var(--text);padding:6px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;}
+.chip.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.chip.add{border-style:dashed;color:var(--text-soft);}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;}
+.toolbar{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap;}
+.toolbar .inp{flex:1 1 160px;}
+.toolbar select.inp{flex:0 1 170px;width:auto;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 10px;flex-wrap:wrap;}
+.panel-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;}
+.head-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+.form-row > .inp{flex:1 1 150px;}
+.form-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.form-btns.left{justify-content:flex-start;}
+.check-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap;}
+.check-label input{accent-color:var(--accent);width:16px;height:16px;}
+
+/* ── 문 앞 미니홈피 ── */
+.front-topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 12px;}
+.mini-badge{font-family:var(--title-font);font-size:15px;color:var(--text-soft);letter-spacing:.04em;}
+.dark-btn{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;}
+.front-card{background:var(--card);border:2px dashed color-mix(in srgb, var(--accent) 70%, var(--border));border-radius:26px;padding:20px 18px 22px;box-shadow:0 18px 40px -26px var(--shadow), inset 0 0 0 4px var(--bg2);}
+.profile-row{display:flex;gap:14px;align-items:center;}
+.minimi-frame{flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 2px var(--accent), 0 10px 18px -12px var(--shadow);background:linear-gradient(145deg, color-mix(in srgb, var(--accent) 45%, #fff), color-mix(in srgb, var(--accent) 18%, #fff));display:flex;align-items:center;justify-content:center;}
+.minimi-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+.minimi-heart{font-size:44px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.12);}
+.profile-main{flex:1 1 auto;min-width:0;}
+.visit-row{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+.visit-pill{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;color:var(--text-soft);letter-spacing:.01em;}
+.visit-pill b{color:var(--text);font-weight:800;margin-left:3px;}
+.front-title{font-family:var(--title-font);font-size:clamp(21px,5.6vw,27px);margin:0 0 4px;line-height:1.25;color:var(--text);}
+.front-status{margin:0;font-size:13.5px;color:var(--text-soft);font-weight:600;}
+.front-status::before{content:'“';}
+.front-status::after{content:'”';}
+.bgm-box{margin-top:16px;background:var(--bg2);border:1.5px solid var(--border);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:64px;}
+.bgm-tag{font-family:var(--title-font);font-size:15px;color:var(--text-soft);white-space:nowrap;}
+.bgm-empty{font-size:12.5px;color:var(--text-soft);line-height:1.45;flex:1;}
+.bgm-play-btn{position:relative;margin-left:auto;width:104px;height:58px;border:none;padding:0;border-radius:12px;overflow:hidden;background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 55%, #fff), color-mix(in srgb, var(--accent) 25%, #fff));flex:0 0 auto;}
+.bgm-play-btn img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;}
+.bgm-play-ic{position:absolute;inset:0;margin:auto;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);color:#5B4A54;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+.bgm-frame{width:100%;height:120px;border:none;border-radius:12px;flex:1;min-width:0;}
+.bgm-box.playing{flex-direction:column;align-items:stretch;}
+.door-btn{width:100%;margin-top:18px;padding:15px 14px;border:none;border-radius:18px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;color:var(--on-accent);background:linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 78%, #fff));box-shadow:0 12px 22px -12px var(--accent);}
+.door-btn:active{transform:scale(.985);}
+.door-hint{text-align:center;font-size:12px;color:var(--text-soft);margin:10px 0 0;}
+.front-foot{text-align:center;font-size:12px;color:var(--text-soft);margin-top:16px;letter-spacing:.06em;}
+
+/* ── 문 열린 화면 ── */
+.inner-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:10px 12px;box-shadow:0 10px 24px -18px var(--shadow);}
+.inner-profile{display:flex;align-items:center;gap:10px;min-width:0;flex:1;}
+.inner-minimi{flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);background:color-mix(in srgb, var(--accent) 30%, #fff);display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;}
+.inner-minimi img{width:100%;height:100%;object-fit:cover;display:block;}
+.inner-titles{min-width:0;}
+.inner-title{font-family:var(--title-font);font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.inner-status{font-size:11.5px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.inner-actions{display:flex;gap:6px;flex:0 0 auto;}
+.lock-btn{border:none;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;background:var(--text);color:var(--bg);}
+html[data-theme="dark"] .lock-btn{background:var(--accent);color:var(--on-accent);}
+.tabs{display:flex;gap:6px;margin:10px 0 12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;white-space:nowrap;}
+.tab.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 14px -9px var(--accent);}
+@media (max-width:520px){
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;}
+  .tab{padding:8px 4px;font-size:12px;text-align:center;justify-content:center;display:flex;align-items:center;gap:3px;}
+}
+
+/* 달력 */
+.cal-layout{display:grid;grid-template-columns:1fr;gap:10px;}
+@media (min-width:680px){ .cal-layout{grid-template-columns:1.05fr .95fr;align-items:start;} }
+.cal-nav{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.cal-month{font-weight:800;font-size:16px;flex:1;text-align:center;}
+.cal-nav-btn{border:1.5px solid var(--border);background:var(--paper);border-radius:10px;width:32px;height:32px;font-size:13px;color:var(--text);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.cal-dow span{text-align:center;font-size:11.5px;font-weight:700;color:var(--text-soft);padding:2px 0;}
+.cal-dow span:first-child{color:var(--expense);}
+.cal-dow span:last-child{color:#5B8DEF;}
+html[data-theme="dark"] .cal-dow span:last-child{color:#8FB2F7;}
+.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--text);font-size:13px;font-weight:600;padding:2px 0;}
+.cal-cell.empty{pointer-events:none;}
+.cal-cell.sun .cal-num{color:var(--expense);}
+.cal-cell.sat .cal-num{color:#5B8DEF;}
+.cal-cell.today{border-color:var(--accent);}
+.cal-cell.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+.cal-cell.sel .cal-num{color:var(--on-accent);}
+.cal-cell.sel .dot{border-color:var(--on-accent);}
+.cal-dots{display:flex;gap:2px;height:6px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dot.di{background:var(--accent);}
+.dot.ph{background:#6FA8F5;}
+.dot.ev{background:var(--expense);}
+.cal-cell.sel .dot.di{background:var(--on-accent);}
+.cal-cell.sel .dot.ph{background:var(--on-accent);opacity:.75;}
+.cal-cell.sel .dot.ev{background:var(--on-accent);opacity:.55;}
+.cal-legend{display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:11.5px;color:var(--text-soft);flex-wrap:wrap;}
+.cal-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle;}
+.day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.day-title{font-weight:800;font-size:15.5px;}
+.day-sub{font-size:11.5px;color:var(--text-soft);}
+.day-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.ev-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px dashed var(--line);}
+.ev-badge{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:8px;padding:3px 7px;background:color-mix(in srgb, var(--accent) 22%, var(--card));color:var(--text);white-space:nowrap;}
+.ev-badge.ann{background:color-mix(in srgb, var(--expense) 18%, var(--card));color:var(--expense);}
+.ev-main{flex:1;min-width:0;}
+.ev-title{font-weight:700;font-size:13.5px;}
+.ev-rep{font-size:10.5px;font-weight:600;color:var(--text-soft);border:1px solid var(--border);border-radius:6px;padding:1px 4px;margin-left:3px;}
+.ev-memo{font-size:12px;color:var(--text-soft);}
+.ev-actions{display:flex;gap:2px;flex:0 0 auto;}
+.sub-form{margin-top:10px;background:var(--bg2);border:1.5px dashed var(--border);border-radius:14px;padding:10px;}
+.form-title{font-weight:800;font-size:13px;margin-bottom:8px;}
+.upcoming{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
+.upcoming h3{font-size:13px;margin:0 0 6px;font-weight:800;}
+.up-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px;}
+.up-row .ev-badge{margin-left:auto;}
+
+/* 일기·메모 */
+.entry-list{display:flex;flex-direction:column;gap:9px;}
+.entry-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:12px 13px;box-shadow:0 8px 18px -16px var(--shadow);min-width:0;}
+.entry-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;}
+.date-chip{font-size:11.5px;font-weight:800;color:var(--text-soft);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:2px 7px;}
+.mood{font-size:17px;line-height:1;}
+.entry-title{font-weight:800;font-size:15px;}
+.lock-chip{font-size:11px;font-weight:800;background:color-mix(in srgb, var(--expense) 16%, var(--card));color:var(--expense);border-radius:8px;padding:2px 7px;}
+.folder-chip{font-size:11px;font-weight:600;color:var(--text-soft);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:2px 7px;}
+.entry-body{white-space:pre-wrap;font-size:13.8px;line-height:1.65;color:var(--text);}
+.entry-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;}
+.entry-actions{display:flex;gap:4px;align-items:center;}
+.locked-card{background:var(--locked);border-style:dashed;}
+.blur-lines{display:flex;flex-direction:column;gap:6px;padding:4px 0 2px;}
+.blur-lines span{height:11px;border-radius:6px;background:linear-gradient(90deg, color-mix(in srgb, var(--text-soft) 28%, transparent), color-mix(in srgb, var(--text-soft) 12%, transparent));filter:blur(1.2px);}
+.blur-lines span:nth-child(1){width:86%;}
+.blur-lines span:nth-child(2){width:70%;}
+.blur-lines span:nth-child(3){width:52%;}
+.lock-note{font-size:12px;color:var(--text-soft);font-weight:600;}
+.mood-picker{display:flex;flex-wrap:wrap;gap:5px;}
+.mood-btn{border:1.5px solid var(--border);background:var(--paper);border-radius:11px;font-size:19px;line-height:1;padding:5px 8px;}
+.mood-btn.active{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 22%, var(--card));}
+.secret-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.secret-row .inp{flex:1 1 170px;}
+.memo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;}
+.memo-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:11px 12px;box-shadow:0 8px 18px -16px var(--shadow);display:flex;flex-direction:column;gap:5px;min-width:0;}
+.memo-card.pinned{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 8%, var(--card));}
+.memo-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.memo-title{font-weight:800;font-size:13.5px;}
+.memo-text{white-space:pre-wrap;font-size:13.3px;line-height:1.6;flex:1;}
+.memo-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;}
+.pin-btn{border:none;background:transparent;font-size:15px;padding:3px 4px;border-radius:8px;opacity:.55;}
+.pin-btn.on{opacity:1;}
+.pin-btn:hover{background:var(--line);}
+
+/* To-Do */
+.todo-summary{margin-bottom:9px;}
+.todo-prog-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;gap:8px;flex-wrap:wrap;}
+.todo-counts{color:var(--text-soft);font-weight:600;}
+.prog-track{height:10px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);margin-top:7px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #fff));transition:width .25s;}
+.todo-add{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:2px;}
+.todo-add .inp.grow{flex:1 1 170px;}
+.todo-add input[type="date"]{flex:0 1 140px;}
+.todo-list{padding:6px 12px;}
+.todo-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px dashed var(--line);}
+.todo-item:first-child{border-top:none;}
+.todo-item input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto;}
+.todo-main{flex:1;min-width:0;}
+.todo-text{font-size:13.8px;font-weight:600;}
+.todo-item.done .todo-text{text-decoration:line-through;color:var(--text-soft);font-weight:500;}
+.todo-date{font-size:11.5px;color:var(--text-soft);}
+.todo-item.done .todo-date{opacity:.65;}
+
+/* 사진첩 */
+.folder-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:13px;font-weight:800;}
+.folder-toolbar .ft-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.lock-panel{text-align:center;padding:26px 14px;margin:8px 0;}
+.lock-panel .lock-icon{font-size:34px;line-height:1;margin-bottom:8px;}
+.lock-panel h3{margin:0 0 6px;font-size:15.5px;}
+.lock-panel p{margin:0 0 12px;font-size:12.5px;color:var(--text-soft);}
+.upload-card{margin:8px 0 10px;}
+.upload-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:7px;}
+.upload-row .inp{flex:1 1 120px;}
+.file-btn{display:inline-flex;align-items:center;gap:5px;border:1.5px dashed var(--accent);background:color-mix(in srgb, var(--accent) 12%, var(--card));color:var(--text);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.file-btn.small{padding:6px 10px;font-size:12.5px;}
+.upload-info{font-size:12px;color:var(--text-soft);}
+.ph-date-head{display:flex;align-items:center;gap:8px;margin:14px 0 7px;font-size:12.5px;font-weight:800;color:var(--text-soft);}
+.ph-date-head::after{content:'';flex:1;height:1px;background:var(--line);}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px;}
+.photo-tile{border:1.5px solid var(--border);background:var(--card);border-radius:13px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;min-width:0;}
+.photo-tile .ph-box{position:relative;aspect-ratio:1/1;background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--text-soft);font-size:12px;overflow:hidden;}
+.photo-tile .ph-box img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-tile .ph-cap{font-size:11px;padding:4px 6px 5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.photo-tile.locked{background:var(--locked);border-style:dashed;}
+.photo-tile.locked .ph-lock{font-size:24px;}
+.photo-tile.locked .ph-cap{color:var(--text-soft);}
+
+/* 가계부 */
+.lg-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0;}
+@media (max-width:400px){ .lg-sum{gap:5px;} }
+.lg-sum-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:9px 8px;text-align:center;min-width:0;}
+.lg-sum-label{font-size:11px;font-weight:700;color:var(--text-soft);}
+.lg-sum-val{font-size:clamp(12.5px,3.6vw,16px);font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lg-sum-val.income{color:var(--income);}
+.lg-sum-val.expense{color:var(--expense);}
+.lg-range{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;}
+.lg-range .inp{flex:0 1 136px;width:auto;}
+.lg-range .sep{color:var(--text-soft);font-weight:700;}
+.bar-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px;}
+.bar-name{flex:0 0 72px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-track{flex:1;height:11px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);overflow:hidden;min-width:30px;}
+.bar-fill{height:100%;border-radius:999px;}
+.bar-fill.expense{background:linear-gradient(90deg, var(--expense), color-mix(in srgb, var(--expense) 55%, #fff));}
+.bar-fill.income{background:linear-gradient(90deg, var(--income), color-mix(in srgb, var(--income) 55%, #fff));}
+.bar-val{flex:0 0 auto;font-weight:700;font-size:12px;color:var(--text-soft);}
+.bars-title{font-size:12.5px;font-weight:800;margin:8px 0 3px;}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed var(--line);}
+.lg-row:first-child{border-top:none;}
+.lg-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+.lg-kind{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:8px;padding:3px 7px;}
+.lg-kind.income{background:color-mix(in srgb, var(--income) 18%, var(--card));color:var(--income);}
+.lg-kind.expense{background:color-mix(in srgb, var(--expense) 16%, var(--card));color:var(--expense);}
+.lg-cat{font-size:13.3px;font-weight:700;}
+.lg-memo{font-weight:500;color:var(--text-soft);}
+.lg-date{font-size:11.3px;color:var(--text-soft);}
+.lg-right{display:flex;align-items:center;gap:3px;flex:0 0 auto;}
+.lg-amt{font-weight:800;font-size:13.5px;margin-right:3px;}
+.lg-amt.income{color:var(--income);}
+.lg-amt.expense{color:var(--expense);}
+
+/* 설정 */
+.set-card{margin-bottom:10px;}
+.set-card h3{font-size:14.5px;margin:0 0 10px;font-weight:800;}
+.h-sub{font-size:11.5px;font-weight:600;color:var(--text-soft);}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:9px;font-size:12.5px;font-weight:700;color:var(--text-soft);}
+.fld .inp{font-weight:500;color:var(--text);}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media (max-width:420px){ .form-row2{grid-template-columns:1fr;} }
+.minimi-edit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.minimi-preview{width:66px;height:66px;border-radius:50%;overflow:hidden;border:2px solid var(--accent);background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--text-soft);font-size:24px;flex:0 0 auto;}
+.minimi-preview img{width:100%;height:100%;object-fit:cover;display:block;}
+.minimi-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.accent-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.color-input{width:38px;height:32px;padding:1px;border:1.5px solid var(--border);border-radius:9px;background:var(--paper);}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--border);}
+.swatch.active{box-shadow:0 0 0 2px var(--text);}
+.note-list{margin:0;padding-left:18px;font-size:12.5px;color:var(--text-soft);line-height:1.7;}
+
+/* ── 모달 ── */
+.modal-backdrop{position:fixed;inset:0;background:rgba(40,24,34,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100;}
+.modal-card{width:min(100%,380px);max-height:86vh;overflow-y:auto;background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:20px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);text-align:center;}
+.modal-card.left{text-align:left;}
+.modal-icon{font-size:34px;line-height:1;margin-bottom:6px;}
+.modal-title{margin:0 0 6px;font-size:17px;font-weight:800;}
+.modal-desc{margin:0 0 12px;font-size:12.8px;color:var(--text-soft);line-height:1.55;white-space:pre-line;}
+.modal-card .inp{margin-bottom:8px;text-align:left;}
+.modal-err{color:var(--expense);font-size:12.5px;font-weight:700;margin:2px 0 8px;text-align:left;}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;}
+.modal-btns.center{justify-content:center;}
+.fmm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px dashed var(--line);}
+.fmm-row:first-child{border-top:none;}
+.fmm-name{font-weight:700;font-size:13.5px;text-align:left;}
+.fmm-btns{display:flex;gap:4px;}
+.fmm-list{text-align:left;margin-bottom:10px;}
+
+/* 라이트박스 */
+.lightbox-card{width:min(100%,560px);background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:12px;max-height:90vh;overflow-y:auto;text-align:center;}
+.lightbox-card img{max-width:100%;max-height:62vh;border-radius:14px;display:block;margin:0 auto;}
+.lb-cap{font-size:13.5px;font-weight:700;margin:9px 2px 2px;text-align:left;white-space:pre-wrap;}
+.lb-date{font-size:11.5px;color:var(--text-soft);text-align:left;margin:0 2px 8px;}
+.lb-btns{display:flex;justify-content:space-between;gap:8px;margin-top:4px;}
+
+/* 토스트 */
+#toastWrap{position:fixed;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:200;pointer-events:none;padding:0 12px;}
+.toast{background:var(--text);color:var(--bg);font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 10px 26px -12px rgba(0,0,0,.45);max-width:92vw;text-align:center;animation:toastIn .2s ease-out;}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ 문 앞 미니홈피 (공개 화면) ══════════ -->
+<section id="frontView">
+  <div class="shell shell-front">
+    <div class="front-topbar">
+      <span class="mini-badge">♡ MINI HOMEPI</span>
+      <button type="button" class="dark-btn" id="frontDark" data-act="dark">🌙 다크</button>
+    </div>
+    <div class="front-card">
+      <div class="profile-row">
+        <div class="minimi-frame" id="frontMinimi"><span class="minimi-heart">♡</span></div>
+        <div class="profile-main">
+          <div class="visit-row">
+            <span class="visit-pill">TODAY<b id="vToday">0</b></span>
+            <span class="visit-pill">TOTAL<b id="vTotal">0</b></span>
+          </div>
+          <h1 class="front-title" id="frontTitle">환영이의 미니 다이어리</h1>
+          <p class="front-status" id="frontStatus"></p>
+        </div>
+      </div>
+      <div class="bgm-box" id="frontBgm"></div>
+      <button type="button" class="door-btn" id="openDoorBtn">🔐 다이어리 문 열기</button>
+      <p class="door-hint">비밀번호를 입력하면 나만의 일기·사진·가계부가 열려요</p>
+    </div>
+    <div class="front-foot">♡ 환영님만의 미니홈피 다이어리 ♡</div>
+  </div>
+</section>
+
+<!-- ══════════ 문 열린 화면 (암호 인증 후) ══════════ -->
+<section id="innerView" hidden>
+  <div class="shell">
+    <header class="inner-head">
+      <div class="inner-profile">
+        <div class="inner-minimi" id="innerMinimi">♡</div>
+        <div class="inner-titles">
+          <div class="inner-title" id="innerTitle">환영이의 미니 다이어리</div>
+          <div class="inner-status" id="innerStatus"></div>
+        </div>
+      </div>
+      <div class="inner-actions">
+        <button type="button" class="dark-btn" id="innerDark" data-act="dark">🌙</button>
+        <button type="button" class="lock-btn" id="lockBtn" data-act="lock">🔒 문 닫기</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab active" data-act="tab" data-tab="calendar">📅 달력</button>
+      <button type="button" class="tab" data-act="tab" data-tab="diary">📖 일기</button>
+      <button type="button" class="tab" data-act="tab" data-tab="todo">✅ To-Do</button>
+      <button type="button" class="tab" data-act="tab" data-tab="memo">📝 메모</button>
+      <button type="button" class="tab" data-act="tab" data-tab="photos">📸 사진첩</button>
+      <button type="button" class="tab" data-act="tab" data-tab="ledger">💰 가계부</button>
+      <button type="button" class="tab" data-act="tab" data-tab="settings">⚙️ 설정</button>
+    </nav>
+
+    <main>
+      <div class="tab-panel" id="panel-calendar"></div>
+      <div class="tab-panel" id="panel-diary" hidden></div>
+      <div class="tab-panel" id="panel-todo" hidden></div>
+      <div class="tab-panel" id="panel-memo" hidden></div>
+      <div class="tab-panel" id="panel-photos" hidden></div>
+      <div class="tab-panel" id="panel-ledger" hidden></div>
+      <div class="tab-panel" id="panel-settings" hidden></div>
+    </main>
+  </div>
+</section>
+
+<!-- ── 문 열기 PIN 모달 ── -->
+<div class="modal-backdrop" id="pinModal" hidden>
+  <div class="modal-card">
+    <div class="modal-icon">🔐</div>
+    <h3 class="modal-title">다이어리 문 열기</h3>
+    <p class="modal-desc">비밀번호를 입력하면 나만의 다이어리가 열려요.</p>
+    <form id="pinModalForm">
+      <input type="password" class="inp" id="pinInput" placeholder="비밀번호" autocomplete="current-password" />
+      <p class="modal-err" id="pinErr" hidden></p>
+      <div class="modal-btns">
+        <button type="button" class="btn ghost" data-close="pinModal">취소</button>
+        <button type="submit" class="btn primary" id="pinSubmitBtn">열기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── 텍스트 입력 모달 ── -->
+<div class="modal-backdrop" id="textModal" hidden>
+  <div class="modal-card">
+    <h3 class="modal-title" id="tmTitle">입력</h3>
+    <p class="modal-desc" id="tmLabel" hidden></p>
+    <form id="textModalForm">
+      <input class="inp" id="tmInput" type="text" />
+      <div class="modal-btns">
+        <button type="button" class="btn ghost" data-close="textModal">취소</button>
+        <button type="submit" class="btn primary">확인</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── 확인 모달 ── -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal-card">
+    <div class="modal-icon">💭</div>
+    <p class="modal-desc" id="cmMsg"></p>
+    <div class="modal-btns center">
+      <button type="button" class="btn ghost" data-close="confirmModal">취소</button>
+      <button type="button" class="btn primary" id="cmOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 비밀글/비밀폴더 잠금 해제 모달 ── -->
+<div class="modal-backdrop" id="unlockModal" hidden>
+  <div class="modal-card">
+    <div class="modal-icon">🔓</div>
+    <h3 class="modal-title" id="ulTitle">비밀글 열기</h3>
+    <p class="modal-desc" id="ulMsg"></p>
+    <form id="unlockModalForm">
+      <div id="ulPinRow">
+        <input type="password" class="inp" id="ulPin" placeholder="비밀번호" autocomplete="off" />
+      </div>
+      <p class="modal-err" id="ulErr" hidden></p>
+      <div class="modal-btns">
+        <button type="button" class="btn ghost" data-close="unlockModal">취소</button>
+        <button type="submit" class="btn primary" id="ulOpenBtn">열기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── 폴더 추가/수정 모달 ── -->
+<div class="modal-backdrop" id="folderModal" hidden>
+  <div class="modal-card">
+    <h3 class="modal-title" id="fmTitle">📁 새 폴더</h3>
+    <form id="folderModalForm">
+      <input class="inp" id="fmName" placeholder="폴더 이름 (최대 40자)" maxlength="40" />
+      <div id="fmSecretRow">
+        <label class="check-label" style="display:flex;margin:2px 0 6px;">
+          <input type="checkbox" id="fmSecret" /> 🔒 비밀 폴더로 설정
+        </label>
+        <div id="fmPinRow">
+          <input type="password" class="inp" id="fmPin" placeholder="비밀번호 (4~32자, 선택)" autocomplete="off" />
+        </div>
+      </div>
+      <p class="modal-err" id="fmErr" hidden></p>
+      <div class="modal-btns">
+        <button type="button" class="btn ghost" data-close="folderModal">취소</button>
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── 폴더 관리 모달 ── -->
+<div class="modal-backdrop" id="folderManageModal" hidden>
+  <div class="modal-card left">
+    <h3 class="modal-title" id="fmmTitle">📁 폴더 관리</h3>
+    <div class="fmm-list" id="fmmList"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn ghost" data-close="folderManageModal">닫기</button>
+      <button type="button" class="btn primary" id="fmmAddBtn">+ 새 폴더</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 사진 라이트박스 ── -->
+<div class="modal-backdrop" id="lightbox" hidden>
+  <div class="lightbox-card">
+    <img id="lbImg" src="" alt="사진" />
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-date" id="lbDate"></div>
+    <div class="lb-btns">
+      <button type="button" class="btn ghost danger small" id="lbDel">🗑 삭제</button>
+      <button type="button" class="btn primary small" data-close="lightbox">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════════════ 상수 · 유틸 ══════════════════════ */
+  const DIARY_MOODS = ['😊','🥰','😍','😆','🥲','😢','😡','😴','🤔','🎉','🌸','☀️'];
+  const CATS = {
+    expense: ['식비','카페·간식','교통','쇼핑','문화·취미','생일·선물','생활','기타'],
+    income: ['월급','용돈','아르바이트','중고거래','기타']
+  };
+  const ACCENT_PRESETS = ['#F6A9BC','#C9B6F2','#A8E0D0','#FFC9A3','#A9D6F5','#F7D774'];
+  const DEFAULT_PUBLIC = { title: '환영이의 미니 다이어리', status: '', minimi: '', bgmUrl: '', theme: { accent: '#F6A9BC' }, dark: false, visit: { today: 0, total: 0, date: '' } };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const genId = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const won = (n) => Number(n || 0).toLocaleString('ko-KR') + '원';
+  const fmtBytes = (b) => { b = Number(b) || 0; if (b >= 1048576) return (b / 1048576).toFixed(1) + 'MB'; return Math.round(b / 1024) + 'KB'; };
+
+  const S = {
+    token: '', pub: JSON.parse(JSON.stringify(DEFAULT_PUBLIC)), today: '',
+    diary: [], todos: [], memos: [], events: [], ledger: [], folders: [], photos: [],
+    usage: { count: 0, totalBytes: 0, maxCount: 120, maxBytes: 20 * 1024 * 1024 },
+    unlocked: {}, photoData: {},
+    tab: 'calendar', calMonth: '', calSel: '',
+    diaryForm: null, diaryQ: '', diaryFolder: 'all',
+    memoEditing: null, memoQ: '', memoFolder: 'all',
+    todoFilter: 'all', photoFolder: 'all',
+    ledgerFrom: '', ledgerTo: '', ledgerEdit: null,
+    eventForm: null, tempMinimi: undefined, lightboxId: null, uploadMsg: ''
+  };
+
+  /* 날짜 유틸 (YYYY-MM-DD) */
+  function parseYMD(s) { const p = String(s || '').split('-').map(Number); return { y: p[0], m: p[1], d: p[2] }; }
+  function utcMs(s) { const { y, m, d } = parseYMD(s); return Date.UTC(y, m - 1, d); }
+  function ymdUTC(dt) { return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate()); }
+  function addDays(s, n) { const { y, m, d } = parseYMD(s); return ymdUTC(new Date(Date.UTC(y, m - 1, d + n))); }
+  function weekdayKR(s) { return '일월화수목금토'[new Date(utcMs(s)).getUTCDay()]; }
+  function fmtDateKR(s) { if (!s) return ''; const { y, m, d } = parseYMD(s); return y + '년 ' + m + '월 ' + d + '일 (' + weekdayKR(s) + ')'; }
+  function fmtDateShort(s) { if (!s) return ''; const { y, m, d } = parseYMD(s); return y + '.' + pad2(m) + '.' + pad2(d) + ' (' + weekdayKR(s) + ')'; }
+  function daysBetween(a, b) { return Math.round((utcMs(b) - utcMs(a)) / 86400000); }
+  function todaySeoul() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  }
+
+  function toast(msg) {
+    const wrap = $('#toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; }, 2200);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  /* ══════════════════════ API ══════════════════════ */
+  async function api(method, action, body) {
+    const url = '/api/hw-diary' + (action ? '?action=' + encodeURIComponent(action) : '');
+    const headers = {};
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (S.token) headers['Authorization'] = 'Bearer ' + S.token;
+    try {
+      const r = await fetch(url, { method, headers, cache: 'no-store', body: body !== undefined ? JSON.stringify(body) : undefined });
+      let d = null;
+      try { d = await r.json(); } catch (e) { d = { ok: false, error: '응답을 읽지 못했어요.' }; }
+      if (!d || typeof d !== 'object') d = { ok: false, error: '응답을 읽지 못했어요.' };
+      d._status = r.status;
+      return d;
+    } catch (e) {
+      return { ok: false, error: '네트워크 오류가 났어요. 연결을 확인해 주세요.', _status: 0 };
+    }
+  }
+
+  /* ══════════════════════ 테마 ══════════════════════ */
+  function accentLum(hex) {
+    if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return 0.7;
+    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+  function isDark() {
+    let ls = null; try { ls = localStorage.getItem('hwDiaryDark'); } catch (e) {}
+    if (ls === '1') return true;
+    if (ls === '0') return false;
+    return !!(S.pub && S.pub.dark);
+  }
+  function applyTheme() {
+    const dark = isDark();
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const accent = (S.pub && S.pub.theme && /^#[0-9A-Fa-f]{6}$/.test(S.pub.theme.accent)) ? S.pub.theme.accent : '#F6A9BC';
+    document.documentElement.style.setProperty('--accent', accent);
+    document.documentElement.style.setProperty('--on-accent', accentLum(accent) > 0.72 ? '#4A2A37' : '#FFFFFF');
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', dark ? '#241B25' : '#FDEBF0');
+    updateDarkButtons();
+  }
+  function updateDarkButtons() {
+    const dark = isDark();
+    const f = $('#frontDark'); if (f) f.textContent = dark ? '☀️ 라이트' : '🌙 다크';
+    const i = $('#innerDark'); if (i) i.textContent = dark ? '☀️' : '🌙';
+  }
+  function toggleDark() {
+    const next = !isDark();
+    try { localStorage.setItem('hwDiaryDark', next ? '1' : '0'); } catch (e) {}
+    applyTheme();
+  }
+
+  /* ══════════════════════ 모달 헬퍼 ══════════════════════ */
+  function openModal(id) { const el = document.getElementById(id); if (el) el.hidden = false; }
+  function closeModal(id) { const el = document.getElementById(id); if (el) el.hidden = true; }
+  let textResolve = null, confirmResolve = null, folderCtx = null, manageCtx = null, pendingUnlock = null;
+
+  function askText(opts) {
+    return new Promise((resolve) => {
+      textResolve = resolve;
+      $('#tmTitle').textContent = opts.title || '입력';
+      const lab = $('#tmLabel'); lab.textContent = opts.label || ''; lab.hidden = !opts.label;
+      const inp = $('#tmInput');
+      inp.type = opts.type || 'text';
+      inp.placeholder = opts.placeholder || '';
+      inp.value = opts.defaultValue || '';
+      inp.maxLength = opts.maxLength || 60;
+      openModal('textModal');
+      setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 40);
+    });
+  }
+  function askConfirm(msg, okText) {
+    return new Promise((resolve) => {
+      confirmResolve = resolve;
+      $('#cmMsg').textContent = msg;
+      $('#cmOk').textContent = okText || '확인';
+      openModal('confirmModal');
+    });
+  }
+  function resolveModalClose(id) {
+    closeModal(id);
+    if (id === 'textModal' && textResolve) { const r = textResolve; textResolve = null; r(null); }
+    if (id === 'confirmModal' && confirmResolve) { const r = confirmResolve; confirmResolve = null; r(false); }
+    if (id === 'folderModal' && folderCtx) { const r = folderCtx.resolve; folderCtx = null; r(null); }
+    if (id === 'unlockModal') { pendingUnlock = null; }
+    if (id === 'folderManageModal') { manageCtx = null; }
+    if (id === 'lightbox') { S.lightboxId = null; }
+  }
+
+  /* ══════════════════════ 공개 메인 (문 앞 미니홈피) ══════════════════════ */
+  function ytId(u) {
+    if (!u) return '';
+    const s = String(u).trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    try {
+      const url = new URL(s);
+      const host = url.hostname.replace(/^www\./, '').toLowerCase();
+      if (host === 'youtu.be') { const id = url.pathname.slice(1).split('/')[0]; return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : ''; }
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com' || host === 'youtube-nocookie.com') {
+        const v = url.searchParams.get('v');
+        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        const m = /^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})/.exec(url.pathname);
+        if (m) return m[1];
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function renderFrontBgm() {
+    const host = $('#frontBgm');
+    const id = ytId(S.pub.bgmUrl);
+    host.dataset.yt = id;
+    host.classList.remove('playing');
+    if (!id) {
+      host.innerHTML = '<div class="bgm-tag">♪ BGM</div><div class="bgm-empty">아직 BGM이 없어요 — 문을 열고 ⚙️ 설정에서 유튜브 링크를 넣어 보세요 ♪</div>';
+      return;
+    }
+    host.innerHTML = '<div class="bgm-tag">♪ BGM</div>' +
+      '<button type="button" class="bgm-play-btn" data-act="bgm-play" aria-label="BGM 재생">' +
+      '<img src="https://img.youtube.com/vi/' + id + '/hqdefault.jpg" alt="" onerror="this.style.display=\'none\'">' +
+      '<span class="bgm-play-ic">▶</span></button>';
+  }
+
+  function renderFront() {
+    const pub = S.pub || DEFAULT_PUBLIC;
+    document.title = pub.title || '환영이의 미니 다이어리';
+    $('#frontTitle').textContent = pub.title || '환영이의 미니 다이어리';
+    $('#frontStatus').textContent = pub.status || '';
+    const visit = pub.visit || { today: 0, total: 0 };
+    $('#vToday').textContent = Number(visit.today || 0).toLocaleString('ko-KR');
+    $('#vTotal').textContent = Number(visit.total || 0).toLocaleString('ko-KR');
+    const minimi = pub.minimi || '';
+    $('#frontMinimi').innerHTML = minimi ? '<img src="' + minimi + '" alt="미니미">' : '<span class="minimi-heart">♡</span>';
+    renderFrontBgm();
+    updateDarkButtons();
+  }
+
+  async function loadPublicData() {
+    try {
+      const r = await fetch('/api/hw-diary?scope=public', { cache: 'no-store' });
+      const d = await r.json();
+      if (d && d.ok && d.public) {
+        S.pub = Object.assign({}, DEFAULT_PUBLIC, d.public);
+        if (d.public.visit && d.public.visit.date) S.today = d.public.visit.date;
+      }
+    } catch (e) {}
+    if (!S.today) S.today = todaySeoul();
+    if (S.pub && S.pub.visit && !S.pub.visit.date) S.pub.visit.date = S.today;
+  }
+
+  /* ══════════════════════ 문 열기 / 닫기 ══════════════════════ */
+  function showFront() {
+    $('#innerView').hidden = true;
+    $('#frontView').hidden = false;
+  }
+  function clearInnerDom() {
+    $$('.tab-panel').forEach((p) => { p.innerHTML = ''; });
+    S.unlocked = {}; S.photoData = {};
+    S.diary = []; S.todos = []; S.memos = []; S.events = []; S.ledger = []; S.folders = []; S.photos = [];
+  }
+  async function lockDoor(msg) {
+    const token = S.token;
+    if (token) { try { await api('POST', 'logout', {}); } catch (e) {} }
+    S.token = '';
+    try { sessionStorage.removeItem('hwDiaryToken'); } catch (e) {}
+    clearInnerDom();
+    ['unlockModal','lightbox','folderModal','folderManageModal'].forEach(closeModal);
+    showFront();
+    if (msg) toast(msg);
+  }
+  function showInner() {
+    $('#frontView').hidden = true;
+    $('#innerView').hidden = false;
+    renderInnerHeader();
+    renderTabs();
+    renderActiveTab();
+  }
+  function renderInnerHeader() {
+    $('#innerTitle').textContent = (S.pub && S.pub.title) || '환영이의 미니 다이어리';
+    $('#innerStatus').textContent = (S.pub && S.pub.status) || '';
+    $('#innerMinimi').innerHTML = (S.pub && S.pub.minimi) ? '<img src="' + S.pub.minimi + '" alt="">' : '♡';
+    updateDarkButtons();
+  }
+  async function loadState() {
+    const d = await api('GET', 'state');
+    if (d._status === 401) return false;
+    if (!d.ok) { toast(d.error || '데이터를 불러오지 못했어요.'); return false; }
+    S.diary = d.diary || []; S.todos = d.todos || []; S.memos = d.memos || [];
+    S.events = d.events || []; S.ledger = d.ledger || []; S.folders = d.folders || [];
+    S.photos = d.photos || []; S.usage = d.usage || S.usage;
+    if (d.today) S.today = d.today;
+    return true;
+  }
+  function initInnerState() {
+    S.calMonth = S.today.slice(0, 7);
+    S.calSel = S.today;
+    S.tab = 'calendar';
+    S.unlocked = {}; S.photoData = {};
+    S.diaryForm = null; S.diaryQ = ''; S.diaryFolder = 'all';
+    S.memoEditing = null; S.memoQ = ''; S.memoFolder = 'all';
+    S.todoFilter = 'all'; S.photoFolder = 'all'; S.ledgerEdit = null;
+    S.eventForm = null; S.tempMinimi = undefined; S.lightboxId = null; S.uploadMsg = '';
+    const { y, m } = parseYMD(S.today);
+    S.ledgerFrom = y + '-' + pad2(m) + '-01';
+    S.ledgerTo = ymdUTC(new Date(Date.UTC(y, m, 0)));
+  }
+
+  async function openDoorFlow(pin) {
+    const res = await api('POST', 'verify', { pin });
+    if (!res.ok) return { ok: false, error: res.error || '암호가 맞지 않습니다.' };
+    S.token = res.token;
+    try { sessionStorage.setItem('hwDiaryToken', res.token); } catch (e) {}
+    const ok = await loadState();
+    if (!ok) { S.token = ''; try { sessionStorage.removeItem('hwDiaryToken'); } catch (e) {} return { ok: false, error: '데이터를 불러오지 못했어요.' }; }
+    initInnerState();
+    return { ok: true };
+  }
+
+  /* ══════════════════════ 탭 ══════════════════════ */
+  function renderTabs() {
+    $$('#tabs .tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === S.tab));
+    const map = { calendar: 'panel-calendar', diary: 'panel-diary', todo: 'panel-todo', memo: 'panel-memo', photos: 'panel-photos', ledger: 'panel-ledger', settings: 'panel-settings' };
+    Object.keys(map).forEach((k) => { const el = document.getElementById(map[k]); if (el) el.hidden = (k !== S.tab); });
+  }
+  function switchTab(tab) {
+    S.tab = tab;
+    renderTabs();
+    renderActiveTab();
+    try { window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' }); } catch (e) {}
+  }
+  function renderActiveTab() {
+    if (S.tab === 'calendar') renderCalendar();
+    else if (S.tab === 'diary') renderDiary();
+    else if (S.tab === 'todo') renderTodo();
+    else if (S.tab === 'memo') renderMemo();
+    else if (S.tab === 'photos') renderPhotos();
+    else if (S.tab === 'ledger') renderLedger();
+    else if (S.tab === 'settings') renderSettings();
+  }
+
+  /* ══════════════════════ 공통 저장 ══════════════════════ */
+  function sendable(it) {
+    const out = {};
+    Object.keys(it).forEach((k) => { if (k === 'hasPin' || k === 'locked' || k === 'secretPin') return; out[k] = it[k]; });
+    if (it.secretPin) out.secretPin = it.secretPin;
+    return out;
+  }
+  async function persist(type) {
+    const items = S[type].map((it) => (it.locked ? { id: it.id, _locked: true } : sendable(it)));
+    const res = await api('POST', 'save', { type, items });
+    if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return false; }
+    if (!res.ok) { toast(res.error || '저장하지 못했어요.'); return false; }
+    return true;
+  }
+
+  /* ══════════════════════ 달력 · 일정 · 기념일 ══════════════════════ */
+  function nextOccurrence(ev, todayStr) {
+    const t = todayStr || S.today;
+    if (ev.kind === 'anniversary' && ev.repeatYearly) {
+      const { y } = parseYMD(t);
+      const d = parseYMD(ev.date);
+      let cand = ymdUTC(new Date(Date.UTC(y, d.m - 1, d.d)));
+      if (utcMs(cand) < utcMs(t)) cand = ymdUTC(new Date(Date.UTC(y + 1, d.m - 1, d.d)));
+      return { date: cand, days: daysBetween(t, cand) };
+    }
+    return { date: ev.date, days: daysBetween(t, ev.date) };
+  }
+  function ddayBadge(ev) {
+    const info = nextOccurrence(ev, S.today);
+    if (info.days === 0) return 'D-DAY';
+    return info.days > 0 ? 'D-' + info.days : 'D+' + (-info.days);
+  }
+  function eventsOn(dateStr) {
+    const md = dateStr.slice(5);
+    return S.events.filter((ev) => ev.date === dateStr || (ev.kind === 'anniversary' && ev.repeatYearly && ev.date.slice(5) === md));
+  }
+  function evRow(ev) {
+    const isAnn = ev.kind === 'anniversary';
+    return '<div class="ev-row">' +
+      '<span class="ev-badge ' + (isAnn ? 'ann' : '') + '">' + ddayBadge(ev) + '</span>' +
+      '<div class="ev-main"><div class="ev-title">' + (isAnn ? '🎂 ' : '📌 ') + esc(ev.title) + (ev.repeatYearly ? ' <span class="ev-rep">매년</span>' : '') + '</div>' +
+      (ev.memo ? '<div class="ev-memo">' + esc(ev.memo) + '</div>' : '') + '</div>' +
+      '<div class="ev-actions"><button type="button" class="icon-btn" data-act="event-edit" data-id="' + ev.id + '" aria-label="수정">✏️</button>' +
+      '<button type="button" class="icon-btn" data-act="event-del" data-id="' + ev.id + '" aria-label="삭제">🗑</button></div></div>';
+  }
+  function renderEventForm() {
+    const f = S.eventForm;
+    if (!f) return '';
+    return '<form id="eventForm" class="sub-form">' +
+      '<div class="form-title">' + (f.id ? '✏️ 일정 수정' : '📌 새 일정 · 기념일') + '</div>' +
+      '<div class="form-row"><input class="inp" id="efTitle" placeholder="제목 (예: 생일, 100일, 병원 예약)" value="' + esc(f.title) + '" maxlength="120" required>' +
+      '<input class="inp" type="date" id="efDate" value="' + esc(f.date) + '" required></div>' +
+      '<div class="form-row"><select class="inp" id="efKind"><option value="event"' + (f.kind === 'event' ? ' selected' : '') + '>📌 일정</option><option value="anniversary"' + (f.kind === 'anniversary' ? ' selected' : '') + '>🎂 기념일</option></select>' +
+      '<label class="check-label"><input type="checkbox" id="efRepeat"' + (f.repeatYearly ? ' checked' : '') + '> 매년 반복</label>' +
+      '<input class="inp grow" id="efMemo" placeholder="메모 (선택)" value="' + esc(f.memo) + '" maxlength="300"></div>' +
+      '<div class="form-btns"><button type="button" class="btn ghost" data-act="event-cancel">취소</button><button type="submit" class="btn primary">저장</button></div></form>';
+  }
+  function renderCalendar() {
+    const el = $('#panel-calendar');
+    if (!S.calMonth) S.calMonth = S.today.slice(0, 7);
+    const { y: cy, m: cm } = parseYMD(S.calMonth + '-01');
+    const firstDow = new Date(Date.UTC(cy, cm - 1, 1)).getUTCDay();
+    const daysInMonth = new Date(Date.UTC(cy, cm, 0)).getUTCDate();
+    const diaryDates = new Set(S.diary.map((x) => x.date));
+    const photoDates = new Set(S.photos.map((x) => x.date));
+    const evDates = new Set(), annivMD = new Set();
+    S.events.forEach((ev) => { if (ev.kind === 'anniversary' && ev.repeatYearly) annivMD.add(ev.date.slice(5)); else evDates.add(ev.date); });
+
+    let cells = '';
+    for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = cy + '-' + pad2(cm) + '-' + pad2(d);
+      const md = date.slice(5);
+      const dow = (firstDow + d - 1) % 7;
+      const cls = ['cal-cell'];
+      if (dow === 0) cls.push('sun');
+      if (dow === 6) cls.push('sat');
+      if (date === S.today) cls.push('today');
+      if (date === S.calSel) cls.push('sel');
+      let dots = '';
+      if (diaryDates.has(date)) dots += '<i class="dot di" title="일기"></i>';
+      if (photoDates.has(date)) dots += '<i class="dot ph" title="사진"></i>';
+      if (evDates.has(date) || annivMD.has(md)) dots += '<i class="dot ev" title="일정·기념일"></i>';
+      cells += '<button type="button" class="' + cls.join(' ') + '" data-act="cal-day" data-date="' + date + '"><span class="cal-num">' + d + '</span><span class="cal-dots">' + dots + '</span></button>';
+    }
+    const tail = (7 - ((firstDow + daysInMonth) % 7)) % 7;
+    for (let i = 0; i < tail; i++) cells += '<div class="cal-cell empty"></div>';
+
+    const sel = S.calSel || S.today;
+    const dayEvs = eventsOn(sel).slice().sort((a, b) => Math.abs(nextOccurrence(a).days) - Math.abs(nextOccurrence(b).days));
+    const upcoming = S.events.filter((ev) => ev.kind === 'anniversary')
+      .map((ev) => ({ ev, info: nextOccurrence(ev) }))
+      .filter((x) => x.info.days >= 0)
+      .sort((a, b) => a.info.days - b.info.days).slice(0, 5);
+
+    el.innerHTML =
+      '<div class="panel-head"><h2>📅 달력 · 일정 · 기념일</h2></div>' +
+      '<div class="cal-layout">' +
+      '<div class="card cal-card">' +
+      '<div class="cal-nav"><button type="button" class="cal-nav-btn" data-act="cal-prev" aria-label="이전 달">◀</button>' +
+      '<div class="cal-month">' + cy + '년 ' + cm + '월</div>' +
+      '<button type="button" class="cal-nav-btn" data-act="cal-next" aria-label="다음 달">▶</button>' +
+      '<button type="button" class="btn small ghost" data-act="cal-today">오늘</button></div>' +
+      '<div class="cal-grid cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>' +
+      '<div class="cal-grid">' + cells + '</div>' +
+      '<div class="cal-legend"><span><i class="dot di"></i>일기</span><span><i class="dot ph"></i>사진</span><span><i class="dot ev"></i>일정·기념일</span></div>' +
+      '</div>' +
+      '<div class="card day-card">' +
+      '<div class="day-head"><div><div class="day-title">' + fmtDateKR(sel) + '</div><div class="day-sub">' + (sel === S.today ? '오늘 · ' : '') + '일정 ' + dayEvs.length + '개</div></div>' +
+      '<div class="day-actions"><button type="button" class="btn small primary" data-act="event-new">+ 일정</button>' +
+      '<button type="button" class="btn small ghost" data-act="diary-new" data-date="' + sel + '">✏️ 이 날 일기</button></div></div>' +
+      (dayEvs.length ? dayEvs.map(evRow).join('') : '<p class="empty">이 날의 일정이 없어요. + 일정으로 추가해 보세요.</p>') +
+      renderEventForm() +
+      '<div class="upcoming"><h3>🎂 다가오는 기념일</h3>' +
+      (upcoming.length ? upcoming.map((x) => '<div class="up-row"><span>🎂 ' + esc(x.ev.title) + '</span><span style="color:var(--text-soft)">' + fmtDateShort(x.info.date).slice(5, 10) + '</span><span class="ev-badge ann">' + (x.info.days === 0 ? 'D-DAY' : 'D-' + x.info.days) + '</span></div>').join('')
+        : '<p class="empty">등록된 기념일이 없어요. 생일·100일 등을 추가해 보세요 ♡</p>') +
+      '</div></div></div>';
+  }
+
+  /* ══════════════════════ 일기 · 다이어리 ══════════════════════ */
+  function diaryFolders() { return S.folders.filter((f) => f.kind === 'diary'); }
+  function memoFolders() { return S.folders.filter((f) => f.kind === 'memo'); }
+  function photoFolders() { return S.folders.filter((f) => f.kind === 'photo'); }
+
+  function renderDiaryForm() {
+    const f = S.diaryForm;
+    if (!f) return '';
+    const folders = diaryFolders();
+    return '<form id="diaryForm" class="card sub-form" style="margin-bottom:10px;">' +
+      '<div class="form-title">' + (f.id ? '✏️ 일기 수정' : '✏️ 새 일기') + '</div>' +
+      '<div class="form-row"><input class="inp" type="date" id="dfDate" value="' + esc(f.date) + '" required>' +
+      '<input class="inp grow" id="dfTitle" placeholder="제목 (선택)" value="' + esc(f.title) + '" maxlength="120"></div>' +
+      '<div class="form-row"><div class="mood-picker">' + DIARY_MOODS.map((m) => '<button type="button" class="mood-btn' + (f.mood === m ? ' active' : '') + '" data-act="diary-mood" data-mood="' + m + '">' + m + '</button>').join('') + '</div></div>' +
+      '<div class="form-row"><select class="inp" id="dfFolder"><option value="">📁 폴더 없음</option>' + folders.map((fo) => '<option value="' + fo.id + '"' + (f.folderId === fo.id ? ' selected' : '') + '>📁 ' + esc(fo.name) + '</option>').join('') + '</select></div>' +
+      '<textarea class="inp" id="dfBody" rows="6" placeholder="오늘의 하루를 적어 보세요...">' + esc(f.body) + '</textarea>' +
+      '<div class="secret-row"><label class="check-label"><input type="checkbox" id="diarySecretCheck"' + (f.isSecret ? ' checked' : '') + '> 🔒 비밀글로 설정</label>' +
+      '<div id="dfPinRow" style="display:flex;flex:1;min-width:0;"' + (f.isSecret ? '' : ' hidden') + '><input class="inp" type="password" id="dfPin" autocomplete="off" placeholder="' + (f.hasPin ? '기존 비밀번호 유지 (바꾸려면 새로 입력)' : '비밀번호 (4~32자, 선택)') + '"></div></div>' +
+      '<div class="form-btns"><button type="button" class="btn ghost" data-act="diary-cancel">취소</button><button type="submit" class="btn primary">💾 저장</button></div></form>';
+  }
+
+  function renderDiary() {
+    const el = $('#panel-diary');
+    const folders = diaryFolders();
+    el.innerHTML =
+      '<div class="panel-head"><h2>📖 일기 · 다이어리</h2><div class="head-btns">' +
+      '<button type="button" class="btn ghost small" data-act="folder-manage" data-kind="diary">📁 폴더 관리</button>' +
+      '<button type="button" class="btn primary" data-act="diary-new">✏️ 새 일기</button></div></div>' +
+      '<div class="toolbar"><input class="inp grow" id="diarySearch" placeholder="🔍 일기 검색" value="' + esc(S.diaryQ) + '">' +
+      '<select class="inp" id="diaryFolderFilter"><option value="all">전체 폴더</option>' +
+      folders.map((fo) => '<option value="' + fo.id + '"' + (S.diaryFolder === fo.id ? ' selected' : '') + '>📁 ' + esc(fo.name) + '</option>').join('') +
+      '<option value="none"' + (S.diaryFolder === 'none' ? ' selected' : '') + '>폴더 없음</option></select></div>' +
+      '<div id="diaryFormWrap">' + renderDiaryForm() + '</div>' +
+      '<div id="diaryList" class="entry-list"></div>';
+    renderDiaryList();
+  }
+
+  function renderDiaryList() {
+    const host = $('#diaryList');
+    if (!host) return;
+    const q = S.diaryQ.trim().toLowerCase();
+    const rows = S.diary.map((it) => ({ it, full: it.locked ? (S.unlocked['diary:' + it.id] || null) : it }))
+      .filter(({ it, full }) => {
+        if (S.diaryFolder === 'none') { if (it.locked || (it.folderId || '') !== '') return false; }
+        else if (S.diaryFolder !== 'all') { if (it.locked || it.folderId !== S.diaryFolder) return false; }
+        if (!q) return true;
+        if (!full) return false;
+        return ((full.title || '') + ' ' + (full.body || '') + ' ' + (full.mood || '')).toLowerCase().includes(q);
+      });
+    rows.sort((a, b) => (b.it.date || '').localeCompare(a.it.date || '') || String((b.full && b.full.updatedAt) || '').localeCompare(String((a.full && a.full.updatedAt) || '')));
+
+    if (!rows.length) {
+      host.innerHTML = '<p class="empty">' + (q || S.diaryFolder !== 'all' ? '검색 결과가 없어요.' : '아직 일기가 없어요. 오늘의 하루를 기록해 보세요 ♡') + '</p>';
+      return;
+    }
+    host.innerHTML = rows.map(({ it, full }) => {
+      if (!full) {
+        return '<div class="entry-card locked-card">' +
+          '<div class="entry-top"><span class="date-chip">' + fmtDateShort(it.date) + '</span><span class="lock-chip">🔒 비밀글</span></div>' +
+          '<div class="blur-lines"><span></span><span></span><span></span></div>' +
+          '<div class="entry-bottom"><span class="lock-note">' + (it.hasPin ? '비밀번호로 잠긴 비밀글이에요' : '잠긴 비밀글이에요') + '</span>' +
+          '<span class="entry-actions"><button type="button" class="btn small primary" data-act="diary-unlock" data-id="' + it.id + '">🔓 열기</button>' +
+          '<button type="button" class="icon-btn" data-act="diary-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
+      }
+      const f = full.folderId ? S.folders.find((x) => x.id === full.folderId && x.kind === 'diary') : null;
+      return '<div class="entry-card">' +
+        '<div class="entry-top"><span class="date-chip">' + fmtDateShort(full.date) + '</span>' +
+        (full.mood ? '<span class="mood">' + esc(full.mood) + '</span>' : '') +
+        (full.title ? '<span class="entry-title">' + esc(full.title) + '</span>' : '') +
+        (full.isSecret ? '<span class="lock-chip">🔒 비밀글</span>' : '') +
+        (f ? '<span class="folder-chip">📁 ' + esc(f.name) + '</span>' : '') + '</div>' +
+        '<div class="entry-body">' + esc(full.body) + '</div>' +
+        '<div class="entry-bottom"><span></span><span class="entry-actions">' +
+        '<button type="button" class="btn small ghost" data-act="diary-edit" data-id="' + it.id + '">✏️ 수정</button>' +
+        '<button type="button" class="icon-btn" data-act="diary-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
+    }).join('');
+  }
+
+  function syncDiaryFormDom() {
+    if (!S.diaryForm) return;
+    const g = (id) => document.getElementById(id);
+    if (g('dfDate')) S.diaryForm.date = g('dfDate').value;
+    if (g('dfTitle')) S.diaryForm.title = g('dfTitle').value;
+    if (g('dfBody')) S.diaryForm.body = g('dfBody').value;
+    if (g('dfFolder')) S.diaryForm.folderId = g('dfFolder').value;
+    if (g('diarySecretCheck')) S.diaryForm.isSecret = g('diarySecretCheck').checked;
+  }
+
+  async function saveDiaryFromForm(e) {
+    e.preventDefault();
+    const f = S.diaryForm;
+    if (!f) return;
+    const date = $('#dfDate').value;
+    if (!date) { toast('날짜를 선택해 주세요.'); return; }
+    const isSecret = $('#diarySecretCheck').checked;
+    const pin = $('#dfPin').value.trim();
+    if (isSecret && pin && (pin.length < 4 || pin.length > 32)) { toast('비밀번호는 4~32자로 입력해 주세요.'); return; }
+    const id = f.id || genId('d');
+    const item = {
+      id, date,
+      title: $('#dfTitle').value.trim(),
+      mood: f.mood || '😊',
+      folderId: $('#dfFolder').value || '',
+      body: $('#dfBody').value,
+      isSecret,
+      hasPin: isSecret ? (!!pin || !!f.hasPin) : false,
+      created: f.created || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    if (isSecret && pin) item.secretPin = pin;
+    const idx = S.diary.findIndex((x) => x.id === id);
+    const prev = idx >= 0 ? S.diary[idx] : null;
+    if (idx >= 0) S.diary[idx] = item; else S.diary.unshift(item);
+    const ok = await persist('diary');
+    if (!ok) { if (idx >= 0) S.diary[idx] = prev; else S.diary = S.diary.filter((x) => x.id !== id); return; }
+    delete item.secretPin;
+    delete S.unlocked['diary:' + id];
+    S.diaryForm = null;
+    renderDiary();
+    toast(prev && !prev.locked ? '일기를 수정했어요.' : '일기를 저장했어요 ♡');
+  }
+
+  /* ══════════════════════ To-Do ══════════════════════ */
+  function renderTodo() {
+    const el = $('#panel-todo');
+    const total = S.todos.length;
+    const done = S.todos.filter((t) => t.done).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const f = S.todoFilter;
+    let list = S.todos.slice();
+    if (f === 'active') list = list.filter((t) => !t.done);
+    if (f === 'done') list = list.filter((t) => t.done);
+    list.sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.date || '9999-99-99').localeCompare(b.date || '9999-99-99') || String(b.created || '').localeCompare(String(a.created || '')));
+    el.innerHTML =
+      '<div class="panel-head"><h2>✅ To-Do 리스트</h2></div>' +
+      '<div class="card todo-summary"><div class="todo-prog-head"><span>완료율 <b>' + pct + '%</b></span><span class="todo-counts">완료 ' + done + ' · 남은 할 일 ' + (total - done) + '</span></div>' +
+      '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div></div>' +
+      '<form id="todoForm" class="card todo-add"><input class="inp grow" id="todoText" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off">' +
+      '<input class="inp" type="date" id="todoDate"><button class="btn primary" type="submit">+ 추가</button></form>' +
+      '<div class="chip-row">' +
+      '<button type="button" class="chip' + (f === 'all' ? ' active' : '') + '" data-act="todo-filter" data-filter="all">전체 ' + total + '</button>' +
+      '<button type="button" class="chip' + (f === 'active' ? ' active' : '') + '" data-act="todo-filter" data-filter="active">미완료 ' + (total - done) + '</button>' +
+      '<button type="button" class="chip' + (f === 'done' ? ' active' : '') + '" data-act="todo-filter" data-filter="done">완료 ' + done + '</button></div>' +
+      '<div id="todoList" class="card todo-list">' +
+      (list.length ? list.map((t) => '<div class="todo-item' + (t.done ? ' done' : '') + '">' +
+        '<input type="checkbox" data-act="todo-toggle" data-id="' + t.id + '"' + (t.done ? ' checked' : '') + ' aria-label="완료">' +
+        '<div class="todo-main"><div class="todo-text">' + esc(t.text) + '</div>' + (t.date ? '<div class="todo-date">📅 ' + fmtDateShort(t.date) + '</div>' : '') + '</div>' +
+        '<button type="button" class="icon-btn" data-act="todo-del" data-id="' + t.id + '" aria-label="삭제">🗑</button></div>').join('')
+        : '<p class="empty">할 일이 없어요. 위에서 할 일을 추가해 보세요!</p>') +
+      '</div>';
+  }
+
+  /* ══════════════════════ 메모장 ══════════════════════ */
+  function renderMemoForm() {
+    const folders = memoFolders();
+    const m = S.memoEditing ? S.memos.find((x) => x.id === S.memoEditing) : null;
+    if (S.memoEditing && !m) S.memoEditing = null;
+    const full = m ? (m.locked ? S.unlocked['memo:' + m.id] : m) : null;
+    const val = full || { title: '', text: '', folderId: '', isSecret: false, hasPin: false };
+    const hiddenLock = S.memoEditing && m && m.locked && !full;
+    return '<form id="memoForm" class="card" style="margin-bottom:10px;">' +
+      (S.memoEditing ? '<div class="form-title">✏️ 메모 수정</div>' : '<div class="form-title">📝 빠른 메모</div>') +
+      '<div class="form-row"><input class="inp grow" id="memoTitle" placeholder="제목 (선택)" maxlength="100" value="' + esc(val.title || '') + '"></div>' +
+      '<div class="form-row"><textarea class="inp" id="memoText" rows="2" placeholder="메모를 입력하세요...">' + esc(val.text || '') + '</textarea></div>' +
+      '<div class="form-row"><select class="inp" id="memoFolder"><option value="">📁 폴더 없음</option>' +
+      folders.map((fo) => '<option value="' + fo.id + '"' + (val.folderId === fo.id ? ' selected' : '') + '>📁 ' + esc(fo.name) + '</option>').join('') + '</select>' +
+      '<label class="check-label"><input type="checkbox" id="memoSecretCheck"' + (val.isSecret ? ' checked' : '') + '> 🔒 비밀글로 설정</label></div>' +
+      '<div id="memoPinRow" style="margin-bottom:6px;"' + (val.isSecret ? '' : ' hidden') + '><input class="inp" type="password" id="memoPin" autocomplete="off" placeholder="' + (val.hasPin ? '기존 비밀번호 유지 (바꾸려면 새로 입력)' : '비밀번호 (4~32자, 선택)') + '"></div>' +
+      '<div class="form-btns">' + (S.memoEditing ? '<button type="button" class="btn ghost" data-act="memo-cancel">취소</button>' : '') + '<button type="submit" class="btn primary">' + (S.memoEditing ? '💾 수정 저장' : '＋ 메모 저장') + '</button></div></form>';
+  }
+
+  function renderMemo() {
+    const el = $('#panel-memo');
+    const folders = memoFolders();
+    el.innerHTML =
+      '<div class="panel-head"><h2>📝 메모장</h2><div class="head-btns">' +
+      '<button type="button" class="btn ghost small" data-act="folder-manage" data-kind="memo">📁 폴더 관리</button></div></div>' +
+      renderMemoForm() +
+      '<div class="toolbar"><input class="inp grow" id="memoSearch" placeholder="🔍 메모 검색" value="' + esc(S.memoQ) + '">' +
+      '<select class="inp" id="memoFolderFilter"><option value="all">전체 폴더</option>' +
+      folders.map((fo) => '<option value="' + fo.id + '"' + (S.memoFolder === fo.id ? ' selected' : '') + '>📁 ' + esc(fo.name) + '</option>').join('') +
+      '<option value="none"' + (S.memoFolder === 'none' ? ' selected' : '') + '>폴더 없음</option></select></div>' +
+      '<div id="memoList" class="memo-grid"></div>';
+    renderMemoList();
+  }
+
+  function renderMemoList() {
+    const host = $('#memoList');
+    if (!host) return;
+    const q = S.memoQ.trim().toLowerCase();
+    const rows = S.memos.map((it) => ({ it, full: it.locked ? (S.unlocked['memo:' + it.id] || null) : it }))
+      .filter(({ it, full }) => {
+        if (S.memoFolder === 'none') { if (it.locked || (it.folderId || '') !== '') return false; }
+        else if (S.memoFolder !== 'all') { if (it.locked || it.folderId !== S.memoFolder) return false; }
+        if (!q) return true;
+        if (!full) return false;
+        return ((full.title || '') + ' ' + (full.text || '')).toLowerCase().includes(q);
+      });
+    rows.sort((a, b) => ((b.it.pinned || (b.full && b.full.pinned)) ? 1 : 0) - ((a.it.pinned || (a.full && a.full.pinned)) ? 1 : 0) || String((b.full && b.full.updatedAt) || b.it.created || '').localeCompare(String((a.full && a.full.updatedAt) || a.it.created || '')));
+
+    if (!rows.length) {
+      host.innerHTML = '<p class="empty" style="grid-column:1/-1;">' + (q || S.memoFolder !== 'all' ? '검색 결과가 없어요.' : '아직 메모가 없어요. 첫 메모를 남겨 보세요 ♡') + '</p>';
+      return;
+    }
+    host.innerHTML = rows.map(({ it, full }) => {
+      if (!full) {
+        return '<div class="memo-card locked-card">' +
+          '<div class="memo-head"><span class="lock-chip">🔒 비밀 메모</span></div>' +
+          '<div class="blur-lines"><span></span><span></span></div>' +
+          '<div class="memo-foot"><span class="lock-note">' + (it.hasPin ? '비밀번호로 잠겨 있어요' : '잠긴 메모예요') + '</span>' +
+          '<span class="entry-actions"><button type="button" class="btn small primary" data-act="memo-unlock" data-id="' + it.id + '">🔓 열기</button>' +
+          '<button type="button" class="icon-btn" data-act="memo-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
+      }
+      const f = full.folderId ? memoFolders().find((x) => x.id === full.folderId) : null;
+      return '<div class="memo-card' + (full.pinned ? ' pinned' : '') + '">' +
+        '<div class="memo-head">' +
+        '<button type="button" class="pin-btn' + (full.pinned ? ' on' : '') + '" data-act="memo-pin" data-id="' + it.id + '" aria-label="상단 고정">📌</button>' +
+        (full.title ? '<span class="memo-title">' + esc(full.title) + '</span>' : '') +
+        (full.isSecret ? '<span class="lock-chip">🔒 비밀</span>' : '') +
+        (f ? '<span class="folder-chip">📁 ' + esc(f.name) + '</span>' : '') + '</div>' +
+        '<div class="memo-text">' + esc(full.text) + '</div>' +
+        '<div class="memo-foot"><span class="lock-note">' + (full.updatedAt ? fmtDateShort(full.updatedAt.slice(0, 10)) : '') + '</span>' +
+        '<span class="entry-actions"><button type="button" class="icon-btn" data-act="memo-edit" data-id="' + it.id + '" aria-label="수정">✏️</button>' +
+        '<button type="button" class="icon-btn" data-act="memo-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
+    }).join('');
+  }
+
+  async function saveMemoFromForm(e) {
+    e.preventDefault();
+    const editing = S.memoEditing ? S.memos.find((x) => x.id === S.memoEditing) : null;
+    const title = $('#memoTitle').value.trim();
+    const text = $('#memoText').value;
+    if (!title && !text.trim()) { toast('메모 내용을 입력해 주세요.'); return; }
+    const isSecret = $('#memoSecretCheck').checked;
+    const pin = $('#memoPin').value.trim();
+    if (isSecret && pin && (pin.length < 4 || pin.length > 32)) { toast('비밀번호는 4~32자로 입력해 주세요.'); return; }
+    const baseFull = editing ? (editing.locked ? (S.unlocked['memo:' + editing.id] || null) : editing) : null;
+    const id = editing ? editing.id : genId('m');
+    const item = {
+      id, title, text,
+      pinned: baseFull ? !!baseFull.pinned : false,
+      folderId: $('#memoFolder').value || '',
+      isSecret,
+      hasPin: isSecret ? (!!pin || !!(baseFull && baseFull.hasPin)) : false,
+      created: (baseFull && baseFull.created) || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    if (isSecret && pin) item.secretPin = pin;
+    const idx = S.memos.findIndex((x) => x.id === id);
+    const prev = idx >= 0 ? S.memos[idx] : null;
+    if (idx >= 0) S.memos[idx] = item; else S.memos.unshift(item);
+    const ok = await persist('memos');
+    if (!ok) { if (idx >= 0) S.memos[idx] = prev; else S.memos = S.memos.filter((x) => x.id !== id); return; }
+    delete item.secretPin;
+    delete S.unlocked['memo:' + id];
+    S.memoEditing = null;
+    renderMemo();
+    toast(prev && !prev.locked ? '메모를 수정했어요.' : '메모를 저장했어요 ♡');
+  }
+
+  /* ══════════════════════ 사진첩 ══════════════════════ */
+  function renderPhotos() {
+    const el = $('#panel-photos');
+    const folders = photoFolders();
+    const folderIds = new Set(folders.map((f) => f.id));
+    const sel = S.photoFolder;
+    const selFolder = folders.find((f) => f.id === sel) || null;
+    const needUnlock = !!(selFolder && ((selFolder.isSecret || selFolder.hasPin)) && !S.unlocked['photoFolder:' + selFolder.id]);
+
+    let chips = '<button type="button" class="chip' + (sel === 'all' ? ' active' : '') + '" data-act="photo-folder" data-id="all">📂 전체</button>';
+    chips += folders.map((f) => '<button type="button" class="chip' + (sel === f.id ? ' active' : '') + '" data-act="photo-folder" data-id="' + f.id + '">' + ((f.isSecret || f.hasPin) ? '🔒 ' : '') + esc(f.name) + '</button>').join('');
+    chips += '<button type="button" class="chip' + (sel === 'none' ? ' active' : '') + '" data-act="photo-folder" data-id="none">미분류</button>';
+    chips += '<button type="button" class="chip add" data-act="folder-new" data-kind="photo">+ 새 폴더</button>';
+
+    let body = '';
+    if (needUnlock) {
+      body = '<div class="card lock-panel"><div class="lock-icon">🔒</div><h3>비밀 폴더 「' + esc(selFolder.name) + '」</h3>' +
+        '<p>' + (selFolder.hasPin ? '비밀번호를 입력하면 이 폴더의 사진이 열려요.' : '잠긴 폴더예요. 열기를 눌러 주세요.') + '</p>' +
+        '<button type="button" class="btn primary" data-act="folder-unlock" data-id="' + selFolder.id + '">🔓 비밀 폴더 열기</button></div>';
+    } else {
+      let folderBar = '';
+      if (selFolder) {
+        folderBar = '<div class="folder-toolbar"><span>📁 ' + esc(selFolder.name) + ((selFolder.isSecret || selFolder.hasPin) ? ' 🔒' : '') + '</span>' +
+          '<span class="ft-btns"><button type="button" class="btn small ghost" data-act="folder-edit" data-id="' + selFolder.id + '">✏️ 이름·잠금 설정</button>' +
+          '<button type="button" class="btn small ghost danger" data-act="folder-del" data-id="' + selFolder.id + '">🗑 폴더 삭제</button></span></div>';
+      }
+      const uploadFolder = selFolder ? selFolder.id : '';
+      body = folderBar +
+        '<div class="card upload-card">' +
+        '<div class="upload-row"><label class="file-btn">📷 사진 선택<input type="file" id="photoFiles" accept="image/*" multiple hidden></label><span class="upload-info" id="uploadFileInfo">선택된 파일 없음</span></div>' +
+        '<div class="upload-row"><input class="inp" type="date" id="photoDate" value="' + S.today + '" style="flex:0 1 140px;">' +
+        '<input class="inp grow" type="text" id="photoCaption" placeholder="캡션 (선택)" maxlength="150">' +
+        '<button type="button" class="btn primary" data-act="upload-photos">⬆ 업로드</button></div>' +
+        '<p class="hint">사진은 자동으로 최대 960px · WebP/JPEG(약 180KB 이하)로 압축되어 저장돼요. (한 장 최대 250KB · 전체 120장/20MB)</p>' +
+        (S.uploadMsg ? '<p class="hint" id="uploadStatus" style="color:var(--text);font-weight:700;">' + esc(S.uploadMsg) + '</p>' : '<p class="hint" id="uploadStatus"></p>') +
+        '<input type="hidden" id="photoUploadFolder" value="' + uploadFolder + '">' +
+        '</div>';
+
+      let list = S.photos.slice();
+      if (sel === 'none') list = list.filter((p) => !folderIds.has(p.folderId));
+      else if (selFolder) list = list.filter((p) => p.folderId === selFolder.id);
+      list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.created || '').localeCompare(String(a.created || '')));
+
+      if (!list.length) {
+        body += '<p class="empty">아직 사진이 없어요. 첫 사진을 올려 보세요 ♡</p>';
+      } else {
+        const groups = new Map();
+        list.forEach((p) => { const k = p.date || '날짜 없음'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
+        body += Array.from(groups.keys()).map((date) => {
+          const tiles = groups.get(date).map((p) => {
+            if (p.locked) {
+              return '<button type="button" class="photo-tile locked" data-act="folder-unlock" data-id="' + p.folderId + '"><div class="ph-box"><span class="ph-lock">🔒</span></div><div class="ph-cap">비밀 폴더 사진</div></button>';
+            }
+            return '<button type="button" class="photo-tile" data-act="photo-open" data-id="' + p.id + '"><div class="ph-box" data-photo-load="' + p.id + '" data-folder="' + esc(p.folderId || '') + '"><span>⏳</span></div><div class="ph-cap">' + esc(p.caption || '사진') + '</div></button>';
+          }).join('');
+          return '<div class="ph-date-head">' + (date === '날짜 없음' ? date : fmtDateKR(date)) + '</div><div class="photo-grid">' + tiles + '</div>';
+        }).join('');
+      }
+    }
+
+    el.innerHTML =
+      '<div class="panel-head"><h2>📸 사진첩</h2><span class="hint" style="margin:0;">사진 ' + (S.usage.count || 0) + '/' + (S.usage.maxCount || 120) + '장 · ' + fmtBytes(S.usage.totalBytes) + ' / ' + fmtBytes(S.usage.maxBytes) + '</span></div>' +
+      '<div class="chip-row">' + chips + '</div>' + body;
+
+    if (!needUnlock) hydratePhotoThumbs();
+  }
+
+  async function hydratePhotoThumbs() {
+    const nodes = $$('[data-photo-load]');
+    for (const box of nodes) {
+      const id = box.dataset.photoLoad;
+      if (!id) continue;
+      if (!S.photoData[id]) {
+        const folderId = box.dataset.folder || '';
+        const entry = S.unlocked['photoFolder:' + folderId];
+        const res = await api('POST', 'photo', { id, pin: entry ? (entry.pin || '') : '' });
+        if (!document.body.contains(box)) continue;
+        if (!res.ok) { box.innerHTML = '<span class="ph-err">불러오기 실패</span>'; continue; }
+        S.photoData[id] = res.photo.data;
+      }
+      if (!document.body.contains(box)) continue;
+      const meta = S.photos.find((p) => p.id === id) || {};
+      box.innerHTML = '<img src="' + S.photoData[id] + '" alt="' + esc(meta.caption || '사진') + '" loading="lazy">';
+    }
+  }
+
+  function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('이미지를 읽지 못했어요.')); };
+      img.src = url;
+    });
+  }
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise((resolve) => canvas.toBlob((b) => resolve(b), type, quality));
+  }
+  function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(new Error('변환하지 못했어요.'));
+      fr.readAsDataURL(blob);
+    });
+  }
+  async function compressPhoto(file) {
+    const img = await loadImageFromFile(file);
+    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    const scale = Math.min(1, 960 / Math.max(w, h));
+    w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    let q = 0.72, blob = null, useWebp = true;
+    for (let step = 0; step < 10; step++) {
+      canvas.width = w; canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      if (useWebp) {
+        blob = await canvasToBlob(canvas, 'image/webp', q);
+        if (!blob || blob.type !== 'image/webp') { useWebp = false; blob = await canvasToBlob(canvas, 'image/jpeg', q); }
+      } else {
+        blob = await canvasToBlob(canvas, 'image/jpeg', q);
+      }
+      if (blob && blob.size <= 180 * 1024) break;
+      if (q > 0.42) q = Math.max(0.4, q - 0.07);
+      else { w = Math.max(1, Math.round(w * 0.85)); h = Math.max(1, Math.round(h * 0.85)); q = 0.62; }
+    }
+    if (!blob) throw new Error('사진을 변환하지 못했어요.');
+    if (blob.size > 250 * 1024) throw new Error('250KB 이하로 압축하지 못했어요.');
+    const data = await blobToDataURL(blob);
+    return { data, bytes: blob.size };
+  }
+  async function compressMinimi(file) {
+    const img = await loadImageFromFile(file);
+    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    const scale = Math.min(1, 360 / Math.max(w, h));
+    w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+    let blob = await canvasToBlob(canvas, 'image/webp', 0.86);
+    let type = 'image/webp';
+    if (!blob || blob.type !== 'image/webp') { type = 'image/jpeg'; blob = await canvasToBlob(canvas, 'image/jpeg', 0.86); }
+    let q = 0.86, tries = 0;
+    while (blob && blob.size > 300 * 1024 && tries < 5) { tries++; q -= 0.1; blob = await canvasToBlob(canvas, type, q); }
+    if (!blob) throw new Error('미니미 사진을 변환하지 못했어요.');
+    return await blobToDataURL(blob);
+  }
+
+  async function handleUpload() {
+    const input = $('#photoFiles');
+    const files = input && input.files ? Array.from(input.files) : [];
+    if (!files.length) { toast('업로드할 사진을 먼저 선택해 주세요.'); return; }
+    const date = ($('#photoDate') && $('#photoDate').value) || S.today;
+    const caption = ($('#photoCaption') && $('#photoCaption').value.trim()) || '';
+    const folderId = ($('#photoUploadFolder') && $('#photoUploadFolder').value) || '';
+    const status = $('#uploadStatus');
+    const btns = $$('[data-act="upload-photos"]'); btns.forEach((b) => { b.disabled = true; });
+    let okCount = 0; const errs = [];
+    for (let i = 0; i < files.length; i++) {
+      if (status) status.textContent = '압축·업로드 중… (' + (i + 1) + '/' + files.length + ')';
+      try {
+        const { data } = await compressPhoto(files[i]);
+        const res = await api('POST', 'save-photo', { photo: { folderId, date, caption, data } });
+        if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
+        if (!res.ok) throw new Error(res.error || '업로드 실패');
+        S.photos.push(res.photo); S.usage = res.usage; okCount++;
+      } catch (err) { errs.push(files[i].name + ': ' + (err.message || '실패')); }
+    }
+    S.uploadMsg = errs.length ? '✅ ' + okCount + '장 저장 · ⚠️ ' + errs.join(' / ') : '✅ ' + okCount + '장 저장 완료!';
+    renderPhotos();
+    toast(okCount ? okCount + '장의 사진을 저장했어요 ♡' : '사진을 저장하지 못했어요.');
+  }
+
+  async function openPhoto(id) {
+    const meta = S.photos.find((p) => p.id === id);
+    if (!meta) return;
+    if (meta.locked) { requestUnlock('photoFolder', meta.folderId); return; }
+    if (!S.photoData[id]) {
+      const entry = S.unlocked['photoFolder:' + (meta.folderId || '')];
+      const res = await api('POST', 'photo', { id, pin: entry ? (entry.pin || '') : '' });
+      if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
+      if (!res.ok) { toast(res.error || '사진을 불러오지 못했어요.'); return; }
+      S.photoData[id] = res.photo.data;
+    }
+    S.lightboxId = id;
+    const m = S.photos.find((p) => p.id === id) || meta;
+    $('#lbImg').src = S.photoData[id];
+    $('#lbCap').textContent = m.caption || '';
+    $('#lbDate').textContent = m.date ? fmtDateKR(m.date) : '';
+    openModal('lightbox');
+  }
+  async function deletePhoto(id) {
+    const ok = await askConfirm('이 사진을 삭제할까요? 되돌릴 수 없어요.', '삭제');
+    if (!ok) return;
+    const res = await api('POST', 'delete-photo', { id });
+    if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
+    if (!res.ok) { toast(res.error || '삭제하지 못했어요.'); return; }
+    S.photos = S.photos.filter((p) => p.id !== id);
+    delete S.photoData[id];
+    S.usage = res.usage;
+    if (S.lightboxId === id) { S.lightboxId = null; closeModal('lightbox'); }
+    renderPhotos();
+    toast('사진을 삭제했어요.');
+  }
+
+  /* ══════════════════════ 가계부 ══════════════════════ */
+  function ledgerQuickRange(kind) {
+    const { y, m } = parseYMD(S.today);
+    if (kind === 'week') {
+      const wd = new Date(utcMs(S.today)).getUTCDay();
+      const mon = addDays(S.today, -((wd + 6) % 7));
+      S.ledgerFrom = mon; S.ledgerTo = addDays(mon, 6);
+    } else if (kind === 'month') {
+      S.ledgerFrom = y + '-' + pad2(m) + '-01';
+      S.ledgerTo = ymdUTC(new Date(Date.UTC(y, m, 0)));
+    } else if (kind === 'last') {
+      const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1;
+      S.ledgerFrom = py + '-' + pad2(pm) + '-01';
+      S.ledgerTo = ymdUTC(new Date(Date.UTC(py, pm, 0)));
+    } else { S.ledgerFrom = ''; S.ledgerTo = ''; }
+  }
+
+  function renderLedger() {
+    const el = $('#panel-ledger');
+    const editing = S.ledgerEdit ? S.ledger.find((r) => r.id === S.ledgerEdit) : null;
+    const e = editing || { date: S.today, kind: 'expense', category: '', amount: '', memo: '' };
+    const cats = CATS[e.kind === 'income' ? 'income' : 'expense'];
+    el.innerHTML =
+      '<div class="panel-head"><h2>💰 가계부</h2></div>' +
+      '<form id="ledgerForm" class="card" style="margin-bottom:10px;">' +
+      '<div class="form-row">' +
+      '<input class="inp" type="date" id="lgDate" value="' + esc(e.date || S.today) + '" style="flex:0 1 140px;" required>' +
+      '<select class="inp" id="lgKind" style="flex:0 1 96px;"><option value="expense"' + (e.kind !== 'income' ? ' selected' : '') + '>지출</option><option value="income"' + (e.kind === 'income' ? ' selected' : '') + '>입금</option></select>' +
+      '<input class="inp grow" id="lgCategory" list="lgCatList" placeholder="카테고리" value="' + esc(e.category || '') + '" maxlength="30">' +
+      '<datalist id="lgCatList">' + cats.map((c) => '<option value="' + esc(c) + '"></option>').join('') + '</datalist>' +
+      '<input class="inp" id="lgAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="금액(원)" value="' + (e.amount ? esc(e.amount) : '') + '" style="flex:0 1 130px;" required>' +
+      '</div>' +
+      '<div class="form-row"><input class="inp grow" id="lgMemo" placeholder="메모 (선택)" value="' + esc(e.memo || '') + '" maxlength="120">' +
+      (editing ? '<button type="button" class="btn ghost" data-act="ledger-cancel">취소</button>' : '') +
+      '<button class="btn primary" type="submit">' + (editing ? '💾 수정 저장' : '＋ 기록 추가') + '</button></div></form>' +
+      '<div class="card" style="margin-bottom:8px;">' +
+      '<div class="lg-range"><span style="font-size:12.5px;font-weight:800;">📆 기간</span>' +
+      '<input class="inp" type="date" id="lgFrom" value="' + esc(S.ledgerFrom) + '"><span class="sep">~</span>' +
+      '<input class="inp" type="date" id="lgTo" value="' + esc(S.ledgerTo) + '"></div>' +
+      '<div class="chip-row" style="margin:4px 0 0;">' +
+      '<button type="button" class="chip" data-act="ledger-quick" data-range="week">이번 주</button>' +
+      '<button type="button" class="chip" data-act="ledger-quick" data-range="month">이번 달</button>' +
+      '<button type="button" class="chip" data-act="ledger-quick" data-range="last">지난달</button>' +
+      '<button type="button" class="chip" data-act="ledger-quick" data-range="all">전체</button></div></div>' +
+      '<div id="ledgerSummary" class="lg-sum"></div>' +
+      '<div class="card" id="ledgerBars" style="margin-bottom:8px;"></div>' +
+      '<div class="card" id="ledgerList" style="padding:6px 12px;"></div>';
+    renderLedgerData();
+  }
+
+  function renderLedgerData() {
+    const sumHost = $('#ledgerSummary'), barsHost = $('#ledgerBars'), listHost = $('#ledgerList');
+    if (!sumHost || !barsHost || !listHost) return;
+    const from = S.ledgerFrom, to = S.ledgerTo;
+    const recs = S.ledger.filter((r) => (!from || r.date >= from) && (!to || r.date <= to));
+    const inc = recs.filter((r) => r.kind === 'income').reduce((s, r) => s + r.amount, 0);
+    const exp = recs.filter((r) => r.kind === 'expense').reduce((s, r) => s + r.amount, 0);
+    const bal = inc - exp;
+    sumHost.innerHTML =
+      '<div class="lg-sum-card"><div class="lg-sum-label">총 입금</div><div class="lg-sum-val income">+' + won(inc) + '</div></div>' +
+      '<div class="lg-sum-card"><div class="lg-sum-label">총 지출</div><div class="lg-sum-val expense">-' + won(exp) + '</div></div>' +
+      '<div class="lg-sum-card"><div class="lg-sum-label">잔액</div><div class="lg-sum-val" style="color:' + (bal < 0 ? 'var(--expense)' : 'var(--text)') + '">' + (bal < 0 ? '-' : '') + won(Math.abs(bal)) + '</div></div>';
+
+    const barHtml = (kind) => {
+      const map = new Map();
+      recs.forEach((r) => { if (r.kind === kind) map.set(r.category, (map.get(r.category) || 0) + r.amount); });
+      const arr = Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+      if (!arr.length) return '';
+      const max = arr[0][1];
+      return '<div class="bars-title">' + (kind === 'expense' ? '💸 카테고리별 지출' : '💵 카테고리별 입금') + '</div>' +
+        arr.map(([c, v]) => '<div class="bar-row"><span class="bar-name">' + esc(c) + '</span><div class="bar-track"><div class="bar-fill ' + kind + '" style="width:' + Math.max(4, Math.round((v / max) * 100)) + '%"></div></div><span class="bar-val">' + won(v) + '</span></div>').join('');
+    };
+    const bars = barHtml('expense') + barHtml('income');
+    barsHost.innerHTML = bars || '<p class="empty">선택한 기간에 기록이 없어요. 기록을 추가해 보세요!</p>';
+    barsHost.hidden = !bars;
+
+    const sorted = recs.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.created || '').localeCompare(String(a.created || '')));
+    listHost.innerHTML = sorted.length ? sorted.map((r) =>
+      '<div class="lg-row"><div class="lg-left"><span class="lg-kind ' + r.kind + '">' + (r.kind === 'income' ? '입금' : '지출') + '</span>' +
+      '<div><div class="lg-cat">' + esc(r.category) + (r.memo ? ' · <span class="lg-memo">' + esc(r.memo) + '</span>' : '') + '</div><div class="lg-date">' + fmtDateShort(r.date) + '</div></div></div>' +
+      '<div class="lg-right"><span class="lg-amt ' + r.kind + '">' + (r.kind === 'income' ? '+' : '-') + won(r.amount) + '</span>' +
+      '<button type="button" class="icon-btn" data-act="ledger-edit" data-id="' + r.id + '" aria-label="수정">✏️</button>' +
+      '<button type="button" class="icon-btn" data-act="ledger-del" data-id="' + r.id + '" aria-label="삭제">🗑</button></div></div>').join('')
+      : '<p class="empty">선택한 기간에 가계부 기록이 없어요.</p>';
+  }
+
+  function refreshLedgerCats() {
+    const kindEl = $('#lgKind'); const listEl = $('#lgCatList');
+    if (!kindEl || !listEl) return;
+    const cats = CATS[kindEl.value === 'income' ? 'income' : 'expense'];
+    listEl.innerHTML = cats.map((c) => '<option value="' + esc(c) + '"></option>').join('');
+  }
+
+  async function saveLedgerFromForm(e) {
+    e.preventDefault();
+    const editing = S.ledgerEdit ? S.ledger.find((r) => r.id === S.ledgerEdit) : null;
+    const amount = Math.round(Number($('#lgAmount').value));
+    if (!Number.isFinite(amount) || amount <= 0) { toast('금액을 1원 이상 입력해 주세요.'); return; }
+    const rec = {
+      id: editing ? editing.id : genId('l'),
+      date: $('#lgDate').value || S.today,
+      kind: $('#lgKind').value === 'income' ? 'income' : 'expense',
+      category: $('#lgCategory').value.trim() || '기타',
+      amount,
+      memo: $('#lgMemo').value.trim(),
+      created: editing ? editing.created : new Date().toISOString()
+    };
+    const idx = S.ledger.findIndex((r) => r.id === rec.id);
+    const prev = idx >= 0 ? S.ledger[idx] : null;
+    if (idx >= 0) S.ledger[idx] = rec; else S.ledger.push(rec);
+    const ok = await persist('ledger');
+    if (!ok) { if (idx >= 0) S.ledger[idx] = prev; else S.ledger = S.ledger.filter((r) => r.id !== rec.id); return; }
+    S.ledgerEdit = null;
+    renderLedger();
+    toast(editing ? '가계부 기록을 수정했어요.' : '가계부에 기록했어요 ♡');
+  }
+
+  /* ══════════════════════ 설정 · 꾸미기 ══════════════════════ */
+  function renderSettings() {
+    const el = $('#panel-settings');
+    const pub = S.pub || DEFAULT_PUBLIC;
+    const accent = (pub.theme && pub.theme.accent) || '#F6A9BC';
+    const minimi = S.tempMinimi !== undefined ? S.tempMinimi : (pub.minimi || '');
+    el.innerHTML =
+      '<div class="panel-head"><h2>⚙️ 설정 · 꾸미기</h2></div>' +
+      '<form id="settingsForm" class="card set-card">' +
+      '<h3>🏠 공개 메인 위젯 <span class="h-sub">문 앞 미니홈피 — 누구나 보는 화면</span></h3>' +
+      '<label class="fld"><span>다이어리 제목</span><input class="inp" id="setTitle" maxlength="40" value="' + esc(pub.title || '') + '" placeholder="환영이의 미니 다이어리"></label>' +
+      '<label class="fld"><span>한마디 (상태 메시지)</span><input class="inp" id="setStatus" maxlength="60" value="' + esc(pub.status || '') + '" placeholder="오늘도 반짝이는 하루 ♡"></label>' +
+      '<div class="fld"><span>미니미 사진</span><div class="minimi-edit">' +
+      '<div class="minimi-preview" id="minimiPreview">' + (minimi ? '<img src="' + minimi + '" alt="미니미">' : '<span>♡</span>') + '</div>' +
+      '<div class="minimi-btns"><label class="file-btn small">📷 사진 선택<input type="file" id="setMinimiFile" accept="image/*" hidden></label>' +
+      '<button type="button" class="btn small ghost" data-act="minimi-clear">지우기</button>' +
+      '<div class="hint" id="minimiHint">최대 360px로 자동 압축돼요</div></div></div></div>' +
+      '<label class="fld"><span>BGM (유튜브 링크 또는 영상 ID)</span><input class="inp" id="setBgm" maxlength="500" value="' + esc(pub.bgmUrl || '') + '" placeholder="https://youtu.be/... 또는 영상 ID 11자"></label>' +
+      '<div class="fld"><span>테마색</span><div class="accent-row">' +
+      '<input type="color" id="setAccent" class="color-input" value="' + accent + '">' +
+      ACCENT_PRESETS.map((c) => '<button type="button" class="swatch' + (c.toUpperCase() === accent.toUpperCase() ? ' active' : '') + '" data-act="set-accent" data-color="' + c + '" style="background:' + c + '" aria-label="테마색 ' + c + '"></button>').join('') +
+      '<span class="hint" style="margin:0;">강조 버튼·포인트 색으로 쓰여요</span></div></div>' +
+      '<label class="fld"><span>기본 화면 모드</span><select class="inp" id="setDark"><option value="0"' + (!pub.dark ? ' selected' : '') + '>☀️ 라이트 모드</option><option value="1"' + (pub.dark ? ' selected' : '') + '>🌙 다크 모드</option></select></label>' +
+      '<div class="form-btns"><button type="submit" class="btn primary">💾 공개 메인 저장</button></div>' +
+      '<p class="hint">저장한 내용은 ‘문 앞 미니홈피’에 바로 보여요. 라이트/다크는 각 기기의 토글로도 바꿀 수 있어요.</p></form>' +
+
+      '<form id="pinChangeForm" class="card set-card">' +
+      '<h3>🔑 문 열기 비밀번호 변경</h3>' +
+      '<label class="fld"><span>현재 비밀번호</span><input class="inp" type="password" id="curPin" autocomplete="current-password" placeholder="현재 비밀번호"></label>' +
+      '<div class="form-row2"><label class="fld"><span>새 비밀번호 (4~32자)</span><input class="inp" type="password" id="newPin" autocomplete="new-password" placeholder="새 비밀번호"></label>' +
+      '<label class="fld"><span>새 비밀번호 확인</span><input class="inp" type="password" id="newPin2" autocomplete="new-password" placeholder="한 번 더 입력"></label></div>' +
+      '<div class="form-btns"><button type="submit" class="btn primary">🔐 비밀번호 변경</button></div>' +
+      '<p class="hint">이 비밀번호는 다이어리 문을 여는 코드예요. 비밀글·비밀 폴더는 각자 다른 비밀번호를 따로 정할 수 있어요. 처음에는 0918이에요.</p></form>' +
+
+      '<div class="card set-card"><h3>💾 전체 데이터 백업</h3>' +
+      '<p class="hint" style="margin-top:0;">일기·일정·To-Do·메모·사진·가계부·폴더·공개 설정을 JSON 파일 하나로 내려받아요. (사진도 포함)</p>' +
+      '<div class="form-btns left"><button type="button" class="btn primary" data-act="backup">⬇ JSON 백업 다운로드</button></div>' +
+      '<p class="hint">사진은 용량 관리를 위해 자동 압축 저장돼요. 브라우저/서버 안전을 위해 주기적으로 백업해 두면 더 안전해요.</p></div>' +
+
+      '<div class="card set-card note-card"><h3>🔒 보안 안내</h3><ul class="note-list">' +
+      '<li>일기·사진·가계부 등 모든 내용은 <b>문을 열기 전에는 서버에서 아예 내려주지 않아요.</b></li>' +
+      '<li>저장된 내용은 <b>AES-256-GCM</b>으로 암호화되어 서버(Redis)에 보관돼요.</li>' +
+      '<li>비밀글·비밀 폴더는 한 번 더 잠겨서, 비밀번호를 확인하기 전에는 본문이 화면에 그려지지 않아요.</li>' +
+      '</ul></div>';
+  }
+
+  async function savePublicSettings(e) {
+    e.preventDefault();
+    const title = $('#setTitle').value.trim();
+    const status = $('#setStatus').value.trim();
+    const bgmUrl = $('#setBgm').value.trim();
+    const accent = $('#setAccent').value;
+    const dark = $('#setDark').value === '1';
+    const minimi = S.tempMinimi !== undefined ? S.tempMinimi : (S.pub.minimi || '');
+    const res = await api('POST', 'save-public', { public: { title, status, bgmUrl, theme: { accent }, dark, minimi } });
+    if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
+    if (!res.ok) { toast(res.error || '저장하지 못했어요.'); return; }
+    S.pub = Object.assign({}, DEFAULT_PUBLIC, res.public);
+    S.tempMinimi = undefined;
+    applyTheme();
+    renderFront();
+    renderInnerHeader();
+    renderSettings();
+    toast('공개 메인 위젯을 저장했어요 ♡');
+  }
+
+  async function changePin(e) {
+    e.preventDefault();
+    const cur = $('#curPin').value.trim();
+    const n1 = $('#newPin').value.trim();
+    const n2 = $('#newPin2').value.trim();
+    if (!cur) { toast('현재 비밀번호를 입력해 주세요.'); return; }
+    if (!n1 || n1.length < 4 || n1.length > 32) { toast('새 비밀번호는 4~32자로 입력해 주세요.'); return; }
+    if (n1 !== n2) { toast('새 비밀번호가 서로 일치하지 않아요.'); return; }
+    const res = await api('POST', 'change-pin', { currentPin: cur, newPin: n1 });
+    if (res._status === 429) { toast(res.error || '요청이 너무 많아요.'); return; }
+    if (!res.ok) { toast(res.error || '비밀번호를 바꾸지 못했어요.'); return; }
+    $('#curPin').value = ''; $('#newPin').value = ''; $('#newPin2').value = '';
+    toast('비밀번호를 바꿨어요! 새 비밀번호로 문을 열 수 있어요.');
+  }
+
+  async function downloadBackup() {
+    toast('백업 데이터를 준비하고 있어요…');
+    const res = await api('GET', 'export');
+    if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
+    if (!res.ok) { toast(res.error || '백업에 실패했어요.'); return; }
+    const out = Object.assign({}, res); delete out._status;
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'hw-diary-backup-' + (S.today || todaySeoul()) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 6000);
+    toast('백업 파일을 내려받았어요!');
+  }
+
+  /* ══════════════════════ 비밀글/비밀폴더 잠금 해제 ══════════════════════ */
+  function requestUnlock(kind, id) {
+    pendingUnlock = { kind, id };
+    let title = '🔓 비밀글 열기', msg = '', needPin = true;
+    if (kind === 'diary' || kind === 'memo') {
+      const list = kind === 'diary' ? S.diary : S.memos;
+      const it = list.find((x) => x.id === id);
+      if (!it || !it.locked) return;
+      needPin = !!it.hasPin;
+      title = kind === 'diary' ? '🔓 비밀 일기 열기' : '🔓 비밀 메모 열기';
+      msg = needPin ? '이 비밀글의 비밀번호를 입력해 주세요.' : '잠긴 글을 열까요?';
+    } else if (kind === 'photoFolder') {
+      const f = S.folders.find((x) => x.id === id && x.kind === 'photo');
+      if (!f) return;
+      needPin = !!f.hasPin;
+      title = '🔒 비밀 폴더 「' + f.name + '」';
+      msg = needPin ? '비밀 폴더의 비밀번호를 입력해 주세요.' : '비밀 폴더를 열까요?';
+    }
+    $('#ulTitle').textContent = title;
+    $('#ulMsg').textContent = msg;
+    $('#ulPinRow').hidden = !needPin;
+    $('#ulPin').value = '';
+    $('#ulErr').hidden = true;
+    $('#ulErr').textContent = '';
+    openModal('unlockModal');
+    setTimeout(() => { if (needPin) { try { $('#ulPin').focus(); } catch (e) {} } }, 40);
+  }
+  async function submitUnlock() {
+    if (!pendingUnlock) return;
+    const { kind, id } = pendingUnlock;
+    const needPin = !$('#ulPinRow').hidden;
+    const pin = needPin ? $('#ulPin').value.trim() : '';
+    if (needPin && !pin) { $('#ulErr').textContent = '비밀번호를 입력해 주세요.'; $('#ulErr').hidden = false; return; }
+    const btn = $('#ulOpenBtn'); btn.disabled = true;
+    const res = await api('POST', 'unlock-item', { kind, id, pin });
+    btn.disabled = false;
+    if (!res.ok) { $('#ulErr').textContent = res.error || '열지 못했어요.'; $('#ulErr').hidden = false; return; }
+    if (kind === 'diary') S.unlocked['diary:' + id] = res.item;
+    else if (kind === 'memo') S.unlocked['memo:' + id] = res.item;
+    else if (kind === 'photoFolder') {
+      const fullMap = new Map((res.photos || []).map((p) => [p.id, p]));
+      S.photos = S.photos.map((p) => (fullMap.has(p.id) ? Object.assign({}, fullMap.get(p.id)) : p));
+      S.unlocked['photoFolder:' + id] = { folder: res.folder, photos: res.photos || [], pin };
+      S.photoFolder = id;
+    }
+    closeModal('unlockModal');
+    pendingUnlock = null;
+    if (kind === 'photoFolder') renderPhotos(); else renderActiveTab();
+    toast('잠금을 풀었어요!');
+  }
+
+  /* ══════════════════════ 폴더 관리 ══════════════════════ */
+  function askFolder(kind, folder) {
+    return new Promise((resolve) => {
+      folderCtx = { kind, folder: folder || null, resolve };
+      $('#fmTitle').textContent = folder ? '✏️ 폴더 수정' : '📁 새 폴더';
+      $('#fmName').value = folder ? folder.name : '';
+      const isPhoto = kind === 'photo';
+      $('#fmSecretRow').hidden = !isPhoto;
+      const sec = folder ? !!(folder.isSecret || folder.hasPin) : false;
+      $('#fmSecret').checked = sec;
+      $('#fmPin').value = '';
+      $('#fmPin').placeholder = (folder && folder.hasPin) ? '새 비밀번호 (비워 두면 기존 유지)' : '비밀번호 (4~32자, 선택)';
+      $('#fmPinRow').hidden = !(isPhoto && sec);
+      $('#fmErr').hidden = true;
+      openModal('folderModal');
+      setTimeout(() => { try { $('#fmName').focus(); } catch (e) {} }, 40);
+    });
+  }
+  async function submitFolderModal(e) {
+    e.preventDefault();
+    if (!folderCtx) return;
+    const name = $('#fmName').value.trim();
+    if (!name) { $('#fmErr').textContent = '폴더 이름을 입력해 주세요.'; $('#fmErr').hidden = false; return; }
+    const isPhoto = folderCtx.kind === 'photo';
+    const isSecret = isPhoto && $('#fmSecret').checked;
+    const pin = isSecret ? $('#fmPin').value.trim() : '';
+    if (isSecret && pin && (pin.length < 4 || pin.length > 32)) { $('#fmErr').textContent = '비밀번호는 4~32자로 입력해 주세요.'; $('#fmErr').hidden = false; return; }
+    const out = { kind: folderCtx.kind, folder: folderCtx.folder, name, isSecret, pin };
+    const resolve = folderCtx.resolve;
+    folderCtx = null;
+    closeModal('folderModal');
+    resolve(out);
+  }
+  async function saveFolderDialog(kind, folder) {
+    const res = await askFolder(kind, folder);
+    if (!res) return;
+    if (res.folder) {
+      const f = S.folders.find((x) => x.id === res.folder.id);
+      if (!f) return;
+      f.name = res.name;
+      if (f.kind === 'photo') {
+        f.isSecret = res.isSecret;
+        if (!res.isSecret) { f.hasPin = false; }
+        else if (res.pin) { f.secretPin = res.pin; f.hasPin = true; }
+      }
+      const ok = await persist('folders');
+      if (ok) { delete f.secretPin; toast('폴더를 수정했어요.'); }
+      renderActiveTab();
+    } else {
+      const nf = { id: genId('f'), kind, name: res.name, isSecret: !!(kind === 'photo' && res.isSecret), created: new Date().toISOString() };
+      if (kind === 'photo' && res.isSecret && res.pin) { nf.secretPin = res.pin; nf.hasPin = true; }
+      S.folders.push(nf);
+      const ok = await persist('folders');
+      if (ok) {
+        delete nf.secretPin;
+        if (kind === 'photo') S.photoFolder = nf.id;
+        toast('폴더를 만들었어요.');
+      } else S.folders = S.folders.filter((x) => x.id !== nf.id);
+      renderActiveTab();
+    }
+  }
+  async function deleteFolder(id) {
+    const f = S.folders.find((x) => x.id === id);
+    if (!f) return;
+    const msg = f.kind === 'photo'
+      ? '「' + f.name + '」 폴더를 삭제할까요?\n폴더 안의 사진은 ‘미분류’로 이동해요.'
+      : '「' + f.name + '」 폴더를 삭제할까요?\n폴더 안의 항목은 ‘폴더 없음’으로 남아요.';
+    const ok = await askConfirm(msg, '삭제');
+    if (!ok) return;
+    S.folders = S.folders.filter((x) => x.id !== id);
+    if (f.kind === 'photo') {
+      S.photos.forEach((p) => { if (p.folderId === id) p.folderId = ''; });
+      delete S.unlocked['photoFolder:' + id];
+      if (S.photoFolder === id) S.photoFolder = 'all';
+      const done = await persist('folders');
+      if (done) renderPhotos();
+    } else {
+      const type = f.kind === 'diary' ? 'diary' : 'memos';
+      S[type].forEach((it) => { if (!it.locked && it.folderId === id) it.folderId = ''; });
+      if (S.diaryFolder === id) S.diaryFolder = 'all';
+      if (S.memoFolder === id) S.memoFolder = 'all';
+      const done = await persist('folders');
+      if (done) await persist(type);
+      renderActiveTab();
+    }
+    if (manageCtx) renderFolderManage();
+    toast('폴더를 삭제했어요.');
+  }
+  function renderFolderManage() {
+    if (!manageCtx) return;
+    const kind = manageCtx.kind;
+    const list = S.folders.filter((f) => f.kind === kind);
+    $('#fmmTitle').textContent = kind === 'photo' ? '📁 사진첩 폴더 관리' : kind === 'diary' ? '📁 일기 폴더 관리' : '📁 메모 폴더 관리';
+    $('#fmmList').innerHTML = list.length ? list.map((f) =>
+      '<div class="fmm-row"><span class="fmm-name">' + ((f.isSecret || f.hasPin) ? '🔒 ' : '📁 ') + esc(f.name) + '</span>' +
+      '<span class="fmm-btns"><button type="button" class="btn small ghost" data-act="folder-edit" data-id="' + f.id + '">✏️</button>' +
+      '<button type="button" class="btn small ghost danger" data-act="folder-del" data-id="' + f.id + '">🗑</button></span></div>').join('')
+      : '<p class="empty">폴더가 없어요. + 새 폴더로 만들어 보세요.</p>';
+  }
+  function openFolderManage(kind) {
+    manageCtx = { kind };
+    renderFolderManage();
+    openModal('folderManageModal');
+  }
+
+  /* ══════════════════════ 이벤트 처리 ══════════════════════ */
+  async function onInnerClick(e) {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    const id = b.dataset.id || '';
+
+    switch (act) {
+      case 'tab': switchTab(b.dataset.tab); break;
+      case 'lock': lockDoor(); break;
+      case 'dark': toggleDark(); break;
+
+      /* 달력 */
+      case 'cal-prev': {
+        const { y, m } = parseYMD(S.calMonth + '-01');
+        S.calMonth = ymdUTC(new Date(Date.UTC(m === 1 ? y - 1 : y, m === 1 ? 11 : m - 2, 1))).slice(0, 7);
+        renderCalendar(); break;
+      }
+      case 'cal-next': {
+        const { y, m } = parseYMD(S.calMonth + '-01');
+        S.calMonth = ymdUTC(new Date(Date.UTC(m === 12 ? y + 1 : y, m === 12 ? 0 : m, 1))).slice(0, 7);
+        renderCalendar(); break;
+      }
+      case 'cal-today': S.calMonth = S.today.slice(0, 7); S.calSel = S.today; renderCalendar(); break;
+      case 'cal-day': S.calSel = b.dataset.date; renderCalendar(); break;
+      case 'event-new': S.eventForm = { id: '', date: S.calSel || S.today, title: '', kind: 'event', repeatYearly: false, memo: '' }; renderCalendar(); break;
+      case 'event-edit': {
+        const ev = S.events.find((x) => x.id === id); if (!ev) return;
+        S.eventForm = { id: ev.id, date: ev.date, title: ev.title, kind: ev.kind, repeatYearly: !!ev.repeatYearly, memo: ev.memo || '' };
+        renderCalendar(); break;
+      }
+      case 'event-cancel': S.eventForm = null; renderCalendar(); break;
+      case 'event-del': {
+        const ok = await askConfirm('이 일정을 삭제할까요?', '삭제'); if (!ok) return;
+        const prev = S.events.slice();
+        S.events = S.events.filter((x) => x.id !== id);
+        if (!(await persist('events'))) { S.events = prev; return; }
+        if (S.eventForm && S.eventForm.id === id) S.eventForm = null;
+        renderCalendar(); toast('일정을 삭제했어요.'); break;
+      }
+
+      /* 일기 */
+      case 'diary-new': {
+        const date = b.dataset.date || S.calSel || S.today;
+        S.diaryForm = { id: '', date, title: '', mood: '😊', folderId: '', body: '', isSecret: false, hasPin: false };
+        switchTab('diary');
+        break;
+      }
+      case 'diary-edit': {
+        const it = S.diary.find((x) => x.id === id); if (!it) return;
+        const full = it.locked ? (S.unlocked['diary:' + id] || null) : it;
+        if (!full) { requestUnlock('diary', id); return; }
+        S.diaryForm = { id: full.id, date: full.date, title: full.title || '', mood: full.mood || '😊', folderId: full.folderId || '', body: full.body || '', isSecret: !!full.isSecret, hasPin: !!full.hasPin || !!full.secretPinHash, created: full.created };
+        renderDiary();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (er) {}
+        break;
+      }
+      case 'diary-cancel': S.diaryForm = null; renderDiary(); break;
+      case 'diary-mood': {
+        if (!S.diaryForm) return;
+        syncDiaryFormDom();
+        S.diaryForm.mood = b.dataset.mood;
+        renderDiary();
+        break;
+      }
+      case 'diary-unlock': requestUnlock('diary', id); break;
+      case 'diary-del': {
+        const ok = await askConfirm('이 일기를 삭제할까요? 되돌릴 수 없어요.', '삭제'); if (!ok) return;
+        const prev = S.diary.slice();
+        S.diary = S.diary.filter((x) => x.id !== id);
+        delete S.unlocked['diary:' + id];
+        if (!(await persist('diary'))) { S.diary = prev; return; }
+        if (S.diaryForm && S.diaryForm.id === id) S.diaryForm = null;
+        renderDiary(); toast('일기를 삭제했어요.'); break;
+      }
+
+      /* To-Do */
+      case 'todo-filter': S.todoFilter = b.dataset.filter; renderTodo(); break;
+      case 'todo-del': {
+        const ok = await askConfirm('이 할 일을 삭제할까요?', '삭제'); if (!ok) return;
+        const prev = S.todos.slice();
+        S.todos = S.todos.filter((x) => x.id !== id);
+        if (!(await persist('todos'))) { S.todos = prev; return; }
+        renderTodo(); break;
+      }
+
+      /* 메모 */
+      case 'memo-edit': {
+        const it = S.memos.find((x) => x.id === id); if (!it) return;
+        const full = it.locked ? (S.unlocked['memo:' + id] || null) : it;
+        if (!full) { requestUnlock('memo', id); return; }
+        S.memoEditing = id;
+        renderMemo();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (er) {}
+        break;
+      }
+      case 'memo-cancel': S.memoEditing = null; renderMemo(); break;
+      case 'memo-pin': {
+        const it = S.memos.find((x) => x.id === id); if (!it) return;
+        const full = it.locked ? (S.unlocked['memo:' + id] || null) : it;
+        if (!full) { requestUnlock('memo', id); return; }
+        const prevPinned = !!full.pinned;
+        full.pinned = !prevPinned;
+        if (it.locked) S.unlocked['memo:' + id] = full;
+        // 잠긴 메모의 pin 상태는 서버 항목에 보존되도록 저장 시 full 로 교체하지 않고, 해제된 상태로 S에 반영
+        if (it.locked) { const idx = S.memos.findIndex((x) => x.id === id); if (idx >= 0) S.memos[idx] = full; }
+        renderMemoList();
+        if (!(await persist('memos'))) { full.pinned = prevPinned; renderMemoList(); }
+        break;
+      }
+      case 'memo-unlock': requestUnlock('memo', id); break;
+      case 'memo-del': {
+        const ok = await askConfirm('이 메모를 삭제할까요?', '삭제'); if (!ok) return;
+        const prev = S.memos.slice();
+        S.memos = S.memos.filter((x) => x.id !== id);
+        delete S.unlocked['memo:' + id];
+        if (!(await persist('memos'))) { S.memos = prev; return; }
+        if (S.memoEditing === id) S.memoEditing = null;
+        renderMemo(); toast('메모를 삭제했어요.'); break;
+      }
+
+      /* 사진첩 */
+      case 'photo-folder': S.photoFolder = id || 'all'; S.uploadMsg = ''; renderPhotos(); break;
+      case 'folder-new': await saveFolderDialog(b.dataset.kind || 'photo', null); break;
+      case 'folder-edit': {
+        const f = S.folders.find((x) => x.id === id); if (!f) return;
+        if (manageCtx) { manageCtx = null; closeModal('folderManageModal'); }
+        await saveFolderDialog(f.kind, f);
+        break;
+      }
+      case 'folder-del': await deleteFolder(id); break;
+      case 'folder-manage': openFolderManage(b.dataset.kind || 'diary'); break;
+      case 'folder-unlock': requestUnlock('photoFolder', id); break;
+      case 'photo-open': await openPhoto(id); break;
+      case 'upload-photos': await handleUpload(); break;
+
+      /* 가계부 */
+      case 'ledger-quick': ledgerQuickRange(b.dataset.range); renderLedger(); break;
+      case 'ledger-cancel': S.ledgerEdit = null; renderLedger(); break;
+      case 'ledger-edit': {
+        const r = S.ledger.find((x) => x.id === id); if (!r) return;
+        S.ledgerEdit = id; renderLedger();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (er) {}
+        break;
+      }
+      case 'ledger-del': {
+        const ok = await askConfirm('이 가계부 기록을 삭제할까요?', '삭제'); if (!ok) return;
+        const prev = S.ledger.slice();
+        S.ledger = S.ledger.filter((x) => x.id !== id);
+        if (!(await persist('ledger'))) { S.ledger = prev; return; }
+        if (S.ledgerEdit === id) S.ledgerEdit = null;
+        renderLedger(); toast('기록을 삭제했어요.'); break;
+      }
+
+      /* 설정 */
+      case 'set-accent': {
+        const inp = $('#setAccent'); if (!inp) return;
+        inp.value = b.dataset.color;
+        $$('#settingsForm .swatch').forEach((s) => s.classList.toggle('active', s === b));
+        break;
+      }
+      case 'minimi-clear': {
+        S.tempMinimi = '';
+        const p = $('#minimiPreview'); if (p) p.innerHTML = '<span>♡</span>';
+        break;
+      }
+      case 'backup': await downloadBackup(); break;
+    }
+  }
+
+  function onInnerChange(e) {
+    const t = e.target;
+    if (!t) return;
+    const id = t.id || '';
+    if (id === 'diarySecretCheck') { const r = $('#dfPinRow'); if (r) r.hidden = !t.checked; return; }
+    if (id === 'diaryFolderFilter') { S.diaryFolder = t.value; renderDiaryList(); return; }
+    if (id === 'memoSecretCheck') { const r = $('#memoPinRow'); if (r) r.hidden = !t.checked; return; }
+    if (id === 'memoFolderFilter') { S.memoFolder = t.value; renderMemoList(); return; }
+    if (id === 'lgFrom') { S.ledgerFrom = t.value; renderLedgerData(); return; }
+    if (id === 'lgTo') { S.ledgerTo = t.value; renderLedgerData(); return; }
+    if (id === 'lgKind') { refreshLedgerCats(); return; }
+    if (id === 'setAccent') {
+      const val = String(t.value || '').toUpperCase();
+      $$('#settingsForm .swatch').forEach((s) => s.classList.toggle('active', String(s.dataset.color || '').toUpperCase() === val));
+      return;
+    }
+    if (id === 'photoFiles') {
+      const n = t.files ? t.files.length : 0;
+      const info = $('#uploadFileInfo'); if (info) info.textContent = n ? n + '장 선택됨' : '선택된 파일 없음';
+      return;
+    }
+    if (id === 'setMinimiFile') {
+      const file = t.files && t.files[0];
+      if (!file) return;
+      (async () => {
+        try {
+          const data = await compressMinimi(file);
+          S.tempMinimi = data;
+          const p = $('#minimiPreview'); if (p) p.innerHTML = '<img src="' + data + '" alt="미니미">';
+          const h = $('#minimiHint'); if (h) h.textContent = '미니미 사진을 준비했어요 — 저장을 눌러 주세요 (' + fmtBytes(Math.round(data.length * 0.75)) + ')';
+        } catch (err) { toast(err.message || '미니미 사진을 읽지 못했어요.'); }
+      })();
+      return;
+    }
+    if (t.dataset && t.dataset.act === 'todo-toggle') {
+      const tid = t.dataset.id;
+      const item = S.todos.find((x) => x.id === tid);
+      if (!item) return;
+      const prev = item.done;
+      item.done = !!t.checked;
+      renderTodo();
+      (async () => { if (!(await persist('todos'))) { item.done = prev; renderTodo(); } })();
+      return;
+    }
+  }
+
+  function onInnerInput(e) {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === 'diarySearch') { S.diaryQ = t.value; renderDiaryList(); return; }
+    if (t.id === 'memoSearch') { S.memoQ = t.value; renderMemoList(); return; }
+  }
+
+  async function onInnerSubmit(e) {
+    const form = e.target;
+    if (!form || !form.id) return;
+    if (form.id === 'diaryForm') { await saveDiaryFromForm(e); return; }
+    if (form.id === 'eventForm') {
+      e.preventDefault();
+      const f = S.eventForm; if (!f) return;
+      const title = $('#efTitle').value.trim();
+      const date = $('#efDate').value;
+      if (!title || !date) { toast('날짜와 제목을 입력해 주세요.'); return; }
+      const kind = $('#efKind').value === 'anniversary' ? 'anniversary' : 'event';
+      const ev = { id: f.id || genId('e'), date, title, kind, repeatYearly: kind === 'anniversary' ? $('#efRepeat').checked : false, memo: $('#efMemo').value.trim(), created: f.created || new Date().toISOString() };
+      const idx = S.events.findIndex((x) => x.id === ev.id);
+      const prev = idx >= 0 ? S.events[idx] : null;
+      if (idx >= 0) S.events[idx] = ev; else S.events.push(ev);
+      if (!(await persist('events'))) { if (idx >= 0) S.events[idx] = prev; else S.events = S.events.filter((x) => x.id !== ev.id); return; }
+      S.eventForm = null;
+      S.calMonth = date.slice(0, 7); S.calSel = date;
+      renderCalendar();
+      toast(prev ? '일정을 수정했어요.' : '일정을 추가했어요 ♡');
+      return;
+    }
+    if (form.id === 'todoForm') {
+      e.preventDefault();
+      const text = $('#todoText').value.trim();
+      if (!text) { toast('할 일을 입력해 주세요.'); return; }
+      const todo = { id: genId('t'), text, date: $('#todoDate').value || '', done: false, created: new Date().toISOString() };
+      S.todos.push(todo);
+      if (!(await persist('todos'))) { S.todos = S.todos.filter((x) => x.id !== todo.id); return; }
+      renderTodo();
+      return;
+    }
+    if (form.id === 'memoForm') { await saveMemoFromForm(e); return; }
+    if (form.id === 'ledgerForm') { await saveLedgerFromForm(e); return; }
+    if (form.id === 'settingsForm') { await savePublicSettings(e); return; }
+    if (form.id === 'pinChangeForm') { await changePin(e); return; }
+  }
+
+  /* ══════════════════════ 부팅 & 정적 리스너 ══════════════════════ */
+  function bindStatic() {
+    /* 문 앞 화면 */
+    $('#frontView').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'dark') toggleDark();
+      if (b.dataset.act === 'bgm-play') {
+        const id = $('#frontBgm').dataset.yt;
+        if (!id) return;
+        const host = $('#frontBgm');
+        host.classList.add('playing');
+        host.innerHTML = '<div class="bgm-tag">♪ BGM</div><iframe class="bgm-frame" src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" title="YouTube BGM" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      }
+    });
+    $('#openDoorBtn').addEventListener('click', () => {
+      $('#pinInput').value = '';
+      $('#pinErr').hidden = true;
+      openModal('pinModal');
+      setTimeout(() => { try { $('#pinInput').focus(); } catch (e) {} }, 40);
+    });
+    $('#pinModalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = $('#pinInput').value.trim();
+      const err = $('#pinErr');
+      if (!pin) { err.textContent = '비밀번호를 입력해 주세요.'; err.hidden = false; return; }
+      const btn = $('#pinSubmitBtn'); btn.disabled = true; btn.textContent = '여는 중…';
+      const r = await openDoorFlow(pin);
+      btn.disabled = false; btn.textContent = '열기';
+      if (!r.ok) { err.textContent = r.error; err.hidden = false; return; }
+      closeModal('pinModal');
+      $('#pinInput').value = '';
+      showInner();
+      toast('다이어리 문이 열렸어요 ♡');
+    });
+
+    /* 문 열린 화면 위임 */
+    const iv = $('#innerView');
+    iv.addEventListener('click', onInnerClick);
+    iv.addEventListener('change', onInnerChange);
+    iv.addEventListener('input', onInnerInput);
+    iv.addEventListener('submit', onInnerSubmit);
+
+    /* 공통 모달 닫기 */
+    document.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-close]');
+      if (c) { e.preventDefault(); resolveModalClose(c.dataset.close); return; }
+      if (e.target.classList && e.target.classList.contains('modal-backdrop')) resolveModalClose(e.target.id);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      ['pinModal', 'textModal', 'confirmModal', 'unlockModal', 'folderModal', 'folderManageModal', 'lightbox'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !el.hidden) resolveModalClose(id);
+      });
+    });
+
+    /* 텍스트 모달 */
+    $('#textModalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = $('#tmInput').value.trim();
+      if (textResolve) { const r = textResolve; textResolve = null; r(v); }
+      closeModal('textModal');
+    });
+
+    /* 확인 모달 */
+    $('#cmOk').addEventListener('click', () => {
+      if (confirmResolve) { const r = confirmResolve; confirmResolve = null; r(true); }
+      closeModal('confirmModal');
+    });
+
+    /* 잠금 해제 모달 */
+    $('#unlockModalForm').addEventListener('submit', (e) => { e.preventDefault(); submitUnlock(); });
+
+    /* 폴더 모달 */
+    $('#folderModalForm').addEventListener('submit', submitFolderModal);
+    $('#fmSecret').addEventListener('change', (e) => { const r = $('#fmPinRow'); if (r) r.hidden = !e.target.checked; });
+    $('#fmmAddBtn').addEventListener('click', () => {
+      const kind = manageCtx ? manageCtx.kind : 'photo';
+      manageCtx = null;
+      closeModal('folderManageModal');
+      saveFolderDialog(kind, null);
+    });
+
+    /* 라이트박스 삭제 */
+    $('#lbDel').addEventListener('click', () => { if (S.lightboxId) deletePhoto(S.lightboxId); });
+  }
+
+  async function boot() {
+    bindStatic();
+    applyTheme();
+    await loadPublicData();
+    applyTheme();
+    renderFront();
+    let saved = '';
+    try { saved = sessionStorage.getItem('hwDiaryToken') || ''; } catch (e) {}
+    if (saved) {
+      S.token = saved;
+      const res = await api('GET', 'session');
+      if (res.ok) {
+        if (await loadState()) { initInnerState(); showInner(); return; }
+      }
+      S.token = '';
+      try { sessionStorage.removeItem('hwDiaryToken'); } catch (e) {}
+    }
+    showFront();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
