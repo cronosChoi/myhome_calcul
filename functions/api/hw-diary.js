@@ -2,9 +2,18 @@
 //
 // ── 공개 (인증 없음) ─────────────────────────────────────────────────────────
 // GET  /api/hw-diary?scope=public
-//   → 200 { ok:true, public:{ title, status, minimi, bgmUrl, theme, dark, updatedAt, visit:{ today, total, date } } }
+//   → 200 { ok:true, public:{ title, status, minimi, bgmUrl, bgmVolume, theme:{bg,card,text,accent,border}, dark,
+//                            titleImage, visitManual, font, fontScale, fontWeight, fontItalic, stickers,
+//                            cursorMode, cursorImage, updatedAt, visit:{ today, total, date } } }
 //   · "문 앞 미니홈피" 위젯만 반환. 일기·일정·To-Do·메모·사진·가계부 데이터는 절대 포함하지 않는다.
 //   · 방문자 수(TODAY/TOTAL)는 Asia/Seoul 날짜 기준으로 이 요청에서 1씩 증가한다.
+//
+// ── 다이어리 전용 방명록 (공개 — 인증 없음, 문 앞 미니홈피의 방명록 모달) ────────────
+// GET    /api/hw-diary?scope=guestbook&limit=50  → 200 { ok:true, total, count, items:[{ id, nickname, message, created, ts }] }
+// POST   /api/hw-diary?scope=guestbook           body { nickname, message } → 201 { ok:true, item }
+//        · plain text 로만 저장, 화면은 textContent 로만 렌더(XSS 방어). 분당 요청 제한 · 같은 내용 중복 차단 · 보관 상한 300건
+// DELETE /api/hw-diary?scope=guestbook&id={id}   Authorization: Bearer <다이어리 문 열린 세션 토큰 또는 ADMIN_PASSWORD>
+//        → 200 { ok:true, deleted, removedIndex } / 401 인증 실패 / 404 없음
 //
 // ── 인증 ────────────────────────────────────────────────────────────────────
 // POST /api/hw-diary?action=verify        body { pin }                 → 200 { ok:true, token }
@@ -19,7 +28,9 @@
 // GET  /api/hw-diary?action=state    → 200 { ok:true, diary, todos, memos, events, ledger, folders, photos, usage, today }
 // POST /api/hw-diary?action=save       body { type, items }
 //        type ∈ diary | todos | memos | events | ledger | folders
-// POST /api/hw-diary?action=save-public body { title, status, minimi, bgmUrl, theme, dark }
+// POST /api/hw-diary?action=save-public body { title, status, minimi, bgmUrl, bgmVolume, theme, dark,
+//                                              titleImage, visitManual, font, fontScale, fontWeight, fontItalic,
+//                                              stickers, cursorMode, cursorImage }
 // POST /api/hw-diary?action=save-photo body { photo:{ folderId, date, caption, data } } → 200 { ok:true, photo, usage }
 // POST /api/hw-diary?action=delete-photo body { id } → 200 { ok:true, usage }
 // POST /api/hw-diary?action=photo       body { id, pin? } → 200 { ok:true, photo:{ ...meta, data } }
@@ -36,6 +47,9 @@
 //   myhome:hwdiary:visit:total      누적 방문자 수
 //   myhome:hwdiary:items:<type>     AES-256-GCM 암호문 enc:v1:<iv>:<ciphertext> (JSON 배열)
 //   myhome:hwdiary:photo:<id>       AES-256-GCM 암호문 (사진 dataURL JSON)
+//   myhome:hwdiary:guestbook:ids    방명록 최신순 ID 목록 (LPUSH → index 0 이 가장 최신)
+//   myhome:hwdiary:guestbook:item:<id>  방명록 JSON { id, nickname, message, created, ts } (공개 글)
+//   myhome:hwdiary:guestbook:rl:<ipHash> 방명록 작성 요청 제한 카운터 (원본 IP 미저장)
 //
 // ── 암호화 ──────────────────────────────────────────────────────────────────
 //   AES-256-GCM (Web Crypto). 키 = SHA-256("hwdiary-enc-v1|" + env.ADMIN_PASSWORD)
@@ -55,6 +69,9 @@ const ITEM_PREFIX = "myhome:hwdiary:items:";
 const PHOTO_PREFIX = "myhome:hwdiary:photo:";
 const VISIT_DAY_KEY = "myhome:hwdiary:visit:day";
 const VISIT_TOTAL_KEY = "myhome:hwdiary:visit:total";
+const GUEST_IDS_KEY = "myhome:hwdiary:guestbook:ids";
+const GUEST_ITEM_PREFIX = "myhome:hwdiary:guestbook:item:";
+const GUEST_RATE_PREFIX = "myhome:hwdiary:guestbook:rl:";
 
 const DEFAULT_PIN = "0918";
 const PIN_MIN_LEN = 4;
@@ -67,7 +84,26 @@ const MAX_BODY_BYTES = 2 * 1024 * 1024;
 const MAX_PHOTOS = 120;
 const MAX_PHOTO_BYTES = 250 * 1024;          // 사진 1장(디코딩 기준) 최대 250KB
 const MAX_PHOTO_TOTAL_BYTES = 20 * 1024 * 1024; // 전체 사진 합계 상한 20MB
-const MAX_MINIMI_CHARS = 900000;              // 미니미 dataURL 최대 길이(약 675KB)
+const MAX_MINIMI_CHARS = 900000;              // 공개 이미지(미니미·타이틀·스티커·커서) dataURL 한 장 최대 길이(약 675KB)
+const MAX_STICKERS = 80;
+const MAX_TITLE_LEN = 40;
+const MAX_STATUS_LEN = 30;
+const MAX_BGM_VOLUME = 100;
+const FONT_WEIGHTS = ["default", "400", "500", "700"];
+const CURSOR_MODES = ["none", "sparkle", "heart", "star", "image"];
+const THEME_KEYS = ["bg", "card", "text", "accent", "border"];
+const DEFAULT_THEME = { bg: "#FDEBF0", card: "#FFFDFB", text: "#5B4A54", accent: "#F6A9BC", border: "#F3D3DC" };
+
+// 다이어리 전용 방명록 상한/제한 (계산기 /api/guestbook 과 같은 정책)
+const GUEST_MAX_BODY_BYTES = 8 * 1024;
+const GUEST_MAX_NICK_LEN = 24;
+const GUEST_MAX_MESSAGE_LEN = 200;
+const GUEST_LIST_LIMIT_DEFAULT = 50;
+const GUEST_LIST_LIMIT_MAX = 100;
+const GUEST_MAX_KEEP = 300;
+const GUEST_DUPLICATE_WINDOW_MS = 120 * 1000;
+const GUEST_RATE_WINDOW_MS = 60 * 1000;
+const GUEST_RATE_MAX_PER_WINDOW = 12;
 const MAX_ITEMS = { diary: 600, todos: 800, memos: 400, events: 400, ledger: 3000, folders: 80 };
 const SAVE_TYPES = ["diary", "todos", "memos", "events", "ledger", "folders"];
 const DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -79,8 +115,18 @@ const DEFAULT_PUBLIC = {
   status: "거래보다 꾸미기에 진심인 편 ♡",
   minimi: "",
   bgmUrl: "",
-  theme: { accent: "#F6A9BC" },
+  bgmVolume: 70,
+  theme: { ...DEFAULT_THEME },
   dark: false,
+  titleImage: "",
+  visitManual: null,
+  font: "dahyeon",
+  fontScale: 100,
+  fontWeight: "default",
+  fontItalic: false,
+  stickers: [],
+  cursorMode: "sparkle",
+  cursorImage: "",
 };
 
 function json(data, status = 200) {
@@ -161,6 +207,13 @@ function bearerToken(request) {
   const h = request.headers.get("authorization") || "";
   const m = /^Bearer\s+(.+)$/i.exec(h.trim());
   return m ? m[1].trim() : "";
+}
+function isHexColor(v) { return typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v); }
+function isImageData(v) { return typeof v === "string" && v.length <= MAX_MINIMI_CHARS && DATA_URL_RE.test(v); }
+function clampNum(v, lo, hi, dflt) {
+  if (v === null || v === undefined || v === "") return dflt;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt;
 }
 
 /* ───────────────────────── 암호화 (AES-256-GCM) ───────────────────────── */
@@ -276,21 +329,54 @@ async function saveCollection(type, items, env) {
 function sanitizePublic(src) {
   const p = src && typeof src === "object" && !Array.isArray(src) ? src : {};
   const out = {};
-  out.title = (typeof p.title === "string" ? cleanLine(p.title, 40) : "") || DEFAULT_PUBLIC.title;
-  out.status = typeof p.status === "string" ? cleanLine(p.status, 60) : DEFAULT_PUBLIC.status;
+  out.title = (typeof p.title === "string" ? cleanLine(p.title, MAX_TITLE_LEN) : "") || DEFAULT_PUBLIC.title;
+  out.status = typeof p.status === "string" ? cleanLine(p.status, MAX_STATUS_LEN) : DEFAULT_PUBLIC.status;
   out.bgmUrl = "";
   if (typeof p.bgmUrl === "string") {
     const u = p.bgmUrl.trim();
     if (!u) out.bgmUrl = "";
     else if (u.length <= 500 && (/^https?:\/\//i.test(u) || /^[A-Za-z0-9_-]{11}$/.test(u))) out.bgmUrl = u;
   }
-  out.minimi = "";
-  if (typeof p.minimi === "string" && p.minimi) {
-    if (p.minimi.length <= MAX_MINIMI_CHARS && DATA_URL_RE.test(p.minimi)) out.minimi = p.minimi;
-  }
-  const accent = p.theme && typeof p.theme === "object" ? p.theme.accent : "";
-  out.theme = { accent: (typeof accent === "string" && /^#[0-9A-Fa-f]{6}$/.test(accent)) ? accent.toUpperCase() : DEFAULT_PUBLIC.theme.accent };
+  out.bgmVolume = Math.round(clampNum(p.bgmVolume, 0, MAX_BGM_VOLUME, 70));
+  out.minimi = isImageData(p.minimi) ? p.minimi : "";
+  out.titleImage = isImageData(p.titleImage) ? p.titleImage : "";
+  out.cursorImage = isImageData(p.cursorImage) ? p.cursorImage : "";
+  const th = p.theme && typeof p.theme === "object" && !Array.isArray(p.theme) ? p.theme : {};
+  out.theme = {};
+  for (const k of THEME_KEYS) out.theme[k] = isHexColor(th[k]) ? th[k].toUpperCase() : DEFAULT_THEME[k];
   out.dark = !!p.dark;
+  out.visitManual = null;
+  if (p.visitManual && typeof p.visitManual === "object" && !Array.isArray(p.visitManual)) {
+    const vm = {};
+    const t = Number(p.visitManual.today);
+    const tot = Number(p.visitManual.total);
+    const hasToday = p.visitManual.today !== null && p.visitManual.today !== undefined && p.visitManual.today !== "";
+    const hasTotal = p.visitManual.total !== null && p.visitManual.total !== undefined && p.visitManual.total !== "";
+    if (hasToday && Number.isFinite(t) && t >= 0) vm.today = Math.min(999999999, Math.floor(t));
+    if (hasTotal && Number.isFinite(tot) && tot >= 0) vm.total = Math.min(999999999, Math.floor(tot));
+    if (Object.keys(vm).length) out.visitManual = vm;
+  }
+  out.font = (typeof p.font === "string" && /^[A-Za-z0-9_-]{1,30}$/.test(p.font)) ? p.font : "dahyeon";
+  out.fontScale = clampNum(p.fontScale, 80, 135, 100);
+  out.fontWeight = FONT_WEIGHTS.includes(p.fontWeight) ? p.fontWeight : "default";
+  out.fontItalic = !!p.fontItalic;
+  out.stickers = [];
+  if (Array.isArray(p.stickers)) {
+    for (const st of p.stickers) {
+      if (out.stickers.length >= MAX_STICKERS) break;
+      if (!st || typeof st !== "object" || !isImageData(st.src)) continue;
+      out.stickers.push({
+        id: String(st.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40) || ("s" + out.stickers.length),
+        src: st.src,
+        x: clampNum(st.x, 0, 1, 0.5),
+        y: clampNum(st.y, 0, 1, 0.4),
+        size: clampNum(st.size, 40, 320, 120),
+        rot: clampNum(st.rot, -45, 45, 0),
+        opacity: clampNum(st.opacity, 0.2, 1, 1),
+      });
+    }
+  }
+  out.cursorMode = CURSOR_MODES.includes(p.cursorMode) ? p.cursorMode : "sparkle";
   return out;
 }
 async function loadPublic(env) {
@@ -443,6 +529,144 @@ function stateView(type, it) {
   return stripSecret(it);
 }
 
+/* ───────────────────────── 다이어리 전용 방명록 ───────────────────────── */
+
+function guestPublicItem(item) {
+  return {
+    id: String(item.id || ""),
+    nickname: String(item.nickname || ""),
+    message: String(item.message || ""),
+    created: String(item.created || ""),
+    ts: Number(item.ts) || 0,
+  };
+}
+async function guestIpHash(ip) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hwdiary-guestbook:" + ip));
+  return Array.from(new Uint8Array(buf)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function canDeleteGuest(request, env) {
+  const token = bearerToken(request);
+  if (!token) return false;
+  if (/^[0-9a-f]{64}$/.test(token)) {
+    try {
+      const v = await redis(["GET", SESS_PREFIX + (await sha256Hex(token))], env);
+      if (v) return true;
+    } catch (e) { /* 세션 조회 실패 시 관리자 암호로만 허용 */ }
+  }
+  const adminPw = String(env.ADMIN_PASSWORD || "").trim();
+  return !!adminPw && timingSafeEqual(token, adminPw);
+}
+async function handleGuestbook(request, url, env, method) {
+  if (method === "GET") {
+    const limitRaw = Number(url.searchParams.get("limit"));
+    const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(GUEST_LIST_LIMIT_MAX, Math.floor(limitRaw)) : GUEST_LIST_LIMIT_DEFAULT;
+    const total = Number(await redis(["LLEN", GUEST_IDS_KEY], env)) || 0;
+    if (!total) return json({ ok: true, total: 0, count: 0, items: [] });
+    const ids = (await redis(["LRANGE", GUEST_IDS_KEY, "0", String(limit - 1)], env)) || [];
+    if (!ids.length) return json({ ok: true, total, count: 0, items: [] });
+    const raws = (await redis(["MGET", ...ids.map((x) => GUEST_ITEM_PREFIX + x)], env)) || [];
+    const items = [];
+    for (let i = 0; i < ids.length; i++) {
+      const raw = raws[i];
+      if (!raw) continue;
+      let item = null;
+      try { item = JSON.parse(raw); } catch (e) { continue; }
+      if (!item || typeof item !== "object") continue;
+      items.push(guestPublicItem(item));
+    }
+    return json({ ok: true, total, count: items.length, items });
+  }
+
+  if (method === "POST") {
+    const declared = Number(request.headers.get("content-length") || 0);
+    if (Number.isFinite(declared) && declared > GUEST_MAX_BODY_BYTES) return fail(413, "요청이 너무 커요.");
+    let raw = "";
+    try { raw = await request.text(); } catch (e) { return fail(400, "요청을 읽지 못했습니다."); }
+    if (new TextEncoder().encode(raw).length > GUEST_MAX_BODY_BYTES) return fail(413, "요청이 너무 커요.");
+    let body = null;
+    try { body = JSON.parse(raw); } catch (e) { return fail(400, "요청 형식이 올바르지 않습니다."); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return fail(400, "요청 형식이 올바르지 않습니다.");
+
+    const nickname = cleanLine(body.nickname != null ? body.nickname : body["닉네임"], GUEST_MAX_NICK_LEN);
+    if (!nickname) return fail(400, "닉네임을 입력해 주세요.");
+    const message = cleanLine(body.message != null ? body.message : body["내용"], GUEST_MAX_MESSAGE_LEN);
+    if (!message) return fail(400, "방명록 내용을 입력해 주세요.");
+
+    const now = new Date();
+    const ts = now.getTime();
+
+    /* 요청 제한 (IP 원본은 저장하지 않고 해시만 카운터에 씀) */
+    const ip = (request.headers.get("cf-connecting-ip") || "").trim();
+    if (ip) {
+      try {
+        const rateKey = GUEST_RATE_PREFIX + (await guestIpHash(ip));
+        const n = Number(await redis(["INCR", rateKey], env)) || 0;
+        if (n === 1) await redis(["PEXPIRE", rateKey, String(GUEST_RATE_WINDOW_MS)], env);
+        if (n > GUEST_RATE_MAX_PER_WINDOW) return fail(429, "방명록을 너무 자주 남기고 있어요. 잠시 후 다시 남겨 주세요.");
+      } catch (e) { /* 제한 카운터 오류가 글 작성을 막지는 않음 */ }
+    }
+
+    /* 같은 내용 연속 중복 방어 (최근 글 5개 안에서 2분 이내 동일 닉네임·내용) */
+    try {
+      const recentIds = (await redis(["LRANGE", GUEST_IDS_KEY, "0", "4"], env)) || [];
+      if (recentIds.length) {
+        const recentRaw = (await redis(["MGET", ...recentIds.map((x) => GUEST_ITEM_PREFIX + x)], env)) || [];
+        for (const r of recentRaw) {
+          if (!r) continue;
+          let it = null;
+          try { it = JSON.parse(r); } catch (e) { continue; }
+          if (!it || typeof it !== "object") continue;
+          const sameText = String(it.nickname || "") === nickname && String(it.message || "") === message;
+          const within = Math.abs(ts - (Number(it.ts) || 0)) <= GUEST_DUPLICATE_WINDOW_MS;
+          if (sameText && within) return fail(429, "방금 같은 방명록을 남겼어요. 잠시 후 다시 남겨 주세요.");
+        }
+      }
+    } catch (e) { /* 중복 확인 실패는 작성을 막지 않음 */ }
+
+    const id = ts + "_" + randomHex(4);
+    const created = now.toISOString();
+    const item = { id, nickname, message, created, ts };
+    try {
+      await redis(["SET", GUEST_ITEM_PREFIX + id, JSON.stringify(item)], env);
+      await redis(["LPUSH", GUEST_IDS_KEY, id], env);
+      /* 보관 상한 300건 — 넘치면 오래된 글부터 정리 */
+      const len = Number(await redis(["LLEN", GUEST_IDS_KEY], env)) || 0;
+      if (len > GUEST_MAX_KEEP) {
+        const oldIds = (await redis(["LRANGE", GUEST_IDS_KEY, String(GUEST_MAX_KEEP), "-1"], env)) || [];
+        if (oldIds.length) await redis(["DEL", ...oldIds.map((x) => GUEST_ITEM_PREFIX + x)], env);
+        await redis(["LTRIM", GUEST_IDS_KEY, "0", String(GUEST_MAX_KEEP - 1)], env);
+      }
+      return json({ ok: true, item: guestPublicItem(item) }, 201);
+    } catch (e) {
+      try {
+        await redis(["DEL", GUEST_ITEM_PREFIX + id], env);
+        await redis(["LREM", GUEST_IDS_KEY, "0", id], env);
+      } catch (_) {}
+      throw e;
+    }
+  }
+
+  if (method === "DELETE") {
+    /* 삭제는 다이어리 문 열린 세션 토큰 또는 ADMIN_PASSWORD 필수 */
+    if (!(await canDeleteGuest(request, env))) return fail(401, "다이어리 문이 잠겨 있어요. 먼저 문을 열어 주세요.");
+    let id = (url.searchParams.get("id") || "").trim();
+    if (!id) {
+      try {
+        const raw = await request.text();
+        if (raw) { const b = JSON.parse(raw); if (b && typeof b === "object") id = String(b.id || "").trim(); }
+      } catch (e) { id = ""; }
+    }
+    if (!ID_RE.test(id)) return fail(400, "방명록 ID가 필요합니다.");
+    const raw = await redis(["GET", GUEST_ITEM_PREFIX + id], env);
+    if (!raw) return fail(404, "방명록을 찾을 수 없습니다.");
+    await redis(["DEL", GUEST_ITEM_PREFIX + id], env);
+    const removed = Number(await redis(["LREM", GUEST_IDS_KEY, "0", id], env)) || 0;
+    return json({ ok: true, deleted: id, removedIndex: removed });
+  }
+
+  return empty(405, { Allow: "GET, POST, DELETE, OPTIONS" });
+}
+
 /* ───────────────────────── 요청 본문 ───────────────────────── */
 
 async function readBody(request, env) {
@@ -479,9 +703,14 @@ export async function onRequest(context) {
   const { request, env } = context;
   const method = request.method;
   const url = new URL(request.url);
-  if (method === "OPTIONS") return empty(204, { Allow: "GET, POST, OPTIONS" });
+  if (method === "OPTIONS") return empty(204, { Allow: "GET, POST, DELETE, OPTIONS" });
 
   try {
+    /* ── 다이어리 전용 방명록 (공개 목록·작성 / 삭제는 세션·관리자 인증) ── */
+    if ((url.searchParams.get("scope") || "") === "guestbook") {
+      return await handleGuestbook(request, url, env, method);
+    }
+
     /* ── 공개 화면: 문 앞 미니홈피 (인증 불필요, 공개 필드만) ── */
     if (method === "GET" && (url.searchParams.get("scope") || "") === "public") {
       const pub = await loadPublic(env);
@@ -493,8 +722,18 @@ export async function onRequest(context) {
           status: pub.status,
           minimi: pub.minimi,
           bgmUrl: pub.bgmUrl,
+          bgmVolume: pub.bgmVolume,
           theme: pub.theme,
           dark: pub.dark,
+          titleImage: pub.titleImage,
+          visitManual: pub.visitManual,
+          font: pub.font,
+          fontScale: pub.fontScale,
+          fontWeight: pub.fontWeight,
+          fontItalic: pub.fontItalic,
+          stickers: pub.stickers,
+          cursorMode: pub.cursorMode,
+          cursorImage: pub.cursorImage,
           updatedAt: pub.updatedAt || "",
           visit,
         },
@@ -625,12 +864,36 @@ export async function onRequest(context) {
       const rb = await readBody(request, env);
       if (rb.error) return fail(rb.status, rb.error);
       const src = rb.body.public && typeof rb.body.public === "object" ? rb.body.public : rb.body;
-      if (typeof src.title === "string" && src.title.trim().length > 40) return fail(400, "제목은 40자 이하로 입력해 주세요.");
-      if (typeof src.status === "string" && src.status.trim().length > 60) return fail(400, "한마디는 60자 이하로 입력해 주세요.");
-      if (src.minimi && (typeof src.minimi !== "string" || src.minimi.length > MAX_MINIMI_CHARS || !DATA_URL_RE.test(src.minimi))) return fail(400, "미니미 사진 형식이 올바르지 않거나 너무 커요.");
+      if (typeof src.title === "string" && src.title.trim().length > MAX_TITLE_LEN) return fail(400, "제목은 " + MAX_TITLE_LEN + "자 이하로 입력해 주세요.");
+      if (typeof src.status === "string" && src.status.trim().length > MAX_STATUS_LEN) return fail(400, "한마디는 " + MAX_STATUS_LEN + "자 이하로 입력해 주세요.");
+      if (src.minimi && !isImageData(src.minimi)) return fail(400, "미니미 사진 형식이 올바르지 않거나 너무 커요.");
+      if (src.titleImage && !isImageData(src.titleImage)) return fail(400, "타이틀 이미지 형식이 올바르지 않거나 너무 커요.");
+      if (src.cursorImage && !isImageData(src.cursorImage)) return fail(400, "커서 이미지 형식이 올바르지 않거나 너무 커요.");
       if (typeof src.bgmUrl === "string") {
         const u = src.bgmUrl.trim();
         if (u && !(u.length <= 500 && (/^https?:\/\//i.test(u) || /^[A-Za-z0-9_-]{11}$/.test(u)))) return fail(400, "BGM 링크가 올바르지 않습니다.");
+      }
+      if (src.theme !== undefined && src.theme !== null) {
+        if (typeof src.theme !== "object" || Array.isArray(src.theme)) return fail(400, "테마 색상 값이 올바르지 않습니다.");
+        for (const k of THEME_KEYS) {
+          if (src.theme[k] !== undefined && !isHexColor(src.theme[k])) return fail(400, "테마 색상 값이 올바르지 않습니다. (#RRGGBB)");
+        }
+      }
+      if (src.stickers !== undefined && src.stickers !== null) {
+        if (!Array.isArray(src.stickers)) return fail(400, "스티커 목록 형식이 올바르지 않습니다.");
+        if (src.stickers.length > MAX_STICKERS) return fail(400, "스티커가 너무 많습니다. (최대 " + MAX_STICKERS + "개)");
+        for (const st of src.stickers) {
+          if (!st || typeof st !== "object" || !isImageData(st.src)) return fail(400, "스티커 이미지 형식이 올바르지 않거나 너무 큽니다.");
+        }
+      }
+      if (src.visitManual !== undefined && src.visitManual !== null) {
+        if (typeof src.visitManual !== "object" || Array.isArray(src.visitManual)) return fail(400, "TODAY/TOTAL 값이 올바르지 않습니다.");
+        for (const k of ["today", "total"]) {
+          const v = src.visitManual[k];
+          if (v === undefined || v === null || v === "") continue;
+          const n = Number(v);
+          if (!Number.isFinite(n) || n < 0 || !Number.isInteger(n)) return fail(400, "TODAY/TOTAL 은 0 이상의 정수만 입력할 수 있어요.");
+        }
       }
       const clean = sanitizePublic({ ...(await loadPublic(env)), ...src, });
       clean.updatedAt = nowIso();
