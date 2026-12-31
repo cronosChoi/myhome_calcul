@@ -58,13 +58,13 @@ body > main { padding-top: 16px !important; }
 @media(max-width:350px){.header-actions{gap:4px}.header-actions > a,.header-actions > button{gap:2px;padding-inline:2px;font-size:clamp(8px,3vw,11px)}.header-actions svg,.header-actions button > span:first-child:not(:last-child){width:12px;height:12px}.price-values{gap:4px}}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/Project-Noonnu/2609271945@griun-yeeun-rg/griun-yeeun-rg/Griun_Yeeun-Rg.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryurue-Rg.woff2" crossorigin />
 <style id="seoha-font">
-/* 눈누 '그리운 예은체' (Griun_Yeeun-Rg) — 상업용 무료 웹폰트 */
+/* 눈누 '온글잎 류류체' (Ownglyph_ryurue-Rg) — 상업용 무료 웹폰트 (웹사이트·임베딩 허용) */
 @font-face {
-  font-family: 'Griun_Yeeun-Rg';
-  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2609271945@griun-yeeun-rg/griun-yeeun-rg/Griun_Yeeun-Rg.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Ownglyph_ryurue-Rg';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2405-2@1.0/Ownglyph_ryurue-Rg.woff2') format('woff2');
+  font-weight: normal;
   font-display: swap;
 }
 </style>
@@ -353,7 +353,7 @@ body > main { padding-top: 16px !important; }
     </section>
 
 </div>    <section class="soft-card rounded-2xl p-3" id="goldCalc"><h2 class="font-extrabold">골드 거래 계산기</h2><div class="pairQty"><div><label>골드 수량</label><input id="goldAmount" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div><div><label>100만 골드당 단가 (원)</label><input id="goldRate" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div></div><select id="goldMode" onchange="goldCalcUpdate()"><option>구매</option><option>판매</option></select> <b id="goldResult">0원</b> <button onclick="copyGold()">거래글 복사</button></section>
-    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 색상 커스텀</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 ☆ 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
+    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 색상 커스텀</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 하트 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
     <!-- 하단 팬메이드 / 저작권 면책 문구 -->
     <footer class="pt-4 pb-6 text-center text-xs sm:text-sm text-[#294D3D] leading-relaxed px-2">
       <p>농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
@@ -988,7 +988,7 @@ body > main { padding-top: 16px !important; }
       }
 
       listEl.innerHTML = `<div class="grid grid-cols-3 gap-2.5 sm:gap-3">${filtered.map(item => `
-        <div style="position:relative;min-width:0"><button type="button" class="favstar" title="즐겨찾기 추가 또는 해제" aria-label="즐겨찾기 ${item.name}" aria-pressed="${favs.includes(item.name)}" onclick="toggleFav('${item.name}')">${favs.includes(item.name)?"★":"☆"}</button><button style="width:100%"
+        <div style="position:relative;min-width:0"><button type="button" class="favstar" title="즐겨찾기 추가 또는 해제" aria-label="즐겨찾기 ${item.name}" aria-pressed="${favs.includes(item.name)}" onclick="toggleFav('${item.name}')"></button><button style="width:100%"
           type="button"
           onclick="chooseItem('${item.name}')"
           class="group min-w-0 overflow-hidden rounded-2xl border-2 border-[#C4D2BF] bg-[#FAF8F2] text-center shadow-[0_2px_0_#294D3D] transition active:translate-y-0.5 active:shadow-none hover:border-[#294D3D] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#294D3D]"
@@ -1534,7 +1534,7 @@ html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
-  font-family: 'Griun_Yeeun-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  font-family: 'Ownglyph_ryurue-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
   font-size: 16px !important;
   line-height: 1.7 !important;
   letter-spacing: -0.01em !important;
@@ -1549,7 +1549,7 @@ body {
   background-repeat: no-repeat !important;
   min-height: 100vh;
 }
-button, input, select, textarea, dialog { font-family: 'Griun_Yeeun-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
+button, input, select, textarea, dialog { font-family: 'Ownglyph_ryurue-Rg', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important; letter-spacing: -0.01em; }
 ::selection { background: var(--accent-2); color: var(--text-strong); }
 ::-webkit-scrollbar-track { background: var(--paper-2) !important; }
 ::-webkit-scrollbar-thumb { background: var(--border) !important; border-radius: 999px; }
@@ -1830,8 +1830,39 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
 #selectItemList button.rounded-2xl { border-radius: 18px !important; }
 #mineCat, #wantCat { font-size: 11.5px !important; color: var(--text-soft) !important; }
 #categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
-.favstar { background: transparent !important; color: var(--text-soft) !important; line-height: 1.1; }
-.favstar[aria-pressed="true"] { color: #D99A2B !important; }
+/* 즐겨찾기 아이콘 — 하트 (미클릭: 진한 핑크 유리 하트 / 클릭됨: 연한 파스텔 핑크 유리 하트).
+   두 이미지는 128×128 투명 PNG로, 하트 바운딩 박스(118×104)·중심이 완전히 동일하다. */
+button.favstar {
+  position: absolute !important;
+  z-index: 1;
+  right: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url("assets/seoha-fav-off.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 1px rgba(190, 96, 124, 0.35));
+  transition: transform 0.12s ease;
+}
+button.favstar[aria-pressed="true"] {
+  background-image: url("assets/seoha-fav-on.png") !important;
+}
+button.favstar:active { transform: scale(0.88); }
+button.favstar:focus-visible { outline: 2px solid var(--accent, #d99ab0); outline-offset: 1px; border-radius: 50%; }
 #priceTableBody h4 { border-radius: 12px !important; }
 #priceTableBody > div > div { border-radius: 16px !important; }
 

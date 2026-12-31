@@ -8,7 +8,7 @@
 
 - `index.html` — 계산기 본체 (시세 기준 교환 · 자유 교환 · 골드 거래 계산기 · 공지 · 피드백 폼). `?theme=` 파라미터가 있으면 공유된 테마를 읽기 전용 미리보기로 적용합니다. 5색(`bg,card,text,accent,border`)은 환영님 다이어리 미리보기, 8색(`bg,card,text,accentText,accent,accent2,sub,border`)은 서하의 심플키치 미리보기입니다.
 - `hwanyeong.html` — 환영님 전용 다이어리 계산기 `♥환영이꺼♥` (`/hwanyeong`, 색상 커스텀·온글잎 박다현체·파스텔 수채화 UI·파스텔 입체 하트 장식·와이드 레이아웃). 외부 공유 딥링크는 항상 공개 주소(`/`)+`theme` 파라미터로 생성됩니다. 🔒 스킨 편집(암호 `0918`)을 풀고 「🌐 현재 꾸미기 모두에게 공개 저장」을 누르면 이 기기의 꾸미기(제목·한마디·TODAY/TOTAL·미니미·스티커·타이틀 이미지·BGM·테마 색·글꼴·커서)가 서버(`myhome:hwanyeong:profile`)에 올라가, 다른 사람이 `/hwanyeong`을 열었을 때 그 프로필을 읽기 전용으로 보여 줍니다. 이 기기에 꾸며 둔 내용이 있으면 서버 프로필로 덮어쓰지 않습니다.
-- `seoha.html` — 서하님 전용 다크 미니멀 계산기 (`/seoha`, 8색 색상 커스텀·눈누 '그리운 예은체'·상단 검은 고양이 배너 아이콘). `localStorage(myhomeSeohaTheme)`에 색을 저장하고, 외부 공유 딥링크는 항상 공개 주소(`/`)+8색 `theme` 파라미터로 생성됩니다.
+- `seoha.html` — 서하님 전용 다크 미니멀 계산기 (`/seoha`, 8색 색상 커스텀·눈누 '온글잎 류류체'·상단 검은 고양이 배너 아이콘, 재료 선택창 즐겨찾기는 하트 아이콘 `assets/seoha-fav-off.png`(미클릭)·`assets/seoha-fav-on.png`(클릭됨)). `localStorage(myhomeSeohaTheme)`에 색을 저장하고, 외부 공유 딥링크는 항상 공개 주소(`/`)+8색 `theme` 파라미터로 생성됩니다.
 - `notices.json` — 두 페이지가 함께 불러오는 고정 공지(실패 시 기본 공지로 폴백)
 - `admin.html` — 관리자 페이지 (Cloudflare Pages 기본 설정에서 `/admin` 으로 서빙됩니다)
 - `catalog-base.json` — 기본 재료 73종과 기본 시세
@@ -16,6 +16,7 @@
 - 「💌 개선 & 요구사항 보내기」 폼(`index.html`·`hwanyeong.html`·`seoha.html` 공통) — 닉네임(필수)·답변 받을 이메일(선택, `답변_이메일`)·문의 유형·내용(필수)·이미지 첨부(선택, `accept="image/*"`, 최대 8장) 입력. 첨부 이미지는 전송 전에 브라우저에서 긴 변 1280px 이하·WebP(미지원 시 JPEG)로 자동 압축되고, 압축 후 합계 3.0MB 이하까지 첨부할 수 있습니다. 전송은 자체 서버 `POST /api/feedback`(JSON, `images: [{ name, data: dataURL }]`)으로 하며 성공 시 폼이 초기화됩니다.
 - `myhome_material_icons/` — 재료 아이콘 73종
 - `assets/seoha-icon.png` — 서하님 계산기 상단 배너 아이콘(검은 고양이, 256×256)
+- `assets/seoha-fav-off.png` · `assets/seoha-fav-on.png` — 서하님 계산기 즐겨찾기 하트 아이콘(투명 PNG 128×128, 하트 바운딩 박스 118×104 동일)
 - `functions/api/market.js` — Cloudflare Pages Function (`/api/market`)
   - `GET` — Upstash Redis(`myhome:machine`, `myhome:catalog`) 조회. 예전 0.1212… 시세로 저장된 `솜`은 기본가 0.4로 보정합니다.
   - `POST` — `Authorization: Bearer <ADMIN_PASSWORD>` 확인 후 `addItem` / `updateItem` / `analyze` / `save` 처리. 공개 조회 결과에는 `Cache-Control: no-store` 가 붙습니다.
