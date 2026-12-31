@@ -342,6 +342,32 @@ body > main { padding-top: 16px !important; }
           </div>
           <p id="hwCursorStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
         </div>
+
+        <!-- 🔑 편집 코드(비밀번호) 변경 -->
+        <div class="hw-ext-sec" id="hwPinSec">
+          <h3 class="hw-ext-title">🔑 편집 코드(비밀번호) 변경</h3>
+          <p class="hw-ext-hint">스킨 편집 잠금 · 공개 저장 · 방명록 관리자 삭제에 쓰는 편집 코드를 바꿀 수 있어요. 지금 쓰는 코드를 한 번 더 확인한 뒤 새 코드(4~32자)를 입력해 주세요. 서버에는 원래 코드가 아닌 암호화된 값(해시)으로 안전하게 저장돼요.</p>
+          <form id="hwPinForm" class="hw-pin-form" novalidate>
+            <div class="hw-pin-grid">
+              <label class="hw-pin-field" for="hwPinCur">
+                <span>현재 코드</span>
+                <input type="password" id="hwPinCur" class="hw-pin-input" autocomplete="off" maxlength="32" placeholder="지금 쓰는 편집 코드" aria-label="현재 편집 코드">
+              </label>
+              <label class="hw-pin-field" for="hwPinNew">
+                <span>새 코드</span>
+                <input type="password" id="hwPinNew" class="hw-pin-input" autocomplete="new-password" maxlength="32" placeholder="새 편집 코드 (4~32자)" aria-label="새 편집 코드">
+              </label>
+              <label class="hw-pin-field" for="hwPinNew2">
+                <span>새 코드 확인</span>
+                <input type="password" id="hwPinNew2" class="hw-pin-input" autocomplete="new-password" maxlength="32" placeholder="새 편집 코드 한 번 더" aria-label="새 편집 코드 확인">
+              </label>
+            </div>
+            <div class="hw-ext-row">
+              <button type="submit" id="hwPinChangeBtn" class="hw-ext-btn">🔑 코드 변경</button>
+            </div>
+            <p id="hwPinStatus" class="hw-ext-status hw-pin-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -3194,6 +3220,25 @@ header button, header a { height: auto !important; }
   .hw-ext-details { padding: 10px 14px; }
   .hw-theme-body { padding: 0 18px 18px; gap: 12px; }
   .hw-theme-toggle { padding: 15px 20px !important; }
+
+  /* ---------- 🔑 편집 코드(비밀번호) 변경 ---------- */
+  .hw-pin-form { display: grid; gap: 9px; margin: 0; }
+  .hw-pin-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .hw-pin-field { display: grid; gap: 5px; }
+  .hw-pin-field > span { font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 700; color: var(--text); }
+  .hw-pin-input {
+    width: 100%; min-width: 0; box-sizing: border-box;
+    border: 1.5px solid var(--border) !important; border-radius: 12px !important;
+    background: var(--card) !important; color: var(--text) !important;
+    padding: 10px 12px !important; font-size: calc(15px * var(--hw-font-scale, 1)) !important;
+    font-weight: 700; letter-spacing: normal; user-select: text !important; -webkit-user-select: text !important;
+  }
+  .hw-pin-input::placeholder { letter-spacing: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 600; color: var(--text-soft) !important; opacity: .9; }
+  .hw-pin-input:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
+  .hw-pin-status.is-error { color: #C0536B !important; }
+  .hw-pin-status.is-ok { color: var(--accent-hover) !important; }
+  html.hw-dark .hw-pin-status.is-error { color: #FF9AA8 !important; }
+  html.hw-dark .hw-pin-input::placeholder { color: var(--text-soft) !important; }
 </style>
 <script id="hw-ext-js">
 (function () {
@@ -3971,7 +4016,7 @@ header button, header a { height: auto !important; }
     <h2 id="hwLockTitle">🔒 스킨 편집 잠금</h2>
     <p class="hw-cy-dlg-desc">스킨·꾸미기 편집은 정해진 암호를 입력해야 열려요.<br>(한 번 풀면 이 창을 닫을 때까지 유지돼요)</p>
     <label class="hw-cy-dlg-label" for="hwLockInput">암호</label>
-    <input type="password" id="hwLockInput" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="암호 입력" aria-label="스킨 편집 암호">
+    <input type="password" id="hwLockInput" inputmode="text" autocomplete="off" maxlength="32" placeholder="암호 입력" aria-label="스킨 편집 암호">
     <p id="hwLockMsg" class="hw-cy-dlg-msg" role="alert" aria-live="assertive"></p>
     <div class="hw-cy-dlg-btns">
       <button type="button" id="hwLockCancel" class="hw-cy-btn">취소</button>
@@ -4027,7 +4072,7 @@ header button, header a { height: auto !important; }
       <span id="hwGuestAdminTag" class="hw-guest-admin-tag" hidden>🔓 관리자 삭제 모드</span>
       <button type="button" id="hwGuestAdminBtn" class="hw-guest-admin-btn">🔒 관리자 삭제</button>
       <form id="hwGuestAdminForm" class="hw-guest-admin-form" hidden novalidate>
-        <input type="password" id="hwGuestAdminPw" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="암호" aria-label="관리자 삭제 암호">
+        <input type="password" id="hwGuestAdminPw" inputmode="text" maxlength="32" autocomplete="off" placeholder="암호" aria-label="관리자 삭제 암호">
         <button type="submit" id="hwGuestAdminOk" class="hw-cy-btn hw-guest-admin-ok">확인</button>
         <button type="button" id="hwGuestAdminCancel" class="hw-guest-admin-cancel">취소</button>
       </form>
@@ -4059,7 +4104,7 @@ dialog.hw-guest-dialog { width: min(94vw, 440px); }
 .hw-guest-admin-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--accent-hover); }
 .hw-guest-admin-btn, .hw-guest-admin-cancel { border: 0 !important; background: transparent !important; color: var(--text-soft) !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; line-height: 1.4; cursor: pointer; padding: 2px 0 !important; text-decoration: underline dashed; text-underline-offset: 3px; }
 .hw-guest-admin-form { display: flex; align-items: center; gap: 6px; margin: 0; }
-#hwGuestAdminPw { width: 86px; box-sizing: border-box; text-align: center; letter-spacing: .2em; border: 1.5px solid var(--border) !important; border-radius: 10px !important; background: var(--paper-2) !important; color: var(--text) !important; padding: 5px 8px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; }
+#hwGuestAdminPw { width: 118px; box-sizing: border-box; text-align: center; letter-spacing: .2em; border: 1.5px solid var(--border) !important; border-radius: 10px !important; background: var(--paper-2) !important; color: var(--text) !important; padding: 5px 8px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; }
 #hwGuestAdminPw:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
 .hw-guest-admin-ok { padding: 5px 12px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; border-radius: 10px !important; }
 .hw-guest-admin [hidden], .hw-guest-empty[hidden] { display: none !important; }
@@ -4299,7 +4344,7 @@ dialog.hw-cy-dialog::backdrop { background: var(--overlay, rgba(45,30,40,.45)); 
 .hw-cy-dlg-desc { margin: 0; font-size: calc(13px * var(--hw-font-scale, 1)) !important; color: var(--text-soft); line-height: 1.55; }
 .hw-cy-dlg-label { font-size: calc(13px * var(--hw-font-scale, 1)); font-weight: 700; }
 #hwLockInput {
-  width: 100%; box-sizing: border-box; text-align: center; letter-spacing: .35em;
+  width: 100%; box-sizing: border-box; text-align: center; letter-spacing: .2em;
   border: 1.5px solid var(--border) !important; border-radius: 14px !important;
   background: var(--paper-2) !important; color: var(--text) !important;
   padding: 12px 10px !important; font-size: calc(20px * var(--hw-font-scale, 1)) !important; font-weight: 800;
@@ -4664,10 +4709,32 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   })();
 
   /* ============================================================
-     6) 🔒 스킨 편집 잠금 (암호 0918 · 세션 유지)
+     6) 🔒 스킨 편집 잠금 (편집 코드는 서버 /api/hwanyeong?action=verify 로 검증 · 세션 유지)
+        · 서버에 저장된 코드를 바꾸지 않았다면 기본 코드 0918 로 열 수 있어요.
+        · 잠금을 풀면 그 코드를 기억해 두었다가 공개 저장 · 방명록 관리자 삭제 · 코드 변경에 쓴다.
      ============================================================ */
-  var PASS = '0918', UNLOCK_KEY = 'myhomeHwUnlocked';
+  var PASS = '0918', UNLOCK_KEY = 'myhomeHwUnlocked', UNLOCK_PW_KEY = 'myhomeHwUnlockedPw';
   var pendingSection = null;
+
+  /* 편집 코드(비밀번호) 공용 상태 — hw-pub-js(공개 저장)도 window.HwPin.value 를 읽는다 */
+  var HwPin = window.HwPin = {
+    value: PASS,
+    verify: function (pw) {
+      return fetch('/api/hwanyeong?action=verify', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: String(pw == null ? '' : pw) }), cache: 'no-store'
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
+      });
+    }
+  };
+  function setPin(pw) {
+    PASS = pw;
+    HwPin.value = pw;
+    try { sessionStorage.setItem(UNLOCK_PW_KEY, pw); } catch (e) { }
+    try { window.dispatchEvent(new CustomEvent('hwpinchange', { detail: { pin: pw } })); } catch (e) { }
+  }
+  function currentPass() { return HwPin.value || PASS || '0918'; }
 
   function isUnlocked() { try { return sessionStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) { return false; } }
   function openPanelBody() {
@@ -4713,6 +4780,12 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   }
 
   (function initLock() {
+    if (isUnlocked()) {
+      try {
+        var savedPw = sessionStorage.getItem(UNLOCK_PW_KEY);
+        if (savedPw) { PASS = savedPw; HwPin.value = savedPw; }
+      } catch (e) { }
+    }
     applyLockUi();
     var openBtn = $('hwEditOpenBtn');
     if (openBtn) openBtn.addEventListener('click', function () {
@@ -4720,23 +4793,41 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       if (isUnlocked()) { openPanelBody(); scrollToEditSection(null); }
       else openLockDialog(null);
     });
-    var form = $('hwLockForm');
+    var form = $('hwLockForm'), lockBusy = false, lockOkBtn = $('hwLockOk');
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (lockBusy) return;
       var inp = $('hwLockInput'), msg = $('hwLockMsg'), dlg = $('hwLockDialog');
       var v = (inp && inp.value ? inp.value : '').trim();
-      if (v === PASS) {
-        try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e2) { }
-        if (dlg && dlg.open) dlg.close();
-        applyLockUi();
-        var sec = pendingSection; pendingSection = null;
-        scrollToEditSection(sec);
-        showCyToast('🔓 잠금이 해제됐어요! 이제 자유롭게 꾸며 보세요.');
-      } else {
-        if (msg) msg.textContent = '암호가 맞지 않아요. 다시 입력해 주세요.';
+      function shake() {
         if (dlg) { dlg.classList.remove('shake'); void dlg.offsetWidth; dlg.classList.add('shake'); }
         if (inp) { try { inp.focus(); inp.select(); } catch (e2) { } }
       }
+      if (!v) { if (msg) msg.textContent = '암호를 입력해 주세요.'; try { if (inp) inp.focus(); } catch (e3) { } return; }
+      lockBusy = true; if (lockOkBtn) lockOkBtn.disabled = true;
+      if (msg) msg.textContent = '확인 중…';
+      HwPin.verify(v).then(function (res) {
+        lockBusy = false; if (lockOkBtn) lockOkBtn.disabled = false;
+        if (res.status === 200 && res.data && res.data.ok) {
+          if (msg) msg.textContent = '';
+          try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e2) { }
+          setPin(v);
+          if (dlg && dlg.open) dlg.close();
+          applyLockUi();
+          var sec = pendingSection; pendingSection = null;
+          scrollToEditSection(sec);
+          showCyToast('🔓 잠금이 해제됐어요! 이제 자유롭게 꾸며 보세요.');
+          return;
+        }
+        if (res.status === 401) { if (msg) msg.textContent = '암호가 맞지 않아요. 다시 입력해 주세요.'; shake(); return; }
+        if (res.status === 429) { if (msg) msg.textContent = '요청이 너무 많아요. 잠시 후 다시 시도해 주세요.'; shake(); return; }
+        if (msg) msg.textContent = '⚠️ 지금은 확인할 수 없어요. 잠시 후 다시 시도해 주세요.';
+        shake();
+      }).catch(function () {
+        lockBusy = false; if (lockOkBtn) lockOkBtn.disabled = false;
+        if (msg) msg.textContent = '⚠️ 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+        shake();
+      });
     });
     var cancel = $('hwLockCancel');
     if (cancel) cancel.addEventListener('click', function () {
@@ -4746,6 +4837,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     var relock = $('hwRelockBtn');
     if (relock) relock.addEventListener('click', function () {
       try { sessionStorage.removeItem(UNLOCK_KEY); } catch (e) { }
+      try { sessionStorage.removeItem(UNLOCK_PW_KEY); } catch (e) { }
       applyLockUi();
       showCyToast('🔒 스킨 편집을 다시 잠갔어요.');
       try { $('hwEditOpenBtn').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
@@ -4755,6 +4847,73 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       if (isUnlocked()) { openPanelBody(); scrollToEditSection(null); }
       else openLockDialog(null);
     };
+  })();
+
+  /* ============================================================
+     6-B) 🔑 편집 코드(비밀번호) 변경 (/api/hwanyeong?action=change-pin)
+        · 현재 코드로 인증 → 새 코드(4~32자) → 새 코드 확인
+        · 성공하면 이 화면의 현재 코드(PASS · HwPin.value)도 새 코드로 바꿔
+          공개 저장 · 방명록 관리자 삭제를 바로 이어서 할 수 있다.
+     ============================================================ */
+  (function initPinChange() {
+    var form = $('hwPinForm');
+    if (!form) return;
+    var cur = $('hwPinCur'), neu = $('hwPinNew'), neu2 = $('hwPinNew2');
+    var btn = $('hwPinChangeBtn'), status = $('hwPinStatus');
+    var busy = false;
+
+    function setStatus(t, kind) {
+      if (!status) return;
+      status.textContent = t || '';
+      status.classList.toggle('is-error', kind === 'error');
+      status.classList.toggle('is-ok', kind === 'ok');
+    }
+    function clearInputs() {
+      if (cur) cur.value = '';
+      if (neu) neu.value = '';
+      if (neu2) neu2.value = '';
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var current = (cur && cur.value ? cur.value : '').trim();
+      var next = (neu && neu.value ? neu.value : '').trim();
+      var next2 = (neu2 && neu2.value ? neu2.value : '').trim();
+      if (!current) { setStatus('현재 편집 코드를 입력해 주세요.', 'error'); try { cur.focus(); } catch (e1) { } return; }
+      if (!next) { setStatus('새 편집 코드를 입력해 주세요.', 'error'); try { neu.focus(); } catch (e1) { } return; }
+      if (next.length < 4 || next.length > 32) { setStatus('새 편집 코드는 4~32자로 입력해 주세요. (지금 ' + next.length + '자)', 'error'); try { neu.focus(); } catch (e1) { } return; }
+      if (next === current) { setStatus('지금 쓰는 코드와 다른 새 편집 코드를 입력해 주세요.', 'error'); try { neu.focus(); } catch (e1) { } return; }
+      if (next !== next2) { setStatus('새 편집 코드가 서로 달라요. 두 칸에 같은 코드를 입력해 주세요.', 'error'); try { neu2.focus(); } catch (e1) { } return; }
+      busy = true; if (btn) btn.disabled = true;
+      setStatus('변경하는 중…', '');
+      fetch('/api/hwanyeong?action=change-pin', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: current, newPassword: next }), cache: 'no-store'
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (res) {
+          busy = false; if (btn) btn.disabled = false;
+          if (res.status === 200 && res.data && res.data.ok) {
+            setPin(next);
+            clearInputs();
+            setStatus('✅ 편집 코드를 새 코드로 바꿨어요! 다음에 잠금을 풀 때는 새 코드를 입력해 주세요.', 'ok');
+            showCyToast('🔑 편집 코드를 바꿨어요!');
+            return;
+          }
+          if (res.status === 401) {
+            setStatus('현재 편집 코드가 맞지 않아요. 지금 쓰는 코드를 다시 확인해 주세요.', 'error');
+            try { cur.focus(); cur.select(); } catch (e1) { }
+            return;
+          }
+          if (res.status === 400) { setStatus((res.data && res.data.error) || '새 편집 코드를 다시 확인해 주세요.', 'error'); return; }
+          if (res.status === 429) { setStatus('요청이 너무 많아요. 잠시 후 다시 시도해 주세요.', 'error'); return; }
+          setStatus('⚠️ ' + ((res.data && res.data.error) || ('코드를 바꾸지 못했어요 (오류 ' + res.status + '). 잠시 후 다시 시도해 주세요.')), 'error');
+        })
+        .catch(function () {
+          busy = false; if (btn) btn.disabled = false;
+          setStatus('⚠️ 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+        });
+    });
   })();
 
   /* ============================================================
@@ -4819,7 +4978,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
 
   /* ============================================================
      8) 💌 방명록 (/api/guestbook — Cloudflare Pages Function + Upstash Redis)
-        · 목록·작성은 누구나, 삭제는 0918(스킨 잠금 해제 또는 관리자 삭제 암호) 또는 서버 ADMIN_PASSWORD 인증
+        · 목록·작성은 누구나, 삭제는 편집 코드(스킨 잠금 해제 또는 관리자 삭제 암호 · 서버 /api/hwanyeong?action=verify 로 확인) 또는 서버 ADMIN_PASSWORD 인증
         · 서버는 plain text 로 저장하고 화면에는 textContent 로만 표시한다 (innerHTML 에 넣지 않음)
      ============================================================ */
   (function initGuest() {
@@ -4835,7 +4994,11 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     var items = [], total = 0, sending = false, adminPwValue = '', adminOpen = false;
 
     function canDelete() { return isUnlocked() || !!adminPwValue; }
-    function deletePassword() { return adminPwValue || PASS; }
+    function deletePassword() { return adminPwValue || currentPass(); }
+    /* 편집 코드를 바꾸면 관리자 삭제 모드의 코드도 새 코드로 맞춘다 */
+    window.addEventListener('hwpinchange', function (ev) {
+      if (adminPwValue && ev && ev.detail && ev.detail.pin) adminPwValue = ev.detail.pin;
+    });
     function setFormMsg(t, ok) { if (!formMsg) return; formMsg.textContent = t || ''; formMsg.classList.toggle('is-ok', !!ok); }
     function setStatus(t) { if (statusEl) statusEl.textContent = t || ''; }
     function setAdminMsg(t) { if (adminMsg) adminMsg.textContent = t || ''; }
@@ -5027,18 +5190,34 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     if (adminCancel) adminCancel.addEventListener('click', function () {
       adminOpen = false; adminPw.value = ''; setAdminMsg(''); applyAdminUi();
     });
+    var adminChecking = false;
     if (adminForm) adminForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (adminChecking) return;
       var v = (adminPw.value || '').trim();
       if (!v) { setAdminMsg('암호를 입력해 주세요.'); return; }
-      if (v === PASS) {
-        adminPwValue = v; adminOpen = false; adminPw.value = '';
-        applyAdminUi(); renderList();
-        setStatus('🔓 관리자 삭제 모드 — 이제 각 글 옆 「삭제」로 지울 수 있어요.');
-      } else {
-        setAdminMsg('암호가 맞지 않아요.');
-        try { adminPw.select(); } catch (e2) { }
-      }
+      adminChecking = true;
+      setAdminMsg('확인 중…');
+      HwPin.verify(v).then(function (res) {
+        adminChecking = false;
+        if (res.status === 200 && res.data && res.data.ok) {
+          setPin(v);
+          adminPwValue = v; adminOpen = false; adminPw.value = '';
+          applyAdminUi(); renderList();
+          setStatus('🔓 관리자 삭제 모드 — 이제 각 글 옆 「삭제」로 지울 수 있어요.');
+          return;
+        }
+        if (res.status === 401) {
+          setAdminMsg('암호가 맞지 않아요.');
+          try { adminPw.select(); } catch (e2) { }
+          return;
+        }
+        if (res.status === 429) { setAdminMsg('요청이 너무 많아요. 잠시 후 다시 시도해 주세요.'); return; }
+        setAdminMsg('⚠️ 지금은 확인할 수 없어요. 잠시 후 다시 시도해 주세요.');
+      }).catch(function () {
+        adminChecking = false;
+        setAdminMsg('⚠️ 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      });
     });
 
     updateCount();
@@ -5584,7 +5763,8 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
    🌐 환영님 미니홈피 공개 저장 (/api/hwanyeong)
    - 이 기기에 꾸며 둔 내용이 있으면(환영님 기기) 그 내용을 그대로 보여 주고,
      꾸며 둔 내용이 없는 다른 사람의 화면에서는 서버에 공개 저장된 프로필을 읽기 전용으로 보여줘요.
-   - 🔒 0918 잠금을 풀고 「🌐 현재 꾸미기 모두에게 공개 저장」을 누르면 이 기기의 꾸미기를 서버에 올려요.
+   - 🔒 편집 코드 잠금을 풀고 「🌐 현재 꾸미기 모두에게 공개 저장」을 누르면 이 기기의 꾸미기를 서버에 올려요.
+   - 공개 저장 암호는 지금 인증된 편집 코드(window.HwPin.value · 잠금 해제·코드 변경 시 갱신)를 쓴다.
    ============================================================ */
 (function () {
   'use strict';
@@ -5594,6 +5774,8 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   var THEME_KEYS = ['bg', 'card', 'text', 'accent', 'border'];
   var CURSOR_MODES = ['none', 'sparkle', 'heart', 'star', 'image'];
   var PASS = '0918';
+  /* 지금 인증된 편집 코드 — hw-cy-js 의 window.HwPin.value 를 먼저 본다 */
+  function currentPass() { return (window.HwPin && window.HwPin.value) ? window.HwPin.value : PASS; }
   var MAX_BYTES = 2 * 1024 * 1024;
   var DEFAULT_TITLE = '환영이꺼', TITLE_SUFFIX = ' · 놀러와! 마이홈';
   var DEFAULT_MOMDI = '환영이의 마이홈에 놀러와 주세요 ♡';
@@ -5714,7 +5896,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     if (saveBtn) saveBtn.disabled = true;
     setStatus('저장 중… 잠시만 기다려 주세요.');
     var profile = collectProfile();
-    var bodyStr = JSON.stringify({ password: PASS, profile: profile });
+    var bodyStr = JSON.stringify({ password: currentPass(), profile: profile });
     var bytes = 0;
     try { bytes = new TextEncoder().encode(bodyStr).length; } catch (e) { bytes = bodyStr.length * 3; }
     if (bytes > MAX_BYTES) {

@@ -9,7 +9,9 @@
 //   · 서버는 입력을 plain text 그대로 저장한다. 화면 표시는 프런트에서 textContent 로만 한다(HTML 해석 없음).
 //   · 스팸 방어: 같은 내용 연속 중복 차단 · IP 해시 기준 분당 요청 제한 · 전체 보관 상한(오래된 글부터 정리)
 //
-// DELETE /api/guestbook?id={id}    환영님 편집 암호 0918 또는 ADMIN_PASSWORD 인증 필요
+// DELETE /api/guestbook?id={id}    환영님 편집 코드(비밀번호) 또는 ADMIN_PASSWORD 인증 필요
+//   · 편집 코드는 Redis myhome:hwanyeong:pin 의 해시(v1:<salt>:<sha256 hex>)로 검증하고, 키가 없으면 기본 코드 0918
+//     (hwanyeong.js 의 ?action=change-pin 으로 바꾼 새 코드가 방명록 관리자 삭제에도 바로 적용된다)
 //   body(JSON): { id, password }  또는 헤더 Authorization: Bearer <pw>
 //   → 200 { ok: true, deleted: id, removedIndex: n } / 401 인증 실패 / 404 없음
 //
@@ -25,7 +27,8 @@ const IDS_KEY = "myhome:hwanyeong:guestbook:ids";
 const ITEM_PREFIX = "myhome:hwanyeong:guestbook:item:";
 const RATE_PREFIX = "myhome:hwanyeong:guestbook:rl:";
 
-const EDIT_PASS = "0918";                          // hwanyeong.js 의 환영님 편집 암호와 동일
+const PIN_KEY = "myhome:hwanyeong:pin";           // hwanyeong.js 와 같은 편집 코드 해시 키 (v1:<salt>:<sha256 hex>)
+const DEFAULT_PIN = "0918";                        // Redis 키 myhome:hwanyeong:pin 이 없을 때의 기본 편집 코드
 const MAX_BODY_BYTES = 8 * 1024;                  // POST 본문 상한 8KB
 const MAX_NICK_LEN = 24;
 const MAX_MESSAGE_LEN = 200;
@@ -94,11 +97,27 @@ function bearerToken(request) {
   const m = /^Bearer\s+(.+)$/i.exec(h.trim());
   return m ? m[1].trim() : "";
 }
-function isAllowedPassword(candidate, env) {
-  if (!candidate) return false;
-  if (safeEqual(candidate, EDIT_PASS)) return true;
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+// 환영님 편집 코드 검증 — hwanyeong.js 와 같은 형식(v1:<salt>:<sha256 hex>), 키가 없으면 기본 코드 0918
+async function isHwPin(candidate, env) {
+  const pw = typeof candidate === "string" ? candidate.trim() : "";
+  if (!pw) return false;
+  const raw = await redis(["GET", PIN_KEY], env);
+  if (raw == null || raw === "") return safeEqual(pw, DEFAULT_PIN);
+  const m = /^v1:([0-9a-f]{16,64}):([0-9a-f]{64})$/.exec(String(raw).trim());
+  if (!m) return false; // 저장 값이 깨졌으면 통과시키지 않는다
+  const h = await sha256Hex(m[1] + ":" + pw);
+  return safeEqual(h, m[2]);
+}
+async function isAllowedPassword(candidate, env) {
+  const pw = typeof candidate === "string" ? candidate.trim() : "";
+  if (!pw) return false;
+  try { if (await isHwPin(pw, env)) return true; } catch (e) { /* 저장소 조회 실패 시에도 관리자 암호는 허용 */ }
   const adminPw = (env.ADMIN_PASSWORD || "").trim();
-  return !!adminPw && safeEqual(candidate, adminPw);
+  return !!adminPw && safeEqual(pw, adminPw);
 }
 async function ipHash(ip) {
   const data = new TextEncoder().encode("guestbook:" + ip);
@@ -231,9 +250,9 @@ async function handleDelete(request, url, env) {
   } catch (e) { body = null; }
   if (body && (typeof body !== "object" || Array.isArray(body))) body = null;
 
-  // 1) 인증 먼저 — 0918 또는 ADMIN_PASSWORD
+  // 1) 인증 먼저 — 환영님 편집 코드(Redis 해시, 없으면 0918) 또는 ADMIN_PASSWORD
   const candidate = bearerToken(request) || (body && body.password != null ? String(body.password).trim() : "");
-  if (!isAllowedPassword(candidate, env)) return fail(401, "암호가 맞지 않습니다.");
+  if (!(await isAllowedPassword(candidate, env))) return fail(401, "암호가 맞지 않습니다.");
 
   // 2) 대상 ID
   let id = (url.searchParams.get("id") || "").trim();
