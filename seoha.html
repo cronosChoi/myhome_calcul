@@ -68,6 +68,47 @@ body > main { padding-top: 16px !important; }
   font-display: swap;
 }
 </style>
+<style id="seoha-calc-history-css">
+/* CALCULATION HISTORY — 계산 기록 횟수 (TODAY · TOTAL) : 테마 색 변수를 따라가요 */
+.seoha-calc-history {
+  margin: 4px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  max-width: 100%;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.seoha-ch-title {
+  font-size: clamp(9px, 2.5vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.seoha-ch-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 12px);
+  white-space: nowrap;
+  font-size: clamp(12px, 3.4vw, 16px);
+  font-weight: 800;
+  color: var(--text);
+}
+.seoha-ch-item { display: inline-flex; align-items: baseline; gap: clamp(4px, 1.2vw, 7px); }
+.seoha-ch-label { font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+.seoha-ch-num { font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.seoha-ch-today { color: var(--accent-text); }
+.seoha-ch-total { color: var(--text); }
+.seoha-ch-sep { color: var(--border-strong); font-weight: 500; }
+</style>
 </head>
 <body class="min-h-screen pb-10 select-none">
 
@@ -87,6 +128,16 @@ body > main { padding-top: 16px !important; }
       <p class="header-subtitle text-sm text-[#294D3D] mt-1.5 font-semibold">
         시세표 단가 (1.0 = 10,000원) · 1뭉 = 99개 · 초성 검색 지원
       </p>
+
+      <!-- CALCULATION HISTORY — 계산 기록 횟수 (TODAY · TOTAL) -->
+      <div class="seoha-calc-history" aria-label="계산 기록 횟수">
+        <div class="seoha-ch-title">CALCULATION HISTORY</div>
+        <div class="seoha-ch-row">
+          <span class="seoha-ch-item"><span class="seoha-ch-label">TODAY</span><span class="seoha-ch-num seoha-ch-today" id="seohaCalcToday">-</span></span>
+          <span class="seoha-ch-sep" aria-hidden="true">|</span>
+          <span class="seoha-ch-item"><span class="seoha-ch-label">TOTAL</span><span class="seoha-ch-num seoha-ch-total" id="seohaCalcTotal">-</span></span>
+        </div>
+      </div>
 
       <!-- 상단 액션 바 -->
       <div class="mt-4 w-full grid grid-cols-2 gap-2 header-actions">
@@ -2329,6 +2380,123 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--accent-mid) !
   window.addEventListener('pagehide', function () {
     document.querySelectorAll('.seoha-trail').forEach(function (el) { el.remove(); });
     trailCount = 0;
+  });
+})();
+</script>
+<script id="seoha-calc-stats-js">
+/* CALCULATION HISTORY — /seoha 계산 기록 횟수 (TODAY · TOTAL) */
+(function () {
+  var API = "/api/seoha-stats";
+  var todayEl = document.getElementById("seohaCalcToday");
+  var totalEl = document.getElementById("seohaCalcTotal");
+  if (!todayEl || !totalEl) return;
+
+  var DEBOUNCE_MS = 1200;   // 연속 입력은 약 1.2초 묶음으로 1회만 증가
+  var USER_WINDOW_MS = 900; // 사용자 조작 직후에 실행된 계산만 집계 (첫 자동 계산·딥링크 복원 제외)
+  var stats = { today: 0, total: 0, date: "" };
+  var loaded = false;
+  var optimistic = false;   // 이번 묶음에서 화면에 미리 +1 해 둔 상태
+  var burstPending = false; // 아직 서버에 반영하지 않은 계산 묶음이 있음
+  var flushTimer = null;
+  var inFlight = false;
+  var queued = false;
+  var lastUserAt = 0;
+  var lastRefreshAt = 0;
+
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function paint() {
+    todayEl.textContent = loaded ? fmt(stats.today) : "-";
+    totalEl.textContent = loaded ? fmt(stats.total) : "-";
+  }
+
+  function markUser(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest("#hwThemePanel")) { lastUserAt = 0; return; } // 색상 꾸미기는 계산이 아님
+    lastUserAt = Date.now();
+  }
+  ["pointerdown", "touchstart", "click", "input", "change", "keydown"].forEach(function (type) {
+    document.addEventListener(type, markUser, true);
+  });
+
+  function applyData(d) {
+    stats.today = Number(d.today) || 0;
+    stats.total = Number(d.total) || 0;
+    stats.date = d.date || "";
+    loaded = true;
+    optimistic = false;
+    paint();
+  }
+
+  function refresh() {
+    lastRefreshAt = Date.now();
+    return fetch(API, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("http " + r.status)); })
+      .then(function (d) { if (!d || !d.ok) throw new Error("bad response"); applyData(d); })
+      .catch(function () { paint(); });
+  }
+
+  function scheduleFlush() {
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, DEBOUNCE_MS);
+  }
+
+  function flush() {
+    flushTimer = null;
+    if (!burstPending) return;
+    if (inFlight) { queued = true; return; }
+    burstPending = false;
+    inFlight = true;
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("http " + r.status)); })
+      .then(function (d) { if (!d || !d.ok) throw new Error("bad response"); applyData(d); })
+      .catch(function () {
+        // 실패하면 미리 올린 +1을 되돌림
+        if (optimistic) {
+          stats.today = Math.max(0, stats.today - 1);
+          stats.total = Math.max(0, stats.total - 1);
+          optimistic = false;
+          paint();
+        }
+      })
+      .finally(function () {
+        inFlight = false;
+        if (queued) { queued = false; if (burstPending) scheduleFlush(); }
+      });
+  }
+
+  function bump() {
+    if (!lastUserAt || Date.now() - lastUserAt > USER_WINDOW_MS) return;
+    burstPending = true;
+    if (loaded && !optimistic) { // 화면 즉시 갱신 (서버 응답 값으로 보정)
+      optimistic = true;
+      stats.today += 1;
+      stats.total += 1;
+      paint();
+    }
+    scheduleFlush();
+  }
+
+  // 계산이 다시 그려지는 지점들에 후크 (이미 합성된 최신 함수를 감쌈)
+  function wrap(name) {
+    var orig = window[name];
+    if (typeof orig !== "function") return;
+    window[name] = function () {
+      var out = orig.apply(this, arguments);
+      try { bump(); } catch (e) { }
+      return out;
+    };
+  }
+  wrap("updateUI");
+  wrap("mainTotals");
+  wrap("freeRender");
+  wrap("switchTrade");
+
+  paint();
+  refresh();
+
+  // 다른 탭에 다녀오면 최신 숫자로 다시 맞춤 (집계에는 영향 없음)
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && !inFlight && !burstPending && Date.now() - lastRefreshAt > 15000) refresh();
   });
 })();
 </script>
