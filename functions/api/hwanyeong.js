@@ -1,7 +1,9 @@
 // 환영님 미니홈피(/hw-u6wb7u) 공개 프로필 · 편집 코드(비밀번호) API
 //
 // GET  /api/hwanyeong                     → { ok: true, profile: {...} | null }   (공개 프로필 조회)
+//        · 용량이 큰 ogImage(data URL)는 응답에서 빼고 profile.ogImageSet(boolean)만 알려준다. (실제 이미지는 /api/hw-og-image 가 제공)
 // POST /api/hwanyeong                     → { password, profile: {...} } → { ok: true, updatedAt }  (공개 저장)
+//        · profile.ogImage = 링크 공유 미리보기(1200×630 JPEG/PNG/WebP) data URL — 허용 용량 별도(MAX_OG_IMAGE_CHARS)
 // POST /api/hwanyeong?action=verify       → { password } → 200 { ok: true } / 401 { ok: false, error }
 // POST /api/hwanyeong?action=change-pin   → { currentPassword, newPassword } → 200 { ok: true }
 //        · currentPassword 가 지금 편집 코드와 일치해야만 변경 (틀리면 401)
@@ -27,6 +29,7 @@ const RATE_MAX_PER_WINDOW = 20;
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
 const MAX_IMAGE_CHARS = 900000; // 이미지 dataURL 한 장당 최대 길이(약 675KB)
+const MAX_OG_IMAGE_CHARS = 420000; // 링크 공유 미리보기(og:image · 1200×630) dataURL 최대 길이(약 307KB)
 const MAX_STICKERS = 80;
 const THEME_KEYS = ["bg", "card", "text", "accent", "border"];
 const FONT_WEIGHTS = ["default", "400", "500", "700"];
@@ -123,6 +126,7 @@ async function overRateLimit(request, env) {
 
 function isHex(v) { return typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v); }
 function isImage(v) { return typeof v === "string" && v.length <= MAX_IMAGE_CHARS && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v); }
+function isOgImage(v) { return typeof v === "string" && v.length <= MAX_OG_IMAGE_CHARS && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v); }
 function num(v, lo, hi, dflt) { if (v === null || v === undefined || v === "") return dflt; const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt; }
 
 function cleanProfile(src) {
@@ -159,6 +163,11 @@ function cleanProfile(src) {
     else if (isImage(src[k])) p[k] = src[k];
     else return { error: "이미지 형식이 올바르지 않거나 한 장이 너무 큽니다. (" + k + ")" };
   }
+
+  // 링크 공유 미리보기(og:image) — 제목 상단 아이콘 + 테마색으로 클라이언트가 합성한 1200×630 이미지
+  if (src.ogImage === "" || src.ogImage == null) p.ogImage = "";
+  else if (isOgImage(src.ogImage)) p.ogImage = src.ogImage;
+  else return { error: "링크 공유 미리보기(og:image) 이미지 형식이 올바르지 않거나 너무 큽니다." }; 
 
   if (!Array.isArray(src.stickers)) p.stickers = [];
   else {
@@ -200,6 +209,11 @@ export async function onRequest(context) {
       if (!raw) return json({ ok: true, profile: null });
       let profile = null;
       try { profile = JSON.parse(raw); } catch (e) { profile = null; }
+      // ogImage 는 data URL 이라 용량이 커서(수백 KB) 공개 조회 응답에서만 덜어 낸다. 저장 값은 그대로 둔다.
+      if (profile && typeof profile === "object" && !Array.isArray(profile)) {
+        profile.ogImageSet = typeof profile.ogImage === "string" && profile.ogImage.length > 0;
+        delete profile.ogImage;
+      }
       return json({ ok: true, profile });
     }
     if (request.method !== "POST") return empty(405);

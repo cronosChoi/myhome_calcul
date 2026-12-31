@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FDEBF0" id="hwThemeColor" />
   <title>환영이꺼 · 놀러와! 마이홈</title>
+  <!-- 링크 공유 미리보기(og:image) — /hw-u6wb7u 요청에서는 functions/hw-u6wb7u.js 가 현재 공개 프로필에 맞춰 동적으로 바꿔 준다. 아래는 기본값(정적 폴백). -->
+  <meta name="description" content="환영이의 마이홈에 놀러와 주세요 ♡" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="놀러와! 마이홈 계산기" />
+  <meta property="og:title" content="환영이꺼 · 놀러와! 마이홈" />
+  <meta property="og:description" content="환영이의 마이홈에 놀러와 주세요 ♡" />
+  <meta property="og:url" content="https://myhome-calculator.pages.dev/hw-u6wb7u" />
+  <meta property="og:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="환영이꺼 · 놀러와! 마이홈" />
+  <meta name="twitter:description" content="환영이의 마이홈에 놀러와 주세요 ♡" />
+  <meta name="twitter:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
   <script>try{if(new URLSearchParams(location.search).get('view')==='1')document.documentElement.classList.add('hw-view');}catch(e){}</script>
   <script>try{if(localStorage.getItem('myhomeHwDark')==='1')document.documentElement.classList.add('hw-dark');}catch(e){}</script>
   <style id="hw-dark-early">html.hw-dark{--bg:#261C26!important;--card:#2E2430!important;--text:#F6EDF3!important;--accent:#F6A9BC!important;--border:#634D5E!important;--bg-2:#503844!important;--bg-3:#2A202C!important;--paper-2:#463441!important;--paper-3:#563F4C!important;--accent-mid:#88606F!important;--accent-hover:#F8BCCB!important;--on-accent:#241C29!important;--text-soft:#A299A1!important;--border-soft:#463645!important;--border-strong:#958495!important;--overlay:rgba(8,5,12,0.66)!important;--shadow:rgba(0,0,0,0.55)!important;color-scheme:dark!important}</style>
@@ -113,9 +128,17 @@ body > main { padding-top: 16px !important; }
     <div class="hw-shell mx-auto flex flex-col items-center text-center">
 
 
-      <!-- 타이틀 이미지 배지 (계산기 이름 위) -->
-      <div id="hwTitleImageWrap" class="hw-title-img-wrap" hidden>
-        <img id="hwTitleImage" alt="타이틀 이미지" draggable="false">
+      <!-- 제목 상단 아이콘 (계산기 이름 위) — 등록 전에는 기본 아이콘(집+하트)이 보인다 -->
+      <div id="hwTitleImageWrap" class="hw-title-img-wrap">
+        <span id="hwTitleIconDefault" class="hw-title-icon-default" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+            <path d="M32 8.4c1.15 0 2.26.39 3.16 1.1l20.4 16.2c1.02.81 1.62 2.04 1.62 3.36 0 2.42-1.96 4.38-4.38 4.38H52v16.1C52 53.7 49.7 56 46 56H18c-3.7 0-6-2.3-6-6V34.44h-1.8c-2.42 0-4.38-1.96-4.38-4.38 0-1.32.6-2.55 1.62-3.36l20.4-16.2c.9-.71 2.01-1.1 3.16-1.1Z" fill="var(--card)" stroke="var(--accent)" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M32 39 C28.4 35.8 23 32.4 23 27.6 C23 24.4 25.5 22 28.3 22 C30.2 22 31.4 23.1 32 24.5 C32.6 23.1 33.8 22 35.7 22 C38.5 22 41 24.4 41 27.6 C41 32.4 35.6 35.8 32 39 Z" fill="var(--accent)"/>
+            <circle cx="21.5" cy="43.5" r="2.1" fill="var(--accent)" opacity=".5"/>
+            <circle cx="42.5" cy="43.5" r="2.1" fill="var(--accent)" opacity=".5"/>
+          </svg>
+        </span>
+        <img id="hwTitleImage" alt="제목 상단 아이콘" draggable="false" hidden>
       </div>
       <!-- 메인 타이틀 -->
       <h1 id="hwTitle" class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
@@ -163,7 +186,7 @@ body > main { padding-top: 16px !important; }
         <!-- 🌐 모두에게 공개 저장 -->
         <div class="hw-ext-sec hw-pub-sec" id="hwPubSec">
           <h3 class="hw-ext-title">🌐 모두에게 공개 저장</h3>
-          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미 · 스티커 · 타이틀 이미지 · BGM · 테마 색 · 글꼴 · 커서를 서버에 올려, 전용 링크로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
+          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미 · 스티커 · 제목 상단 아이콘(링크 공유 미리보기 포함) · BGM · 테마 색 · 글꼴 · 커서를 서버에 올려, 전용 링크로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
           <div class="hw-ext-row">
             <button type="button" id="hwPubSaveBtn" class="hw-ext-btn hw-pub-btn">🌐 현재 꾸미기 모두에게 공개 저장</button>
           </div>
@@ -302,15 +325,25 @@ body > main { padding-top: 16px !important; }
           <p class="hw-char-count"><b id="hwMomdiCount">0</b> / 30자</p>
         </div>
 
-        <!-- 🖼 타이틀 이미지 -->
+        <!-- 🖼 제목 상단 아이콘 & 링크 공유 미리보기 -->
         <div class="hw-ext-sec" id="hwTitleImgSec">
-          <h3 class="hw-ext-title">🖼 타이틀 이미지 (계산기 이름 위 배지)</h3>
-          <p class="hw-ext-hint">계산기 이름 위에 원형 배지로 보여 줄 사진을 올려 보세요. (사진은 이 기기에만 저장돼요)</p>
+          <h3 class="hw-ext-title">🖼 제목 상단 아이콘 &amp; 링크 공유 미리보기</h3>
+          <p class="hw-ext-hint">계산기 제목 위에 보여 줄 아이콘을 올려 보세요. 아이콘은 <b>제목 상단</b>과 <b>링크 공유 미리보기(og:image)</b>에 함께 반영돼요. 올리기 전에는 기본 아이콘과 기본 미리보기가 보이고, 이미지를 올리면 지금 테마색에 맞춘 1200×630 미리보기가 자동으로 만들어져요. (아이콘 사진은 이 기기에 저장되고, 「🌐 모두에게 공개 저장」을 누르면 모두에게도 보여요)</p>
           <div class="hw-ext-row">
-            <label class="hw-ext-btn hw-ext-filebtn">📷 이미지 올리기<input type="file" id="hwTitleImgFile" accept="image/*" aria-label="타이틀 이미지 올리기"></label>
+            <label class="hw-ext-btn hw-ext-filebtn">📷 이미지 올리기<input type="file" id="hwTitleImgFile" accept="image/*" aria-label="제목 상단 아이콘 올리기"></label>
             <button type="button" id="hwTitleImgDelete" class="hw-ext-btn hw-ext-danger">🗑 삭제</button>
           </div>
           <p id="hwTitleImgStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+          <div class="hw-og-preview" id="hwOgPreview">
+            <div class="hw-og-preview-head">
+              <span class="hw-og-preview-title">🔗 링크 공유 미리보기 (og:image · 1200×630)</span>
+              <span class="hw-og-preview-tag" id="hwOgPreviewTag">기본 미리보기</span>
+            </div>
+            <div class="hw-og-thumbwrap">
+              <img id="hwOgPreviewImg" alt="링크 공유 미리보기 이미지 (1200×630)" width="1200" height="630" draggable="false" src="/assets/hw-og-default.png">
+            </div>
+            <p class="hw-og-preview-hint" id="hwOgPreviewHint">아직 아이콘을 올리지 않아서 기본 미리보기 이미지가 보여요. 이미지를 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.</p>
+          </div>
         </div>
 
         <!-- 🎵 유튜브 BGM -->
@@ -3928,6 +3961,8 @@ header button, header a { height: auto !important; }
     const meta = document.getElementById('hwThemeColor');
     if (meta) meta.setAttribute('content', colors.bg);
     if (persist) { try { localStorage.setItem(STORE, JSON.stringify(colors)); } catch (e) { } }
+    // 테마 색이 바뀌면 링크 공유 미리보기(og:image)도 새 테마색으로 다시 합성
+    try { if (window.HwOg && typeof window.HwOg.onThemeChange === 'function') window.HwOg.onThemeChange(); } catch (e) { }
   }
 
   // 컬러 피커 → HEX 칸 동기화
@@ -3987,7 +4022,9 @@ header button, header a { height: auto !important; }
   };
   window.HwTheme = {
     /* 공개 프로필(읽기 전용) 테마 적용 — 이 기기 저장소에는 쓰지 않아요 */
-    applyExternal: function (c) { colors = sanitize(c); apply(false); }
+    applyExternal: function (c) { colors = sanitize(c); apply(false); },
+    /* 지금 테마 색(og:image 합성 등에서 읽음) */
+    get: function () { return { bg: colors.bg, card: colors.card, text: colors.text, accent: colors.accent, border: colors.border }; }
   };
   window.hwThemeParam = function () {
     return KEYS.map(function (k) { return colors[k].replace('#', ''); }).join(',');
@@ -4263,16 +4300,31 @@ html body { overflow-x: hidden; }
 .hw-cy-center > main.hw-shell { max-width: 100% !important; width: 100% !important; padding: 4px 2px 0 !important; }
 .hw-cy-center > main { margin-left: 0 !important; margin-right: 0 !important; }
 
-/* 타이틀 이미지 배지 */
+/* 제목 상단 아이콘 (등록 전 기본 아이콘 · 등록 후 라운드 아이콘) */
 .hw-title-img-wrap {
-  width: 92px; height: 92px; border-radius: 50%; overflow: hidden;
+  width: 96px; height: 96px; border-radius: 30px; overflow: hidden;
   border: 2.5px solid var(--border-strong, var(--border));
-  background: var(--paper-2); margin: 2px auto 6px;
-  box-shadow: 0 6px 14px -8px var(--shadow);
+  background: radial-gradient(circle at 32% 24%, var(--card), var(--paper-2) 72%);
+  margin: 2px auto 8px;
+  box-shadow: 0 8px 16px -10px var(--shadow);
   display: grid; place-items: center;
 }
 .hw-title-img-wrap[hidden] { display: none !important; }
-.hw-title-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hw-title-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 5px; box-sizing: border-box; }
+.hw-title-img-wrap img[hidden] { display: none !important; }
+.hw-title-icon-default { width: 100%; height: 100%; display: grid; place-items: center; padding: 13px; box-sizing: border-box; }
+.hw-title-icon-default[hidden] { display: none !important; }
+.hw-title-icon-default svg { width: 100%; height: 100%; display: block; }
+
+/* 🖼 제목 상단 아이콘 & 링크 공유 미리보기(og:image) 패널 미리보기 */
+.hw-og-preview { margin-top: 10px; border: 1.5px dashed var(--border); border-radius: 16px; padding: 10px 12px 12px; background: var(--paper-2); display: grid; gap: 8px; }
+.hw-og-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hw-og-preview-title { font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800; color: var(--text); }
+.hw-og-preview-tag { font-size: calc(11px * var(--hw-font-scale, 1)) !important; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card); color: var(--text-soft); white-space: nowrap; }
+.hw-og-preview-tag.is-custom { background: var(--accent); color: var(--on-accent); border-color: var(--border-strong, var(--border)); }
+.hw-og-thumbwrap { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); background: #fff; box-shadow: 0 4px 12px -8px var(--shadow); }
+.hw-og-thumbwrap img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.hw-og-preview-hint { margin: 0; font-size: calc(12px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; line-height: 1.5; }
 
 /* 한마디 */
 .hw-momdi {
@@ -4670,40 +4722,265 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   })();
 
   /* ============================================================
-     5) 🖼 타이틀 이미지 배지
+     5) 🖼 제목 상단 아이콘 & 링크 공유 미리보기(og:image)
+        · 아이콘 등록 전: 제목 위 기본 아이콘(집+하트) + 기본 미리보기(/assets/hw-og-default.png)
+        · 아이콘 등록 후: 제목 위 라운드 아이콘 + 1200×630 og:image 카드 자동 합성
+          - 배경: 현재 테마색(강조색 hue) 기반, 어둡거나 탁해도 밝고 맑은 파스텔로 명도·채도 보정
+          - 아이콘: 중앙 안전 영역(500×500) 안의 원형 프레임에 비율 유지(contain)로 배치 → 카톡 1:1 썸네일에서도 안 잘림
+        · 테마 색을 바꾸면 미리보기·og:image 자동 재합성
+        · 「🌐 모두에게 공개 저장」 시 titleImage 와 ogImage 가 함께 서버(myhome:hwanyeong:profile)에 올라가고
+          /api/hw-og-image?v=<updatedAt> 로 즉시 반영된다.
      ============================================================ */
   (function initTitleImage() {
     var KEY = 'myhomeHwTitleImg';
+    var DEFAULT_OG = '/assets/hw-og-default.png';
+    var OG_W = 1200, OG_H = 630;
+    var OG_MAX_CHARS = 350000; // 공개 저장(JSON) 용량 방어 — 대략 250KB 이하 JPEG
+    var FALLBACK_HUE = 340;    // 테마가 무채색이어도 칙칙한 회색 대신 브랜드 핑크 계열로
     var src = readLS(KEY, '');
-    if (typeof src !== 'string') src = '';
-    var wrap = $('hwTitleImageWrap'), img = $('hwTitleImage'), fileInp = $('hwTitleImgFile'), del = $('hwTitleImgDelete'), st = $('hwTitleImgStatus');
+    if (typeof src !== 'string' || src.indexOf('data:image') !== 0) src = '';
+    var img = $('hwTitleImage'), defIcon = $('hwTitleIconDefault'), fileInp = $('hwTitleImgFile'), del = $('hwTitleImgDelete'), st = $('hwTitleImgStatus');
+    var ogImg = $('hwOgPreviewImg'), ogTag = $('hwOgPreviewTag'), ogHint = $('hwOgPreviewHint');
+    var ogData = '', ogKey = '', composeSeq = 0, refreshTimer = null;
+
     function setStatus(m) { if (st) st.textContent = m || ''; }
-    function apply() {
-      if (src && src.indexOf('data:image') === 0) {
-        if (img) img.src = src;
-        if (wrap) wrap.hidden = false;
-      } else {
-        if (img) img.removeAttribute('src');
-        if (wrap) wrap.hidden = true;
+
+    /* ---------- 색 유틸: 테마 HEX → HSL → 밝고 맑은 파스텔 ---------- */
+    function hexToHsl(hex) {
+      var h = String(hex || '').replace('#', '').trim();
+      if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+      if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+      var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = 0, hh = 0, d = mx - mn;
+      if (d) {
+        s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+        if (mx === r) hh = ((g - b) / d + (g < b ? 6 : 0));
+        else if (mx === g) hh = (b - r) / d + 2;
+        else hh = (r - g) / d + 4;
+        hh *= 60;
       }
+      return { h: hh, s: s, l: l };
+    }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function hsla(h, s, l, a) {
+      h = ((h % 360) + 360) % 360;
+      return 'hsla(' + h.toFixed(1) + ',' + (clamp(s, 0, 1) * 100).toFixed(1) + '%,' + (clamp(l, 0, 1) * 100).toFixed(1) + '%,' + (a == null ? 1 : a) + ')';
+    }
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+      ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+      ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+    }
+    function heartPath(ctx, cx, cy, size) {
+      ctx.beginPath();
+      for (var i = 0; i <= 40; i++) {
+        var a = 2 * Math.PI * i / 40, px = 16 * Math.pow(Math.sin(a), 3);
+        var py = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+        var x = cx + px * size / 32, y = cy - py * size / 32;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+
+    /* 테마색 → og:image 팔레트. 어둡거나 탁한 테마라도 hue 는 살리고 명도·채도를 보정해 밝고 맑은 파스텔로. */
+    function pastelPalette(theme) {
+      theme = theme || {};
+      var acc = hexToHsl(theme.accent), bg = hexToHsl(theme.bg), card = hexToHsl(theme.card);
+      var hue;
+      if (acc && acc.s >= 0.14) hue = acc.h;           // 강조색에 색이 있으면 그 hue 를 살린다
+      else if (bg && bg.s >= 0.10) hue = bg.h;         // 강조색이 무채색이면 배경색 hue
+      else hue = FALLBACK_HUE;
+      var sAcc = acc ? clamp(Math.max(acc.s, 0.42), 0.42, 0.85) : 0.62; // 무채색·탁한 색도 최소 채도 보장
+      var sBg = clamp(sAcc * 0.86, 0.36, 0.72);
+      var cardLight = (card && card.l >= 0.86) ? clamp(card.l, 0.94, 0.985) : 0.975;
+      return {
+        hue: hue,
+        bgTop: hsla(hue, sBg, 0.92, 1),
+        bgMid: hsla(hue, sBg * 0.78, 0.955, 1),
+        bgBottom: hsla(hue, sBg * 0.5, 0.985, 1),
+        blob: hsla(hue, sAcc * 0.9, 0.84, 0.36),
+        blobSoft: hsla(hue, sAcc * 0.85, 0.88, 0.42),
+        dot: hsla(hue, sAcc, 0.76, 0.55),
+        star: hsla(hue, sAcc, 0.72, 0.7),
+        ringOuter: hsla(hue, sAcc * 0.9, 0.86, 1),
+        ring: hsla(hue, sAcc, 0.78, 1),
+        ringInner: hsla(hue, sAcc * 0.8, 0.89, 1),
+        disc: hsla(hue, 0.25, cardLight, 1),
+        heart: hsla(hue, sAcc, 0.76, 0.9)
+      };
+    }
+
+    function loadImage(url) {
+      return new Promise(function (resolve, reject) {
+        var im = new Image();
+        im.onload = function () { resolve(im); };
+        im.onerror = function () { reject(new Error('icon-load')); };
+        im.src = url;
+      });
+    }
+
+    /* 1200×630 링크 공유 미리보기(og:image) 합성 → JPEG data URL */
+    function composeOg(iconSrc, theme) {
+      return loadImage(iconSrc).then(function (icon) {
+        var P = pastelPalette(theme);
+        var c = document.createElement('canvas'); c.width = OG_W; c.height = OG_H;
+        var ctx = c.getContext('2d');
+        if (!ctx) throw new Error('canvas');
+
+        // 1) 배경 그라디언트 (밝고 맑은 파스텔) + 가운데 화이트 글로우
+        var g = ctx.createLinearGradient(0, 0, OG_W, OG_H);
+        g.addColorStop(0, P.bgTop); g.addColorStop(0.55, P.bgMid); g.addColorStop(1, P.bgBottom);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, OG_W, OG_H);
+        var gl = ctx.createRadialGradient(OG_W / 2, OG_H * 0.46, 40, OG_W / 2, OG_H * 0.46, 520);
+        gl.addColorStop(0, 'rgba(255,255,255,0.55)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gl; ctx.fillRect(0, 0, OG_W, OG_H);
+
+        // 2) 부드러운 배경 블롭 (모서리 쪽에만 — 가운데 안전 영역은 깨끗하게)
+        ctx.fillStyle = P.blob; ctx.beginPath(); ctx.arc(96, 40, 190, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = P.blobSoft; ctx.beginPath(); ctx.arc(1100, 600, 220, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(1070, 40, 92, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(120, 590, 72, 0, Math.PI * 2); ctx.fill();
+
+        // 3) 작은 장식 — 점 · 반짝이 별 · 하트
+        var dots = [[224, 146, 9], [952, 136, 8], [1002, 424, 10], [190, 430, 8], [332, 84, 6], [880, 566, 7], [1080, 226, 6], [120, 270, 5]];
+        ctx.fillStyle = P.dot;
+        dots.forEach(function (d) { ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, Math.PI * 2); ctx.fill(); });
+        function sparkle(cx, cy, size) {
+          ctx.beginPath();
+          for (var i = 0; i < 8; i++) {
+            var a = -Math.PI / 2 + i * Math.PI / 4, rad = i % 2 === 0 ? size : size * 0.3;
+            var x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        sparkle(318, 118, 24); sparkle(928, 100, 19); sparkle(978, 492, 22); sparkle(176, 500, 15); sparkle(1082, 170, 13); sparkle(454, 66, 10); sparkle(760, 566, 11);
+        ctx.fillStyle = P.star;
+        sparkle(318, 118, 11); sparkle(928, 100, 9); sparkle(978, 492, 10); sparkle(1082, 170, 6);
+        ctx.fillStyle = P.heart;
+        heartPath(ctx, 372, 176, 22); ctx.fill();
+        heartPath(ctx, 836, 418, 24); ctx.fill();
+        ctx.fillStyle = P.blob;
+        heartPath(ctx, 152, 240, 15); ctx.fill();
+        heartPath(ctx, 1046, 344, 15); ctx.fill();
+
+        // 4) 중앙 원형 프레임 — 바깥 지름 492(≤500) 로 중앙 안전 영역 500×500 안에 들어간다
+        var CX = OG_W / 2, CY = 312, R = 232;
+        ctx.save();
+        ctx.shadowColor = hsla(P.hue, 0.5, 0.55, 0.28); ctx.shadowBlur = 42; ctx.shadowOffsetY = 16;
+        ctx.fillStyle = P.ringOuter; ctx.beginPath(); ctx.arc(CX, CY, R + 14, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = P.disc; ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = 12; ctx.strokeStyle = P.ring; ctx.beginPath(); ctx.arc(CX, CY, R - 6, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 4; ctx.strokeStyle = P.ringInner; ctx.beginPath(); ctx.arc(CX, CY, R - 28, 0, Math.PI * 2); ctx.stroke();
+
+        // 5) 아이콘 — 330×330 라운드 박스 안에 비율 유지(contain)로 넣어 잘리지 않게
+        var box = 330, bx = CX - box / 2, by = CY - box / 2, br = 60;
+        var iw = icon.naturalWidth || icon.width, ih = icon.naturalHeight || icon.height;
+        var scale = Math.min(box / iw, box / ih), dw = iw * scale, dh = ih * scale;
+        ctx.save();
+        roundRect(ctx, bx, by, box, box, br); ctx.clip();
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(bx, by, box, box);
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(icon, CX - dw / 2, CY - dh / 2, dw, dh);
+        ctx.restore();
+        ctx.save();
+        roundRect(ctx, bx, by, box, box, br);
+        ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.stroke();
+        ctx.restore();
+
+        // 6) 용량 방어 — JPEG 품질을 낮춰 가며 약 250KB(350,000자) 이하로
+        var qs = [0.86, 0.8, 0.74, 0.68, 0.62, 0.55, 0.48];
+        var out = '';
+        for (var q = 0; q < qs.length; q++) {
+          out = c.toDataURL('image/jpeg', qs[q]);
+          if (out.indexOf('data:image/jpeg') === 0 && out.length <= OG_MAX_CHARS) return out;
+        }
+        if (out.indexOf('data:image/jpeg') !== 0) out = c.toDataURL('image/png');
+        return out;
+      });
+    }
+
+    function currentTheme() {
+      try { if (window.HwTheme && typeof window.HwTheme.get === 'function') return window.HwTheme.get(); } catch (e) { }
+      return null;
+    }
+    function themeKey(theme, s) {
+      return (theme ? [theme.bg, theme.card, theme.text, theme.accent, theme.border].join(',') : '') + '|' + s.length + '|' + s.slice(-24);
+    }
+
+    function showDefaultOg() {
+      if (ogImg) ogImg.src = DEFAULT_OG;
+      if (ogTag) { ogTag.textContent = '기본 미리보기'; ogTag.classList.remove('is-custom'); }
+      if (ogHint) ogHint.textContent = '아직 아이콘을 올리지 않아서 기본 미리보기 이미지가 보여요. 이미지를 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.';
+    }
+    function showCustomOg(url) {
+      if (ogImg) ogImg.src = url;
+      if (ogTag) { ogTag.textContent = '내 아이콘 · 테마색 반영 (1200×630)'; ogTag.classList.add('is-custom'); }
+      if (ogHint) ogHint.textContent = '현재 테마색을 밝고 맑은 파스텔로 보정한 배경 위, 중앙 안전 영역(500×500) 안에 아이콘을 배치했어요. 테마 색을 바꾸면 미리보기도 자동으로 다시 만들어져요. (「🌐 모두에게 공개 저장」을 누르면 링크 공유 미리보기에도 반영)';
+    }
+
+    /* og:image 합성 결과 보장 — 캐시가 있고 같은 테마·아이콘이면 재사용, 바뀌었으면 재합성 */
+    function ensureOg() {
+      if (!src) return Promise.resolve('');
+      var theme = currentTheme(), key = themeKey(theme, src);
+      if (ogData && ogKey === key) return Promise.resolve(ogData);
+      return composeOg(src, theme).then(function (url) { ogData = url; ogKey = key; return url; });
+    }
+
+    function refreshOg() {
+      if (!src) { ogData = ''; ogKey = ''; showDefaultOg(); return; }
+      var seq = ++composeSeq;
+      if (ogTag) { ogTag.textContent = '미리보기 만드는 중…'; ogTag.classList.remove('is-custom'); }
+      ensureOg().then(function (url) {
+        if (seq !== composeSeq) return;
+        if (url) showCustomOg(url); else showDefaultOg();
+      }).catch(function () {
+        if (seq !== composeSeq) return;
+        showDefaultOg();
+      });
+    }
+    function scheduleOgRefresh() {
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(function () { refreshTimer = null; refreshOg(); }, 90);
+    }
+
+    window.HwOg = {
+      refresh: refreshOg,
+      ensure: ensureOg,
+      onThemeChange: scheduleOgRefresh
+    };
+
+    function apply() {
+      if (src) {
+        if (img) { img.src = src; img.hidden = false; }
+        if (defIcon) defIcon.hidden = true;
+      } else {
+        if (img) { img.removeAttribute('src'); img.hidden = true; }
+        if (defIcon) defIcon.hidden = false;
+      }
+      refreshOg();
     }
     if (fileInp) fileInp.addEventListener('change', function () {
       var f = fileInp.files && fileInp.files[0]; fileInp.value = '';
       if (!f) return;
       setStatus('이미지를 준비하는 중…');
-      fileToDataURL(f, 256, { square: true }).then(function (res) {
+      fileToDataURL(f, 448, { square: true }).then(function (res) {
         src = res.src;
         var ok = writeLS(KEY, src);
         apply();
-        setStatus('✅ 타이틀 이미지를 올렸어요!' + (ok ? '' : ' (저장 공간이 부족해 새로고침 후에는 유지되지 않을 수 있어요)'));
+        setStatus('✅ 제목 상단 아이콘을 올렸어요! 제목 위 아이콘과 링크 공유 미리보기에 함께 반영돼요.' + (ok ? '' : ' (저장 공간이 부족해 새로고침 후에는 유지되지 않을 수 있어요)'));
       }).catch(function () { setStatus('⚠️ 이미지를 불러오지 못했어요. 다른 이미지로 시도해 주세요.'); });
     });
     if (del) del.addEventListener('click', function () {
-      if (!src) { setStatus('삭제할 타이틀 이미지가 없어요.'); return; }
+      if (!src) { setStatus('삭제할 아이콘이 없어요. 지금은 기본 아이콘·기본 미리보기가 보여요.'); return; }
       src = '';
       try { localStorage.removeItem(KEY); } catch (e) { }
       apply();
-      setStatus('🗑 타이틀 이미지를 삭제했어요.');
+      setStatus('🗑 제목 상단 아이콘을 삭제했어요. 기본 아이콘·기본 미리보기로 돌아갔어요.');
     });
     apply();
   })();
@@ -5808,7 +6085,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   }
 
   /* ---------- 이 기기의 꾸미기 상태 → 공개 프로필 ---------- */
-  function collectProfile() {
+  function collectProfile(ogImage) {
     var p = {};
     p.title = String(strVal('myhomeHwTitle')).slice(0, 60);
     p.momdi = String(strVal('myhomeHwMomdi')).slice(0, 60);
@@ -5834,6 +6111,8 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     p.fontWeight = (fs.weight === '400' || fs.weight === '500' || fs.weight === '700') ? fs.weight : 'default';
     p.fontItalic = !!fs.italic;
     p.titleImage = imgVal('myhomeHwTitleImg');
+    /* 링크 공유 미리보기(og:image) — 제목 상단 아이콘 + 현재 테마색으로 합성한 1200×630 JPEG (아이콘 없으면 빈 값 → 기본 미리보기) */
+    p.ogImage = (typeof ogImage === 'string' && ogImage.indexOf('data:image/') === 0) ? ogImage : '';
     p.minimiImage = imgVal('myhomeHwMinimi');
     var st = jsonLS('myhomeHwStickers', []), list = [];
     if (Array.isArray(st)) {
@@ -5870,10 +6149,10 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     var mi = $('hwMomdiInput'); if (mi) mi.value = m;
     var mc = $('hwMomdiCount'); if (mc) mc.textContent = String((m || DEFAULT_MOMDI).length);
     if (window.HwCy) window.HwCy.applyExternalVisit(p.visitManual || null);
-    var wrap = $('hwTitleImageWrap'), timg = $('hwTitleImage');
+    var wrap = $('hwTitleImageWrap'), timg = $('hwTitleImage'), dicon = $('hwTitleIconDefault');
     if (timg && wrap) {
-      if (typeof p.titleImage === 'string' && p.titleImage.indexOf('data:image') === 0) { timg.src = p.titleImage; wrap.hidden = false; }
-      else { timg.removeAttribute('src'); wrap.hidden = true; }
+      if (typeof p.titleImage === 'string' && p.titleImage.indexOf('data:image') === 0) { timg.src = p.titleImage; timg.hidden = false; if (dicon) dicon.hidden = true; }
+      else { timg.removeAttribute('src'); timg.hidden = true; if (dicon) dicon.hidden = false; }
     }
     if (window.HwMinimi) window.HwMinimi.applyExternal(p.minimiImage || '');
     if (window.HwStickers && typeof window.HwStickers.applyExternal === 'function') window.HwStickers.applyExternal(p.stickers || []);
@@ -5895,7 +6174,11 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     busy = true;
     if (saveBtn) saveBtn.disabled = true;
     setStatus('저장 중… 잠시만 기다려 주세요.');
-    var profile = collectProfile();
+    /* 링크 공유 미리보기(og:image)를 최신 아이콘·테마색으로 합성한 뒤 함께 올린다 (아이콘 없으면 빈 값) */
+    var ogReady = Promise.resolve('');
+    try { if (window.HwOg && typeof window.HwOg.ensure === 'function') ogReady = window.HwOg.ensure(); } catch (e) { ogReady = Promise.resolve(''); }
+    ogReady.catch(function () { return ''; }).then(function (ogImage) {
+    var profile = collectProfile(ogImage);
     var bodyStr = JSON.stringify({ password: currentPass(), profile: profile });
     var bytes = 0;
     try { bytes = new TextEncoder().encode(bodyStr).length; } catch (e) { bytes = bodyStr.length * 3; }
@@ -5923,6 +6206,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
         busy = false; if (saveBtn) saveBtn.disabled = false;
         setStatus('⚠️ 공개 저장에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
       });
+    });
   }
 
   if (saveBtn) saveBtn.addEventListener('click', publish);
