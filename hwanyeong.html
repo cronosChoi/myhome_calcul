@@ -524,7 +524,7 @@ body > main { padding-top: 16px !important; }
     </section>
 
 </div>    <section class="soft-card rounded-2xl p-3" id="goldCalc"><h2 class="font-extrabold">골드 거래 계산기</h2><div class="pairQty"><div><label>골드 수량</label><input id="goldAmount" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div><div><label>100만 골드당 단가 (원)</label><input id="goldRate" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div></div><select id="goldMode" onchange="goldCalcUpdate()"><option>구매</option><option>판매</option></select> <b id="goldResult">0원</b> <button onclick="copyGold()">거래글 복사</button></section>
-    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 스킨 편집</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 ☆ 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
+    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 스킨 편집</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 하트 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
     <!-- 하단 팬메이드 / 저작권 면책 문구 -->
     <footer class="pt-4 pb-6 text-center text-xs sm:text-sm text-[#294D3D] leading-relaxed px-2">
       <p>농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
@@ -1163,7 +1163,7 @@ body > main { padding-top: 16px !important; }
       }
 
       listEl.innerHTML = `<div class="grid grid-cols-3 gap-2.5 sm:gap-3">${filtered.map(item => `
-        <div style="position:relative;min-width:0"><button type="button" class="favstar" title="즐겨찾기 추가 또는 해제" aria-label="즐겨찾기 ${item.name}" aria-pressed="${favs.includes(item.name)}" onclick="toggleFav('${item.name}')">${favs.includes(item.name)?"★":"☆"}</button><button style="width:100%"
+        <div style="position:relative;min-width:0"><button type="button" class="favstar" title="즐겨찾기 추가 또는 해제" aria-label="즐겨찾기 ${item.name}" aria-pressed="${favs.includes(item.name)}" onclick="toggleFav('${item.name}')"></button><button style="width:100%"
           type="button"
           onclick="chooseItem('${item.name}')"
           class="group min-w-0 overflow-hidden rounded-2xl border-2 border-[#C4D2BF] bg-[#FAF8F2] text-center shadow-[0_2px_0_#294D3D] transition active:translate-y-0.5 active:shadow-none hover:border-[#294D3D] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#294D3D]"
@@ -1987,8 +1987,39 @@ input[type="range"] { accent-color: var(--accent) !important; }
 #selectItemList button.rounded-2xl { border-radius: 18px !important; }
 #mineCat, #wantCat { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; }
 #categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
-.favstar { background: transparent !important; color: var(--text-soft) !important; line-height: 1.1; }
-.favstar[aria-pressed="true"] { color: #D99A2B !important; }
+/* 즐겨찾기 아이콘 — 하트 (미클릭: 연한 파스텔 핑크 유리 하트 / 클릭됨: 진한 핑크 유리 하트).
+   서하님 계산기와 같은 128×128 투명 PNG 한 쌍을 그대로 쓴다 (2026-12-31 서하님 피드백으로 클릭/미클릭 이미지 반대로 적용). */
+button.favstar {
+  position: absolute !important;
+  z-index: 1;
+  right: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url("assets/seoha-fav-on.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 1px rgba(190, 96, 124, 0.35));
+  transition: transform 0.12s ease;
+}
+button.favstar[aria-pressed="true"] {
+  background-image: url("assets/seoha-fav-off.png") !important;
+}
+button.favstar:active { transform: scale(0.88); }
+button.favstar:focus-visible { outline: 2px solid var(--accent, #d99ab0); outline-offset: 1px; border-radius: 50%; }
 #priceTableBody h4 { border-radius: 12px !important; }
 #priceTableBody > div > div { border-radius: 16px !important; }
 
@@ -2703,8 +2734,39 @@ input[type="range"] { accent-color: var(--accent) !important; }
 #selectItemList button.rounded-2xl { border-radius: 18px !important; }
 #mineCat, #wantCat { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; color: var(--text-soft) !important; }
 #categoryTabs button { border-radius: 999px !important; padding: 6px 12px !important; }
-.favstar { background: transparent !important; color: var(--text-soft) !important; line-height: 1.1; }
-.favstar[aria-pressed="true"] { color: #D99A2B !important; }
+/* 즐겨찾기 아이콘 — 하트 (미클릭: 연한 파스텔 핑크 유리 하트 / 클릭됨: 진한 핑크 유리 하트).
+   서하님 계산기와 같은 128×128 투명 PNG 한 쌍을 그대로 쓴다 (2026-12-31 서하님 피드백으로 클릭/미클릭 이미지 반대로 적용). */
+button.favstar {
+  position: absolute !important;
+  z-index: 1;
+  right: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url("assets/seoha-fav-on.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 1px rgba(190, 96, 124, 0.35));
+  transition: transform 0.12s ease;
+}
+button.favstar[aria-pressed="true"] {
+  background-image: url("assets/seoha-fav-off.png") !important;
+}
+button.favstar:active { transform: scale(0.88); }
+button.favstar:focus-visible { outline: 2px solid var(--accent, #d99ab0); outline-offset: 1px; border-radius: 50%; }
 #priceTableBody h4 { border-radius: 12px !important; }
 #priceTableBody > div > div { border-radius: 16px !important; }
 
@@ -3939,6 +4001,78 @@ header button, header a { height: auto !important; }
   </div>
 </dialog>
 
+<!-- 💌 환영님 방명록 모달 (/api/guestbook) -->
+<dialog id="hwGuestDialog" class="hw-cy-dialog hw-guest-dialog" aria-labelledby="hwGuestTitle">
+  <div class="hw-cy-dlg-inner hw-guest-inner">
+    <div class="hw-guest-head">
+      <h2 id="hwGuestTitle">💌 방명록 <span id="hwGuestTotal" class="hw-guest-total" title="총 방명록 수">0</span></h2>
+      <button type="button" id="hwGuestClose" class="hw-guest-x" aria-label="방명록 닫기">×</button>
+    </div>
+    <p class="hw-cy-dlg-desc">환영이의 미니홈피에 한 줄 흔적을 남겨 주세요 ♡</p>
+    <form id="hwGuestForm" class="hw-guest-form" novalidate>
+      <label class="hw-guest-label" for="hwGuestNick">닉네임</label>
+      <input type="text" id="hwGuestNick" name="nickname" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)" required>
+      <label class="hw-guest-label" for="hwGuestMsg"><span>한 줄 방명록</span><span class="hw-guest-count" id="hwGuestMsgCount">0/200</span></label>
+      <textarea id="hwGuestMsg" name="message" rows="2" maxlength="200" placeholder="방문 인사를 한 줄로 남겨 주세요 (최대 200자)" required></textarea>
+      <p id="hwGuestFormMsg" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
+      <button type="submit" id="hwGuestSubmit" class="hw-cy-btn hw-cy-btn-primary">💌 남기기</button>
+    </form>
+    <div class="hw-guest-admin" id="hwGuestAdmin">
+      <span id="hwGuestAdminTag" class="hw-guest-admin-tag" hidden>🔓 관리자 삭제 모드</span>
+      <button type="button" id="hwGuestAdminBtn" class="hw-guest-admin-btn">🔒 관리자 삭제</button>
+      <form id="hwGuestAdminForm" class="hw-guest-admin-form" hidden novalidate>
+        <input type="password" id="hwGuestAdminPw" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="암호" aria-label="관리자 삭제 암호">
+        <button type="submit" id="hwGuestAdminOk" class="hw-cy-btn hw-guest-admin-ok">확인</button>
+        <button type="button" id="hwGuestAdminCancel" class="hw-guest-admin-cancel">취소</button>
+      </form>
+      <p id="hwGuestAdminMsg" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="hw-guest-listwrap">
+      <ul id="hwGuestList" class="hw-guest-list" aria-label="방명록 목록"></ul>
+      <p id="hwGuestEmpty" class="hw-guest-empty" hidden>아직 방명록이 비어 있어요.<br>첫 번째 흔적을 남겨 보세요! ♡</p>
+    </div>
+    <p id="hwGuestStatus" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<style id="hw-guest-style">
+/* 💌 방명록 모달 · 방명록 위젯 배지 */
+dialog.hw-guest-dialog { width: min(94vw, 440px); }
+.hw-guest-inner { gap: 8px; padding: 18px 18px 16px; }
+.hw-guest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hw-guest-head h2 { display: flex; align-items: center; gap: 6px; margin: 0; }
+.hw-guest-total { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 800; line-height: 1.5; }
+.hw-guest-x { border: 0 !important; background: transparent !important; color: var(--text) !important; font-size: 26px !important; line-height: 1 !important; padding: 0 2px !important; min-width: 0; cursor: pointer; }
+.hw-guest-form { display: grid; gap: 6px; padding: 12px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--paper-2); }
+.hw-guest-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; font-size: calc(12.5px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); }
+.hw-guest-count { font-weight: 700; color: var(--text-soft); font-size: calc(11px * var(--hw-font-scale, 1)); }
+#hwGuestNick, #hwGuestMsg { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border) !important; border-radius: 12px !important; background: var(--card) !important; color: var(--text) !important; padding: 9px 11px !important; font-family: inherit !important; font-size: calc(14px * var(--hw-font-scale, 1)) !important; font-weight: 600 !important; line-height: 1.45 !important; resize: none; }
+#hwGuestNick:focus, #hwGuestMsg:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
+#hwGuestMsg { min-height: 58px; }
+#hwGuestSubmit { width: 100%; justify-self: stretch; }
+.hw-guest-admin { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 8px; min-height: 1.4em; }
+.hw-guest-admin-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--accent-hover); }
+.hw-guest-admin-btn, .hw-guest-admin-cancel { border: 0 !important; background: transparent !important; color: var(--text-soft) !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; line-height: 1.4; cursor: pointer; padding: 2px 0 !important; text-decoration: underline dashed; text-underline-offset: 3px; }
+.hw-guest-admin-form { display: flex; align-items: center; gap: 6px; margin: 0; }
+#hwGuestAdminPw { width: 86px; box-sizing: border-box; text-align: center; letter-spacing: .2em; border: 1.5px solid var(--border) !important; border-radius: 10px !important; background: var(--paper-2) !important; color: var(--text) !important; padding: 5px 8px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; }
+#hwGuestAdminPw:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
+.hw-guest-admin-ok { padding: 5px 12px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; border-radius: 10px !important; }
+.hw-guest-admin [hidden], .hw-guest-empty[hidden] { display: none !important; }
+#hwGuestAdminMsg { min-height: 0; flex: 1 1 100%; text-align: right; }
+.hw-guest-listwrap { display: grid; }
+.hw-guest-list { list-style: none; margin: 0; padding: 2px; display: grid; gap: 8px; max-height: 40dvh; overflow-y: auto; }
+.hw-guest-list:empty { display: none; }
+.hw-guest-item { display: grid; gap: 3px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: 0 2px 0 var(--border-soft); }
+.hw-guest-item-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
+.hw-guest-nick { font-size: calc(13.5px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--accent-hover); overflow-wrap: anywhere; }
+.hw-guest-time { font-size: calc(11px * var(--hw-font-scale, 1)); font-weight: 700; color: var(--text-soft); }
+.hw-guest-del { margin-left: auto; border: 1.5px solid var(--border) !important; border-radius: 9px !important; background: var(--paper-2) !important; color: var(--text) !important; font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; line-height: 1.3 !important; padding: 3px 9px !important; cursor: pointer; box-shadow: 0 2px 0 var(--border-soft) !important; }
+.hw-guest-del:hover { background: var(--paper-3) !important; }
+.hw-guest-text { font-size: calc(14px * var(--hw-font-scale, 1)); font-weight: 500; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.hw-guest-empty { margin: 6px 0 2px; text-align: center; font-size: calc(12.5px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.6; }
+.hw-guest-badge { display: inline-block; min-width: 1.4em; margin-left: 3px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: calc(11px * var(--hw-font-scale, 1)); font-weight: 800; line-height: 1.55; vertical-align: middle; }
+.hw-guest-badge[hidden] { display: none !important; }
+</style>
+
 <div id="hwCursorTrail" aria-hidden="true"></div>
 <div id="hwBgmHost" aria-hidden="true"></div>
 
@@ -4289,7 +4423,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
           '<div class="hw-cy-center" id="hwCyCenter"></div>' +
           '<aside class="hw-cy-side hw-cy-right" aria-label="오른쪽 꾸미기 공간">' +
             '<button type="button" class="hw-cy-widget hw-cy-guestbtn" id="hwGuestBtn" aria-label="방명록 열기">' +
-              '<span class="hw-guest-icon" aria-hidden="true">💌</span><span>방명록</span>' +
+              '<span class="hw-guest-icon" aria-hidden="true">💌</span><span>방명록<span class="hw-guest-badge" id="hwGuestBadge" hidden></span></span>' +
             '</button>' +
             '<div class="hw-cy-widget hw-bgm-box" id="hwBgmBox">' +
               '<div class="hw-bgm-top"><span class="hw-bgm-title">♪ BGM</span><button type="button" id="hwBgmHideBtn" class="hw-bgm-mini" title="BGM 박스 숨기기" aria-label="BGM 박스 숨기기">–</button></div>' +
@@ -4670,14 +4804,231 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   })();
 
   /* ============================================================
-     8) 💌 방명록 (기존 건의 폼 연결)
+     8) 💌 방명록 (/api/guestbook — Cloudflare Pages Function + Upstash Redis)
+        · 목록·작성은 누구나, 삭제는 0918(스킨 잠금 해제 또는 관리자 삭제 암호) 또는 서버 ADMIN_PASSWORD 인증
+        · 서버는 plain text 로 저장하고 화면에는 textContent 로만 표시한다 (innerHTML 에 넣지 않음)
      ============================================================ */
   (function initGuest() {
-    var b = $('hwGuestBtn');
-    if (b) b.addEventListener('click', function () {
-      var dlg = $('feedbackDialog');
-      if (dlg && typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+    var btn = $('hwGuestBtn'), dlg = $('hwGuestDialog');
+    if (!btn || !dlg) return;
+    var form = $('hwGuestForm'), nickInp = $('hwGuestNick'), msgInp = $('hwGuestMsg'), msgCount = $('hwGuestMsgCount');
+    var submitBtn = $('hwGuestSubmit'), formMsg = $('hwGuestFormMsg');
+    var listEl = $('hwGuestList'), emptyEl = $('hwGuestEmpty'), totalEl = $('hwGuestTotal'), statusEl = $('hwGuestStatus');
+    var badgeEl = $('hwGuestBadge');
+    var adminBtn = $('hwGuestAdminBtn'), adminForm = $('hwGuestAdminForm'), adminPw = $('hwGuestAdminPw'), adminMsg = $('hwGuestAdminMsg'), adminTag = $('hwGuestAdminTag'), adminCancel = $('hwGuestAdminCancel');
+    var closeBtn = $('hwGuestClose');
+    var LIMIT = 50;
+    var items = [], total = 0, sending = false, adminPwValue = '', adminOpen = false;
+
+    function canDelete() { return isUnlocked() || !!adminPwValue; }
+    function deletePassword() { return adminPwValue || PASS; }
+    function setFormMsg(t, ok) { if (!formMsg) return; formMsg.textContent = t || ''; formMsg.classList.toggle('is-ok', !!ok); }
+    function setStatus(t) { if (statusEl) statusEl.textContent = t || ''; }
+    function setAdminMsg(t) { if (adminMsg) adminMsg.textContent = t || ''; }
+    function setBadge(n) {
+      if (!badgeEl) return;
+      if (n > 0) { badgeEl.textContent = String(n); badgeEl.hidden = false; }
+      else { badgeEl.textContent = ''; badgeEl.hidden = true; }
+    }
+    function updateCount() {
+      if (!msgCount || !msgInp) return;
+      msgCount.textContent = String(msgInp.value.length) + '/200';
+    }
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function fmtGuestTime(it) {
+      var t = Number(it && it.ts) || Date.parse((it && it.created) || '');
+      if (!isFinite(t) || !t) return '';
+      var d = new Date(t);
+      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+    function applyAdminUi() {
+      var unlocked = isUnlocked();
+      var admin = !!adminPwValue;
+      if (adminBtn) adminBtn.hidden = unlocked || admin || adminOpen;
+      if (adminForm) adminForm.hidden = unlocked || admin || !adminOpen;
+      if (adminTag) adminTag.hidden = !(unlocked || admin);
+      if (unlocked || admin) setAdminMsg('');
+    }
+
+    function renderList() {
+      listEl.innerHTML = '';
+      if (totalEl) totalEl.textContent = String(total);
+      setBadge(total);
+      if (!items.length) { if (emptyEl) emptyEl.hidden = false; applyAdminUi(); return; }
+      if (emptyEl) emptyEl.hidden = true;
+      var del = canDelete();
+      items.forEach(function (it) {
+        var li = document.createElement('li');
+        li.className = 'hw-guest-item';
+        var top = document.createElement('div');
+        top.className = 'hw-guest-item-top';
+        var nick = document.createElement('span');
+        nick.className = 'hw-guest-nick';
+        nick.textContent = String(it.nickname == null ? '' : it.nickname);
+        var time = document.createElement('span');
+        time.className = 'hw-guest-time';
+        time.textContent = fmtGuestTime(it);
+        top.appendChild(nick);
+        top.appendChild(time);
+        if (del) {
+          var dBtn = document.createElement('button');
+          dBtn.type = 'button';
+          dBtn.className = 'hw-guest-del';
+          dBtn.textContent = '삭제';
+          dBtn.setAttribute('aria-label', String(it.nickname || '') + '님 방명록 삭제');
+          dBtn.addEventListener('click', function () { removeItem(it); });
+          top.appendChild(dBtn);
+        }
+        var text = document.createElement('div');
+        text.className = 'hw-guest-text';
+        text.textContent = String(it.message == null ? '' : it.message);
+        li.appendChild(top);
+        li.appendChild(text);
+        listEl.appendChild(li);
+      });
+      applyAdminUi();
+    }
+
+    function fetchList(silent) {
+      if (!silent) setStatus('방명록을 불러오는 중…');
+      return fetch('/api/guestbook?limit=' + LIMIT, { cache: 'no-store' })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (res) {
+          if (res.status === 200 && res.data && res.data.ok) {
+            items = Array.isArray(res.data.items) ? res.data.items : [];
+            total = Number(res.data.total) || items.length;
+            setStatus('');
+            renderList();
+            return true;
+          }
+          if (!silent) setStatus('⚠️ 방명록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+          return false;
+        })
+        .catch(function () {
+          if (!silent) setStatus('⚠️ 방명록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+          return false;
+        });
+    }
+
+    function refreshBadge() {
+      fetch('/api/guestbook?limit=1', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.ok) setBadge(Number(d.total) || 0); })
+        .catch(function () { });
+    }
+
+    function removeItem(it) {
+      if (!canDelete() || !it || !it.id) return;
+      var who = String(it.nickname || '').trim();
+      try { if (!window.confirm((who ? '「' + who + '」님의 ' : '이 ') + '방명록을 삭제할까요?')) return; } catch (e) { }
+      setStatus('삭제하는 중…');
+      fetch('/api/guestbook?id=' + encodeURIComponent(it.id), {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: it.id, password: deletePassword() }),
+        cache: 'no-store'
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (res) {
+          if (res.status === 200 && res.data && res.data.ok) {
+            fetchList(true).then(function () { setStatus('🗑 방명록을 삭제했어요.'); });
+            return;
+          }
+          if (res.status === 401) {
+            adminPwValue = ''; adminOpen = false;
+            setStatus('⚠️ 암호가 맞지 않아 삭제하지 못했어요.');
+            renderList();
+            return;
+          }
+          if (res.status === 404) {
+            fetchList(true).then(function () { setStatus('이미 삭제된 방명록이에요.'); });
+            return;
+          }
+          setStatus('⚠️ ' + ((res.data && res.data.error) || ('삭제하지 못했어요 (오류 ' + res.status + ').')));
+        })
+        .catch(function () { setStatus('⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.'); });
+    }
+
+    function submitGuest() {
+      if (sending) return;
+      var nickname = (nickInp.value || '').trim();
+      var message = (msgInp.value || '').trim();
+      if (!nickname) { setFormMsg('닉네임을 입력해 주세요.'); try { nickInp.focus(); } catch (e) { } return; }
+      if (!message) { setFormMsg('방명록 내용을 입력해 주세요.'); try { msgInp.focus(); } catch (e) { } return; }
+      sending = true;
+      if (submitBtn) submitBtn.disabled = true;
+      setFormMsg('남기는 중…', true);
+      fetch('/api/guestbook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nickname: nickname, message: message }),
+        cache: 'no-store'
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (res) {
+          sending = false;
+          if (submitBtn) submitBtn.disabled = false;
+          if (res.status === 201 && res.data && res.data.ok) {
+            nickInp.value = ''; msgInp.value = '';
+            updateCount();
+            setFormMsg('💌 방명록을 남겼어요!', true);
+            showCyToast('💌 방명록을 남겼어요!');
+            fetchList(true);
+            return;
+          }
+          setFormMsg('⚠️ ' + ((res.data && res.data.error) || ('방명록을 남기지 못했어요 (오류 ' + res.status + '). 잠시 후 다시 시도해 주세요.')));
+        })
+        .catch(function () {
+          sending = false;
+          if (submitBtn) submitBtn.disabled = false;
+          setFormMsg('⚠️ 방명록을 남기지 못했어요. 인터넷 연결을 확인해 주세요.');
+        });
+    }
+
+    function openDialog() {
+      try { if (!dlg.open) dlg.showModal(); } catch (e) { }
+      setFormMsg('');
+      setStatus('');
+      setAdminMsg('');
+      updateCount();
+      fetchList();
+    }
+
+    btn.addEventListener('click', openDialog);
+    if (closeBtn) closeBtn.addEventListener('click', function () { if (dlg.open) dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.open) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      adminPwValue = ''; adminOpen = false; adminPw.value = '';
+      setFormMsg(''); setStatus(''); setAdminMsg('');
+      renderList();
     });
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); submitGuest(); });
+    msgInp.addEventListener('input', updateCount);
+
+    if (adminBtn) adminBtn.addEventListener('click', function () {
+      adminOpen = true; setAdminMsg(''); applyAdminUi();
+      try { adminPw.focus(); } catch (e) { }
+    });
+    if (adminCancel) adminCancel.addEventListener('click', function () {
+      adminOpen = false; adminPw.value = ''; setAdminMsg(''); applyAdminUi();
+    });
+    if (adminForm) adminForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (adminPw.value || '').trim();
+      if (!v) { setAdminMsg('암호를 입력해 주세요.'); return; }
+      if (v === PASS) {
+        adminPwValue = v; adminOpen = false; adminPw.value = '';
+        applyAdminUi(); renderList();
+        setStatus('🔓 관리자 삭제 모드 — 이제 각 글 옆 「삭제」로 지울 수 있어요.');
+      } else {
+        setAdminMsg('암호가 맞지 않아요.');
+        try { adminPw.select(); } catch (e2) { }
+      }
+    });
+
+    updateCount();
+    refreshBadge();
   })();
 
   /* ============================================================

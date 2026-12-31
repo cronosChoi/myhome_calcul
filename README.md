@@ -7,7 +7,7 @@
 ## 구성
 
 - `index.html` — 계산기 본체 (시세 기준 교환 · 자유 교환 · 골드 거래 계산기 · 공지 · 피드백 폼). `?theme=` 파라미터가 있으면 공유된 테마를 읽기 전용 미리보기로 적용합니다. 5색(`bg,card,text,accent,border`)은 환영님 다이어리 미리보기, 8색(`bg,card,text,accentText,accent,accent2,sub,border`)은 서하의 심플키치 미리보기입니다.
-- `hwanyeong.html` — 환영님 전용 다이어리 계산기 `♥환영이꺼♥` (`/hwanyeong`, 색상 커스텀·온글잎 박다현체·파스텔 수채화 UI·파스텔 입체 하트 장식·와이드 레이아웃). 외부 공유 딥링크는 항상 공개 주소(`/`)+`theme` 파라미터로 생성됩니다. 🔒 스킨 편집(암호 `0918`)을 풀고 「🌐 현재 꾸미기 모두에게 공개 저장」을 누르면 이 기기의 꾸미기(제목·한마디·TODAY/TOTAL·미니미·스티커·타이틀 이미지·BGM·테마 색·글꼴·커서)가 서버(`myhome:hwanyeong:profile`)에 올라가, 다른 사람이 `/hwanyeong`을 열었을 때 그 프로필을 읽기 전용으로 보여 줍니다. 이 기기에 꾸며 둔 내용이 있으면 서버 프로필로 덮어쓰지 않습니다.
+- `hwanyeong.html` — 환영님 전용 다이어리 계산기 `♥환영이꺼♥` (`/hwanyeong`, 색상 커스텀·온글잎 박다현체·파스텔 수채화 UI·파스텔 입체 하트 장식·와이드 레이아웃). 외부 공유 딥링크는 항상 공개 주소(`/`)+`theme` 파라미터로 생성됩니다. 🔒 스킨 편집(암호 `0918`)을 풀고 「🌐 현재 꾸미기 모두에게 공개 저장」을 누르면 이 기기의 꾸미기(제목·한마디·TODAY/TOTAL·미니미·스티커·타이틀 이미지·BGM·테마 색·글꼴·커서)가 서버(`myhome:hwanyeong:profile`)에 올라가, 다른 사람이 `/hwanyeong`을 열었을 때 그 프로필을 읽기 전용으로 보여 줍니다. 이 기기에 꾸며 둔 내용이 있으면 서버 프로필로 덮어쓰지 않습니다. 재료 선택창 즐겨찾기는 서하님 계산기와 같은 유리 하트 아이콘을 씁니다(미클릭=연한 파스텔 `assets/seoha-fav-on.png`, 클릭됨=진한 핑크 `assets/seoha-fav-off.png`, 22×22px — 2026-12-31 서하님 피드백으로 클릭/미클릭 이미지를 반대로 적용). 💌 방명록 버튼은 건의 폼이 아니라 환영님 방명록 모달(`/api/guestbook`)을 열어, 방문객이 닉네임·한 줄 방명록을 남기고 목록을 볼 수 있습니다(작성 `POST`, 목록 `GET`, 삭제는 `0918` 또는 `ADMIN_PASSWORD` 인증).
 - `seoha.html` — 서하님 전용 다크 미니멀 계산기 (`/seoha`, 8색 색상 커스텀·눈누 '온글잎 류류체'·상단 검은 고양이 배너 아이콘, 재료 선택창 즐겨찾기는 하트 아이콘 `assets/seoha-fav-off.png`(미클릭)·`assets/seoha-fav-on.png`(클릭됨)). `localStorage(myhomeSeohaTheme)`에 색을 저장하고, 외부 공유 딥링크는 항상 공개 주소(`/`)+8색 `theme` 파라미터로 생성됩니다.
 - `notices.json` — 두 페이지가 함께 불러오는 고정 공지(실패 시 기본 공지로 폴백)
 - `admin.html` — 관리자 페이지 (Cloudflare Pages 기본 설정에서 `/admin` 으로 서빙됩니다)
@@ -16,7 +16,7 @@
 - 「💌 개선 & 요구사항 보내기」 폼(`index.html`·`hwanyeong.html`·`seoha.html` 공통) — 닉네임(필수)·답변 받을 이메일(선택, `답변_이메일`)·문의 유형·내용(필수)·이미지 첨부(선택, `accept="image/*"`, 최대 8장) 입력. 첨부 이미지는 전송 전에 브라우저에서 긴 변 1280px 이하·WebP(미지원 시 JPEG)로 자동 압축되고, 압축 후 합계 3.0MB 이하까지 첨부할 수 있습니다. 전송은 자체 서버 `POST /api/feedback`(JSON, `images: [{ name, data: dataURL }]`)으로 하며 성공 시 폼이 초기화됩니다.
 - `myhome_material_icons/` — 재료 아이콘 73종
 - `assets/seoha-icon.png` — 서하님 계산기 상단 배너 아이콘(검은 고양이, 256×256)
-- `assets/seoha-fav-off.png` · `assets/seoha-fav-on.png` — 서하님 계산기 즐겨찾기 하트 아이콘(투명 PNG 128×128, 하트 바운딩 박스 118×104 동일)
+- `assets/seoha-fav-off.png`(진한 핑크) · `assets/seoha-fav-on.png`(연한 파스텔) — 서하님·환영님 계산기 즐겨찾기 하트 아이콘(투명 PNG 128×128, 하트 바운딩 박스 118×104 동일). `seoha.html`은 미클릭 off / 클릭 on, `hwanyeong.html`은 미클릭 on / 클릭 off 로 적용돼 있습니다.
 - `functions/api/market.js` — Cloudflare Pages Function (`/api/market`)
   - `GET` — Upstash Redis(`myhome:machine`, `myhome:catalog`) 조회. 예전 0.1212… 시세로 저장된 `솜`은 기본가 0.4로 보정합니다.
   - `POST` — `Authorization: Bearer <ADMIN_PASSWORD>` 확인 후 `addItem` / `updateItem` / `analyze` / `save` 처리. 공개 조회 결과에는 `Cache-Control: no-store` 가 붙습니다.
@@ -29,6 +29,11 @@
   - `PATCH` — 관리자 인증 필수. JSON `{ id, status: "done" | "open" }` → `{ ok: true, item }`.
   - `DELETE` — 관리자 인증 필수. `?id={id}`(또는 JSON `{ id }`) → 건의·첨부 이미지 키 삭제 + 목록에서 제거 → `{ ok: true, deleted, removedIndex }`.
   - Redis 키: `myhome:feedback:ids`(최신순 ID 목록, LPUSH), `myhome:feedback:item:{id}`(메타데이터 JSON), `myhome:feedback:img:{id}:{i}`(이미지 dataURL, 0-based).
+- `functions/api/guestbook.js` — Cloudflare Pages Function (`/api/guestbook`, 환영님 미니홈피 💌 방명록)
+  - `GET` — 공개 조회(인증 없음). `?limit=50`(최대 100, 최신순) → `{ ok: true, total, count, items: [{ id, nickname, message, created, ts }] }` (공개 필드만).
+  - `POST` — 공개 작성(인증 없음). JSON `{ nickname, message }` — 앞뒤 공백 trim·제어문자 제거·공백 정리 후 닉네임 24자·내용 200자까지, 빈 값 `400`, 본문 8KB 초과 `413`. 서버는 plain text 그대로 저장하며 화면 표시는 `textContent` 로만 합니다. 같은 닉네임·내용을 2분 안에 다시 남기면 `429`, IP 해시 기준 분당 12건 초과 시 `429`, 보관 상한 300건을 넘으면 오래된 글부터 정리. 성공 시 `201 { ok: true, item: { id, nickname, message, created, ts } }`.
+  - `DELETE` — **환영님 편집 암호 `0918` 또는 `ADMIN_PASSWORD` 인증 필수**(없거나 틀리면 `401`). `?id={id}` + JSON `{ id, password }` 또는 `Authorization: Bearer <pw>`. → `{ ok: true, deleted, removedIndex }` (없는 글 `404`).
+  - Redis 키: `myhome:hwanyeong:guestbook:ids`(최신순 ID 목록, LPUSH), `myhome:hwanyeong:guestbook:item:{id}`(방명록 JSON), `myhome:hwanyeong:guestbook:rl:{ipHash}`(요청 제한 카운터 — 원본 IP 대신 SHA-256 해시).
 
 ## Cloudflare Pages 환경변수 (Production 및 Preview)
 
@@ -52,4 +57,4 @@ wrangler pages deploy . --project-name=myhome-calculator --branch=main
 ## 참고
 
 - 이전 Vercel 배포(`api/market.js`, Vercel Node Functions)는 더 이상 사용하지 않습니다.
-- 시세 데이터는 기존 Upstash Redis의 `myhome:machine`, `myhome:catalog` 키를 그대로 사용합니다. 환영님 미니홈피 공개 프로필은 `myhome:hwanyeong:profile` 키에 저장하고, 건의/문의는 `myhome:feedback:*` 키에 저장합니다. `/admin` 의 「📬 건의/문의 함」에서 확인·처리완료 표시·삭제할 수 있습니다.
+- 시세 데이터는 기존 Upstash Redis의 `myhome:machine`, `myhome:catalog` 키를 그대로 사용합니다. 환영님 미니홈피 공개 프로필은 `myhome:hwanyeong:profile` 키에, 💌 방명록은 `myhome:hwanyeong:guestbook:*` 키에, 건의/문의는 `myhome:feedback:*` 키에 저장합니다. `/admin` 의 「📬 건의/문의 함」에서 확인·처리완료 표시·삭제할 수 있습니다.
