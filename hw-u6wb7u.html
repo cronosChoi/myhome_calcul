@@ -554,14 +554,13 @@ body > main { padding-top: 16px !important; }
     </section>
 
 </div>    <section class="soft-card rounded-2xl p-3" id="goldCalc"><h2 class="font-extrabold">골드 거래 계산기</h2><div class="pairQty"><div><label>골드 수량</label><input id="goldAmount" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div><div><label>100만 골드당 단가 (원)</label><input id="goldRate" type="number" min="0" value="0" oninput="goldCalcUpdate()"></div></div><select id="goldMode" onchange="goldCalcUpdate()"><option>구매</option><option>판매</option></select> <b id="goldResult">0원</b> <button onclick="copyGold()">거래글 복사</button></section>
-    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 스킨 편집</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button></div><small>재료 선택창의 하트 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
+    <section class="extraPanel"><h2>✨ 거래 도우미</h2><div class="extraGrid"><button onclick="openExtra('history')">🕘 최근 계산 기록</button><button onclick="openExtra('profit')">⚖️ 거래 손익 판정</button><button onclick="saveTradeImage(this)">🖼 거래 이미지 저장</button><button onclick="openHwTheme()">🎨 스킨 편집</button><button onclick="saveHistory(true)">＋ 현재 계산 저장</button><button type="button" onclick="document.getElementById('feedbackDialog').showModal()">💌 개선 &amp; 요구사항 보내기</button></div><small>재료 선택창의 하트 버튼으로 즐겨찾기를 등록할 수 있어요.</small><p id="extraStatus" role="status"></p></section>
     <!-- 하단 팬메이드 / 저작권 면책 문구 -->
     <footer class="pt-4 pb-6 text-center text-xs sm:text-sm text-[#294D3D] leading-relaxed px-2">
       <p>농작물은 생산량을 고려한 잠정 시세입니다. 실제 거래가와 다를 수 있습니다.</p>
       <p class="font-bold">※ 본 계산기는 팬이 제작한 비공식 팬메이드(Fan-made) 서비스입니다.</p>
       <p>놀러와! 마이홈의 저작권 및 상표권은 원저작권자(SKYWALK)에 있으며, 상업적 목적으로 사용되지 않습니다.</p>
     
-      <button type="button" onclick="document.getElementById('feedbackDialog').showModal()" style="margin:16px auto 0;padding:12px 20px;border:1.5px solid var(--border);border-radius:18px;background:var(--paper-2);color:var(--text);font-weight:800;cursor:pointer">💌 개선 &amp; 요구사항 보내기</button>
 <p class="hw-share-note">💌 거래글·계산 링크를 복사해 친구에게 보내면, 친구 화면에서도 환영이의 계산기로 열려요. (친구가 그 링크에서 내용을 바꿔 다시 공유하면 일반 계산기 링크로 바뀌어요.)</p>
 <div class="mt-4">      <!-- Made by 마이홈 커뮤니티 1호점 배지 -->
       <span class="hw-footer-badge inline-flex items-center gap-1.5 bg-[#C4D2BF] text-[#294D3D] text-xs font-extrabold px-3.5 py-1 rounded-full border border-[#C4D2BF] mb-2">
