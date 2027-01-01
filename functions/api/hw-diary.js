@@ -443,6 +443,10 @@ function cleanMood(v) {
   const s = String(v == null ? "" : v).trim();
   return Array.from(s).slice(0, 4).join("");
 }
+function cleanEventIcon(v) {
+  const s = String(v == null ? "" : v).trim();
+  return /^[a-z0-9_-]{1,24}$/.test(s) ? s : "";
+}
 async function applySecret(item, raw, old, allowSecret) {
   if (!allowSecret) { item.isSecret = false; return null; }
   const isSecret = clampBool(raw.isSecret);
@@ -516,6 +520,7 @@ async function cleanItem(type, raw, old) {
         date, title, kind,
         repeatYearly: kind === "anniversary" ? clampBool(raw.repeatYearly) : false,
         memo: cleanLine(raw.memo, 300),
+        icon: cleanEventIcon(raw.icon),
         created,
       },
     };

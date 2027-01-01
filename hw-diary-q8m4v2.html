@@ -518,6 +518,42 @@ html body input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; 
 html body input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--line); border: 1px solid var(--border); }
 html body input[type="range"]::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--accent); }
 html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
+/* ── 달력 날짜 점프 (년·월·일 직접 선택) ── */
+.cal-jump { display: grid; grid-template-columns: 98px 80px minmax(0, 1fr) auto auto; grid-template-areas: "year month date go today"; gap: 6px; align-items: center; margin-bottom: 8px; }
+.cal-jump .cj-year { grid-area: year; }
+.cal-jump .cj-month { grid-area: month; }
+.cal-jump .cj-date { grid-area: date; }
+.cal-jump .cj-go { grid-area: go; }
+.cal-jump .cj-today { grid-area: today; }
+.cal-jump .cal-jump-sel, .cal-jump .cal-jump-date { min-width: 0; width: 100%; padding: 7px 8px; font-size: calc(13px * var(--fs, 1)); font-weight: 700; }
+.cal-jump .btn { align-self: stretch; }
+@media (max-width: 520px) {
+  .cal-jump { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; grid-template-areas: "year month go today" "date date date date"; }
+}
+/* ── 일정 파스텔 아이콘 선택 팔레트 ── */
+.icon-field { margin: 0 0 8px; }
+.icon-field > span { display: block; font-size: calc(12px * var(--fs, 1)); font-weight: 700; color: var(--text-soft); margin-bottom: 3px; }
+.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.icon-opt { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 1.5px solid var(--border); border-radius: 13px; background: var(--paper); color: var(--text-soft); font-size: calc(10.5px * var(--fs, 1)); font-weight: 800; line-height: 1; }
+.icon-opt svg { width: 25px; height: 25px; display: block; }
+.icon-opt.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 26%, var(--card)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+.icon-opt:active { transform: scale(.94); }
+.cal-dots { height: auto; min-height: 6px; gap: 2px; }
+.cal-ic { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--card) 84%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent); overflow: hidden; }
+.cal-ic svg { width: 16px; height: 16px; display: block; }
+.cal-cell.sel .cal-ic { background: color-mix(in srgb, var(--card) 92%, transparent); }
+.ev-ic { display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; margin-right: 5px; vertical-align: -4px; flex: 0 0 auto; }
+.ev-ic svg { width: 21px; height: 21px; display: block; }
+/* ── 냥시에게 문의하기 이미지 첨부 ── */
+.inq-attach { margin-bottom: 8px; }
+.inq-file-list { display: none; gap: 6px; margin-top: 6px; }
+.inq-file-list:not(:empty) { display: grid; }
+.inq-item { display: flex; align-items: center; gap: 8px; padding: 6px; border: 1.5px solid var(--border); border-radius: 13px; background: var(--bg2); }
+.inq-item img { width: 46px; height: 46px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: var(--card); flex: 0 0 auto; }
+.inq-item-info { flex: 1; min-width: 0; text-align: left; }
+.inq-item-name { font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; overflow-wrap: anywhere; color: var(--text); }
+.inq-item-meta { font-size: calc(11px * var(--fs, 1)); color: var(--text-soft); }
+.inq-item-remove { padding: 5px 9px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-weight: 800; font-size: calc(12px * var(--fs, 1)); flex: 0 0 auto; }
 </style>
 </head>
 <body>
@@ -572,7 +608,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         </button>
       </div>
       <button type="button" class="door-btn" id="openDoorBtn">🔐 다이어리 문 열기</button>
-      <p class="door-hint">비밀번호를 입력하면 나만의 일기·사진·가계부가 열려요</p>
+      <p class="door-hint">비밀번호를 입력하면 나만의 일기·가계부가 열려요</p>
     </div>
     <div class="front-foot">♡ 환영님만의 미니홈피 다이어리 ♡</div>
   </div>
@@ -619,7 +655,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       <button type="button" class="tab" data-act="tab" data-tab="diary">📖 일기</button>
       <button type="button" class="tab" data-act="tab" data-tab="todo">✅ To-Do</button>
       <button type="button" class="tab" data-act="tab" data-tab="memo">📝 메모</button>
-      <button type="button" class="tab" data-act="tab" data-tab="photos">📸 사진첩</button>
       <button type="button" class="tab" data-act="tab" data-tab="ledger">💰 가계부</button>
       <button type="button" class="tab" data-act="tab" data-tab="settings">⚙️ 설정</button>
     </nav>
@@ -629,7 +664,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       <div class="tab-panel" id="panel-diary" hidden></div>
       <div class="tab-panel" id="panel-todo" hidden></div>
       <div class="tab-panel" id="panel-memo" hidden></div>
-      <div class="tab-panel" id="panel-photos" hidden></div>
       <div class="tab-panel" id="panel-ledger" hidden></div>
       <div class="tab-panel" id="panel-settings" hidden></div>
     </main>
@@ -700,6 +734,14 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       <label class="fld"><span>답변 받을 이메일 (선택)</span><input class="inp" id="inqEmail" type="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="답변을 원하시면 적어 주세요"></label>
       <label class="fld"><span>문의 유형</span><select class="inp" id="inqType"><option>개선 요청</option><option>기능 추가</option><option>오류 신고</option><option>기타</option></select></label>
       <label class="fld"><span>내용 (필수)</span><textarea class="inp" id="inqContent" rows="5" maxlength="3000" placeholder="문의 내용을 입력해 주세요."></textarea></label>
+      <div class="fld inq-attach">
+        <span>이미지 첨부 (선택 · 최대 8장)</span>
+        <label class="file-btn small">📷 이미지 추가 (여러 장 선택 가능)<input type="file" id="inqImageInput" accept="image/*" multiple hidden></label>
+        <div id="inqFileList" class="inq-file-list" aria-live="polite"></div>
+        <p class="modal-err" id="inqAttachNotice" hidden></p>
+        <p class="hint" id="inqImageTotal" style="margin:2px 0 0;">0KB / 3.0MB · 0장</p>
+        <p class="hint" style="margin:2px 0 0;">스크린샷 같은 이미지를 여러 장 추가할 수 있어요. 이미지는 전송 전에 긴 변 1280px 이하로 자동 압축되며, 최대 8장 · 압축 후 합계 3.0MB까지 첨부할 수 있어요.</p>
+      </div>
       <p class="modal-err" id="inqMsg" hidden></p>
       <div class="modal-btns">
         <button type="button" class="btn ghost" data-close="inquiryModal">닫기</button>
@@ -807,19 +849,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   </div>
 </div>
 
-<!-- ── 사진 라이트박스 ── -->
-<div class="modal-backdrop" id="lightbox" hidden>
-  <div class="lightbox-card">
-    <img id="lbImg" src="" alt="사진" />
-    <div class="lb-cap" id="lbCap"></div>
-    <div class="lb-date" id="lbDate"></div>
-    <div class="lb-btns">
-      <button type="button" class="btn ghost danger small" id="lbDel">🗑 삭제</button>
-      <button type="button" class="btn primary small" data-close="lightbox">닫기</button>
-    </div>
-  </div>
-</div>
-
 <div id="hwStickerLayer" class="sticker-layer" aria-hidden="true" hidden></div>
 <div id="hwCursorTrail" aria-hidden="true"></div>
 <div id="bgmHost" aria-hidden="true"></div>
@@ -860,6 +889,29 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   const CURSOR_MODES = ['none', 'sparkle', 'heart', 'star', 'image'];
   const DEFAULT_FONT_CHAIN = "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
   const DEFAULT_TITLE_FONT = "'OngleipParkDahyeon','Noto Sans KR',sans-serif";
+
+  /* 일정·기념일 파스텔 아이콘 (직접 그린 동글몽글 인라인 SVG) */
+  const EVENT_ICON_ORDER = ['cake','heart','check','star','ribbon','gift','flower','sparkle','memo','coffee','game','plane','pill','coin','cloud','paw'];
+  const EVENT_ICON_LABELS = { cake: '케이크', heart: '하트', check: '체크', star: '별', ribbon: '리본', gift: '선물', flower: '꽃', sparkle: '반짝이', memo: '메모', coffee: '커피·디저트', game: '게임', plane: '여행', pill: '약·병원', coin: '코인·지출', cloud: '구름', paw: '고양이 발바닥' };
+  const EVENT_ICON_SVG = {
+    cake: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="20.2" rx="8.6" ry="1.7" fill="#FFE3EC"/><path d="M4.4 12.9c0-1.2.9-2.1 2.1-2.1h11c1.2 0 2.1.9 2.1 2.1v4.4c0 1-.8 1.8-1.8 1.8H6.2c-1 0-1.8-.8-1.8-1.8z" fill="#FFD9E4" stroke="#B58396" stroke-width="1.2"/><path d="M4.6 13.4c1.1 1.5 2.3 1.5 3.4 0 1.1 1.5 2.3 1.5 3.4 0 1.1 1.5 2.3 1.5 3.4 0 1.1 1.5 2.3 1.5 3.3 0v-2c0-1-.8-1.8-1.8-1.8H6.4c-1 0-1.8.8-1.8 1.8z" fill="#FFF6FA" stroke="#B58396" stroke-width="1.1" stroke-linejoin="round"/><rect x="11.1" y="5.5" width="1.8" height="5.3" rx=".9" fill="#BFE6DA" stroke="#8AAF9F" stroke-width="1"/><path d="M12 2.2c1.1 1.2 1.5 2.1 1.5 2.9a1.5 1.5 0 0 1-3 0c0-.8.4-1.7 1.5-2.9z" fill="#FFC078" stroke="#D99952" stroke-width="1"/><circle cx="8.2" cy="16.9" r=".8" fill="#F6A9BC"/><circle cx="12" cy="17.4" r=".8" fill="#F6A9BC"/><circle cx="15.8" cy="16.9" r=".8" fill="#F6A9BC"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.2c-.4 0-.8-.1-1.1-.4C6.4 15.9 3.6 13.1 3.6 9.7 3.6 7.1 5.6 5 8.2 5c1.5 0 2.9.7 3.8 1.9C12.9 5.7 14.3 5 15.8 5c2.6 0 4.6 2.1 4.6 4.7 0 3.4-2.8 6.2-7.3 10.1-.3.3-.7.4-1.1.4z" fill="#FFC2D4" stroke="#D98AA6" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.7 8.5c.6-.9 1.5-1.3 2.5-1.1" fill="none" stroke="#FFF3F7" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="#CDEFE2" stroke="#7FBCA5" stroke-width="1.3"/><path d="M8.1 12.4l2.7 2.7 5.2-5.6" fill="none" stroke="#4E9C80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c.4 0 .8.2 1 .6l1.9 4 4.4.6c.9.1 1.2 1.2.6 1.8l-3.2 3.1.8 4.4c.1.5-.1 1-.5 1.2-.4.3-.9.2-1.3 0L12 16.8l-3.9 2.1c-.4.2-.9.3-1.3 0-.4-.2-.6-.7-.5-1.2l.8-4.4-3.2-3.1c-.6-.6-.3-1.7.6-1.8l4.4-.6 1.9-4c.2-.4.6-.6 1-.6z" fill="#FFE7A3" stroke="#D9B159" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    ribbon: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 11.3c-1.6-3-4.1-4.6-5.7-3.6-1.5 1-1 4.1 1.5 4.5 1.5.3 2.9 0 4.2-.9z" fill="#D6C6F7" stroke="#9A85CC" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 11.3c1.6-3 4.1-4.6 5.7-3.6 1.5 1 1 4.1-1.5 4.5-1.5.3-2.9 0-4.2-.9z" fill="#D6C6F7" stroke="#9A85CC" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.9 13.3l-2 5.2M13.1 13.3l2 5.2" fill="none" stroke="#9A85CC" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="11.5" r="2" fill="#EFE8FC" stroke="#9A85CC" stroke-width="1.2"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10.1" width="16" height="10" rx="2.6" fill="#FFD3A8" stroke="#C99665" stroke-width="1.3"/><rect x="3.2" y="7.1" width="17.6" height="3.7" rx="1.8" fill="#FFE3C4" stroke="#C99665" stroke-width="1.3"/><path d="M12 7.2v12.9" fill="none" stroke="#F49AB2" stroke-width="1.8"/><path d="M12 7.1c-1-2.4-4.6-2.6-4.6-.6 0 1.2 2.2 1.4 4.6.6zm0 0c1-2.4 4.6-2.6 4.6-.6 0 1.2-2.2 1.4-4.6.6z" fill="#FFC2D4" stroke="#D98AA6" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    flower: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="#FFC2D4" stroke="#D98AA6" stroke-width="1.1"><circle cx="12" cy="6.7" r="3"/><circle cx="16.8" cy="9.8" r="3"/><circle cx="16.8" cy="14.2" r="3"/><circle cx="12" cy="17.3" r="3"/><circle cx="7.2" cy="14.2" r="3"/><circle cx="7.2" cy="9.8" r="3"/></g><circle cx="12" cy="12" r="2.5" fill="#FFE7A3" stroke="#D9B159" stroke-width="1.1"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3.5l1.4 3.6 3.6 1.4-3.6 1.4L10 13.5 8.6 9.9 5 8.5l3.6-1.4z" fill="#FFE7A3" stroke="#D9B159" stroke-width="1.1" stroke-linejoin="round"/><path d="M17 12.4l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#D6C6F7" stroke="#9A85CC" stroke-width="1" stroke-linejoin="round"/><circle cx="17.4" cy="6.6" r="1.6" fill="#BFE0FA" stroke="#7FAEDD" stroke-width="1"/></svg>',
+    memo: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4.4h9.1L19 8.2v10c0 .9-.7 1.6-1.6 1.6H6c-.9 0-1.6-.7-1.6-1.6V6c0-.9.7-1.6 1.6-1.6z" fill="#FFF3E0" stroke="#C9A98A" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 4.6v3.4c0 .5.4.9.9.9h3" fill="#FFE7C4" stroke="#C9A98A" stroke-width="1.1" stroke-linejoin="round"/><path d="M7.5 11.4h7M7.5 14.4h7M7.5 17.2h4.2" fill="none" stroke="#D9B99A" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 9.2h10.8v5.5a4.4 4.4 0 0 1-4.4 4.4H9.8a4.4 4.4 0 0 1-4.4-4.4z" fill="#FFD9E4" stroke="#B58396" stroke-width="1.2" stroke-linejoin="round"/><path d="M16.2 10.3h1.4a2.2 2.2 0 0 1 0 4.4h-1.7" fill="none" stroke="#B58396" stroke-width="1.3" stroke-linecap="round"/><path d="M9 6.7c-.6-.8.6-1.4 0-2.3M12.2 6.7c-.6-.8.6-1.4 0-2.3" fill="none" stroke="#C9A2B1" stroke-width="1.3" stroke-linecap="round"/><path d="M4.6 20.3h12.4" fill="none" stroke="#B58396" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    game: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.4 8.2h9.2c2.4 0 4.2 1.9 4.2 4.3l-.5 3.3c-.2 1.3-1.3 2.2-2.6 2.2-1 0-1.9-.5-2.4-1.4l-.9-1.5H9.6l-.9 1.5c-.5.9-1.4 1.4-2.4 1.4-1.3 0-2.4-.9-2.6-2.2l-.5-3.3c0-2.4 1.8-4.3 4.2-4.3z" fill="#D6C6F7" stroke="#9A85CC" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.6 10.9v3.2M6 12.5h3.2" fill="none" stroke="#7E69B5" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.3" cy="11.6" r="1" fill="#FFE7A3"/><circle cx="17.4" cy="13.6" r="1" fill="#FFC2D4"/></svg>',
+    plane: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3.6 3.4 10.2c-.8.3-.8 1.4 0 1.7l6.4 2.1 2.1 6.4c.3.8 1.4.8 1.7 0z" fill="#BFE0FA" stroke="#7FAEDD" stroke-width="1.2" stroke-linejoin="round"/><path d="M21 3.6 9.8 12" fill="none" stroke="#7FAEDD" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    pill: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(-40 12 12)"><rect x="3.6" y="8.8" width="16.8" height="6.4" rx="3.2" fill="#FFF1F5" stroke="#C48DA0" stroke-width="1.2"/><path d="M12 8.8h5.2a3.2 3.2 0 0 1 0 6.4H12z" fill="#FFC2D4" stroke="#C48DA0" stroke-width="1.2"/><path d="M12 8.8v6.4" fill="none" stroke="#C48DA0" stroke-width="1.1"/></g></svg>',
+    coin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="#FFE7A3" stroke="#D9B159" stroke-width="1.3"/><circle cx="12" cy="12" r="6" fill="none" stroke="#E9C97E" stroke-width="1"/><path d="M9.3 8.6 12 12l2.7-3.4M12 12v4.4M9.5 12.4h5M9.5 14.7h5" fill="none" stroke="#B88F3E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.6 18.3h9.2a3.9 3.9 0 0 0 .6-7.7 5.4 5.4 0 0 0-10.3-1 3.6 3.6 0 0 0-1 7 3.7 3.7 0 0 0 1.5 1.7z" fill="#D8ECFB" stroke="#8FB6D9" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+    paw: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="15.4" rx="4.4" ry="3.7" fill="#FFD3E0" stroke="#C48DA0" stroke-width="1.2"/><circle cx="6.8" cy="11.3" r="2.1" fill="#FFD3E0" stroke="#C48DA0" stroke-width="1.1"/><circle cx="10.1" cy="7.7" r="2.1" fill="#FFD3E0" stroke="#C48DA0" stroke-width="1.1"/><circle cx="14.2" cy="7.7" r="2.1" fill="#FFD3E0" stroke="#C48DA0" stroke-width="1.1"/><circle cx="17.4" cy="11.3" r="2.1" fill="#FFD3E0" stroke="#C48DA0" stroke-width="1.1"/></svg>'
+  };
+  function evIconSvg(id) { return EVENT_ICON_SVG[id] || ''; }
   const DEFAULT_PUBLIC = {
     title: '환영이의 미니 다이어리', status: '', minimi: '', bgmUrl: '', bgmVolume: 70,
     theme: Object.assign({}, DEFAULT_THEME), dark: false, titleImage: '', visitManual: null,
@@ -1070,7 +1122,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     if (id === 'folderModal' && folderCtx) { const r = folderCtx.resolve; folderCtx = null; r(null); }
     if (id === 'unlockModal') { pendingUnlock = null; }
     if (id === 'folderManageModal') { manageCtx = null; }
-    if (id === 'lightbox') { S.lightboxId = null; }
   }
 
   /* ══════════════════════ 공개 메인 (문 앞 미니홈피) ══════════════════════ */
@@ -1296,7 +1347,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     S.token = '';
     try { sessionStorage.removeItem('hwDiaryToken'); } catch (e) {}
     clearInnerDom();
-    ['unlockModal','lightbox','folderModal','folderManageModal','guestModal','boardModal','inquiryModal'].forEach(closeModal);
+    ['unlockModal','folderModal','folderManageModal','guestModal','boardModal','inquiryModal'].forEach(closeModal);
     toggleBgmPanel(false);
     S.pubDraft = null;
     applyTheme();
@@ -1356,7 +1407,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   /* ══════════════════════ 탭 ══════════════════════ */
   function renderTabs() {
     $$('#tabs .tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === S.tab));
-    const map = { calendar: 'panel-calendar', diary: 'panel-diary', todo: 'panel-todo', memo: 'panel-memo', photos: 'panel-photos', ledger: 'panel-ledger', settings: 'panel-settings' };
+    const map = { calendar: 'panel-calendar', diary: 'panel-diary', todo: 'panel-todo', memo: 'panel-memo', ledger: 'panel-ledger', settings: 'panel-settings' };
     Object.keys(map).forEach((k) => { const el = document.getElementById(map[k]); if (el) el.hidden = (k !== S.tab); });
   }
   function switchTab(tab) {
@@ -1370,7 +1421,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     else if (S.tab === 'diary') renderDiary();
     else if (S.tab === 'todo') renderTodo();
     else if (S.tab === 'memo') renderMemo();
-    else if (S.tab === 'photos') renderPhotos();
     else if (S.tab === 'ledger') renderLedger();
     else if (S.tab === 'settings') renderSettings();
   }
@@ -1413,16 +1463,38 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   }
   function evRow(ev) {
     const isAnn = ev.kind === 'anniversary';
+    const ic = (ev.icon && EVENT_ICON_SVG[ev.icon]) ? '<span class="ev-ic" aria-hidden="true">' + EVENT_ICON_SVG[ev.icon] + '</span>' : (isAnn ? '🎂 ' : '📌 ');
     return '<div class="ev-row">' +
       '<span class="ev-badge ' + (isAnn ? 'ann' : '') + '">' + ddayBadge(ev) + '</span>' +
-      '<div class="ev-main"><div class="ev-title">' + (isAnn ? '🎂 ' : '📌 ') + esc(ev.title) + (ev.repeatYearly ? ' <span class="ev-rep">매년</span>' : '') + '</div>' +
+      '<div class="ev-main"><div class="ev-title">' + ic + esc(ev.title) + (ev.repeatYearly ? ' <span class="ev-rep">매년</span>' : '') + '</div>' +
       (ev.memo ? '<div class="ev-memo">' + esc(ev.memo) + '</div>' : '') + '</div>' +
       '<div class="ev-actions"><button type="button" class="icon-btn" data-act="event-edit" data-id="' + ev.id + '" aria-label="수정">✏️</button>' +
       '<button type="button" class="icon-btn" data-act="event-del" data-id="' + ev.id + '" aria-label="삭제">🗑</button></div></div>';
   }
+  function jumpToDate(v) {
+    const str = String(v || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+    const p = parseYMD(str);
+    if (!p.y || !p.m || !p.d) return false;
+    S.calMonth = str.slice(0, 7); S.calSel = str;
+    renderCalendar();
+    return true;
+  }
+  function syncEventFormDom() {
+    if (!S.eventForm) return;
+    const g = (id) => document.getElementById(id);
+    if (g('efTitle')) S.eventForm.title = g('efTitle').value;
+    if (g('efDate')) S.eventForm.date = g('efDate').value;
+    if (g('efKind')) S.eventForm.kind = g('efKind').value === 'anniversary' ? 'anniversary' : 'event';
+    if (g('efRepeat')) S.eventForm.repeatYearly = g('efRepeat').checked;
+    if (g('efMemo')) S.eventForm.memo = g('efMemo').value;
+  }
   function renderEventForm() {
     const f = S.eventForm;
     if (!f) return '';
+    const curIcon = (f.icon && EVENT_ICON_SVG[f.icon]) ? f.icon : '';
+    const pick = '<button type="button" class="icon-opt' + (!curIcon ? ' active' : '') + '" data-act="event-icon" data-icon="" aria-label="아이콘 없음" aria-pressed="' + (!curIcon) + '">없음</button>' +
+      EVENT_ICON_ORDER.map((id) => '<button type="button" class="icon-opt' + (curIcon === id ? ' active' : '') + '" data-act="event-icon" data-icon="' + id + '" aria-label="' + esc(EVENT_ICON_LABELS[id]) + '" aria-pressed="' + (curIcon === id) + '">' + EVENT_ICON_SVG[id] + '</button>').join('');
     return '<form id="eventForm" class="sub-form">' +
       '<div class="form-title">' + (f.id ? '✏️ 일정 수정' : '📌 새 일정 · 기념일') + '</div>' +
       '<div class="form-row"><input class="inp" id="efTitle" placeholder="제목 (예: 생일, 100일, 병원 예약)" value="' + esc(f.title) + '" maxlength="120" required>' +
@@ -1430,6 +1502,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       '<div class="form-row"><select class="inp" id="efKind"><option value="event"' + (f.kind === 'event' ? ' selected' : '') + '>📌 일정</option><option value="anniversary"' + (f.kind === 'anniversary' ? ' selected' : '') + '>🎂 기념일</option></select>' +
       '<label class="check-label"><input type="checkbox" id="efRepeat"' + (f.repeatYearly ? ' checked' : '') + '> 매년 반복</label>' +
       '<input class="inp grow" id="efMemo" placeholder="메모 (선택)" value="' + esc(f.memo) + '" maxlength="300"></div>' +
+      '<div class="icon-field"><span>달력에 표시할 아이콘</span><div class="icon-picker" role="group" aria-label="일정 아이콘 선택">' + pick + '</div></div>' +
       '<div class="form-btns"><button type="button" class="btn ghost" data-act="event-cancel">취소</button><button type="submit" class="btn primary">저장</button></div></form>';
   }
   function renderCalendar() {
@@ -1439,26 +1512,25 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     const firstDow = new Date(Date.UTC(cy, cm - 1, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(cy, cm, 0)).getUTCDate();
     const diaryDates = new Set(S.diary.map((x) => x.date));
-    const photoDates = new Set(S.photos.map((x) => x.date));
-    const evDates = new Set(), annivMD = new Set();
-    S.events.forEach((ev) => { if (ev.kind === 'anniversary' && ev.repeatYearly) annivMD.add(ev.date.slice(5)); else evDates.add(ev.date); });
 
     let cells = '';
     for (let i = 0; i < firstDow; i++) cells += '<div class="cal-cell empty"></div>';
     for (let d = 1; d <= daysInMonth; d++) {
       const date = cy + '-' + pad2(cm) + '-' + pad2(d);
-      const md = date.slice(5);
       const dow = (firstDow + d - 1) % 7;
       const cls = ['cal-cell'];
       if (dow === 0) cls.push('sun');
       if (dow === 6) cls.push('sat');
       if (date === S.today) cls.push('today');
       if (date === S.calSel) cls.push('sel');
-      let dots = '';
-      if (diaryDates.has(date)) dots += '<i class="dot di" title="일기"></i>';
-      if (photoDates.has(date)) dots += '<i class="dot ph" title="사진"></i>';
-      if (evDates.has(date) || annivMD.has(md)) dots += '<i class="dot ev" title="일정·기념일"></i>';
-      cells += '<button type="button" class="' + cls.join(' ') + '" data-act="cal-day" data-date="' + date + '"><span class="cal-num">' + d + '</span><span class="cal-dots">' + dots + '</span></button>';
+      const dayList = eventsOn(date);
+      const icons = [];
+      dayList.forEach((ev) => { if (ev.icon && EVENT_ICON_SVG[ev.icon] && icons.indexOf(ev.icon) < 0) icons.push(ev.icon); });
+      let marks = '';
+      if (icons.length) marks += icons.slice(0, 2).map((id) => '<span class="cal-ic" title="' + esc(EVENT_ICON_LABELS[id] || '') + '">' + EVENT_ICON_SVG[id] + '</span>').join('');
+      else if (dayList.length) marks += '<i class="dot ev" title="일정·기념일"></i>';
+      if (diaryDates.has(date)) marks += '<i class="dot di" title="일기"></i>';
+      cells += '<button type="button" class="' + cls.join(' ') + '" data-act="cal-day" data-date="' + date + '"><span class="cal-num">' + d + '</span><span class="cal-dots">' + marks + '</span></button>';
     }
     const tail = (7 - ((firstDow + daysInMonth) % 7)) % 7;
     for (let i = 0; i < tail; i++) cells += '<div class="cal-cell empty"></div>';
@@ -1470,17 +1542,29 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       .filter((x) => x.info.days >= 0)
       .sort((a, b) => a.info.days - b.info.days).slice(0, 5);
 
+    const yLo = Math.min(1990, cy), yHi = Math.max(2050, cy);
+    let yearOpts = '';
+    for (let yy = yLo; yy <= yHi; yy++) yearOpts += '<option value="' + yy + '"' + (yy === cy ? ' selected' : '') + '>' + yy + '년</option>';
+    let monthOpts = '';
+    for (let mm = 1; mm <= 12; mm++) monthOpts += '<option value="' + mm + '"' + (mm === cm ? ' selected' : '') + '>' + mm + '월</option>';
+
     el.innerHTML =
       '<div class="panel-head"><h2>📅 달력 · 일정 · 기념일</h2></div>' +
       '<div class="cal-layout">' +
       '<div class="card cal-card">' +
+      '<div class="cal-jump" role="group" aria-label="달력 날짜 이동">' +
+      '<select class="inp cal-jump-sel cj-year" id="calYear" aria-label="연도 선택">' + yearOpts + '</select>' +
+      '<select class="inp cal-jump-sel cj-month" id="calMonth" aria-label="월 선택">' + monthOpts + '</select>' +
+      '<input class="inp cal-jump-date cj-date" type="date" id="calJumpDate" value="' + esc(S.calSel || S.today) + '" aria-label="날짜로 바로 이동" title="날짜를 고르고 이동을 누르면 그 날로 바로 이동해요">' +
+      '<button type="button" class="btn small ghost cj-go" data-act="cal-jump">이동</button>' +
+      '<button type="button" class="btn small primary cj-today" data-act="cal-today">오늘</button>' +
+      '</div>' +
       '<div class="cal-nav"><button type="button" class="cal-nav-btn" data-act="cal-prev" aria-label="이전 달">◀</button>' +
       '<div class="cal-month">' + cy + '년 ' + cm + '월</div>' +
-      '<button type="button" class="cal-nav-btn" data-act="cal-next" aria-label="다음 달">▶</button>' +
-      '<button type="button" class="btn small ghost" data-act="cal-today">오늘</button></div>' +
+      '<button type="button" class="cal-nav-btn" data-act="cal-next" aria-label="다음 달">▶</button></div>' +
       '<div class="cal-grid cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>' +
       '<div class="cal-grid">' + cells + '</div>' +
-      '<div class="cal-legend"><span><i class="dot di"></i>일기</span><span><i class="dot ph"></i>사진</span><span><i class="dot ev"></i>일정·기념일</span></div>' +
+      '<div class="cal-legend"><span><i class="dot di"></i>일기</span><span><i class="dot ev"></i>일정·기념일</span></div>' +
       '</div>' +
       '<div class="card day-card">' +
       '<div class="day-head"><div><div class="day-title">' + fmtDateKR(sel) + '</div><div class="day-sub">' + (sel === S.today ? '오늘 · ' : '') + '일정 ' + dayEvs.length + '개</div></div>' +
@@ -1489,7 +1573,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       (dayEvs.length ? dayEvs.map(evRow).join('') : '<p class="empty">이 날의 일정이 없어요. + 일정으로 추가해 보세요.</p>') +
       renderEventForm() +
       '<div class="upcoming"><h3>🎂 다가오는 기념일</h3>' +
-      (upcoming.length ? upcoming.map((x) => '<div class="up-row"><span>🎂 ' + esc(x.ev.title) + '</span><span style="color:var(--text-soft)">' + fmtDateShort(x.info.date).slice(5, 10) + '</span><span class="ev-badge ann">' + (x.info.days === 0 ? 'D-DAY' : 'D-' + x.info.days) + '</span></div>').join('')
+      (upcoming.length ? upcoming.map((x) => '<div class="up-row">' + ((x.ev.icon && EVENT_ICON_SVG[x.ev.icon]) ? '<span class="ev-ic" aria-hidden="true">' + EVENT_ICON_SVG[x.ev.icon] + '</span>' : '🎂 ') + '<span>' + esc(x.ev.title) + '</span><span style="color:var(--text-soft)">' + fmtDateShort(x.info.date).slice(5, 10) + '</span><span class="ev-badge ann">' + (x.info.days === 0 ? 'D-DAY' : 'D-' + x.info.days) + '</span></div>').join('')
         : '<p class="empty">등록된 기념일이 없어요. 생일·100일 등을 추가해 보세요 ♡</p>') +
       '</div></div></div>';
   }
@@ -1754,92 +1838,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     toast(prev && !prev.locked ? '메모를 수정했어요.' : '메모를 저장했어요 ♡');
   }
 
-  /* ══════════════════════ 사진첩 ══════════════════════ */
-  function renderPhotos() {
-    const el = $('#panel-photos');
-    const folders = photoFolders();
-    const folderIds = new Set(folders.map((f) => f.id));
-    const sel = S.photoFolder;
-    const selFolder = folders.find((f) => f.id === sel) || null;
-    const needUnlock = !!(selFolder && ((selFolder.isSecret || selFolder.hasPin)) && !S.unlocked['photoFolder:' + selFolder.id]);
-
-    let chips = '<button type="button" class="chip' + (sel === 'all' ? ' active' : '') + '" data-act="photo-folder" data-id="all">📂 전체</button>';
-    chips += folders.map((f) => '<button type="button" class="chip' + (sel === f.id ? ' active' : '') + '" data-act="photo-folder" data-id="' + f.id + '">' + ((f.isSecret || f.hasPin) ? '🔒 ' : '') + esc(f.name) + '</button>').join('');
-    chips += '<button type="button" class="chip' + (sel === 'none' ? ' active' : '') + '" data-act="photo-folder" data-id="none">미분류</button>';
-    chips += '<button type="button" class="chip add" data-act="folder-new" data-kind="photo">+ 새 폴더</button>';
-
-    let body = '';
-    if (needUnlock) {
-      body = '<div class="card lock-panel"><div class="lock-icon">🔒</div><h3>비밀 폴더 「' + esc(selFolder.name) + '」</h3>' +
-        '<p>' + (selFolder.hasPin ? '비밀번호를 입력하면 이 폴더의 사진이 열려요.' : '잠긴 폴더예요. 열기를 눌러 주세요.') + '</p>' +
-        '<button type="button" class="btn primary" data-act="folder-unlock" data-id="' + selFolder.id + '">🔓 비밀 폴더 열기</button></div>';
-    } else {
-      let folderBar = '';
-      if (selFolder) {
-        folderBar = '<div class="folder-toolbar"><span>📁 ' + esc(selFolder.name) + ((selFolder.isSecret || selFolder.hasPin) ? ' 🔒' : '') + '</span>' +
-          '<span class="ft-btns"><button type="button" class="btn small ghost" data-act="folder-edit" data-id="' + selFolder.id + '">✏️ 이름·잠금 설정</button>' +
-          '<button type="button" class="btn small ghost danger" data-act="folder-del" data-id="' + selFolder.id + '">🗑 폴더 삭제</button></span></div>';
-      }
-      const uploadFolder = selFolder ? selFolder.id : '';
-      body = folderBar +
-        '<div class="card upload-card">' +
-        '<div class="upload-row"><label class="file-btn">📷 사진 선택<input type="file" id="photoFiles" accept="image/*" multiple hidden></label><span class="upload-info" id="uploadFileInfo">선택된 파일 없음</span></div>' +
-        '<div class="upload-row"><input class="inp" type="date" id="photoDate" value="' + S.today + '" style="flex:0 1 140px;">' +
-        '<input class="inp grow" type="text" id="photoCaption" placeholder="캡션 (선택)" maxlength="150">' +
-        '<button type="button" class="btn primary" data-act="upload-photos">⬆ 업로드</button></div>' +
-        '<p class="hint">사진은 자동으로 최대 960px · WebP/JPEG(약 180KB 이하)로 압축되어 저장돼요. (한 장 최대 250KB · 전체 120장/20MB)</p>' +
-        (S.uploadMsg ? '<p class="hint" id="uploadStatus" style="color:var(--text);font-weight:700;">' + esc(S.uploadMsg) + '</p>' : '<p class="hint" id="uploadStatus"></p>') +
-        '<input type="hidden" id="photoUploadFolder" value="' + uploadFolder + '">' +
-        '</div>';
-
-      let list = S.photos.slice();
-      if (sel === 'none') list = list.filter((p) => !folderIds.has(p.folderId));
-      else if (selFolder) list = list.filter((p) => p.folderId === selFolder.id);
-      list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.created || '').localeCompare(String(a.created || '')));
-
-      if (!list.length) {
-        body += '<p class="empty">아직 사진이 없어요. 첫 사진을 올려 보세요 ♡</p>';
-      } else {
-        const groups = new Map();
-        list.forEach((p) => { const k = p.date || '날짜 없음'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
-        body += Array.from(groups.keys()).map((date) => {
-          const tiles = groups.get(date).map((p) => {
-            if (p.locked) {
-              return '<button type="button" class="photo-tile locked" data-act="folder-unlock" data-id="' + p.folderId + '"><div class="ph-box"><span class="ph-lock">🔒</span></div><div class="ph-cap">비밀 폴더 사진</div></button>';
-            }
-            return '<button type="button" class="photo-tile" data-act="photo-open" data-id="' + p.id + '"><div class="ph-box" data-photo-load="' + p.id + '" data-folder="' + esc(p.folderId || '') + '"><span>⏳</span></div><div class="ph-cap">' + esc(p.caption || '사진') + '</div></button>';
-          }).join('');
-          return '<div class="ph-date-head">' + (date === '날짜 없음' ? date : fmtDateKR(date)) + '</div><div class="photo-grid">' + tiles + '</div>';
-        }).join('');
-      }
-    }
-
-    el.innerHTML =
-      '<div class="panel-head"><h2>📸 사진첩</h2><span class="hint" style="margin:0;">사진 ' + (S.usage.count || 0) + '/' + (S.usage.maxCount || 120) + '장 · ' + fmtBytes(S.usage.totalBytes) + ' / ' + fmtBytes(S.usage.maxBytes) + '</span></div>' +
-      '<div class="chip-row">' + chips + '</div>' + body;
-
-    if (!needUnlock) hydratePhotoThumbs();
-  }
-
-  async function hydratePhotoThumbs() {
-    const nodes = $$('[data-photo-load]');
-    for (const box of nodes) {
-      const id = box.dataset.photoLoad;
-      if (!id) continue;
-      if (!S.photoData[id]) {
-        const folderId = box.dataset.folder || '';
-        const entry = S.unlocked['photoFolder:' + folderId];
-        const res = await api('POST', 'photo', { id, pin: entry ? (entry.pin || '') : '' });
-        if (!document.body.contains(box)) continue;
-        if (!res.ok) { box.innerHTML = '<span class="ph-err">불러오기 실패</span>'; continue; }
-        S.photoData[id] = res.photo.data;
-      }
-      if (!document.body.contains(box)) continue;
-      const meta = S.photos.find((p) => p.id === id) || {};
-      box.innerHTML = '<img src="' + S.photoData[id] + '" alt="' + esc(meta.caption || '사진') + '" loading="lazy">';
-    }
-  }
-
+  /* ══════════════════════ 이미지 압축 헬퍼 ══════════════════════ */
   function loadImageFromFile(file) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
@@ -1860,33 +1859,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       fr.readAsDataURL(blob);
     });
   }
-  async function compressPhoto(file) {
-    const img = await loadImageFromFile(file);
-    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-    const scale = Math.min(1, 960 / Math.max(w, h));
-    w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    let q = 0.72, blob = null, useWebp = true;
-    for (let step = 0; step < 10; step++) {
-      canvas.width = w; canvas.height = h;
-      ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-      if (useWebp) {
-        blob = await canvasToBlob(canvas, 'image/webp', q);
-        if (!blob || blob.type !== 'image/webp') { useWebp = false; blob = await canvasToBlob(canvas, 'image/jpeg', q); }
-      } else {
-        blob = await canvasToBlob(canvas, 'image/jpeg', q);
-      }
-      if (blob && blob.size <= 180 * 1024) break;
-      if (q > 0.42) q = Math.max(0.4, q - 0.07);
-      else { w = Math.max(1, Math.round(w * 0.85)); h = Math.max(1, Math.round(h * 0.85)); q = 0.62; }
-    }
-    if (!blob) throw new Error('사진을 변환하지 못했어요.');
-    if (blob.size > 250 * 1024) throw new Error('250KB 이하로 압축하지 못했어요.');
-    const data = await blobToDataURL(blob);
-    return { data, bytes: blob.size };
-  }
   async function compressMinimi(file) {
     const img = await loadImageFromFile(file);
     let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
@@ -1901,63 +1873,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     while (blob && blob.size > 300 * 1024 && tries < 5) { tries++; q -= 0.1; blob = await canvasToBlob(canvas, type, q); }
     if (!blob) throw new Error('미니미 사진을 변환하지 못했어요.');
     return await blobToDataURL(blob);
-  }
-
-  async function handleUpload() {
-    const input = $('#photoFiles');
-    const files = input && input.files ? Array.from(input.files) : [];
-    if (!files.length) { toast('업로드할 사진을 먼저 선택해 주세요.'); return; }
-    const date = ($('#photoDate') && $('#photoDate').value) || S.today;
-    const caption = ($('#photoCaption') && $('#photoCaption').value.trim()) || '';
-    const folderId = ($('#photoUploadFolder') && $('#photoUploadFolder').value) || '';
-    const status = $('#uploadStatus');
-    const btns = $$('[data-act="upload-photos"]'); btns.forEach((b) => { b.disabled = true; });
-    let okCount = 0; const errs = [];
-    for (let i = 0; i < files.length; i++) {
-      if (status) status.textContent = '압축·업로드 중… (' + (i + 1) + '/' + files.length + ')';
-      try {
-        const { data } = await compressPhoto(files[i]);
-        const res = await api('POST', 'save-photo', { photo: { folderId, date, caption, data } });
-        if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
-        if (!res.ok) throw new Error(res.error || '업로드 실패');
-        S.photos.push(res.photo); S.usage = res.usage; okCount++;
-      } catch (err) { errs.push(files[i].name + ': ' + (err.message || '실패')); }
-    }
-    S.uploadMsg = errs.length ? '✅ ' + okCount + '장 저장 · ⚠️ ' + errs.join(' / ') : '✅ ' + okCount + '장 저장 완료!';
-    renderPhotos();
-    toast(okCount ? okCount + '장의 사진을 저장했어요 ♡' : '사진을 저장하지 못했어요.');
-  }
-
-  async function openPhoto(id) {
-    const meta = S.photos.find((p) => p.id === id);
-    if (!meta) return;
-    if (meta.locked) { requestUnlock('photoFolder', meta.folderId); return; }
-    if (!S.photoData[id]) {
-      const entry = S.unlocked['photoFolder:' + (meta.folderId || '')];
-      const res = await api('POST', 'photo', { id, pin: entry ? (entry.pin || '') : '' });
-      if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
-      if (!res.ok) { toast(res.error || '사진을 불러오지 못했어요.'); return; }
-      S.photoData[id] = res.photo.data;
-    }
-    S.lightboxId = id;
-    const m = S.photos.find((p) => p.id === id) || meta;
-    $('#lbImg').src = S.photoData[id];
-    $('#lbCap').textContent = m.caption || '';
-    $('#lbDate').textContent = m.date ? fmtDateKR(m.date) : '';
-    openModal('lightbox');
-  }
-  async function deletePhoto(id) {
-    const ok = await askConfirm('이 사진을 삭제할까요? 되돌릴 수 없어요.', '삭제');
-    if (!ok) return;
-    const res = await api('POST', 'delete-photo', { id });
-    if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
-    if (!res.ok) { toast(res.error || '삭제하지 못했어요.'); return; }
-    S.photos = S.photos.filter((p) => p.id !== id);
-    delete S.photoData[id];
-    S.usage = res.usage;
-    if (S.lightboxId === id) { S.lightboxId = null; closeModal('lightbox'); }
-    renderPhotos();
-    toast('사진을 삭제했어요.');
   }
 
   /* ══════════════════════ 가계부 ══════════════════════ */
@@ -2180,12 +2095,12 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       '<p class="hint">이 비밀번호는 다이어리 문을 여는 코드예요. 비밀글·비밀 폴더는 각자 다른 비밀번호를 따로 정할 수 있어요. 처음에는 0918이에요.</p></form>' +
 
       '<div class="card set-card"><h3>💾 전체 데이터 백업</h3>' +
-      '<p class="hint" style="margin-top:0;">일기·일정·To-Do·메모·사진·가계부·폴더·공개 설정을 JSON 파일 하나로 내려받아요. (사진도 포함)</p>' +
+      '<p class="hint" style="margin-top:0;">일기·일정·To-Do·메모·가계부·폴더·공개 설정을 JSON 파일 하나로 내려받아요.</p>' +
       '<div class="form-btns left"><button type="button" class="btn primary" data-act="backup">⬇ JSON 백업 다운로드</button></div>' +
-      '<p class="hint">사진은 용량 관리를 위해 자동 압축 저장돼요. 브라우저/서버 안전을 위해 주기적으로 백업해 두면 더 안전해요.</p></div>' +
+      '<p class="hint">브라우저/서버 안전을 위해 주기적으로 백업해 두면 더 안전해요.</p></div>' +
 
       '<div class="card set-card note-card"><h3>🔒 보안 안내</h3><ul class="note-list">' +
-      '<li>일기·사진·가계부 등 모든 내용은 <b>문을 열기 전에는 서버에서 아예 내려주지 않아요.</b></li>' +
+      '<li>일기·가계부 등 모든 내용은 <b>문을 열기 전에는 서버에서 아예 내려주지 않아요.</b></li>' +
       '<li>저장된 내용은 <b>AES-256-GCM</b>으로 암호화되어 서버(Redis)에 보관돼요.</li>' +
       '<li>비밀글·비밀 폴더는 한 번 더 잠겨서, 비밀번호를 확인하기 전에는 본문이 화면에 그려지지 않아요.</li>' +
       '</ul></div>';
@@ -2745,9 +2660,111 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   }
 
   /* ── 💬 냥시에게 문의하기 (/api/feedback · page: hw-diary) ── */
+  const INQ_MAX_COUNT = 8;
+  const INQ_MAX_TOTAL_CHARS = 3 * 1024 * 1024;
+  const INQ_MAX_IMAGE_CHARS = 850000;
+  const INQ_MAX_SIDE = 1280;
+  let inqAttachments = [];
+  let inqCompressing = 0;
+  const inqFmtMB = (n) => (n / 1024 / 1024).toFixed(1) + 'MB';
+  const inqSizeText = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(0, Math.round(n / 1024)) + 'KB';
+  const inqDataUrlBytes = (d) => Math.max(0, Math.floor((d.length - (d.indexOf(',') + 1)) * 3 / 4));
+  function inqSetNotice(msg, isErr) {
+    const el = $('#inqAttachNotice'); if (!el) return;
+    el.textContent = msg || ''; el.hidden = !msg;
+    el.style.color = isErr ? 'var(--expense)' : 'var(--income)';
+  }
+  function inqTotalChars() { return inqAttachments.reduce((sum, a) => sum + a.chars, 0); }
+  function inqTotalBytes() { return inqAttachments.reduce((sum, a) => sum + a.bytes, 0); }
+  function inqUpdateTotal() {
+    const el = $('#inqImageTotal');
+    if (el) el.textContent = inqSizeText(inqTotalBytes()) + ' / 3.0MB · ' + inqAttachments.length + '장';
+  }
+  function inqLoadBitmap(file) {
+    if (typeof createImageBitmap === 'function') {
+      return createImageBitmap(file).catch(() => inqLoadImageEl(file));
+    }
+    return inqLoadImageEl(file);
+  }
+  function inqLoadImageEl(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image(); const u = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('decode')); };
+      img.src = u;
+    });
+  }
+  function inqEncodeImage(src, maxSide, mime, quality) {
+    const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+    const k = Math.min(1, maxSide / Math.max(w, h));
+    const cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const ctx = c.getContext('2d');
+    if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch); }
+    ctx.drawImage(src, 0, 0, cw, ch);
+    return c.toDataURL(mime, quality);
+  }
+  async function inqCompressImage(file) {
+    const src = await inqLoadBitmap(file);
+    try {
+      let mime = 'image/webp';
+      let out = inqEncodeImage(src, INQ_MAX_SIDE, mime, 0.82);
+      if (!/^data:image\/webp;base64,/.test(out)) { mime = 'image/jpeg'; out = inqEncodeImage(src, INQ_MAX_SIDE, mime, 0.82); }
+      const steps = [[1280, 0.7], [1280, 0.58], [1024, 0.62], [1024, 0.5], [800, 0.55], [640, 0.5], [480, 0.45]];
+      for (const [side, q] of steps) {
+        if (out.length <= INQ_MAX_IMAGE_CHARS) break;
+        out = inqEncodeImage(src, side, mime, q);
+      }
+      if (out.length > INQ_MAX_IMAGE_CHARS) throw new Error('too-big');
+      return out;
+    } finally {
+      if (typeof src.close === 'function') { try { src.close(); } catch (e) {} }
+    }
+  }
+  function inqRenderList() {
+    const host = $('#inqFileList'); if (!host) return;
+    host.replaceChildren();
+    inqAttachments.forEach((item, i) => {
+      const row = document.createElement('div'); row.className = 'inq-item';
+      const img = document.createElement('img'); img.alt = '첨부 이미지 미리보기'; img.src = item.data;
+      const info = document.createElement('div'); info.className = 'inq-item-info';
+      const nameEl = document.createElement('div'); nameEl.className = 'inq-item-name'; nameEl.textContent = item.name;
+      const metaEl = document.createElement('div'); metaEl.className = 'inq-item-meta'; metaEl.textContent = inqSizeText(item.bytes) + ' (자동 압축됨)';
+      info.appendChild(nameEl); info.appendChild(metaEl);
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'inq-item-remove';
+      rm.setAttribute('aria-label', item.name + ' 삭제'); rm.textContent = '✕';
+      rm.addEventListener('click', () => { inqAttachments.splice(i, 1); inqSetNotice(''); inqRenderList(); });
+      row.appendChild(img); row.appendChild(info); row.appendChild(rm);
+      host.appendChild(row);
+    });
+    inqUpdateTotal();
+  }
+  function inqResetAttachments() { inqAttachments = []; inqSetNotice(''); inqRenderList(); }
+  async function inqAddFiles(files) {
+    const rejected = []; let added = 0;
+    inqCompressing++;
+    try {
+      for (const file of files) {
+        if (!file) continue;
+        if (!/^image\//.test(file.type)) { rejected.push(file.name + ' (이미지 파일 아님)'); continue; }
+        if (inqAttachments.some((a) => a.name === file.name && a.srcSize === file.size)) { rejected.push(file.name + ' (이미 추가된 파일)'); continue; }
+        if (inqAttachments.length >= INQ_MAX_COUNT) { rejected.push(file.name + ' (최대 ' + INQ_MAX_COUNT + '장까지)'); continue; }
+        inqSetNotice(file.name + ' 이미지를 압축하는 중…', false);
+        let data = '';
+        try { data = await inqCompressImage(file); } catch (e) { rejected.push(file.name + ' (이미지 변환 실패 또는 용량 초과)'); continue; }
+        if (inqTotalChars() + data.length > INQ_MAX_TOTAL_CHARS) { rejected.push(file.name + ' (' + inqFmtMB(data.length) + ' · 합계 3.0MB 초과)'); continue; }
+        inqAttachments.push({ name: file.name, data: data, chars: data.length, bytes: inqDataUrlBytes(data), srcSize: file.size });
+        added++; inqRenderList();
+      }
+    } finally { inqCompressing--; }
+    const remain = INQ_MAX_TOTAL_CHARS - inqTotalChars();
+    if (rejected.length) inqSetNotice('⚠️ 추가하지 못했어요: ' + rejected.join(', ') + ' — 이미지 파일만, 최대 8장·압축 후 합계 3.0MB 이하까지 추가할 수 있어요. (현재 ' + inqFmtMB(inqTotalChars()) + ' / 3.0MB)', true);
+    else if (added) inqSetNotice(remain <= 0 ? '압축 후 이미지 합계가 3.0MB를 꽉 채웠어요. 더 추가하려면 이미지를 삭제해 주세요.' : '✅ ' + added + '장 추가됨 (자동 압축) · 남은 용량 ' + inqSizeText(remain) + ' (최대 8장·합계 3.0MB까지)', false);
+    else inqSetNotice('', false);
+  }
   function openInquiry() {
-    setGuestText('inqMsg', ''); setGuestText('inqMsg', '');
-    const st = $('#inqMsg'); if (st) { st.hidden = true; st.textContent = ''; st.classList.remove('ok'); }
+    const st = $('#inqMsg'); if (st) { st.hidden = true; st.textContent = ''; st.className = 'modal-err'; }
+    inqRenderList();
     openModal('inquiryModal');
     setTimeout(() => { try { const el = $('#inqNick'); if (el && !el.value) el.focus(); } catch (e) {} }, 40);
   }
@@ -2759,15 +2776,20 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     const nickname = (nickEl.value || '').trim(), email = (emailEl ? emailEl.value : '').trim(), type = (typeEl ? typeEl.value : '기타') || '기타', content = (contentEl.value || '').trim();
     const show = (m, ok) => { st.textContent = m || ''; st.hidden = !m; st.className = 'modal-err' + (ok ? ' ok' : ''); };
     if (!nickname) { show('닉네임을 꼭 입력해 주세요.'); try { nickEl.focus(); } catch (e2) {} return; }
+    if (inqCompressing > 0) { show('⚠️ 이미지를 압축하는 중이에요. 잠시만 기다렸다가 다시 눌러 주세요.'); return; }
     if (!content) { show('문의 내용을 입력해 주세요.'); try { contentEl.focus(); } catch (e2) {} return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('이메일 주소 형식이 올바르지 않아요. (선택 항목이라 비워 두셔도 됩니다.)'); return; }
+    if (inqAttachments.length > INQ_MAX_COUNT) { show('⚠️ 이미지는 최대 ' + INQ_MAX_COUNT + '장까지 첨부할 수 있어요.'); return; }
+    if (inqTotalChars() > INQ_MAX_TOTAL_CHARS) { show('⚠️ 첨부 이미지 합계가 3.0MB를 넘어 보낼 수 없어요. 일부 이미지를 삭제해 주세요.'); return; }
     const label = btn.textContent;
     btn.disabled = true; btn.textContent = '보내는 중…'; show('');
     try {
-      const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ nickname, type, email, content, page: 'hw-diary', images: [] }), cache: 'no-store' });
+      const payload = { nickname, type, email, content, page: 'hw-diary', images: inqAttachments.map((a) => ({ name: a.name, data: a.data })) };
+      const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d && d.ok === true) {
         const f = $('#inquiryForm'); if (f) f.reset();
+        inqResetAttachments();
         show('✅ 문의가 접수됐어요! 소중한 의견 고마워요 ♡', true);
         toast('💌 냥시에게 문의를 보냈어요!');
       } else show('⚠️ ' + ((d && d.error) || '문의를 보내지 못했어요. 잠시 후 다시 시도해 주세요.'));
@@ -2826,7 +2848,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     }
     closeModal('unlockModal');
     pendingUnlock = null;
-    if (kind === 'photoFolder') renderPhotos(); else renderActiveTab();
+    renderActiveTab();
     toast('잠금을 풀었어요!');
   }
 
@@ -2905,7 +2927,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       delete S.unlocked['photoFolder:' + id];
       if (S.photoFolder === id) S.photoFolder = 'all';
       const done = await persist('folders');
-      if (done) renderPhotos();
+      if (done) renderActiveTab();
     } else {
       const type = f.kind === 'diary' ? 'diary' : 'memos';
       S[type].forEach((it) => { if (!it.locked && it.folderId === id) it.folderId = ''; });
@@ -2963,14 +2985,27 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         renderCalendar(); break;
       }
       case 'cal-today': S.calMonth = S.today.slice(0, 7); S.calSel = S.today; renderCalendar(); break;
+      case 'cal-jump': {
+        const inp = $('#calJumpDate');
+        if (!jumpToDate(inp && inp.value)) toast('이동할 날짜를 먼저 골라 주세요.');
+        break;
+      }
       case 'cal-day': S.calSel = b.dataset.date; renderCalendar(); break;
-      case 'event-new': S.eventForm = { id: '', date: S.calSel || S.today, title: '', kind: 'event', repeatYearly: false, memo: '' }; renderCalendar(); break;
+      case 'event-new': S.eventForm = { id: '', date: S.calSel || S.today, title: '', kind: 'event', repeatYearly: false, memo: '', icon: '' }; renderCalendar(); break;
       case 'event-edit': {
         const ev = S.events.find((x) => x.id === id); if (!ev) return;
-        S.eventForm = { id: ev.id, date: ev.date, title: ev.title, kind: ev.kind, repeatYearly: !!ev.repeatYearly, memo: ev.memo || '' };
+        S.eventForm = { id: ev.id, date: ev.date, title: ev.title, kind: ev.kind, repeatYearly: !!ev.repeatYearly, memo: ev.memo || '', icon: ev.icon || '', created: ev.created };
         renderCalendar(); break;
       }
       case 'event-cancel': S.eventForm = null; renderCalendar(); break;
+      case 'event-icon': {
+        if (!S.eventForm) return;
+        syncEventFormDom();
+        const ic = b.dataset.icon || '';
+        S.eventForm.icon = EVENT_ICON_SVG[ic] ? ic : '';
+        renderCalendar();
+        break;
+      }
       case 'event-del': {
         const ok = await askConfirm('이 일정을 삭제할까요?', '삭제'); if (!ok) return;
         const prev = S.events.slice();
@@ -3060,9 +3095,8 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         renderMemo(); toast('메모를 삭제했어요.'); break;
       }
 
-      /* 사진첩 */
-      case 'photo-folder': S.photoFolder = id || 'all'; S.uploadMsg = ''; renderPhotos(); break;
-      case 'folder-new': await saveFolderDialog(b.dataset.kind || 'photo', null); break;
+      /* 폴더 */
+      case 'folder-new': await saveFolderDialog(b.dataset.kind || 'diary', null); break;
       case 'folder-edit': {
         const f = S.folders.find((x) => x.id === id); if (!f) return;
         if (manageCtx) { manageCtx = null; closeModal('folderManageModal'); }
@@ -3071,9 +3105,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       }
       case 'folder-del': await deleteFolder(id); break;
       case 'folder-manage': openFolderManage(b.dataset.kind || 'diary'); break;
-      case 'folder-unlock': requestUnlock('photoFolder', id); break;
-      case 'photo-open': await openPhoto(id); break;
-      case 'upload-photos': await handleUpload(); break;
 
       /* 가계부 */
       case 'ledger-quick': ledgerQuickRange(b.dataset.range); renderLedger(); break;
@@ -3189,6 +3220,17 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     if (!t) return;
     const id = t.id || '';
     if (id === 'innerBgmVol') { bgmSetVolume(t.value, true); return; }
+    if (id === 'calYear' || id === 'calMonth') {
+      const cur = parseYMD(S.calMonth + '-01');
+      const ny = id === 'calYear' ? (parseInt(t.value, 10) || cur.y) : cur.y;
+      const nm = id === 'calMonth' ? (parseInt(t.value, 10) || cur.m) : cur.m;
+      const selD = parseYMD(S.calSel || S.today).d || 1;
+      const dim = new Date(Date.UTC(ny, nm, 0)).getUTCDate();
+      S.calMonth = ny + '-' + pad2(nm);
+      S.calSel = S.calMonth + '-' + pad2(Math.min(selD, dim));
+      renderCalendar();
+      return;
+    }
     if (id === 'diarySecretCheck') { const r = $('#dfPinRow'); if (r) r.hidden = !t.checked; return; }
     if (id === 'diaryFolderFilter') { S.diaryFolder = t.value; renderDiaryList(); return; }
     if (id === 'memoSecretCheck') { const r = $('#memoPinRow'); if (r) r.hidden = !t.checked; return; }
@@ -3210,11 +3252,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       if (S.pubDraft && n) { S.pubDraft.theme[k] = n; }
       const th = Object.assign({}, DEFAULT_THEME, (S.pubDraft && S.pubDraft.theme) || {});
       t.value = th[k]; t.classList.remove('invalid');
-      return;
-    }
-    if (id === 'photoFiles') {
-      const n = t.files ? t.files.length : 0;
-      const info = $('#uploadFileInfo'); if (info) info.textContent = n ? n + '장 선택됨' : '선택된 파일 없음';
       return;
     }
     if (id === 'setMinimiFile') {
@@ -3351,7 +3388,8 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       const date = $('#efDate').value;
       if (!title || !date) { toast('날짜와 제목을 입력해 주세요.'); return; }
       const kind = $('#efKind').value === 'anniversary' ? 'anniversary' : 'event';
-      const ev = { id: f.id || genId('e'), date, title, kind, repeatYearly: kind === 'anniversary' ? $('#efRepeat').checked : false, memo: $('#efMemo').value.trim(), created: f.created || new Date().toISOString() };
+      const icon = (f.icon && EVENT_ICON_SVG[f.icon]) ? f.icon : '';
+      const ev = { id: f.id || genId('e'), date, title, kind, repeatYearly: kind === 'anniversary' ? $('#efRepeat').checked : false, memo: $('#efMemo').value.trim(), icon, created: f.created || new Date().toISOString() };
       const idx = S.events.findIndex((x) => x.id === ev.id);
       const prev = idx >= 0 ? S.events[idx] : null;
       if (idx >= 0) S.events[idx] = ev; else S.events.push(ev);
@@ -3418,6 +3456,9 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     iv.addEventListener('change', onInnerChange);
     iv.addEventListener('input', onInnerInput);
     iv.addEventListener('submit', onInnerSubmit);
+    iv.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target && e.target.id === 'calJumpDate') { e.preventDefault(); jumpToDate(e.target.value); }
+    });
 
     /* 공통 모달 닫기 */
     document.addEventListener('click', (e) => {
@@ -3429,7 +3470,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       if (e.key !== 'Escape') return;
       const bp = document.getElementById('innerBgmPanel');
       if (bp && !bp.hidden) { toggleBgmPanel(false); return; }
-      ['pinModal', 'textModal', 'confirmModal', 'unlockModal', 'folderModal', 'folderManageModal', 'lightbox', 'guestModal', 'boardModal', 'inquiryModal'].forEach((id) => {
+      ['pinModal', 'textModal', 'confirmModal', 'unlockModal', 'folderModal', 'folderManageModal', 'guestModal', 'boardModal', 'inquiryModal'].forEach((id) => {
         const el = document.getElementById(id);
         if (el && !el.hidden) resolveModalClose(id);
       });
@@ -3468,15 +3509,16 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       saveFolderDialog(kind, null);
     });
 
-    /* 라이트박스 삭제 */
-    $('#lbDel').addEventListener('click', () => { if (S.lightboxId) deletePhoto(S.lightboxId); });
-
     /* 💌 방명록 · 🤝🏰🙋 3칸 게시판 · 💬 냥시에게 문의하기 · 문 앞 BGM 볼륨 */
     const gf = $('#guestForm'); if (gf) gf.addEventListener('submit', (e) => { e.preventDefault(); submitGuest(); });
     const gm = $('#guestMsg'); if (gm) gm.addEventListener('input', updateGuestCount);
     const bf = $('#boardForm'); if (bf) bf.addEventListener('submit', (e) => { e.preventDefault(); if (gbActive) gbSubmit(gbActive); });
     const bm = $('#boardMsg'); if (bm) bm.addEventListener('input', () => { const c = $('#boardMsgCount'); if (c) c.textContent = bm.value.length + '/200'; });
     const inf = $('#inquiryForm'); if (inf) inf.addEventListener('submit', submitInquiry);
+    const inqf = $('#inqImageInput'); if (inqf) inqf.addEventListener('change', () => {
+      const files = Array.from(inqf.files || []); inqf.value = '';
+      inqAddFiles(files);
+    });
     $('#frontView').addEventListener('input', onFrontInput);
     $('#frontView').addEventListener('change', (e) => { if (e.target && e.target.id === 'frontBgmVol') bgmSetVolume(e.target.value, true); });
   }
