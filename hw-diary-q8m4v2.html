@@ -6,6 +6,21 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#FDEBF0" />
 <title>환영이의 미니 다이어리</title>
+<!-- 링크 공유 미리보기(og:image) — /hw-diary-q8m4v2 요청에서는 functions/hw-diary-q8m4v2.js 가 현재 공개 위젯에 맞춰 동적으로 바꿔 준다. 아래는 기본값(정적 폴백). -->
+<meta name="description" content="환영이의 미니 다이어리에 놀러와 주세요 ♡" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="놀러와! 마이홈" />
+<meta property="og:title" content="환영이의 미니 다이어리 · 놀러와! 마이홈" />
+<meta property="og:description" content="환영이의 미니 다이어리에 놀러와 주세요 ♡" />
+<meta property="og:url" content="https://myhome-calculator.pages.dev/hw-diary-q8m4v2" />
+<meta property="og:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="환영이의 미니 다이어리 · 놀러와! 마이홈" />
+<meta name="twitter:description" content="환영이의 미니 다이어리에 놀러와 주세요 ♡" />
+<meta name="twitter:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/hw-heart-lavender.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/hw-heart-lavender-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/hw-heart-lavender-192.png" />
@@ -561,6 +576,62 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 .inq-item-name { font-size: calc(12.5px * var(--fs, 1)); font-weight: 700; overflow-wrap: anywhere; color: var(--text); }
 .inq-item-meta { font-size: calc(11px * var(--fs, 1)); color: var(--text-soft); }
 .inq-item-remove { padding: 5px 9px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-weight: 800; font-size: calc(12px * var(--fs, 1)); flex: 0 0 auto; }
+
+/* ── 💗 문 앞 프로필 오른쪽 위젯: 오늘의 기분 · 실시간 시계/디데이 · 방문자 하트 ── */
+.profile-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+.profile-row > .minimi-frame { grid-column: 1; grid-row: 1; }
+.profile-row > .profile-main { grid-column: 2; grid-row: 1; }
+.front-widgets { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 116px; min-width: 0; }
+.fw-mood { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; padding: 5px 9px 6px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: 0 4px 10px -8px var(--shadow); line-height: 1.2; }
+.fw-mood .fw-k { font-size: 9.5px; font-weight: 800; letter-spacing: .02em; color: var(--text-soft); white-space: nowrap; }
+.fw-mood .fw-v { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fw-mood .fw-heartmark { color: #EC87A9; flex: 0 0 auto; }
+.fw-mood[hidden] { display: none !important; }
+.fw-clock { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; padding: 5px 9px 6px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg2); line-height: 1.15; }
+.fw-clock .fw-time { font-size: 16px; font-weight: 800; letter-spacing: .01em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fw-clock .fw-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; min-width: 0; }
+.fw-clock .fw-date { font-size: 10px; font-weight: 700; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fw-dday { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; overflow: hidden; }
+.fw-dday[hidden] { display: none !important; }
+.fw-dday .fw-dday-label { max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
+.fw-dday .fw-dday-label[hidden] { display: none !important; }
+.fw-heart { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: stretch; border: 1.5px solid color-mix(in srgb, #F6A9BC 75%, var(--border)); border-radius: 999px; background: color-mix(in srgb, #FFD9E5 45%, var(--card)); color: #D2608A; padding: 5px 10px; font-size: 13px; font-weight: 800; line-height: 1.2; box-shadow: 0 4px 10px -8px var(--shadow); transition: transform .12s ease, background .15s ease; transform-origin: center; }
+html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, var(--card)); color: #FFC0D6; border-color: color-mix(in srgb, #F6A9BC 55%, var(--border)); }
+.fw-heart:hover { background: color-mix(in srgb, #FFC7DA 55%, var(--card)); }
+.fw-heart:active { transform: scale(.94); }
+.fw-heart .fw-heart-ic { font-size: 14px; line-height: 1; display: inline-block; }
+.fw-heart b { font-variant-numeric: tabular-nums; font-weight: 800; }
+.fw-heart.is-liked { background: #F6A9BC; color: #5B2C3E; border-color: #F29BB4; }
+.fw-heart.is-liked .fw-heart-ic { animation: fwHeartBeat .45s ease; }
+.fw-heart.fw-pop { animation: fwHeartPop .55s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes fwHeartPop { 0% { transform: scale(1); } 30% { transform: scale(1.18) rotate(-6deg); } 55% { transform: scale(.94) rotate(4deg); } 75% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes fwHeartBeat { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 65% { transform: scale(.9); } 100% { transform: scale(1); } }
+.fw-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; font-size: 12px; color: #F06A9A; animation: fwBurst .7s ease-out forwards; }
+@keyframes fwBurst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% - 26px)) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .fw-heart.fw-pop, .fw-heart.is-liked .fw-heart-ic { animation: none; } .fw-burst { display: none; } }
+@media (max-width: 480px) {
+  .profile-row { grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; }
+  .front-widgets { grid-column: 1 / -1; grid-row: 2; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .fw-mood { order: 1; flex: 1 1 96px; padding: 4px 9px 5px; flex-direction: row; align-items: center; gap: 4px; }
+  .fw-mood .fw-v { font-size: 11.5px; }
+  .fw-heart { order: 2; flex: 0 0 auto; align-self: auto; padding: 4px 11px; }
+  .fw-clock { order: 3; flex: 0 1 auto; flex-direction: row; align-items: center; gap: 6px; padding: 4px 9px 5px; }
+  .fw-clock .fw-time { font-size: 14px; }
+  .fw-clock .fw-sub { gap: 2px 4px; }
+  /* 디데이 배지가 보이면 시계는 아래 줄 전체 폭으로 내려가 하트가 외롭게 줄바꿈되지 않게 한다 */
+  .front-widgets:has(.fw-dday:not([hidden])) .fw-clock { flex: 1 1 100%; }
+  .front-widgets:has(.fw-dday:not([hidden])) .fw-sub { flex: 1 1 auto; justify-content: flex-end; }
+}
+
+/* ── 🔗 설정: 링크 공유 미리보기(og:image) 카드 ── */
+.og-preview { margin-top: 2px; border: 1.5px dashed var(--border); border-radius: 16px; padding: 10px 12px 12px; background: var(--bg2); display: grid; gap: 8px; }
+.og-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.og-preview-title { font-size: calc(12.5px * var(--fs, 1)); font-weight: 800; color: var(--text); }
+.og-preview-tag { font-size: calc(11px * var(--fs, 1)); font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card); color: var(--text-soft); white-space: nowrap; }
+.og-preview-tag.is-custom { background: var(--accent); color: var(--on-accent); border-color: color-mix(in srgb, var(--accent) 70%, var(--border)); }
+.og-thumbwrap { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); background: #fff; box-shadow: 0 4px 12px -8px var(--shadow); }
+.og-thumbwrap img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.og-preview-hint { margin: 0; font-size: calc(11.5px * var(--fs, 1)); color: var(--text-soft); line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -582,6 +653,22 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
           </div>
           <h1 class="front-title" id="frontTitle">환영이의 미니 다이어리</h1>
           <p class="front-status" id="frontStatus"></p>
+        </div>
+        <div class="front-widgets" id="frontWidgets" aria-label="오늘의 기분, 시계, 하트">
+          <div class="fw-mood" id="fwMood" hidden>
+            <span class="fw-k">오늘의 기분</span>
+            <span class="fw-v"><span class="fw-heartmark" aria-hidden="true">♡</span><span id="fwMoodText"></span></span>
+          </div>
+          <div class="fw-clock" role="timer" aria-label="한국시간 시계와 디데이">
+            <span class="fw-time" id="fwClockTime">--:--</span>
+            <span class="fw-sub">
+              <span class="fw-date" id="fwClockDate"></span>
+              <span class="fw-dday" id="fwDday" hidden><span class="fw-dday-label" id="fwDdayLabel"></span><b id="fwDdayValue"></b></span>
+            </span>
+          </div>
+          <button type="button" class="fw-heart" id="frontHeartBtn" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)">
+            <span class="fw-heart-ic" id="frontHeartIc" aria-hidden="true">♡</span><b id="frontHeartCount">0</b>
+          </button>
         </div>
       </div>
       <div class="bgm-box" id="frontBgm"></div>
@@ -870,6 +957,11 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 
   /* ══════════════════════ 상수 · 유틸 ══════════════════════ */
   const DIARY_MOODS = ['😊','🥰','😍','😆','🥲','😢','😡','😴','🤔','🎉','🌸','☀️'];
+  /* 💗 문 앞 '오늘의 기분' 배지 프리셋 (직접 입력도 가능 · 최대 12자) */
+  const MOOD_PRESETS = ['설렘', '반짝반짝', '행복', '평온', '뿌듯', '기대', '사랑', '피곤'];
+  const MOOD_MAX = 12;
+  const DDAY_LABEL_MAX = 16;
+  const LIKE_LS_KEY = 'hwDiaryLikedDate';
   const CATS = {
     expense: ['식비','카페·간식','교통','쇼핑','문화·취미','생일·선물','생활','기타'],
     income: ['월급','용돈','아르바이트','중고거래','기타']
@@ -923,10 +1015,11 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   };
   function evIconSvg(id) { return EVENT_ICON_SVG[id] || ''; }
   const DEFAULT_PUBLIC = {
-    title: '환영이의 미니 다이어리', status: '', minimi: '', bgmUrl: '', bgmVolume: 70,
+    title: '환영이의 미니 다이어리', status: '', moodText: '설렘', ddayLabel: '', ddayDate: '',
+    minimi: '', bgmUrl: '', bgmVolume: 70,
     theme: Object.assign({}, DEFAULT_THEME), dark: false, titleImage: '', visitManual: null,
     font: 'kyobo2024', fontScale: 100, fontWeight: 'default', fontItalic: false,
-    stickers: [], cursorMode: 'sparkle', cursorImage: '',
+    stickers: [], cursorMode: 'sparkle', cursorImage: '', ogImageSet: false,
     visit: { today: 0, total: 0, date: '' }
   };
   function clonePub(p) { return JSON.parse(JSON.stringify(p || DEFAULT_PUBLIC)); }
@@ -950,7 +1043,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     todoFilter: 'all', photoFolder: 'all',
     ledgerFrom: '', ledgerTo: '', ledgerEdit: null,
     eventForm: null, tempMinimi: undefined, lightboxId: null, uploadMsg: '',
-    pubDraft: null, selSticker: null
+    pubDraft: null, selSticker: null, likes: 0
   };
 
   /* 날짜 유틸 (YYYY-MM-DD) */
@@ -1130,6 +1223,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     const tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute('content', vars['--bg']);
     updateDarkButtons();
+    if (S.pubDraft && $('#diaryOgImg')) scheduleDiaryOgPreview();
   }
   function updateDarkButtons() {
     const dark = isDark();
@@ -1246,6 +1340,8 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         const payload = clonePub(S.pub);
         payload.bgmVolume = bgm.vol;
         delete payload.visit; delete payload.updatedAt;
+        delete payload.ogImage; // 링크 미리보기 이미지는 서버에 저장된 값을 그대로 유지
+        delete payload.ogImageSet;
         const res = await api('POST', 'save-public', { public: payload });
         if (res && res.ok) { S.pub.bgmVolume = bgm.vol; if (S.pubDraft) S.pubDraft.bgmVolume = bgm.vol; }
       } catch (e) {}
@@ -1362,8 +1458,117 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     const minimi = pub.minimi || '';
     $('#frontMinimi').innerHTML = minimi ? '<img src="' + minimi + '" alt="미니미">' : '<span class="minimi-heart">♡</span>';
     renderFrontBgm();
+    renderFrontWidgets(pub);
     renderStickerLayer(pub);
     updateDarkButtons();
+  }
+
+  /* ══════════════════════ 💗 문 앞 위젯: 오늘의 기분 · 실시간 시계/디데이 · 방문자 하트 ══════════════════════ */
+  function kstNowParts() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      const o = {}; for (const p of parts) o[p.type] = p.value;
+      return o;
+    } catch (e) {
+      const d = new Date();
+      return { year: String(d.getFullYear()), month: pad2(d.getMonth() + 1), day: pad2(d.getDate()), hour: pad2(d.getHours()), minute: pad2(d.getMinutes()) };
+    }
+  }
+  function renderFrontClock() {
+    const tEl = $('#fwClockTime'), dEl = $('#fwClockDate');
+    if (!tEl && !dEl) return;
+    const p = kstNowParts();
+    if (tEl) tEl.textContent = p.hour + ':' + p.minute;
+    if (dEl) {
+      const ymd = p.year + '-' + p.month + '-' + p.day;
+      dEl.textContent = p.month + '.' + p.day + ' (' + weekdayKR(ymd) + ')';
+    }
+  }
+  let fwClockTimer = 0;
+  function startFrontClock() {
+    renderFrontClock();
+    if (fwClockTimer) clearInterval(fwClockTimer);
+    fwClockTimer = setInterval(renderFrontClock, 1000);
+  }
+  function renderFrontWidgets(pub) {
+    pub = pub || S.pub || DEFAULT_PUBLIC;
+    const moodWrap = $('#fwMood'), moodTx = $('#fwMoodText');
+    const mt = String(pub.moodText == null ? '설렘' : pub.moodText).trim().slice(0, MOOD_MAX);
+    if (moodWrap) moodWrap.hidden = !mt;
+    if (moodTx) moodTx.textContent = mt;
+    const dEl = $('#fwDday'), dl = $('#fwDdayLabel'), dv = $('#fwDdayValue');
+    const ddRaw = String(pub.ddayDate || '').trim();
+    const dd = /^\d{4}-\d{2}-\d{2}$/.test(ddRaw) ? ddRaw : '';
+    if (dEl && dv) {
+      if (!dd) { dEl.hidden = true; }
+      else {
+        const diff = daysBetween(todaySeoul(), dd);
+        const txt = diff > 0 ? ('D-' + diff) : (diff < 0 ? ('D+' + (-diff)) : 'D-Day');
+        const label = String(pub.ddayLabel || '').trim().slice(0, DDAY_LABEL_MAX);
+        if (dl) { dl.textContent = label; dl.hidden = !label; }
+        dv.textContent = txt;
+        dEl.hidden = false;
+        dEl.title = (label ? label + ' ' : '') + txt + ' · ' + dd;
+        dEl.setAttribute('aria-label', (label ? label + ' ' : '') + txt);
+      }
+    }
+    updateHeartUi(false);
+  }
+  function likedTodaySeoul() {
+    try { return localStorage.getItem(LIKE_LS_KEY) === todaySeoul(); } catch (e) { return false; }
+  }
+  function updateHeartUi(justLiked) {
+    const btn = $('#frontHeartBtn'), ic = $('#frontHeartIc'), cnt = $('#frontHeartCount');
+    const liked = likedTodaySeoul();
+    const n = Math.max(0, Math.floor(Number(S.likes) || 0));
+    if (cnt) cnt.textContent = n.toLocaleString('ko-KR');
+    if (btn) {
+      btn.classList.toggle('is-liked', liked);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.setAttribute('aria-label', liked ? '오늘 하트를 눌렀어요 (총 ' + n + '개)' : '하트 누르기 (좋아요)');
+    }
+    if (ic) ic.textContent = liked ? '♥' : '♡';
+    if (justLiked && btn) {
+      btn.classList.remove('fw-pop'); void btn.offsetWidth; btn.classList.add('fw-pop');
+      setTimeout(() => btn.classList.remove('fw-pop'), 650);
+      heartBurst(btn);
+    }
+  }
+  function heartBurst(btn) {
+    if (!btn) return;
+    ['♥', '♡', '♥'].forEach((m, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'fw-burst'; sp.textContent = m; sp.setAttribute('aria-hidden', 'true');
+      sp.style.setProperty('--bx', ((i - 1) * 16) + 'px');
+      sp.style.animationDelay = (i * 60) + 'ms';
+      btn.appendChild(sp);
+      setTimeout(() => sp.remove(), 900);
+    });
+  }
+  let likeBusy = false;
+  async function clickFrontHeart() {
+    if (likedTodaySeoul()) {
+      toast('오늘은 이미 하트를 눌렀어요 ♡ 내일 또 눌러 주세요!');
+      return;
+    }
+    if (likeBusy) return;
+    likeBusy = true;
+    const btn = $('#frontHeartBtn'); if (btn) btn.disabled = true;
+    let r = null, d = null;
+    try {
+      r = await fetch('/api/hw-diary?action=like', { method: 'POST', cache: 'no-store' });
+      try { d = await r.json(); } catch (e) { d = null; }
+    } catch (e) { r = null; d = null; }
+    likeBusy = false;
+    if (btn) btn.disabled = false;
+    if (!r || !r.ok || !d || !d.ok) {
+      toast((d && d.error) || '하트를 누르지 못했어요. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    S.likes = Math.max(0, Math.floor(Number(d.likes) || 0));
+    try { localStorage.setItem(LIKE_LS_KEY, todaySeoul()); } catch (e) {}
+    updateHeartUi(true);
+    toast('하트 감사해요! ♥');
   }
 
   async function loadPublicData() {
@@ -1376,13 +1581,195 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         pub.stickers = Array.isArray(d.public.stickers) ? d.public.stickers.slice() : [];
         pub.visitManual = (d.public.visitManual && typeof d.public.visitManual === 'object') ? d.public.visitManual : null;
         pub.font = normalizeFontId(pub.font);
+        pub.ogImageSet = !!d.public.ogImageSet;
         S.pub = pub;
+        S.likes = Math.max(0, Math.floor(Number(d.likes) || 0));
         if (d.public.visit && d.public.visit.date) S.today = d.public.visit.date;
       }
     } catch (e) {}
     if (!S.today) S.today = todaySeoul();
     if (S.pub && S.pub.visit && !S.pub.visit.date) S.pub.visit.date = S.today;
   }
+
+  /* ══════════════════════ 🔗 링크 공유 미리보기(og:image) — 미니미 사진 + 테마색 1200×630 ══════════════════════ */
+  const OG_DEFAULT_SRC = '/assets/hw-og-default.png';
+  const OG_W = 1200, OG_H = 630, OG_MAX_CHARS = 350000, OG_FALLBACK_HUE = 340;
+  let ogComposeCache = { key: '', data: '' };
+  function ogHexToHsl(hex) {
+    let h = String(hex || '').replace('#', '').trim();
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+    const r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    let s = 0, hh = 0; const d = mx - mn;
+    if (d) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) hh = ((g - b) / d + (g < b ? 6 : 0));
+      else if (mx === g) hh = (b - r) / d + 2;
+      else hh = (r - g) / d + 4;
+      hh *= 60;
+    }
+    return { h: hh, s, l };
+  }
+  function ogClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function ogHsla(h, s, l, a) {
+    h = ((h % 360) + 360) % 360;
+    return 'hsla(' + h.toFixed(1) + ',' + (ogClamp(s, 0, 1) * 100).toFixed(1) + '%,' + (ogClamp(l, 0, 1) * 100).toFixed(1) + '%,' + (a == null ? 1 : a) + ')';
+  }
+  function ogRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+  }
+  function ogHeartPath(ctx, cx, cy, size) {
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const a = 2 * Math.PI * i / 40, px = 16 * Math.pow(Math.sin(a), 3);
+      const py = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+      const x = cx + px * size / 32, y = cy - py * size / 32;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  /* 테마색 → og:image 팔레트. 어둡거나 탁한 테마라도 hue 는 살리고 명도·채도를 보정해 밝고 맑은 파스텔로. (계산기 /hw-u6wb7u 와 같은 규칙) */
+  function ogPastelPalette(theme) {
+    theme = theme || {};
+    const acc = ogHexToHsl(theme.accent), bg = ogHexToHsl(theme.bg), card = ogHexToHsl(theme.card);
+    let hue;
+    if (acc && acc.s >= 0.14) hue = acc.h;
+    else if (bg && bg.s >= 0.10) hue = bg.h;
+    else hue = OG_FALLBACK_HUE;
+    const sAcc = acc ? ogClamp(Math.max(acc.s, 0.42), 0.42, 0.85) : 0.62;
+    const sBg = ogClamp(sAcc * 0.86, 0.36, 0.72);
+    const cardLight = (card && card.l >= 0.86) ? ogClamp(card.l, 0.94, 0.985) : 0.975;
+    return {
+      hue, bgTop: ogHsla(hue, sBg, 0.92, 1), bgMid: ogHsla(hue, sBg * 0.78, 0.955, 1), bgBottom: ogHsla(hue, sBg * 0.5, 0.985, 1),
+      blob: ogHsla(hue, sAcc * 0.9, 0.84, 0.36), blobSoft: ogHsla(hue, sAcc * 0.85, 0.88, 0.42),
+      dot: ogHsla(hue, sAcc, 0.76, 0.55), star: ogHsla(hue, sAcc, 0.72, 0.7),
+      ringOuter: ogHsla(hue, sAcc * 0.9, 0.86, 1), ring: ogHsla(hue, sAcc, 0.78, 1), ringInner: ogHsla(hue, sAcc * 0.8, 0.89, 1),
+      disc: ogHsla(hue, 0.25, cardLight, 1), heart: ogHsla(hue, sAcc, 0.76, 0.9)
+    };
+  }
+  function ogLoadImage(url) {
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error('img-load'));
+      im.src = url;
+    });
+  }
+  /* 1200×630 링크 공유 미리보기(og:image) 합성 → JPEG data URL (미니미 사진 + 테마색) */
+  function composeDiaryOg(minimiSrc, theme) {
+    return ogLoadImage(minimiSrc).then((img) => {
+      const P = ogPastelPalette(theme);
+      const c = document.createElement('canvas'); c.width = OG_W; c.height = OG_H;
+      const ctx = c.getContext('2d');
+      if (!ctx) throw new Error('canvas');
+      const g = ctx.createLinearGradient(0, 0, OG_W, OG_H);
+      g.addColorStop(0, P.bgTop); g.addColorStop(0.55, P.bgMid); g.addColorStop(1, P.bgBottom);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, OG_W, OG_H);
+      const gl = ctx.createRadialGradient(OG_W / 2, OG_H * 0.46, 40, OG_W / 2, OG_H * 0.46, 520);
+      gl.addColorStop(0, 'rgba(255,255,255,0.55)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gl; ctx.fillRect(0, 0, OG_W, OG_H);
+      ctx.fillStyle = P.blob; ctx.beginPath(); ctx.arc(96, 40, 190, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = P.blobSoft; ctx.beginPath(); ctx.arc(1100, 600, 220, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(1070, 40, 92, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(120, 590, 72, 0, Math.PI * 2); ctx.fill();
+      const dots = [[224, 146, 9], [952, 136, 8], [1002, 424, 10], [190, 430, 8], [332, 84, 6], [880, 566, 7], [1080, 226, 6], [120, 270, 5]];
+      ctx.fillStyle = P.dot;
+      dots.forEach((d) => { ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, Math.PI * 2); ctx.fill(); });
+      function sparkle(cx, cy, size) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const a = -Math.PI / 2 + i * Math.PI / 4, rad = i % 2 === 0 ? size : size * 0.3;
+          const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      sparkle(318, 118, 24); sparkle(928, 100, 19); sparkle(978, 492, 22); sparkle(176, 500, 15); sparkle(1082, 170, 13); sparkle(454, 66, 10); sparkle(760, 566, 11);
+      ctx.fillStyle = P.star;
+      sparkle(318, 118, 11); sparkle(928, 100, 9); sparkle(978, 492, 10); sparkle(1082, 170, 6);
+      ctx.fillStyle = P.heart;
+      ogHeartPath(ctx, 372, 176, 22); ctx.fill();
+      ogHeartPath(ctx, 836, 418, 24); ctx.fill();
+      ctx.fillStyle = P.blob;
+      ogHeartPath(ctx, 152, 240, 15); ctx.fill();
+      ogHeartPath(ctx, 1046, 344, 15); ctx.fill();
+      const CX = OG_W / 2, CY = 312, R = 232;
+      ctx.save();
+      ctx.shadowColor = ogHsla(P.hue, 0.5, 0.55, 0.28); ctx.shadowBlur = 42; ctx.shadowOffsetY = 16;
+      ctx.fillStyle = P.ringOuter; ctx.beginPath(); ctx.arc(CX, CY, R + 14, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = P.disc; ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 12; ctx.strokeStyle = P.ring; ctx.beginPath(); ctx.arc(CX, CY, R - 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 4; ctx.strokeStyle = P.ringInner; ctx.beginPath(); ctx.arc(CX, CY, R - 28, 0, Math.PI * 2); ctx.stroke();
+      const box = 330, bx = CX - box / 2, by = CY - box / 2, br = 60;
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      const scale = Math.min(box / iw, box / ih), dw = iw * scale, dh = ih * scale;
+      ctx.save();
+      ogRoundRect(ctx, bx, by, box, box, br); ctx.clip();
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(bx, by, box, box);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, CX - dw / 2, CY - dh / 2, dw, dh);
+      ctx.restore();
+      ctx.save();
+      ogRoundRect(ctx, bx, by, box, box, br);
+      ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.stroke();
+      ctx.restore();
+      const qs = [0.86, 0.8, 0.74, 0.68, 0.62, 0.55, 0.48];
+      let out = '';
+      for (let q = 0; q < qs.length; q++) {
+        out = c.toDataURL('image/jpeg', qs[q]);
+        if (out.indexOf('data:image/jpeg') === 0 && out.length <= OG_MAX_CHARS) return out;
+      }
+      if (out.indexOf('data:image/jpeg') !== 0) out = c.toDataURL('image/png');
+      return out;
+    });
+  }
+  function diaryThemeOf(pub) { return Object.assign({}, DEFAULT_THEME, (pub && pub.theme) || {}); }
+  function diaryOgKey(minimi, theme) { return [theme.bg, theme.card, theme.text, theme.accent, theme.border].join(',') + '|' + minimi.length + '|' + minimi.slice(-24); }
+  async function buildDiaryOg(pub) {
+    const minimi = (pub && typeof pub.minimi === 'string' && pub.minimi.indexOf('data:image') === 0) ? pub.minimi : '';
+    if (!minimi) return '';
+    const theme = diaryThemeOf(pub);
+    const key = diaryOgKey(minimi, theme);
+    if (ogComposeCache.data && ogComposeCache.key === key) return ogComposeCache.data;
+    const url = await composeDiaryOg(minimi, theme);
+    ogComposeCache = { key, data: url };
+    return url;
+  }
+  let ogPreviewSeq = 0, ogPreviewTimer = 0;
+  function showDiaryOgPreview(url) {
+    const img = $('#diaryOgImg'), tag = $('#diaryOgTag'), hint = $('#diaryOgHint');
+    if (!img) return;
+    if (url) {
+      img.src = url;
+      if (tag) { tag.textContent = '미니미 사진 · 테마색 반영 (1200×630)'; tag.classList.add('is-custom'); }
+      if (hint) hint.textContent = '현재 테마색을 밝고 맑은 파스텔로 보정한 배경 위, 중앙 안전 영역(500×500) 안에 미니미 사진을 배치했어요. 테마 색 · 미니미 사진을 바꾸면 미리보기도 자동으로 다시 만들어져요. (「💾 공개 메인 저장」을 누르면 링크 공유 미리보기에도 바로 반영)';
+    } else {
+      img.src = OG_DEFAULT_SRC;
+      if (tag) { tag.textContent = '기본 미리보기'; tag.classList.remove('is-custom'); }
+      if (hint) hint.textContent = '아직 미니미 사진이 없어서 기본 미리보기 이미지가 보여요. 미니미 사진을 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.';
+    }
+  }
+  function refreshDiaryOgPreview() {
+    if (!$('#diaryOgImg') || !S.pubDraft) return;
+    const seq = ++ogPreviewSeq;
+    const tag = $('#diaryOgTag'); if (tag) { tag.textContent = '미리보기 만드는 중…'; tag.classList.remove('is-custom'); }
+    buildDiaryOg(S.pubDraft).then((url) => { if (seq !== ogPreviewSeq) return; showDiaryOgPreview(url); })
+      .catch(() => { if (seq !== ogPreviewSeq) return; showDiaryOgPreview(''); });
+  }
+  function scheduleDiaryOgPreview() {
+    if (!$('#diaryOgImg') || !S.pubDraft) return;
+    if (ogPreviewTimer) clearTimeout(ogPreviewTimer);
+    ogPreviewTimer = setTimeout(() => { ogPreviewTimer = null; refreshDiaryOgPreview(); }, 120);
+  }
+  /* 같은 합성기를 계산기(/hw-u6wb7u)처럼 미리보기 카드 · 공개 저장에 함께 쓴다. (외부에서 합성 결과만 필요할 때 쓰는 작은 창구) */
+  window.HwDiaryOg = { composeFor: (pub) => buildDiaryOg(pub) };
 
   /* ══════════════════════ 문 열기 / 닫기 ══════════════════════ */
   function showFront() {
@@ -2058,6 +2445,9 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     const activePreset = Object.keys(THEME_PRESETS).find((k) => THEME_KEYS.every((key) => (normHex(THEME_PRESETS[k][key]) || '') === (normHex(th[key]) || '')));
     const mini = pub.minimi || '';
     const tImg = pub.titleImage || '';
+    const mood = pub.moodText == null ? '설렘' : pub.moodText;
+    const ddLabel = pub.ddayLabel || '';
+    const ddDate = pub.ddayDate || '';
     const cursorLbl = { none: '🚫 없음', sparkle: '✨ 반짝이', heart: '💖 하트', star: '⭐ 별', image: '🖼 내 이미지' }[pub.cursorMode] || '✨ 반짝이';
     const bgmVol = Math.round(pub.bgmVolume != null ? pub.bgmVolume : 70);
     el.innerHTML =
@@ -2071,6 +2461,19 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       '<label class="visit-f"><span>TOTAL</span><input class="inp" type="number" id="setTotal" min="0" step="1" inputmode="numeric" placeholder="자동" value="' + (vm.total != null ? vm.total : '') + '"></label>' +
       '<button type="button" class="btn small ghost" data-act="visit-auto">↺ 자동 카운트</button></div></div>' +
 
+      '<div class="set-sec"><h4 class="set-h">💗 오늘의 기분 · 디데이 배지</h4>' +
+      '<p class="hint" style="margin:0 0 8px;">문 앞 미니홈피 제목 오른쪽 위에 보이는 작은 배지예요. 기분은 프리셋을 누르거나 직접 입력할 수 있고, 디데이는 날짜를 넣으면 <b>D-10 · D+123 · D-Day</b> 배지로 함께 보여요. (기분을 비우면 배지가 숨겨지고, 날짜를 비우면 시계만 보여요)</p>' +
+      '<div class="fld"><span>오늘의 기분 / 상태 <span class="h-sub"><b id="setMoodCount">' + mood.length + '</b>/12자</span></span>' +
+      '<input class="inp" id="setMood" maxlength="12" value="' + esc(mood) + '" placeholder="예: 설렘, 반짝반짝 (비우면 숨김)" autocomplete="off">' +
+      '<div class="chip-row" id="moodPresetRow" style="margin:8px 0 0;">' +
+      MOOD_PRESETS.map((m) => '<button type="button" class="chip' + (mood === m ? ' active' : '') + '" data-act="mood-preset" data-mood="' + esc(m) + '">♡ ' + esc(m) + '</button>').join('') +
+      '</div></div>' +
+      '<div class="visit-edit" style="margin-bottom:8px;">' +
+      '<label class="visit-f" style="flex:1 1 130px;"><span>디데이 이름 (선택)</span><input class="inp" id="setDdayLabel" maxlength="16" value="' + esc(ddLabel) + '" placeholder="예: 마이홈, 우리의 날"></label>' +
+      '<label class="visit-f" style="flex:1 1 130px;"><span>디데이 날짜</span><input class="inp" type="date" id="setDdayDate" value="' + esc(ddDate) + '"></label>' +
+      '<button type="button" class="btn small ghost" data-act="dday-clear">↺ 지우기</button></div>' +
+      '<p class="hint" style="margin:0;">디데이 날짜가 오늘과 같으면 <b>D-Day</b>, 지난 날짜면 <b>D+</b>, 앞으로 올 날짜면 <b>D-</b>로 보여요.</p></div>' +
+
       '<div class="set-sec"><h4 class="set-h">🖼 프로필 이미지</h4>' +
       '<div class="fld"><span>미니미 사진 (동그란 프로필)</span><div class="minimi-edit">' +
       '<div class="minimi-preview" id="minimiPreview">' + (mini ? '<img src="' + mini + '" alt="미니미">' : '<span>♡</span>') + '</div>' +
@@ -2082,6 +2485,14 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       '<div class="minimi-btns"><label class="file-btn small">📷 이미지 올리기<input type="file" id="setTitleImgFile" accept="image/*" hidden></label>' +
       '<button type="button" class="btn small ghost" data-act="titleimg-clear">🗑 삭제</button>' +
       '<div class="hint" id="titleImgHint">최대 256px 정사각으로 자동 압축돼요</div></div></div></div></div>' +
+
+      '<div class="set-sec"><h4 class="set-h">🔗 링크 공유 미리보기 (og:image · 1200×630)</h4>' +
+      '<p class="hint" style="margin:0 0 8px;">카카오톡 등에 다이어리 링크를 공유할 때 보여지는 미리보기예요. <b>미니미 사진</b>과 지금 테마색으로 1200×630 카드를 자동으로 만들어요. 미니미 사진이 없으면 기본 미리보기가 보여요. (「💾 공개 메인 저장」을 누르면 링크 공유 미리보기에도 바로 반영돼요)</p>' +
+      '<div class="og-preview" id="diaryOgPreview">' +
+      '<div class="og-preview-head"><span class="og-preview-title">🔗 링크 공유 미리보기</span><span class="og-preview-tag" id="diaryOgTag">기본 미리보기</span></div>' +
+      '<div class="og-thumbwrap"><img id="diaryOgImg" alt="링크 공유 미리보기 이미지 (1200×630)" width="1200" height="630" draggable="false" src="/assets/hw-og-default.png"></div>' +
+      '<p class="og-preview-hint" id="diaryOgHint">아직 미니미 사진이 없어서 기본 미리보기 이미지가 보여요. 미니미 사진을 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.</p>' +
+      '</div></div>' +
 
       '<div class="set-sec"><h4 class="set-h">🎨 색상 커스텀</h4>' +
       '<p class="hint" style="margin:0 0 8px;">HEX 색상 코드를 직접 입력하거나 팔레트를 눌러 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색을 바꿔 보세요.</p>' +
@@ -2167,6 +2578,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       '<li>비밀글·비밀 폴더는 한 번 더 잠겨서, 비밀번호를 확인하기 전에는 본문이 화면에 그려지지 않아요.</li>' +
       '</ul></div>';
     renderStickerPreview();
+    refreshDiaryOgPreview();
   }
 
   function syncColorInputs() {
@@ -2192,6 +2604,9 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     let t;
     if ((t = v('setTitle')) !== null) d.title = t.trim().slice(0, 40);
     if ((t = v('setStatus')) !== null) d.status = t.trim().slice(0, 30);
+    if ((t = v('setMood')) !== null) d.moodText = t.trim().slice(0, MOOD_MAX);
+    if ((t = v('setDdayLabel')) !== null) d.ddayLabel = t.trim().slice(0, DDAY_LABEL_MAX);
+    if ((t = v('setDdayDate')) !== null) d.ddayDate = /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : '';
     if ((t = v('setBgm')) !== null) d.bgmUrl = t.trim();
     if ((t = v('setBgmVol')) !== null) d.bgmVolume = Math.max(0, Math.min(100, Math.round(Number(t) || 0)));
     if ((t = v('setFont')) !== null && presetById(t)) d.font = t;
@@ -2213,11 +2628,20 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     draft.bgmVolume = Math.max(0, Math.min(100, Math.round(Number(draft.bgmVolume) || 0)));
     if (draft.fontScale < 80 || draft.fontScale > 135) draft.fontScale = 100;
     if (draft.cursorMode === 'image' && !draft.cursorImage) draft.cursorMode = 'sparkle';
-    const payload = clonePub(draft);
-    delete payload.visit; delete payload.updatedAt;
-    let bytes = 0; try { bytes = new TextEncoder().encode(JSON.stringify({ public: payload })).length; } catch (er) { bytes = JSON.stringify({ public: payload }).length * 3; }
-    if (bytes > 2 * 1024 * 1024) { toast('꾸미기 용량이 너무 커요 (최대 2MB). 사진·스티커를 줄이거나 지운 뒤 다시 저장해 주세요.'); return; }
     const btn = $('#settingsForm button[type="submit"]'); if (btn) btn.disabled = true;
+    /* 🔗 링크 공유 미리보기(og:image) — 미니미 사진 + 지금 테마색으로 1200×630 카드를 합성해 함께 저장
+       · 미니미가 없으면 빈 값(기본 미리보기)
+       · 미니미는 있는데 합성이 실패하면 ogImage 키를 빼서 서버에 있던 기존 미리보기를 지우지 않는다 */
+    let ogComposed = '';
+    try { ogComposed = await buildDiaryOg(draft); } catch (er) { ogComposed = ''; }
+    const hasMinimi = typeof draft.minimi === 'string' && draft.minimi.indexOf('data:image') === 0;
+    if (ogComposed) draft.ogImage = ogComposed;
+    else if (!hasMinimi) draft.ogImage = '';
+    else delete draft.ogImage;
+    const payload = clonePub(draft);
+    delete payload.visit; delete payload.updatedAt; delete payload.ogImageSet;
+    let bytes = 0; try { bytes = new TextEncoder().encode(JSON.stringify({ public: payload })).length; } catch (er) { bytes = JSON.stringify({ public: payload }).length * 3; }
+    if (bytes > 2 * 1024 * 1024) { if (btn) btn.disabled = false; toast('꾸미기 용량이 너무 커요 (최대 2MB). 사진·스티커를 줄이거나 지운 뒤 다시 저장해 주세요.'); return; }
     const res = await api('POST', 'save-public', { public: payload });
     if (btn) btn.disabled = false;
     if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
@@ -2227,6 +2651,10 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     S.pub.theme = Object.assign({}, DEFAULT_THEME, (res.public && res.public.theme) || {});
     S.pub.stickers = (res.public && Array.isArray(res.public.stickers)) ? res.public.stickers.slice() : [];
     S.pub.visitManual = (res.public && res.public.visitManual && typeof res.public.visitManual === 'object') ? res.public.visitManual : null;
+    S.pub.ogImageSet = !!(res.public && res.public.ogImageSet);
+    S.pub.moodText = res.public && typeof res.public.moodText === 'string' ? res.public.moodText : '설렘';
+    S.pub.ddayLabel = (res.public && res.public.ddayLabel) || '';
+    S.pub.ddayDate = (res.public && res.public.ddayDate) || '';
     S.pubDraft = null;
     S.tempMinimi = undefined;
     S.selSticker = null;
@@ -3194,6 +3622,24 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         toast('빈칸으로 두면 자동 방문자 카운트로 보여요. 저장을 눌러 주세요.');
         break;
       }
+      case 'mood-preset': {
+        if (!S.pubDraft) return;
+        const m = String(b.dataset.mood || '').slice(0, MOOD_MAX);
+        S.pubDraft.moodText = m;
+        const inp = $('#setMood'); if (inp) inp.value = m;
+        const c = $('#setMoodCount'); if (c) c.textContent = String(m.length);
+        $$('#moodPresetRow [data-act="mood-preset"]').forEach((x) => x.classList.toggle('active', x === b));
+        break;
+      }
+      case 'dday-clear': {
+        if (!S.pubDraft) return;
+        S.pubDraft.ddayLabel = ''; S.pubDraft.ddayDate = '';
+        const a = $('#setDdayLabel'), d2 = $('#setDdayDate');
+        if (a) a.value = '';
+        if (d2) d2.value = '';
+        toast('디데이 배지를 비웠어요. 저장을 눌러 주세요.');
+        break;
+      }
       case 'theme-preset': {
         if (!S.pubDraft) return;
         const k = b.dataset.preset;
@@ -3224,6 +3670,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         if (S.pubDraft) S.pubDraft.minimi = '';
         const p = $('#minimiPreview'); if (p) p.innerHTML = '<span>♡</span>';
         const h = $('#minimiHint'); if (h) h.textContent = '최대 360px로 자동 압축돼요';
+        scheduleDiaryOgPreview();
         break;
       }
       case 'titleimg-clear': {
@@ -3369,6 +3816,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
           if (S.pubDraft) S.pubDraft.minimi = data;
           const p = $('#minimiPreview'); if (p) p.innerHTML = '<img src="' + data + '" alt="미니미">';
           const h = $('#minimiHint'); if (h) h.textContent = '미니미 사진을 준비했어요 — 저장을 눌러 주세요 (' + fmtBytes(Math.round(data.length * 0.75)) + ')';
+          scheduleDiaryOgPreview();
         } catch (err) { toast(err.message || '미니미 사진을 읽지 못했어요.'); }
       })();
       return;
@@ -3433,6 +3881,21 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     }
     if (t.id === 'setTitle') {
       if (S.pubDraft) { S.pubDraft.title = t.value.trim().slice(0, 40); renderInnerHeader(); }
+      return;
+    }
+    if (t.id === 'setMood') {
+      const c = $('#setMoodCount'); if (c) c.textContent = String(t.value.length);
+      if (S.pubDraft) {
+        S.pubDraft.moodText = t.value.trim().slice(0, MOOD_MAX);
+        $$('#moodPresetRow [data-act="mood-preset"]').forEach((x) => x.classList.toggle('active', x.dataset.mood === S.pubDraft.moodText));
+      }
+      return;
+    }
+    if (t.id === 'setDdayLabel' || t.id === 'setDdayDate') {
+      if (S.pubDraft) {
+        if (t.id === 'setDdayLabel') S.pubDraft.ddayLabel = t.value.trim().slice(0, DDAY_LABEL_MAX);
+        else S.pubDraft.ddayDate = /^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : '';
+      }
       return;
     }
     if (t.id === 'innerBgmVol') { bgmSetVolume(t.value, false); return; }
@@ -3528,6 +3991,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       if (!b) return;
       const act = b.dataset.act;
       if (act === 'dark') { toggleDark(); return; }
+      if (act === 'like') { clickFrontHeart(); return; }
       if (act === 'guest-open') { openGuestbook(); return; }
       if (act === 'board-open') { openBoard(b.dataset.cat || ''); return; }
       if (act === 'inquiry-open') { openInquiry(); return; }
@@ -3634,6 +4098,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     applyTheme();
     initCursor();
     renderFront();
+    startFrontClock();
     loadGuestCount();
     gbLoadCounts();
     let saved = '';

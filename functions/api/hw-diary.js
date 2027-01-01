@@ -2,9 +2,16 @@
 //
 // ── 공개 (인증 없음) ─────────────────────────────────────────────────────────
 // GET  /api/hw-diary?scope=public
-//   → 200 { ok:true, public:{ title, status, minimi, bgmUrl, bgmVolume, theme:{bg,card,text,accent,border}, dark,
-//                            titleImage, visitManual, font, fontScale, fontWeight, fontItalic, stickers,
-//                            cursorMode, cursorImage, updatedAt, visit:{ today, total, date } } }
+//   → 200 { ok:true, likes: <하트 수>, public:{ title, status, moodText, ddayLabel, ddayDate, minimi, bgmUrl,
+//                            bgmVolume, theme:{bg,card,text,accent,border}, dark, titleImage, visitManual, font,
+//                            fontScale, fontWeight, fontItalic, stickers, cursorMode, cursorImage, ogImageSet,
+//                            updatedAt, visit:{ today, total, date } } }
+//   · ogImage(링크 공유 미리보기 이미지) 본문은 용량 절감을 위해 내려주지 않고 ogImageSet 불리언만 내려준다.
+//
+// ── 공개 하트(좋아요) (인증 없음) ─────────────────────────────────────────
+// POST /api/hw-diary?action=like   body 없음 → 200 { ok:true, likes }  (Redis myhome:hwdiary:likes INCR)
+//   · IP 해시 기준 분당 12회 제한 (myhome:hwdiary:like:rl:<ipHash>)
+// GET  /api/hw-diary?scope=public 의 최상위 likes 로 현재 하트 수를 함께 내려준다.
 //   · "문 앞 미니홈피" 위젯만 반환. 일기·일정·To-Do·메모·사진·가계부 데이터는 절대 포함하지 않는다.
 //   · 방문자 수(TODAY/TOTAL)는 Asia/Seoul 날짜 기준으로 이 요청에서 1씩 증가한다.
 //
@@ -79,6 +86,10 @@ const GUEST_ITEM_PREFIX = "myhome:hwdiary:guestbook:item:";
 const GUEST_RATE_PREFIX = "myhome:hwdiary:guestbook:rl:";
 const GUEST_CAT_DEFAULT = "guestbook";
 const GUEST_CATS = ["guestbook", "guild_seek", "member_seek", "friend_seek"];
+const LIKES_KEY = "myhome:hwdiary:likes";
+const LIKE_RATE_PREFIX = "myhome:hwdiary:like:rl:";
+const LIKE_RATE_WINDOW_MS = 60 * 1000;
+const LIKE_RATE_MAX_PER_WINDOW = 12;
 
 const DEFAULT_PIN = "0918";
 const PIN_MIN_LEN = 4;
@@ -95,6 +106,10 @@ const MAX_MINIMI_CHARS = 900000;              // 공개 이미지(미니미·타
 const MAX_STICKERS = 80;
 const MAX_TITLE_LEN = 40;
 const MAX_STATUS_LEN = 30;
+const MAX_MOOD_LEN = 12;
+const MAX_DDAY_LABEL_LEN = 16;
+const MAX_OG_CHARS = 420000; // 링크 공유 미리보기(ogImage) dataURL 최대 길이 (대략 300KB JPEG 이하)
+const DEFAULT_MOOD = "설렘";
 const MAX_BGM_VOLUME = 100;
 const FONT_WEIGHTS = ["default", "400", "500", "700"];
 const CURSOR_MODES = ["none", "sparkle", "heart", "star", "image"];
@@ -120,6 +135,10 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const DEFAULT_PUBLIC = {
   title: "환영이의 미니 다이어리",
   status: "거래보다 꾸미기에 진심인 편 ♡",
+  moodText: DEFAULT_MOOD,
+  ddayLabel: "",
+  ddayDate: "",
+  ogImage: "",
   minimi: "",
   bgmUrl: "",
   bgmVolume: 70,
@@ -215,6 +234,15 @@ function cleanDate(v) {
   if (!DATE_RE.test(s)) return "";
   const [y, m, d] = s.split("-").map(Number);
   if (m < 1 || m > 12 || d < 1 || d > 31) return "";
+  return s;
+}
+// 실제 달력에 있는 날짜만 허용 (2027-02-31 같은 값 방어)
+function cleanYmd(v) {
+  const s = cleanDate(v);
+  if (!s) return "";
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return "";
   return s;
 }
 function seoulToday() {
@@ -351,6 +379,10 @@ function sanitizePublic(src) {
   const out = {};
   out.title = (typeof p.title === "string" ? cleanLine(p.title, MAX_TITLE_LEN) : "") || DEFAULT_PUBLIC.title;
   out.status = typeof p.status === "string" ? cleanLine(p.status, MAX_STATUS_LEN) : DEFAULT_PUBLIC.status;
+  // 오늘의 기분/상태 배지 — 값이 없는 예전 공개 데이터는 기본값(설렘)으로, 빈 문자열은 "배지 숨김"으로 둔다.
+  out.moodText = typeof p.moodText === "string" ? cleanLine(p.moodText, MAX_MOOD_LEN) : DEFAULT_MOOD;
+  out.ddayLabel = typeof p.ddayLabel === "string" ? cleanLine(p.ddayLabel, MAX_DDAY_LABEL_LEN) : "";
+  out.ddayDate = cleanYmd(p.ddayDate);
   out.bgmUrl = "";
   if (typeof p.bgmUrl === "string") {
     const u = p.bgmUrl.trim();
@@ -361,6 +393,7 @@ function sanitizePublic(src) {
   out.minimi = isImageData(p.minimi) ? p.minimi : "";
   out.titleImage = isImageData(p.titleImage) ? p.titleImage : "";
   out.cursorImage = isImageData(p.cursorImage) ? p.cursorImage : "";
+  out.ogImage = (typeof p.ogImage === "string" && p.ogImage.length <= MAX_OG_CHARS && DATA_URL_RE.test(p.ogImage)) ? p.ogImage : "";
   const th = p.theme && typeof p.theme === "object" && !Array.isArray(p.theme) ? p.theme : {};
   out.theme = {};
   for (const k of THEME_KEYS) out.theme[k] = isHexColor(th[k]) ? th[k].toUpperCase() : DEFAULT_THEME[k];
@@ -765,11 +798,17 @@ export async function onRequest(context) {
     if (method === "GET" && (url.searchParams.get("scope") || "") === "public") {
       const pub = await loadPublic(env);
       const visit = await bumpVisit(env);
+      let likes = 0;
+      try { likes = Number(await redis(["GET", LIKES_KEY], env)) || 0; } catch (e) { likes = 0; }
       return json({
         ok: true,
+        likes,
         public: {
           title: pub.title,
           status: pub.status,
+          moodText: pub.moodText,
+          ddayLabel: pub.ddayLabel,
+          ddayDate: pub.ddayDate,
           minimi: pub.minimi,
           bgmUrl: pub.bgmUrl,
           bgmVolume: pub.bgmVolume,
@@ -784,6 +823,7 @@ export async function onRequest(context) {
           stickers: pub.stickers,
           cursorMode: pub.cursorMode,
           cursorImage: pub.cursorImage,
+          ogImageSet: !!pub.ogImage,
           updatedAt: pub.updatedAt || "",
           visit,
         },
@@ -791,6 +831,21 @@ export async function onRequest(context) {
     }
 
     const action = (url.searchParams.get("action") || "").trim().toLowerCase();
+
+    /* ── 공개 하트(좋아요) — 인증 없이 누구나, 짧은 IP/분당 제한 ── */
+    if (method === "POST" && action === "like") {
+      const ip = (request.headers.get("cf-connecting-ip") || "").trim();
+      if (ip) {
+        try {
+          const rk = LIKE_RATE_PREFIX + (await ipHash(ip));
+          const n = Number(await redis(["INCR", rk], env)) || 0;
+          if (n === 1) await redis(["PEXPIRE", rk, String(LIKE_RATE_WINDOW_MS)], env);
+          if (n > LIKE_RATE_MAX_PER_WINDOW) return fail(429, "하트를 너무 자주 눌렀어요. 잠시 후 다시 눌러 주세요.");
+        } catch (e) { /* 제한 카운터 오류가 하트를 막지는 않음 */ }
+      }
+      const likes = Number(await redis(["INCR", LIKES_KEY], env)) || 0;
+      return json({ ok: true, likes });
+    }
 
     /* ── 인증 전용: PIN 검증 → 세션 발급 ── */
     if (method === "POST" && action === "verify") {
@@ -916,6 +971,10 @@ export async function onRequest(context) {
       const src = rb.body.public && typeof rb.body.public === "object" ? rb.body.public : rb.body;
       if (typeof src.title === "string" && src.title.trim().length > MAX_TITLE_LEN) return fail(400, "제목은 " + MAX_TITLE_LEN + "자 이하로 입력해 주세요.");
       if (typeof src.status === "string" && src.status.trim().length > MAX_STATUS_LEN) return fail(400, "한마디는 " + MAX_STATUS_LEN + "자 이하로 입력해 주세요.");
+      if (typeof src.moodText === "string" && src.moodText.trim().length > MAX_MOOD_LEN) return fail(400, "오늘의 기분은 " + MAX_MOOD_LEN + "자 이하로 입력해 주세요.");
+      if (typeof src.ddayLabel === "string" && src.ddayLabel.trim().length > MAX_DDAY_LABEL_LEN) return fail(400, "디데이 이름은 " + MAX_DDAY_LABEL_LEN + "자 이하로 입력해 주세요.");
+      if (typeof src.ddayDate === "string" && src.ddayDate.trim() && !cleanYmd(src.ddayDate)) return fail(400, "디데이 날짜는 YYYY-MM-DD 형식으로 입력해 주세요.");
+      if (src.ogImage && (typeof src.ogImage !== "string" || src.ogImage.length > MAX_OG_CHARS || !DATA_URL_RE.test(src.ogImage))) return fail(400, "미리보기 이미지 형식이 올바르지 않거나 너무 커요.");
       if (src.minimi && !isImageData(src.minimi)) return fail(400, "미니미 사진 형식이 올바르지 않거나 너무 커요.");
       if (src.titleImage && !isImageData(src.titleImage)) return fail(400, "타이틀 이미지 형식이 올바르지 않거나 너무 커요.");
       if (src.cursorImage && !isImageData(src.cursorImage)) return fail(400, "커서 이미지 형식이 올바르지 않거나 너무 커요.");
@@ -954,7 +1013,8 @@ export async function onRequest(context) {
         if (visitRaw) { const d = JSON.parse(visitRaw); if (d.date === visit.date) visit.today = Number(d.count) || 0; }
         visit.total = Number(await redis(["GET", VISIT_TOTAL_KEY], env)) || 0;
       } catch (e) {}
-      return json({ ok: true, public: { ...clean, visit } });
+      const { ogImage: savedOgImage, ...pubOut } = clean;
+      return json({ ok: true, public: { ...pubOut, ogImageSet: !!savedOgImage, visit } });
     }
 
     if (method === "POST" && action === "save-photo") {
