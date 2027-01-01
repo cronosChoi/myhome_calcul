@@ -45,6 +45,13 @@ const IDS_KEY = "myhome:board:ids";
 const ITEM_PREFIX = "myhome:board:item:";
 const RATE_PREFIX = "myhome:board:rl:";
 
+// ── 임시 잠금 스위치 ───────────────────────────────────────────────
+// true 이면 모든 쓰기(POST/PATCH/DELETE/PUT)를 503으로 차단한다.
+// 기존 Redis 데이터(myhome:board:*)는 삭제·수정하지 않으며 GET 조회만 그대로 유지한다.
+// 게시판을 다시 열 때는 board.html 의 BOARD_LOCKED 와 이 값을 함께 false 로 바꾼다.
+const BOARD_LOCKED = true;
+const BOARD_LOCKED_ERROR = "품목 교환 게시판은 현재 임시 잠금 상태예요.";
+
 const MAX_BODY_BYTES = 16 * 1024;       // POST 본문 상한 16KB
 const MAX_NICK_LEN = 24;
 const MAX_NAME_LEN = 32;
@@ -186,6 +193,11 @@ export async function onRequest(context) {
 
   if (method === "OPTIONS") return empty(204, { Allow: "GET, POST, PATCH, DELETE, OPTIONS" });
 
+  // 임시 잠금 중에는 모든 쓰기 요청을 503으로 차단 (데이터는 그대로 보존)
+  if (BOARD_LOCKED && (method === "POST" || method === "PATCH" || method === "DELETE" || method === "PUT")) {
+    return json({ ok: false, locked: true, error: BOARD_LOCKED_ERROR }, 503);
+  }
+
   try {
     if (method === "GET") return await handleGet(url, env);
     if (method === "POST") return await handlePost(request, env);
@@ -204,10 +216,10 @@ async function handleGet(url, env) {
   if (!STATUS_QUERY.includes(statusFilter)) return fail(400, "status는 open, reserved, done, all 중 하나여야 합니다.");
 
   const total = Number(await redis(["LLEN", IDS_KEY], env)) || 0;
-  if (!total) return json({ ok: true, total: 0, count: 0, items: [] });
+  if (!total) return json({ ok: true, locked: BOARD_LOCKED, total: 0, count: 0, items: [] });
 
   const ids = (await redis(["LRANGE", IDS_KEY, "0", String(limit - 1)], env)) || [];
-  if (!ids.length) return json({ ok: true, total, count: 0, items: [] });
+  if (!ids.length) return json({ ok: true, locked: BOARD_LOCKED, total, count: 0, items: [] });
 
   const raws = (await redis(["MGET", ...ids.map(x => ITEM_PREFIX + x)], env)) || [];
   const items = [];
@@ -224,7 +236,7 @@ async function handleGet(url, env) {
     if (statusFilter === "done" && pub.status !== "done") continue;
     items.push(pub);
   }
-  return json({ ok: true, total, count: items.length, items });
+  return json({ ok: true, locked: BOARD_LOCKED, total, count: items.length, items });
 }
 
 async function handlePost(request, env) {

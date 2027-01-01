@@ -304,9 +304,63 @@
       max-width: 88vw; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.2);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- 임시 잠금 화면 (BOARD_LOCKED = true 일 때만 표시) ---------- */
+    .lock-screen { display: none; }
+    .board-locked header.top, .board-locked main, .board-locked .fab { display: none !important; }
+    .board-locked .lock-screen {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; min-height: 100dvh; padding: 26px 18px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(196, 210, 191, .5), transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(239, 231, 216, .9), transparent 46%),
+        var(--bg);
+    }
+    .lock-card {
+      width: min(100%, 420px); background: var(--card);
+      border: 1.5px solid var(--border); border-radius: 26px;
+      padding: 34px 22px 24px; text-align: center;
+      box-shadow: 0 14px 36px rgba(60, 40, 20, .1);
+    }
+    .lock-icon {
+      width: 92px; height: 92px; margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 46px; line-height: 1;
+      background: var(--soft); border: 1.5px solid var(--border); border-radius: 50%;
+      animation: lockFloat 2.8s ease-in-out infinite;
+    }
+    @keyframes lockFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .lock-card h1 {
+      margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35;
+    }
+    .lock-desc {
+      margin: 14px 0 0; font-size: 14px; font-weight: 600; line-height: 1.7; opacity: .88;
+    }
+    .lock-sub { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; opacity: .62; }
+    .lock-btn {
+      width: 100%; margin-top: 22px; padding: 13px 16px;
+      font-size: 15px; border-radius: 14px; text-decoration: none;
+    }
+    @media (prefers-reduced-motion: reduce) { .lock-icon { animation: none; } }
   </style>
+  <script>
+    /* 🔒 게시판 임시 잠금 스위치 — false 로 바꾸면 게시판이 곧바로 다시 열려요 (functions/api/board.js 의 BOARD_LOCKED 도 함께) */
+    const BOARD_LOCKED = true;
+    if (BOARD_LOCKED) document.documentElement.classList.add("board-locked");
+  </script>
 </head>
 <body>
+
+<!-- ---------- 임시 잠금 화면 ---------- -->
+<section id="lockScreen" class="lock-screen" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <div class="lock-icon" aria-hidden="true">🔒</div>
+    <h1 id="lockTitle">🔒 품목 교환 게시판 임시 휴식 중</h1>
+    <p class="lock-desc">이용 방법 안내를 정리하기 위해 잠시 잠가 두었어요.<br />기존에 올린 글은 안전하게 보관되어 있으니 걱정하지 마세요!</p>
+    <p class="lock-sub">계산기는 지금도 그대로 이용할 수 있어요 🌿</p>
+    <a class="btn primary lock-btn" href="/">← 마이홈 계산기로 돌아가기</a>
+  </div>
+</section>
 
 <header class="top">
   <div class="top-inner">
@@ -1436,6 +1490,10 @@
      시작
      ========================================================= */
   async function init() {
+    if (BOARD_LOCKED) {
+      document.title = "🔒 품목 교환 게시판 임시 휴식 중 - 놀러와! 마이홈 계산기";
+      return; // 잠금 중에는 목록 조회·이벤트 연결·모달 열기를 하지 않음
+    }
     favs = loadLS(LS_FAVS, []);
     if (!Array.isArray(favs)) favs = [];
     myApps = loadLS(LS_APPS, []);
