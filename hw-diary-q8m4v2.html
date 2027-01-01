@@ -456,13 +456,42 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .bgm-pop .bgm-vol { width: 100%; }
 .bgm-pop .bgm-vol button { width: 26px; height: 26px; font-size: 12px; }
 
-@media (max-width: 520px) {
-  .inner-head { padding: 9px 9px; gap: 6px; }
+/* ── 🧭 다이어리 문 안 상단 헤더: 프로필 줄 + 12종 툴바 (TODAY/TOTAL → 날짜·시계 → 디데이 → 하트 → BGM → 방명록 → 맞친구 → 협회원 → 협회 → 냥시 문의 → 다크/라이트 → 문 닫기) ── */
+.inner-head { flex-direction: column; align-items: stretch; gap: 8px; }
+.inner-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 5px; position: relative; min-width: 0; padding-top: 4px; }
+.inner-toolbar .it-pill { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; padding: 4px 9px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--bg2); color: var(--text-soft); font-size: 11px; font-weight: 700; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inner-toolbar .it-visit b { color: var(--accent); font-weight: 800; }
+.inner-toolbar .it-sep { opacity: .45; margin: 0 1px; }
+.inner-toolbar .it-clock .it-date { font-weight: 700; color: var(--text-soft); }
+.inner-toolbar .it-clock .it-time { font-weight: 800; color: var(--text); letter-spacing: .02em; }
+.inner-toolbar .it-dday { flex: 0 0 auto; font-size: 10.5px; padding: 2px 8px; line-height: 1.45; }
+.inner-toolbar .fw-dday-label { max-width: 58px; }
+.inner-toolbar .it-heart { flex: 0 0 auto; align-self: center; padding: 3px 10px; gap: 3px; font-size: 12px; line-height: 1.25; }
+.inner-toolbar .it-heart .fw-heart-ic { font-size: 12.5px; }
+.inner-toolbar .head-ic, .inner-toolbar .tb-btn { position: relative; flex: 0 0 auto; width: 30px; height: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--border); border-radius: 9px; background: var(--paper); color: var(--text); font-size: 14px; font-weight: 700; line-height: 1; }
+.inner-toolbar .head-ic:hover, .inner-toolbar .tb-btn:hover { background: var(--line); }
+.inner-toolbar .tb-dark, .inner-toolbar .tb-lock { position: relative; flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; line-height: 1; }
+.inner-toolbar .tb-lock { background: var(--text); color: var(--bg); border-color: var(--text); }
+html[data-theme="dark"] .inner-toolbar .tb-lock { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.inner-toolbar .tb-badge { position: absolute; top: -5px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 999px; background: var(--line); color: var(--text-soft); font-size: 9px; font-weight: 800; line-height: 1; box-shadow: 0 0 0 1.5px var(--card); pointer-events: none; }
+.inner-toolbar .tb-badge.has { background: var(--accent); color: var(--on-accent); }
+.inner-toolbar .tb-badge[hidden] { display: none !important; }
+.inner-toolbar .it-break { display: none; }
+
+@media (max-width: 520px) { 
+  /* 390px: 위줄 = TODAY/TOTAL · 날짜·시계 · 디데이 · 하트, 아래줄 = 아이콘 버튼 8종 */
+  .inner-toolbar .it-break { display: block; flex: 0 0 100%; height: 0; margin: 0; padding: 0; }
+  .inner-head { padding: 9px 9px; gap: 7px; }
   .inner-profile { gap: 7px; }
-  .inner-actions { gap: 4px; }
-  .inner-actions .head-ic { width: 26px; height: 26px; font-size: 13px; border-radius: 8px; }
-  .inner-actions .dark-btn { padding: 6px 8px; font-size: 12px; }
-  .inner-actions .lock-btn { padding: 7px 9px; font-size: 12px; }
+  .inner-toolbar { gap: 4px 3px; padding-top: 4px; }
+  .inner-toolbar .it-pill { font-size: 9.5px; padding: 3px 5px; gap: 3px; }
+  .inner-toolbar .it-dday { font-size: 9px; padding: 2px 6px; gap: 2px; }
+  .inner-toolbar .fw-dday-label { max-width: 36px; }
+  .inner-toolbar .it-heart { padding: 2px 6px; font-size: 10.5px; gap: 2px; }
+  .inner-toolbar .it-heart .fw-heart-ic { font-size: 11px; }
+  .inner-toolbar .head-ic, .inner-toolbar .tb-btn, .inner-toolbar .tb-dark, .inner-toolbar .tb-lock { width: 32px; height: 32px; font-size: 14px; border-radius: 10px; }
+  .inner-toolbar .tb-lock { font-size: 13px; }
+  .inner-toolbar .tb-badge { top: -4px; right: -4px; min-width: 13px; height: 13px; font-size: 8.5px; padding: 0 3px; }
 }
 
 /* ── 💬 냥시에게 문의하기 모달 ── */
@@ -540,17 +569,26 @@ html body input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; 
 html body input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--line); border: 1px solid var(--border); }
 html body input[type="range"]::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--accent); }
 html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
-/* ── 달력 날짜 점프 (년·월·일 직접 선택) ── */
-.cal-jump { display: grid; grid-template-columns: 98px 80px minmax(0, 1fr) auto auto; grid-template-areas: "year month date go today"; gap: 6px; align-items: center; margin-bottom: 8px; }
+/* ── 달력 날짜 점프 (년·월 선택 + 달력 아이콘 버튼으로 날짜 선택) ── */
+.cal-jump { display: grid; grid-template-columns: 98px 80px auto auto auto; grid-template-areas: "year month date go today"; gap: 6px; align-items: center; margin-bottom: 8px; }
 .cal-jump .cj-year { grid-area: year; }
 .cal-jump .cj-month { grid-area: month; }
-.cal-jump .cj-date { grid-area: date; }
+.cal-jump .cj-date-btn { grid-area: date; }
 .cal-jump .cj-go { grid-area: go; }
 .cal-jump .cj-today { grid-area: today; }
-.cal-jump .cal-jump-sel, .cal-jump .cal-jump-date { min-width: 0; width: 100%; padding: 7px 8px; font-size: calc(13px * var(--fs, 1)); font-weight: 700; }
+.cal-jump .cal-jump-sel { min-width: 0; width: 100%; padding: 7px 8px; font-size: calc(13px * var(--fs, 1)); font-weight: 700; }
+.cal-jump .cj-date-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 100%; min-height: 34px; padding: 0; border: 1.5px solid var(--border); border-radius: 11px; background: var(--paper); color: var(--text); cursor: pointer; overflow: hidden; }
+.cal-jump .cj-date-btn:hover { background: var(--line); }
+.cal-jump .cj-date-btn:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent); }
+.cal-jump .cj-date-btn .cj-cal-ic { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; line-height: 1; pointer-events: none; color: var(--text); }
+.cal-jump .cj-date-btn .cj-cal-ic svg { width: 20px; height: 20px; display: block; }
+.cal-jump .cj-date-btn input.cj-date { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; font-size: 16px; }
 .cal-jump .btn { align-self: stretch; }
 @media (max-width: 520px) {
-  .cal-jump { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; grid-template-areas: "year month go today" "date date date date"; }
+  .cal-jump { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto; grid-template-areas: "year month date go today"; gap: 4px; }
+  .cal-jump .cal-jump-sel { padding: 7px 5px; font-size: calc(12px * var(--fs, 1)); }
+  .cal-jump .btn.small { padding: 6px 7px; font-size: calc(11.5px * var(--fs, 1)); }
+  .cal-jump .cj-date-btn { width: 36px; }
 }
 /* ── 일정 파스텔 아이콘 선택 팔레트 ── */
 .icon-field { margin: 0 0 8px; }
@@ -587,14 +625,16 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 .fw-mood .fw-v { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fw-mood .fw-heartmark { color: #EC87A9; flex: 0 0 auto; }
 .fw-mood[hidden] { display: none !important; }
-.fw-clock { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; padding: 5px 9px 6px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg2); line-height: 1.15; }
-.fw-clock .fw-time { font-size: 16px; font-weight: 800; letter-spacing: .01em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.fw-clock .fw-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; min-width: 0; }
+/* 시계 카드: 첫 줄 「날짜  시계」 · 둘째 줄 「디데이」 (한 칸 안에서) */
+.fw-clock { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; width: 100%; box-sizing: border-box; padding: 5px 8px 6px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg2); line-height: 1.15; }
+.fw-clock .fw-clock-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; width: 100%; white-space: nowrap; }
+.fw-clock .fw-time { font-size: 15px; font-weight: 800; letter-spacing: .01em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fw-clock .fw-date { font-size: 10px; font-weight: 700; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.fw-dday { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; overflow: hidden; }
+.fw-dday { display: inline-flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; overflow: hidden; }
 .fw-dday[hidden] { display: none !important; }
 .fw-dday .fw-dday-label { max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
 .fw-dday .fw-dday-label[hidden] { display: none !important; }
+.fw-clock > .fw-dday { align-self: stretch; min-width: 0; }
 .fw-heart { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: stretch; border: 1.5px solid color-mix(in srgb, #F6A9BC 75%, var(--border)); border-radius: 999px; background: color-mix(in srgb, #FFD9E5 45%, var(--card)); color: #D2608A; padding: 5px 10px; font-size: 13px; font-weight: 800; line-height: 1.2; box-shadow: 0 4px 10px -8px var(--shadow); transition: transform .12s ease, background .15s ease; transform-origin: center; }
 html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, var(--card)); color: #FFC0D6; border-color: color-mix(in srgb, #F6A9BC 55%, var(--border)); }
 .fw-heart:hover { background: color-mix(in srgb, #FFC7DA 55%, var(--card)); }
@@ -612,15 +652,13 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
 @media (max-width: 480px) {
   .profile-row { grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; }
   .front-widgets { grid-column: 1 / -1; grid-row: 2; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-  .fw-mood { order: 1; flex: 1 1 96px; padding: 4px 9px 5px; flex-direction: row; align-items: center; gap: 4px; }
-  .fw-mood .fw-v { font-size: 11.5px; }
-  .fw-heart { order: 2; flex: 0 0 auto; align-self: auto; padding: 4px 11px; }
-  .fw-clock { order: 3; flex: 0 1 auto; flex-direction: row; align-items: center; gap: 6px; padding: 4px 9px 5px; }
-  .fw-clock .fw-time { font-size: 14px; }
-  .fw-clock .fw-sub { gap: 2px 4px; }
-  /* 디데이 배지가 보이면 시계는 아래 줄 전체 폭으로 내려가 하트가 외롭게 줄바꿈되지 않게 한다 */
-  .front-widgets:has(.fw-dday:not([hidden])) .fw-clock { flex: 1 1 100%; }
-  .front-widgets:has(.fw-dday:not([hidden])) .fw-sub { flex: 1 1 auto; justify-content: flex-end; }
+  .front-widgets > .fw-mood { order: 1; flex: 1 1 96px; padding: 4px 9px 5px; flex-direction: row; align-items: center; gap: 4px; }
+  .front-widgets > .fw-mood .fw-v { font-size: 11.5px; }
+  .front-widgets > .fw-heart { order: 2; flex: 0 0 auto; align-self: auto; padding: 4px 11px; }
+  .front-widgets > .fw-clock { order: 3; flex: 0 1 auto; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 9px 5px; }
+  .front-widgets > .fw-clock .fw-time { font-size: 14px; }
+  /* 디데이 배지가 보이면 시계 카드는 아래 줄 전체 폭으로 내려간다 (첫 줄 날짜·시계 / 둘째 줄 디데이) */
+  .front-widgets:has(.fw-dday:not([hidden])) > .fw-clock { flex: 1 1 100%; }
 }
 
 /* ── 🔗 설정: 링크 공유 미리보기(og:image) 카드 ── */
@@ -643,7 +681,6 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
       <div class="front-card-top">
         <button type="button" class="dark-btn" id="frontDark" data-act="dark">🌙 다크</button>
       </div>
-      <div class="front-badge" id="frontBadge" hidden><img id="frontBadgeImg" alt="타이틀 이미지" draggable="false"></div>
       <div class="profile-row">
         <div class="minimi-frame" id="frontMinimi"><span class="minimi-heart">♡</span></div>
         <div class="profile-main">
@@ -659,12 +696,12 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
             <span class="fw-k">오늘의 기분</span>
             <span class="fw-v"><span class="fw-heartmark" aria-hidden="true">♡</span><span id="fwMoodText"></span></span>
           </div>
-          <div class="fw-clock" role="timer" aria-label="한국시간 시계와 디데이">
-            <span class="fw-time" id="fwClockTime">--:--</span>
-            <span class="fw-sub">
+          <div class="fw-clock" role="timer" aria-label="한국시간 날짜와 시계, 디데이">
+            <div class="fw-clock-row">
               <span class="fw-date" id="fwClockDate"></span>
-              <span class="fw-dday" id="fwDday" hidden><span class="fw-dday-label" id="fwDdayLabel"></span><b id="fwDdayValue"></b></span>
-            </span>
+              <span class="fw-time" id="fwClockTime">--:--</span>
+            </div>
+            <span class="fw-dday" id="fwDday" hidden><span class="fw-dday-label" id="fwDdayLabel"></span><b id="fwDdayValue"></b></span>
           </div>
           <button type="button" class="fw-heart" id="frontHeartBtn" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)">
             <span class="fw-heart-ic" id="frontHeartIc" aria-hidden="true">♡</span><b id="frontHeartCount">0</b>
@@ -721,12 +758,22 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
           <div class="inner-status" id="innerStatus"></div>
         </div>
       </div>
-      <div class="inner-actions">
-        <button type="button" class="icon-btn head-ic" data-act="guest-open" aria-label="방명록" title="방명록">💌</button>
-        <button type="button" class="icon-btn head-ic head-bgm" id="innerBgmBtn" data-act="bgm-toggle" aria-label="BGM 조절" title="BGM 조절" aria-expanded="false" aria-controls="innerBgmPanel">🎵</button>
-        <button type="button" class="icon-btn head-ic head-nyangsi" data-act="inquiry-open" aria-label="냥시에게 문의하기" title="냥시에게 문의하기"><img class="nyangsi-icon sm" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false"></button>
-        <button type="button" class="dark-btn" id="innerDark" data-act="dark">🌙</button>
-        <button type="button" class="lock-btn" id="lockBtn" data-act="lock">🔒 문 닫기</button>
+      <div class="inner-toolbar" id="innerToolbar" role="toolbar" aria-label="다이어리 상단 메뉴">
+        <span class="it-pill it-visit" data-tb="visit" title="오늘 방문 · 전체 방문"><span>TODAY <b id="iToday">0</b></span><span class="it-sep" aria-hidden="true">|</span><span>TOTAL <b id="iTotal">0</b></span></span>
+        <span class="it-pill it-clock" data-tb="clock" role="timer" aria-label="한국시간 날짜와 시계"><span class="it-date" id="iClockDate"></span><span class="it-time" id="iClockTime">--:--</span></span>
+        <span class="fw-dday it-dday" id="iDday" data-tb="dday" hidden><span class="fw-dday-label" id="iDdayLabel"></span><b id="iDdayValue"></b></span>
+        <button type="button" class="fw-heart it-heart" id="innerHeartBtn" data-tb="heart" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)" title="하트 누르기">
+          <span class="fw-heart-ic" id="innerHeartIc" aria-hidden="true">♡</span><b id="innerHeartCount">0</b>
+        </button>
+        <span class="it-break" aria-hidden="true"></span>
+        <button type="button" class="icon-btn head-ic head-bgm" id="innerBgmBtn" data-tb="bgm" data-act="bgm-toggle" aria-label="BGM 조절" title="BGM 조절" aria-expanded="false" aria-controls="innerBgmPanel">🎵</button>
+        <button type="button" class="icon-btn head-ic head-guest" id="innerGuestBtn" data-tb="guest" data-act="guest-open" aria-label="방명록" title="방명록">💌<span class="tb-badge" id="innerGuestBadge" hidden>0</span></button>
+        <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-friend_seek" data-tb="friend" data-act="board-open" data-cat="friend_seek" aria-label="맞친구해요 게시판" title="맞친구해요">🤝<span class="tb-badge" id="innerBoardBadge-friend_seek" title="맞친구해요 글 수">0</span></button>
+        <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-member_seek" data-tb="member" data-act="board-open" data-cat="member_seek" aria-label="협회원구해요 게시판" title="협회원구해요">🙋<span class="tb-badge" id="innerBoardBadge-member_seek" title="협회원구해요 글 수">0</span></button>
+        <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-guild_seek" data-tb="guild" data-act="board-open" data-cat="guild_seek" aria-label="협회구해요 게시판" title="협회구해요">🏰<span class="tb-badge" id="innerBoardBadge-guild_seek" title="협회구해요 글 수">0</span></button>
+        <button type="button" class="icon-btn head-ic head-nyangsi" data-tb="inquiry" data-act="inquiry-open" aria-label="냥시에게 문의하기" title="냥시에게 문의하기"><img class="nyangsi-icon sm" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false"></button>
+        <button type="button" class="dark-btn tb-dark" id="innerDark" data-tb="dark" data-act="dark" aria-label="다크모드 / 라이트모드 전환" title="다크모드 / 라이트모드">🌙</button>
+        <button type="button" class="lock-btn tb-lock" id="lockBtn" data-tb="lock" data-act="lock" aria-label="문 닫기" title="문 닫기">🔒</button>
         <div class="bgm-pop" id="innerBgmPanel" hidden role="group" aria-label="BGM 조절">
           <div class="bgm-pop-head">
             <span class="bgm-pop-title">🎵 BGM</span>
@@ -1444,17 +1491,7 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     document.title = pub.title || '환영이의 미니 다이어리';
     $('#frontTitle').textContent = pub.title || '환영이의 미니 다이어리';
     $('#frontStatus').textContent = pub.status || '';
-    const badge = $('#frontBadge');
-    if (badge) {
-      const ti = pub.titleImage || '';
-      if (ti) { $('#frontBadgeImg').src = ti; badge.hidden = false; } else { $('#frontBadgeImg').removeAttribute('src'); badge.hidden = true; }
-    }
-    const visit = pub.visit || { today: 0, total: 0 };
-    const vm = pub.visitManual && typeof pub.visitManual === 'object' ? pub.visitManual : {};
-    const vToday = vm.today != null ? vm.today : visit.today;
-    const vTotal = vm.total != null ? vm.total : visit.total;
-    $('#vToday').textContent = Number(vToday || 0).toLocaleString('ko-KR');
-    $('#vTotal').textContent = Number(vTotal || 0).toLocaleString('ko-KR');
+    renderVisitCounts(pub);
     const minimi = pub.minimi || '';
     $('#frontMinimi').innerHTML = minimi ? '<img src="' + minimi + '" alt="미니미">' : '<span class="minimi-heart">♡</span>';
     renderFrontBgm();
@@ -1474,15 +1511,26 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
       return { year: String(d.getFullYear()), month: pad2(d.getMonth() + 1), day: pad2(d.getDate()), hour: pad2(d.getHours()), minute: pad2(d.getMinutes()) };
     }
   }
+  /* TODAY / TOTAL — 문 앞 프로필과 문 안 상단 툴바에 같은 숫자를 반영 */
+  function renderVisitCounts(pub) {
+    pub = pub || S.pub || DEFAULT_PUBLIC;
+    const visit = pub.visit || { today: 0, total: 0 };
+    const vm = pub.visitManual && typeof pub.visitManual === 'object' ? pub.visitManual : {};
+    const vToday = vm.today != null ? vm.today : visit.today;
+    const vTotal = vm.total != null ? vm.total : visit.total;
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = Number(val || 0).toLocaleString('ko-KR'); };
+    set('vToday', vToday); set('vTotal', vTotal); set('iToday', vToday); set('iTotal', vTotal);
+  }
   function renderFrontClock() {
-    const tEl = $('#fwClockTime'), dEl = $('#fwClockDate');
-    if (!tEl && !dEl) return;
     const p = kstNowParts();
-    if (tEl) tEl.textContent = p.hour + ':' + p.minute;
-    if (dEl) {
-      const ymd = p.year + '-' + p.month + '-' + p.day;
-      dEl.textContent = p.month + '.' + p.day + ' (' + weekdayKR(ymd) + ')';
-    }
+    const dateTxt = p.month + '.' + p.day + ' (' + weekdayKR(p.year + '-' + p.month + '-' + p.day) + ')';
+    const timeTxt = p.hour + ':' + p.minute;
+    const tEl = $('#fwClockTime'), dEl = $('#fwClockDate');
+    if (tEl) tEl.textContent = timeTxt;
+    if (dEl) dEl.textContent = dateTxt;
+    const itEl = $('#iClockTime'), idEl = $('#iClockDate');
+    if (itEl) itEl.textContent = timeTxt;
+    if (idEl) idEl.textContent = dateTxt;
   }
   let fwClockTimer = 0;
   function startFrontClock() {
@@ -1490,48 +1538,51 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     if (fwClockTimer) clearInterval(fwClockTimer);
     fwClockTimer = setInterval(renderFrontClock, 1000);
   }
+  function paintDday(idWrap, idLabel, idVal, pub) {
+    const dEl = document.getElementById(idWrap), dl = document.getElementById(idLabel), dv = document.getElementById(idVal);
+    if (!dEl || !dv) return;
+    const ddRaw = String(pub.ddayDate || '').trim();
+    const dd = /^\d{4}-\d{2}-\d{2}$/.test(ddRaw) ? ddRaw : '';
+    if (!dd) { dEl.hidden = true; return; }
+    const diff = daysBetween(todaySeoul(), dd);
+    const txt = diff > 0 ? ('D-' + diff) : (diff < 0 ? ('D+' + (-diff)) : 'D-Day');
+    const label = String(pub.ddayLabel || '').trim().slice(0, DDAY_LABEL_MAX);
+    if (dl) { dl.textContent = label; dl.hidden = !label; }
+    dv.textContent = txt;
+    dEl.hidden = false;
+    dEl.title = (label ? label + ' ' : '') + txt + ' · ' + dd;
+    dEl.setAttribute('aria-label', (label ? label + ' ' : '') + txt);
+  }
   function renderFrontWidgets(pub) {
     pub = pub || S.pub || DEFAULT_PUBLIC;
     const moodWrap = $('#fwMood'), moodTx = $('#fwMoodText');
     const mt = String(pub.moodText == null ? '설렘' : pub.moodText).trim().slice(0, MOOD_MAX);
     if (moodWrap) moodWrap.hidden = !mt;
     if (moodTx) moodTx.textContent = mt;
-    const dEl = $('#fwDday'), dl = $('#fwDdayLabel'), dv = $('#fwDdayValue');
-    const ddRaw = String(pub.ddayDate || '').trim();
-    const dd = /^\d{4}-\d{2}-\d{2}$/.test(ddRaw) ? ddRaw : '';
-    if (dEl && dv) {
-      if (!dd) { dEl.hidden = true; }
-      else {
-        const diff = daysBetween(todaySeoul(), dd);
-        const txt = diff > 0 ? ('D-' + diff) : (diff < 0 ? ('D+' + (-diff)) : 'D-Day');
-        const label = String(pub.ddayLabel || '').trim().slice(0, DDAY_LABEL_MAX);
-        if (dl) { dl.textContent = label; dl.hidden = !label; }
-        dv.textContent = txt;
-        dEl.hidden = false;
-        dEl.title = (label ? label + ' ' : '') + txt + ' · ' + dd;
-        dEl.setAttribute('aria-label', (label ? label + ' ' : '') + txt);
-      }
-    }
+    /* 디데이: 문 앞 시계 카드와 문 안 상단 툴바에 같은 값을 반영 */
+    paintDday('fwDday', 'fwDdayLabel', 'fwDdayValue', pub);
+    paintDday('iDday', 'iDdayLabel', 'iDdayValue', pub);
     updateHeartUi(false);
   }
   function likedTodaySeoul() {
     try { return localStorage.getItem(LIKE_LS_KEY) === todaySeoul(); } catch (e) { return false; }
   }
-  function updateHeartUi(justLiked) {
-    const btn = $('#frontHeartBtn'), ic = $('#frontHeartIc'), cnt = $('#frontHeartCount');
+  function updateHeartUi(justLiked, popBtn) {
     const liked = likedTodaySeoul();
     const n = Math.max(0, Math.floor(Number(S.likes) || 0));
-    if (cnt) cnt.textContent = n.toLocaleString('ko-KR');
-    if (btn) {
-      btn.classList.toggle('is-liked', liked);
-      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
-      btn.setAttribute('aria-label', liked ? '오늘 하트를 눌렀어요 (총 ' + n + '개)' : '하트 누르기 (좋아요)');
-    }
-    if (ic) ic.textContent = liked ? '♥' : '♡';
-    if (justLiked && btn) {
-      btn.classList.remove('fw-pop'); void btn.offsetWidth; btn.classList.add('fw-pop');
-      setTimeout(() => btn.classList.remove('fw-pop'), 650);
-      heartBurst(btn);
+    [[$('#frontHeartBtn'), $('#frontHeartIc'), $('#frontHeartCount')], [$('#innerHeartBtn'), $('#innerHeartIc'), $('#innerHeartCount')]].forEach(([btn, ic, cnt]) => {
+      if (cnt) cnt.textContent = n.toLocaleString('ko-KR');
+      if (btn) {
+        btn.classList.toggle('is-liked', liked);
+        btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+        btn.setAttribute('aria-label', liked ? '오늘 하트를 눌렀어요 (총 ' + n + '개)' : '하트 누르기 (좋아요)');
+      }
+      if (ic) ic.textContent = liked ? '♥' : '♡';
+    });
+    if (justLiked && popBtn) {
+      popBtn.classList.remove('fw-pop'); void popBtn.offsetWidth; popBtn.classList.add('fw-pop');
+      setTimeout(() => popBtn.classList.remove('fw-pop'), 650);
+      heartBurst(popBtn);
     }
   }
   function heartBurst(btn) {
@@ -1546,28 +1597,29 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     });
   }
   let likeBusy = false;
-  async function clickFrontHeart() {
+  async function clickFrontHeart(srcBtn) {
     if (likedTodaySeoul()) {
       toast('오늘은 이미 하트를 눌렀어요 ♡ 내일 또 눌러 주세요!');
       return;
     }
     if (likeBusy) return;
     likeBusy = true;
-    const btn = $('#frontHeartBtn'); if (btn) btn.disabled = true;
+    const btns = [$('#frontHeartBtn'), $('#innerHeartBtn')].filter(Boolean);
+    btns.forEach((b) => { b.disabled = true; });
     let r = null, d = null;
     try {
       r = await fetch('/api/hw-diary?action=like', { method: 'POST', cache: 'no-store' });
       try { d = await r.json(); } catch (e) { d = null; }
     } catch (e) { r = null; d = null; }
     likeBusy = false;
-    if (btn) btn.disabled = false;
+    btns.forEach((b) => { b.disabled = false; });
     if (!r || !r.ok || !d || !d.ok) {
       toast((d && d.error) || '하트를 누르지 못했어요. 잠시 후 다시 시도해 주세요.');
       return;
     }
     S.likes = Math.max(0, Math.floor(Number(d.likes) || 0));
     try { localStorage.setItem(LIKE_LS_KEY, todaySeoul()); } catch (e) {}
-    updateHeartUi(true);
+    updateHeartUi(true, srcBtn || $('#frontHeartBtn'));
     toast('하트 감사해요! ♥');
   }
 
@@ -1809,6 +1861,10 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     $('#innerTitle').textContent = (S.pub && S.pub.title) || '환영이의 미니 다이어리';
     $('#innerStatus').textContent = (S.pub && S.pub.status) || '';
     $('#innerMinimi').innerHTML = (S.pub && S.pub.minimi) ? '<img src="' + S.pub.minimi + '" alt="">' : '♡';
+    /* 상단 툴바(TODAY/TOTAL · 날짜·시계 · 디데이 · 하트)도 문 앞과 같은 값으로 동기화 */
+    renderVisitCounts(S.pub || DEFAULT_PUBLIC);
+    renderFrontWidgets(S.pub || DEFAULT_PUBLIC);
+    renderFrontClock();
     updateDarkButtons();
   }
   async function loadState() {
@@ -1997,7 +2053,7 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
       '<div class="cal-jump" role="group" aria-label="달력 날짜 이동">' +
       '<select class="inp cal-jump-sel cj-year" id="calYear" aria-label="연도 선택">' + yearOpts + '</select>' +
       '<select class="inp cal-jump-sel cj-month" id="calMonth" aria-label="월 선택">' + monthOpts + '</select>' +
-      '<input class="inp cal-jump-date cj-date" type="date" id="calJumpDate" value="' + esc(S.calSel || S.today) + '" aria-label="날짜로 바로 이동" title="날짜를 고르고 이동을 누르면 그 날로 바로 이동해요">' +
+      '<label class="cj-date-btn" title="달력 아이콘을 눌러 날짜 선택 — 고르면 그 날로 바로 이동해요"><span class="cj-cal-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.6" y="5.4" width="16.8" height="14.8" rx="3.6" fill="color-mix(in srgb, var(--accent) 24%, var(--card))" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 9.8h16.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.4 3.4v3.6M15.6 3.4v3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.3" cy="13.2" r="1.1" fill="currentColor"/><circle cx="12" cy="13.2" r="1.1" fill="currentColor"/><circle cx="15.7" cy="13.2" r="1.1" fill="currentColor"/><circle cx="8.3" cy="16.8" r="1.1" fill="currentColor"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></svg></span><input class="cj-date" type="date" id="calJumpDate" value="' + esc(S.calSel || S.today) + '" aria-label="달력 아이콘: 날짜로 바로 이동"></label>' +
       '<button type="button" class="btn small ghost cj-go" data-act="cal-jump">이동</button>' +
       '<button type="button" class="btn small primary cj-today" data-act="cal-today">오늘</button>' +
       '</div>' +
@@ -2444,7 +2500,6 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     const fontOpts = FONT_PRESETS.map((p) => '<option value="' + p.id + '"' + (pub.font === p.id ? ' selected' : '') + '>' + esc(p.label) + '</option>').join('');
     const activePreset = Object.keys(THEME_PRESETS).find((k) => THEME_KEYS.every((key) => (normHex(THEME_PRESETS[k][key]) || '') === (normHex(th[key]) || '')));
     const mini = pub.minimi || '';
-    const tImg = pub.titleImage || '';
     const mood = pub.moodText == null ? '설렘' : pub.moodText;
     const ddLabel = pub.ddayLabel || '';
     const ddDate = pub.ddayDate || '';
@@ -2480,11 +2535,7 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
       '<div class="minimi-btns"><label class="file-btn small">📷 사진 선택<input type="file" id="setMinimiFile" accept="image/*" hidden></label>' +
       '<button type="button" class="btn small ghost" data-act="minimi-clear">지우기</button>' +
       '<div class="hint" id="minimiHint">최대 360px로 자동 압축돼요</div></div></div></div>' +
-      '<div class="fld"><span>타이틀(배지) 이미지 <span class="h-sub">제목 위에 동그랗게 보여요</span></span><div class="minimi-edit">' +
-      '<div class="minimi-preview badge-preview" id="titleImgPreview">' + (tImg ? '<img src="' + tImg + '" alt="타이틀 이미지">' : '<span>🖼</span>') + '</div>' +
-      '<div class="minimi-btns"><label class="file-btn small">📷 이미지 올리기<input type="file" id="setTitleImgFile" accept="image/*" hidden></label>' +
-      '<button type="button" class="btn small ghost" data-act="titleimg-clear">🗑 삭제</button>' +
-      '<div class="hint" id="titleImgHint">최대 256px 정사각으로 자동 압축돼요</div></div></div></div></div>' +
+      '</div>' +
 
       '<div class="set-sec"><h4 class="set-h">🔗 링크 공유 미리보기 (og:image · 1200×630)</h4>' +
       '<p class="hint" style="margin:0 0 8px;">카카오톡 등에 다이어리 링크를 공유할 때 보여지는 미리보기예요. <b>미니미 사진</b>과 지금 테마색으로 1200×630 카드를 자동으로 만들어요. 미니미 사진이 없으면 기본 미리보기가 보여요. (「💾 공개 메인 저장」을 누르면 링크 공유 미리보기에도 바로 반영돼요)</p>' +
@@ -2933,6 +2984,8 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     const n = Number(G.total) || 0;
     const el = document.getElementById('frontGuestBadge');
     if (el) { el.textContent = n ? String(n) : ''; el.hidden = !n; }
+    const ie = document.getElementById('innerGuestBadge');
+    if (ie) { ie.textContent = n ? String(n) : ''; ie.hidden = !n; ie.classList.toggle('has', n > 0); ie.title = '방명록 ' + n + '개'; }
     const tot = document.getElementById('guestTotal'); if (tot) tot.textContent = String(n);
   }
   function renderGuestList() {
@@ -3031,11 +3084,13 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
   let gbActive = '';
   function gbSetText(id, msg, isErr) { setGuestText(id, msg, isErr); }
   function gbUpdateBadge(key, n) {
-    const el = document.getElementById('frontBoardBadge-' + key); if (!el) return;
     const v = Math.max(0, Number(n) || 0);
-    el.textContent = String(v);
-    el.classList.toggle('has', v > 0);
-    el.title = ((GB_CFG[key] && GB_CFG[key].label) || '게시판') + ' 글 수 ' + v;
+    [document.getElementById('frontBoardBadge-' + key), document.getElementById('innerBoardBadge-' + key)].forEach((el) => {
+      if (!el) return;
+      el.textContent = String(v);
+      el.classList.toggle('has', v > 0);
+      el.title = ((GB_CFG[key] && GB_CFG[key].label) || '게시판') + ' 글 수 ' + v;
+    });
   }
   function gbRenderActive() {
     const key = gbActive, b = GB[key], cfg = GB_CFG[key];
@@ -3460,6 +3515,8 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
       case 'lock': lockDoor(); break;
       case 'dark': toggleDark(); break;
       case 'guest-open': openGuestbook(); break;
+      case 'board-open': openBoard(b.dataset.cat || ''); break;
+      case 'like': clickFrontHeart(b); break;
       case 'inquiry-open': openInquiry(); break;
       case 'bgm-toggle': toggleBgmPanel(); break;
       case 'bgm-play': case 'bgm-pause': case 'bgm-stop': case 'bgm-mute': bgmAct(act); break;
@@ -3673,12 +3730,6 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
         scheduleDiaryOgPreview();
         break;
       }
-      case 'titleimg-clear': {
-        if (S.pubDraft) S.pubDraft.titleImage = '';
-        const p = $('#titleImgPreview'); if (p) p.innerHTML = '<span>🖼</span>';
-        const h = $('#titleImgHint'); if (h) h.textContent = '타이틀 이미지를 삭제했어요 — 저장을 눌러 주세요';
-        break;
-      }
       case 'bgm-clear': {
         const inp = $('#setBgm'); if (inp) inp.value = '';
         if (S.pubDraft) S.pubDraft.bgmUrl = '';
@@ -3767,6 +3818,7 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     if (!t) return;
     const id = t.id || '';
     if (id === 'innerBgmVol') { bgmSetVolume(t.value, true); return; }
+    if (id === 'calJumpDate') { if (t.value) jumpToDate(t.value); return; }
     if (id === 'calYear' || id === 'calMonth') {
       const cur = parseYMD(S.calMonth + '-01');
       const ny = id === 'calYear' ? (parseInt(t.value, 10) || cur.y) : cur.y;
@@ -3818,20 +3870,6 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
           const h = $('#minimiHint'); if (h) h.textContent = '미니미 사진을 준비했어요 — 저장을 눌러 주세요 (' + fmtBytes(Math.round(data.length * 0.75)) + ')';
           scheduleDiaryOgPreview();
         } catch (err) { toast(err.message || '미니미 사진을 읽지 못했어요.'); }
-      })();
-      return;
-    }
-    if (id === 'setTitleImgFile') {
-      const file = t.files && t.files[0]; t.value = '';
-      if (!file || !S.pubDraft) return;
-      (async () => {
-        try {
-          const data = await compressImageFile(file, 256, true, 0.88);
-          if (data.length > 850000) { toast('이미지가 너무 커요. 다른 이미지로 시도해 주세요.'); return; }
-          S.pubDraft.titleImage = data;
-          const p = $('#titleImgPreview'); if (p) p.innerHTML = '<img src="' + data + '" alt="타이틀 이미지">';
-          const h = $('#titleImgHint'); if (h) h.textContent = '✅ 타이틀 이미지를 준비했어요 — 저장을 눌러 주세요 (' + fmtBytes(Math.round(data.length * 0.75)) + ')';
-        } catch (err) { toast(err.message || '이미지를 읽지 못했어요.'); }
       })();
       return;
     }

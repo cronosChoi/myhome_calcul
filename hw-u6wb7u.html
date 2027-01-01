@@ -4081,12 +4081,15 @@ html body { overflow-x: hidden; }
   padding: 14px 18px 10px;
 }
 
-/* 상단 TODAY / TOTAL · TODAY IS... */
+/* 상단 TODAY / TOTAL · 한국시간 날짜·시계 */
 .hw-cy-topbar { display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 2px 6px 10px; font-size: calc(13.5px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.4; flex-wrap: wrap; }
 .hw-cy-counts { display: inline-flex; align-items: center; gap: 6px; letter-spacing: .02em; }
 .hw-cy-counts b { color: var(--accent-hover); font-weight: 800; }
 .hw-cy-sep { opacity: .5; }
 .hw-cy-todayis { letter-spacing: .03em; }
+.hw-cy-clock { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--paper-2); color: var(--text); line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 2px 0 var(--border-soft); }
+.hw-cy-clock .hw-clock-date { font-weight: 700; color: var(--text-soft); }
+.hw-cy-clock .hw-clock-time { font-weight: 800; color: var(--accent-hover); letter-spacing: .02em; }
 
 /* 3단 레이아웃 — 가운데 계산기, 양옆 스티커 꾸미기 여백 */
 /* 양옆 사이드(왼쪽 미니미 카드 vs 오른쪽 냥시에게 문의하기)가 위·아래 라인에 딱 맞게 늘어나도록
@@ -4356,7 +4359,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       '<div id="hwCyFrame" class="hw-cy-frame">' +
         '<div class="hw-cy-topbar">' +
           '<div class="hw-cy-counts"><span id="hwTodayCount">TODAY 0</span><span class="hw-cy-sep">|</span><span id="hwTotalCount">TOTAL 0</span></div>' +
-          '<div class="hw-cy-todayis" id="hwTodayIs">TODAY IS... ♡</div>' +
+          '<div class="hw-cy-todayis hw-cy-clock" id="hwTodayIs" role="timer" aria-label="한국시간 날짜와 시계"><span class="hw-clock-date" id="hwClockDate">----.--.--</span><span class="hw-clock-time" id="hwClockTime">--:--</span></div>' +
         '</div>' +
         '<div class="hw-cy-grid">' +
           '<aside class="hw-cy-side hw-cy-left" aria-label="왼쪽 꾸미기 공간">' +
@@ -4378,6 +4381,10 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
               '<img class="hw-nyangsi-icon" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false" width="46" height="46">' +
               '<span class="hw-inquiry-label">냥시에게<br>문의하기</span>' +
             '</button>' +
+            '<a class="hw-cy-widget hw-cy-inquirybtn hw-cy-hwinquirybtn" id="hwHwanyeongBtn" href="https://open.kakao.com/o/s6U4ky3i" target="_blank" rel="noopener noreferrer" aria-label="환영에게 문의하기 (카카오톡 오픈채팅)">' +
+              '<img class="hw-hwanyeong-icon" src="assets/hw-inquiry-icon.webp" alt="" aria-hidden="true" draggable="false" width="46" height="46">' +
+              '<span class="hw-inquiry-label">환영에게<br>문의하기</span>' +
+            '</a>' +
           '</aside>' +
         '</div>' +
         '<div class="hw-cy-copyright">Copyright © Hwanyeong. Since 2026.</div>' +
@@ -4399,7 +4406,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   }
 
   /* ============================================================
-     2) TODAY / TOTAL 방문 카운터 · TODAY IS... (+ 직접 입력한 숫자)
+     2) TODAY / TOTAL 방문 카운터 · 한국시간 날짜·시계 (+ 직접 입력한 숫자)
      ============================================================ */
   var VISIT_KEY = 'myhomeHwVisit', VISIT_MANUAL_KEY = 'myhomeHwVisitManual';
   var visitAuto = { today: 0, total: 0 };
@@ -4414,10 +4421,25 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     writeLS(VISIT_KEY, v);
     visitAuto.today = v.today;
     visitAuto.total = v.total;
-    var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-    var isEl = $('hwTodayIs');
-    if (isEl) isEl.textContent = 'TODAY IS... ' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + days[d.getDay()] + ' ♡';
   })();
+
+  /* 🕒 상단 한국시간(KST) 날짜 · 시계 — 깔끔한 년·월·일·시 표시 (1초마다 갱신) */
+  function renderHwClock() {
+    var el = $('hwTodayIs'); if (!el) return;
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    var wk = ['일', '월', '화', '수', '목', '금', '토'][k.getUTCDay()];
+    var ds = k.getUTCFullYear() + '.' + String(k.getUTCMonth() + 1).padStart(2, '0') + '.' + String(k.getUTCDate()).padStart(2, '0') + ' (' + wk + ')';
+    var ts = String(k.getUTCHours()).padStart(2, '0') + ':' + String(k.getUTCMinutes()).padStart(2, '0');
+    var dEl = $('hwClockDate'), tEl = $('hwClockTime');
+    if (dEl && tEl) {
+      if (dEl.textContent !== ds) dEl.textContent = ds;
+      if (tEl.textContent !== ts) tEl.textContent = ts;
+    } else {
+      el.textContent = ds + ' ' + ts;
+    }
+  }
+  renderHwClock();
+  setInterval(renderHwClock, 1000);
 
   /* 직접 입력한 TODAY / TOTAL (localStorage 'myhomeHwVisitManual') — 없으면 자동 카운트 표시 */
   var externalVisit = null; /* 공개 프로필(읽기 전용)에서 받은 TODAY / TOTAL */
@@ -5561,9 +5583,13 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
    ============================================================ */
 
 /* ---------- 오른쪽 사이드바: 냥시에게 문의하기 (미니미 카드와 높이를 맞춰 채운다) ---------- */
-.hw-cy-right { display: flex; flex-direction: column; gap: 12px; }
-.hw-cy-right > #hwInquiryBtn { flex: 1 1 auto !important; min-height: 108px; height: auto; padding: 12px 8px; }
+.hw-cy-right { display: flex; flex-direction: column; gap: 10px; }
+.hw-cy-right > .hw-cy-inquirybtn { flex: 1 1 0 !important; min-height: 92px; height: auto; padding: 10px 8px; }
 .hw-cy-left > #hwMinimiBox { justify-content: center; }
+a.hw-cy-hwinquirybtn { text-decoration: none; color: var(--text); }
+.hw-cy-hwinquirybtn .hw-hwanyeong-icon { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center; display: block; border: 2px solid var(--border-strong, var(--border)); box-shadow: 0 3px 8px -3px var(--shadow); background: var(--card); }
+.hw-cy-hwinquirybtn:hover { background: var(--paper-3); }
+.hw-cy-hwinquirybtn:active { transform: translateY(1px); }
 
 .hw-cy-inquirybtn {
   display: grid; justify-items: center; align-content: center; gap: 5px; cursor: pointer;
@@ -5619,7 +5645,8 @@ html.hw-dark .soft-card::before { box-shadow: 0 1px 3px rgba(0,0,0,.5); }
 @media (max-width: 400px) {
   .hw-cy-right { gap: 8px; }
   .hw-cy-inquirybtn { font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; }
-  .hw-nyangsi-icon { width: 42px; height: 42px; }
+  .hw-nyangsi-icon, .hw-cy-hwinquirybtn .hw-hwanyeong-icon { width: 42px; height: 42px; }
+  .hw-cy-right > .hw-cy-inquirybtn { padding: 8px 6px; gap: 4px; }
 }
 </style>
 <script id="hw-v2-js">
