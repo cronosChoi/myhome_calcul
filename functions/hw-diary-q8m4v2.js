@@ -2,7 +2,7 @@
 //
 // 정적 HTML(hw-diary-q8m4v2.html)을 그대로 쓰되, <head> 의 링크 공유 미리보기 메타를
 // 지금 공개 위젯(myhome:hwdiary:public)에 맞춰 동적으로 바꿔 응답한다.
-//   · og:title / twitter:title / <title>      ← 공개 프로필 제목 + " · 놀러와! 마이홈"
+//   · og:title / twitter:title / <title>      ← "환영이의 미니홈피" (링크 공유 제목 고정 · 2027-01-01 환영님 요청)
 //   · og:description / twitter:description    ← 공개 프로필 한마디(상태 메시지)
 //   · og:image / twitter:image                ← https://myhome-calculator.pages.dev/api/hw-diary-og-image?v=<updatedAt ms>
 //                                                 (ogImage 저장 전에는 ?v=default → 기본 미리보기 이미지)
@@ -16,8 +16,7 @@ const SITE_ORIGIN = "https://myhome-calculator.pages.dev";
 const STATIC_HTML_PATH = "/hw-diary-q8m4v2.html";
 const OG_IMAGE_API = SITE_ORIGIN + "/api/hw-diary-og-image";
 const PAGE_URL = SITE_ORIGIN + "/hw-diary-q8m4v2";
-const DEFAULT_TITLE = "환영이의 미니 다이어리";
-const TITLE_SUFFIX = " · 놀러와! 마이홈";
+const SHARE_TITLE = "환영이의 미니홈피";
 const DEFAULT_DESC = "환영이의 미니 다이어리에 놀러와 주세요 ♡";
 const OG_MIME = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp" };
 const OG_DATA_RE = /^data:image\/(png|jpeg|webp);base64,/;
@@ -83,7 +82,7 @@ export async function onRequest(context) {
     try { assetRes = await fetch(assetUrl, { cf: { cacheTtl: 0 } }); } catch (e) { assetRes = null; }
   }
   if (!assetRes || !assetRes.ok) {
-    return new Response("<!DOCTYPE html><meta charset=\"utf-8\"><title>환영이의 미니 다이어리 · 놀러와! 마이홈</title><p>페이지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>", {
+    return new Response("<!DOCTYPE html><meta charset=\"utf-8\"><title>환영이의 미니홈피</title><p>페이지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>", {
       status: 200,
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
     });
@@ -96,9 +95,8 @@ export async function onRequest(context) {
     if (raw) pub = JSON.parse(raw);
   } catch (e) { pub = null; }
 
-  const title = cleanText(pub && pub.title, 40) || DEFAULT_TITLE;
   const desc = cleanText(pub && pub.status, 30) || DEFAULT_DESC;
-  const fullTitle = title + TITLE_SUFFIX;
+  const fullTitle = SHARE_TITLE;
   const customOg = !!(pub && typeof pub.ogImage === "string" && ogMimeOf(pub.ogImage));
   const v = cacheVersion(pub, customOg);
   const ogImageUrl = OG_IMAGE_API + "?v=" + encodeURIComponent(v);

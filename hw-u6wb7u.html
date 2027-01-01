@@ -10,12 +10,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/hw-heart-mint-192.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/hw-heart-mint-180.png?v=2" />
   <link rel="manifest" href="/assets/manifest-hw-calc.json?v=2" />
-  <title>환영이꺼 · 놀러와! 마이홈</title>
-  <!-- 링크 공유 미리보기(og:image) — /hw-u6wb7u 요청에서는 functions/hw-u6wb7u.js 가 현재 공개 프로필에 맞춰 동적으로 바꿔 준다. 아래는 기본값(정적 폴백). -->
+  <title>환영이의 계산기</title>
+  <!-- 링크 공유 미리보기 — /hw-u6wb7u 요청에서는 functions/hw-u6wb7u.js 가 제목("환영이의 계산기")과 현재 공개 프로필의 한마디·og:image 를 동적으로 바꿔 준다. 아래는 기본값(정적 폴백). -->
   <meta name="description" content="환영이의 마이홈에 놀러와 주세요 ♡" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="놀러와! 마이홈 계산기" />
-  <meta property="og:title" content="환영이꺼 · 놀러와! 마이홈" />
+  <meta property="og:title" content="환영이의 계산기" />
   <meta property="og:description" content="환영이의 마이홈에 놀러와 주세요 ♡" />
   <meta property="og:url" content="https://myhome-calculator.pages.dev/hw-u6wb7u" />
   <meta property="og:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
@@ -23,7 +23,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="환영이꺼 · 놀러와! 마이홈" />
+  <meta name="twitter:title" content="환영이의 계산기" />
   <meta name="twitter:description" content="환영이의 마이홈에 놀러와 주세요 ♡" />
   <meta name="twitter:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
   <script>try{if(new URLSearchParams(location.search).get('view')==='1')document.documentElement.classList.add('hw-view');}catch(e){}</script>
@@ -3259,7 +3259,7 @@ header button, header a { height: auto !important; }
   /* ============================================================
      ✏️ 계산기 제목
      ============================================================ */
-  var TITLE_KEY = 'myhomeHwTitle', DEFAULT_TITLE = '환영이꺼', TITLE_SUFFIX = ' · 놀러와! 마이홈';
+  var TITLE_KEY = 'myhomeHwTitle', DEFAULT_TITLE = '환영이꺼', SHARE_TITLE = '환영이의 계산기';
   var titleText = '';
   try { var savedTitle = localStorage.getItem(TITLE_KEY); if (typeof savedTitle === 'string') titleText = savedTitle; } catch (e) { }
   function currentTitle() {
@@ -3270,7 +3270,7 @@ header button, header a { height: auto !important; }
   function applyTitle(persist) {
     var t = currentTitle();
     var h1 = $('hwTitle'); if (h1) h1.textContent = t;
-    document.title = t + TITLE_SUFFIX;
+    document.title = SHARE_TITLE;
     if (persist) {
       try {
         if (String(titleText || '').trim()) localStorage.setItem(TITLE_KEY, titleText);
@@ -5413,7 +5413,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   /* 지금 인증된 편집 코드 — hw-cy-js 의 window.HwPin.value 를 먼저 본다 */
   function currentPass() { return (window.HwPin && window.HwPin.value) ? window.HwPin.value : PASS; }
   var MAX_BYTES = 2 * 1024 * 1024;
-  var DEFAULT_TITLE = '환영이꺼', TITLE_SUFFIX = ' · 놀러와! 마이홈';
+  var DEFAULT_TITLE = '환영이꺼', SHARE_TITLE = '환영이의 계산기';
   var DEFAULT_MOMDI = '환영이의 마이홈에 놀러와 주세요 ♡';
   var IS_PREVIEW = document.documentElement.classList.contains('hw-preview');
   var IS_VIEW = false;
@@ -5500,7 +5500,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     if (window.HwFont) window.HwFont.applyExternal({ choice: p.font, weight: p.fontWeight, italic: p.fontItalic, scale: p.fontScale });
     var t = String(p.title == null ? '' : p.title).replace(/\s+/g, ' ').trim().slice(0, 30);
     var h1 = $('hwTitle'); if (h1) h1.textContent = t || DEFAULT_TITLE;
-    document.title = (t || DEFAULT_TITLE) + TITLE_SUFFIX;
+    document.title = SHARE_TITLE;
     var ti = $('hwTitleInput'); if (ti) ti.value = t;
     var m = String(p.momdi == null ? '' : p.momdi).replace(/\s+/g, ' ').trim().slice(0, 30);
     var mp = $('hwMomdi'); if (mp) mp.textContent = m || DEFAULT_MOMDI;
