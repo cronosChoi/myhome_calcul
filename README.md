@@ -19,6 +19,7 @@
 - `assets/seoha-icon.png` — 서하님 계산기 상단 배너 아이콘(검은 고양이, 256×256)
 - `assets/seoha-fav-off.png`(진한 핑크) · `assets/seoha-fav-on.png`(연한 파스텔) — 서하님 계산기 즐겨찾기 하트 아이콘(투명 PNG 128×128, 하트 바운딩 박스 118×104 동일). `seoha.html`은 미클릭 off / 클릭 on 로 적용됩니다. 환영님 새 페이지(`hw-u6wb7u.html`)는 2026-12-31부터 인라인 SVG 하트를 씁니다.
 - `assets/hw-nyangsi-icon.webp` — 환영님 새 페이지 「냥시에게 문의하기」 아이콘(256×256 WebP, 건의 첨부 사진을 얼굴 중심 정사각 크롭).
+- `assets/hw-heart-mint.svg`·`hw-heart-mint-{32,180,192,512}.png` · `assets/hw-heart-lavender.svg`·`hw-heart-lavender-{32,180,192,512}.png` — 환영님 계산기(`/hw-u6wb7u`, 파스텔 민트)와 다이어리(`/hw-diary-q8m4v2`, 파스텔 라벤더)의 동글동글 하트 파비콘·홈화면 바로가기 아이콘(2027-01-01). 각 페이지 `<head>`에 `rel="icon"`(SVG·PNG 32·192), `apple-touch-icon`(180), `manifest`(`assets/manifest-hw-calc.json`·`assets/manifest-hw-diary.json`)를 연결합니다.
 - `assets/hw-og-default.png` — 환영님 새 페이지 기본 링크 공유 미리보기(og:image) 이미지(1200×630 PNG, 밝은 핑크·화이트 파스텔 + 중앙 기본 아이콘(집+하트)·타이틀 프레임). 제목 상단 아이콘을 올리면 클라이언트가 현재 테마색으로 밝고 맑게 보정한 1200×630 카드(중앙 안전 영역 500×500)를 합성해 `profile.ogImage`로 저장합니다.
 - `functions/api/market.js` — Cloudflare Pages Function (`/api/market`)
   - `GET` — Upstash Redis(`myhome:machine`, `myhome:catalog`) 조회. 예전 0.1212… 시세로 저장된 `솜`은 기본가 0.4로 보정합니다.

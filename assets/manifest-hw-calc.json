@@ -1,0 +1,23 @@
+{
+  "name": "환영이꺼 · 놀러와! 마이홈",
+  "short_name": "환영이꺼 계산기",
+  "start_url": "/hw-u6wb7u",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4FFFA",
+  "theme_color": "#D4F6E9",
+  "icons": [
+    {
+      "src": "/assets/hw-heart-mint-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/hw-heart-mint-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
