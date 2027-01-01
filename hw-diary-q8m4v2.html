@@ -391,7 +391,7 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .guest-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--text); }
 .guest-count { font-weight: 700; color: var(--text-soft); font-size: 11px; }
 #guestNick, #guestMsg { margin: 0; }
-#guestMsg { resize: none; min-height: 56px; }
+#guestMsg { resize: vertical; min-height: 64px; }
 #guestFormMsg { margin: 0; min-height: 0; }
 .guest-form .btn.primary { width: 100%; }
 .guest-admin-hint { margin: 0 0 8px; color: var(--text); font-weight: 700; }
@@ -406,6 +406,29 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .guest-del:hover { background: var(--line); }
 .guest-text { font-size: 13.5px; font-weight: 500; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 #guestStatus { margin: 6px 0 0; min-height: 0; }
+
+/* ── 🏰 방명록 아래 3개 게시판(협회구해요 · 협회원구해요 · 맞친구해요) ── */
+.gb-wrap { display: grid; gap: 10px; }
+.gb-sep { border-top: 1.5px dashed var(--border); margin: 10px 0 0; }
+.gb-intro { margin: 0; font-size: 12px; font-weight: 800; color: var(--text-soft); line-height: 1.5; text-align: left; }
+.gb-board { padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg2); }
+.gb-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gb-title { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.3; }
+.gb-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11.5px; font-weight: 800; line-height: 1.5; }
+.gb-write { margin-left: auto; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; line-height: 1.3; padding: 4px 10px; }
+.gb-write[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+.gb-desc { margin: 5px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-soft); text-align: left; }
+.gb-form { display: grid; gap: 6px; padding: 9px; margin-top: 8px; border: 1.5px solid var(--border); border-radius: 13px; background: var(--paper); text-align: left; }
+.gb-form[hidden] { display: none !important; }
+.gb-form .inp { margin: 0; }
+.gb-form textarea.inp { resize: vertical; min-height: 64px; }
+.gb-form .btn.primary { width: 100%; }
+.gb-list { list-style: none; margin: 8px 0 0; padding: 2px; display: grid; gap: 7px; max-height: 30dvh; overflow-y: auto; }
+.gb-list:empty { display: none; }
+.gb-empty { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-soft); text-align: center; }
+.gb-board .modal-err { margin: 6px 0 0; min-height: 0; }
+.gb-board .gb-form .modal-err { margin: 0; }
+.gb-empty[hidden], .gb-board .modal-err[hidden] { display: none !important; }
 
 /* ── 💬 냥시에게 문의하기 모달 ── */
 .inquiry-card { width: min(100%, 440px); }
@@ -568,12 +591,12 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       <h3 class="modal-title">💌 방명록 <span class="guest-total" id="guestTotal" title="총 방명록 수">0</span></h3>
       <button type="button" class="guest-x" data-close="guestModal" aria-label="방명록 닫기">×</button>
     </div>
-    <p class="guest-desc">환영이의 미니홈피에 한 줄 흔적을 남겨 주세요 ♡</p>
+    <p class="guest-desc">환영이의 미니홈피에 흔적을 남겨 주세요 ♡<br>Enter로 줄을 바꿔도 그대로 보여요!</p>
     <form id="guestForm" class="guest-form" novalidate>
       <label class="guest-label" for="guestNick">닉네임</label>
       <input class="inp" id="guestNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
-      <label class="guest-label" for="guestMsg"><span>한 줄 방명록</span><span class="guest-count" id="guestMsgCount">0/200</span></label>
-      <textarea class="inp" id="guestMsg" rows="2" maxlength="200" placeholder="방문 인사를 한 줄로 남겨 주세요 (최대 200자)"></textarea>
+      <label class="guest-label" for="guestMsg"><span>방명록 내용</span><span class="guest-count" id="guestMsgCount">0/200</span></label>
+      <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder="방문 인사를 남겨 주세요 (줄바꿈 가능 · 최대 200자)"></textarea>
       <p class="modal-err" id="guestFormMsg" hidden></p>
       <button type="submit" class="btn primary" id="guestSubmit">💌 남기기</button>
     </form>
@@ -583,6 +606,11 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       <p class="empty" id="guestEmpty" hidden>아직 방명록이 비어 있어요.<br>첫 번째 흔적을 남겨 보세요! ♡</p>
     </div>
     <p class="modal-err" id="guestStatus" hidden></p>
+    <!-- ── 🏰 방명록 아래 3개 칸: 협회구해요 · 협회원구해요 · 맞친구해요 (같은 API · category 로 구분) ── -->
+    <div class="gb-wrap" id="gbBoards">
+      <div class="gb-sep" role="separator"></div>
+      <p class="gb-intro">🏰 구인·모집 게시판 — 아래 칸에서도 글을 적고 볼 수 있어요 (줄바꿈 OK!)</p>
+    </div>
   </div>
 </div>
 
@@ -2414,6 +2442,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     setGuestText('guestFormMsg', ''); setGuestText('guestStatus', ''); updateGuestCount();
     openModal('guestModal');
     loadGuestbook();
+    gbOpenAll();
   }
   async function submitGuest() {
     if (G.sending) return;
@@ -2448,6 +2477,143 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       if (r.status === 404) { setGuestText('guestStatus', '이미 삭제된 방명록이에요.'); await loadGuestbook(true); return; }
       setGuestText('guestStatus', '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
     } catch (e) { setGuestText('guestStatus', '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+  }
+
+  /* ── 🏰 방명록 아래 3개 게시판 (협회구해요 · 협회원구해요 · 맞친구해요) ──
+     같은 /api/hw-diary?scope=guestbook 에 category 로 저장한다 (줄바꿈 보존 · 화면은 textContent 로만 렌더). */
+  const GB_BOARDS = [
+    { key: 'guild_seek', emoji: '🏰', label: '협회구해요', desc: '들어가고 싶은 협회를 찾고 있어요! 함께할 협회를 구하는 글을 남겨 주세요.', ph: '예) 조용한 힐링 협회 구해요! 조건: 자주 접속하는 분 ♡' },
+    { key: 'member_seek', emoji: '🙋', label: '협회원구해요', desc: '협회원을 모집하고 있어요! 우리 협회에 함께할 분들을 불러 주세요.', ph: '예) 신생 협회원 모집해요! 매일 출석·교환 좋아하는 분 환영 ♡' },
+    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '예) 매일 밤 접속해요, 같이 교환하실 맞친구 구해요 ♡' },
+  ];
+  const GB = {};
+  function gbInit() {
+    const wrap = $('#gbBoards');
+    if (!wrap) return;
+    GB_BOARDS.forEach((cfg) => {
+      const sec = document.createElement('section');
+      sec.className = 'gb-board'; sec.dataset.cat = cfg.key; sec.setAttribute('aria-label', cfg.label);
+
+      const head = document.createElement('div'); head.className = 'gb-head';
+      const title = document.createElement('h4'); title.className = 'gb-title';
+      title.appendChild(document.createTextNode(cfg.emoji + ' ' + cfg.label + ' '));
+      const cnt = document.createElement('span'); cnt.className = 'gb-count'; cnt.textContent = '0'; cnt.title = cfg.label + ' 글 수';
+      title.appendChild(cnt);
+      const wbtn = document.createElement('button'); wbtn.type = 'button'; wbtn.className = 'gb-write'; wbtn.textContent = '✏️ 글쓰기'; wbtn.setAttribute('aria-expanded', 'false');
+      head.appendChild(title); head.appendChild(wbtn);
+
+      const desc = document.createElement('p'); desc.className = 'gb-desc'; desc.textContent = cfg.desc;
+
+      const form = document.createElement('form'); form.className = 'gb-form'; form.noValidate = true; form.hidden = true;
+      const nId = 'gbNick-' + cfg.key, mId = 'gbMsg-' + cfg.key;
+      const nLab = document.createElement('label'); nLab.className = 'guest-label'; nLab.htmlFor = nId; nLab.textContent = '닉네임';
+      const nInp = document.createElement('input'); nInp.className = 'inp'; nInp.id = nId; nInp.maxLength = 24; nInp.autocomplete = 'nickname'; nInp.placeholder = '닉네임 (최대 24자)';
+      const mLab = document.createElement('label'); mLab.className = 'guest-label'; mLab.htmlFor = mId;
+      const mLabTxt = document.createElement('span'); mLabTxt.textContent = cfg.label + ' 내용';
+      const mCnt = document.createElement('span'); mCnt.className = 'guest-count'; mCnt.textContent = '0/200';
+      mLab.appendChild(mLabTxt); mLab.appendChild(mCnt);
+      const mInp = document.createElement('textarea'); mInp.className = 'inp'; mInp.id = mId; mInp.rows = 3; mInp.maxLength = 200; mInp.placeholder = cfg.ph;
+      const fMsg = document.createElement('p'); fMsg.className = 'modal-err'; fMsg.id = 'gbFormMsg-' + cfg.key; fMsg.hidden = true;
+      const sBtn = document.createElement('button'); sBtn.type = 'submit'; sBtn.className = 'btn primary'; sBtn.textContent = cfg.emoji + ' 등록하기';
+      form.appendChild(nLab); form.appendChild(nInp); form.appendChild(mLab); form.appendChild(mInp); form.appendChild(fMsg); form.appendChild(sBtn);
+
+      const list = document.createElement('ul'); list.className = 'guest-list gb-list'; list.id = 'gbList-' + cfg.key; list.setAttribute('aria-label', cfg.label + ' 글 목록');
+      const empty = document.createElement('p'); empty.className = 'empty gb-empty'; empty.id = 'gbEmpty-' + cfg.key; empty.hidden = true;
+      empty.appendChild(document.createTextNode('아직 ' + cfg.label + ' 글이 없어요.'));
+      empty.appendChild(document.createElement('br'));
+      empty.appendChild(document.createTextNode('첫 글을 남겨 보세요! ♡'));
+      const status = document.createElement('p'); status.className = 'modal-err'; status.id = 'gbStatus-' + cfg.key; status.hidden = true;
+
+      sec.appendChild(head); sec.appendChild(desc); sec.appendChild(form); sec.appendChild(list); sec.appendChild(empty); sec.appendChild(status);
+      wrap.appendChild(sec);
+
+      GB[cfg.key] = { cfg, items: [], total: 0, loading: false, sending: false, els: { sec, form, nick: nInp, msg: mInp, count: mCnt, btn: sBtn, formMsg: fMsg, list, empty, status, total: cnt, writeBtn: wbtn } };
+
+      wbtn.addEventListener('click', () => {
+        const open = form.hidden;
+        form.hidden = !open;
+        wbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        wbtn.textContent = open ? '✏️ 접기' : '✏️ 글쓰기';
+        setGuestText(status.id, '');
+        if (open) { try { nInp.focus(); } catch (e) {} }
+      });
+      form.addEventListener('submit', (e) => { e.preventDefault(); gbSubmit(cfg.key); });
+      mInp.addEventListener('input', () => { mCnt.textContent = mInp.value.length + '/200'; });
+    });
+  }
+  function gbRender(key) {
+    const b = GB[key]; if (!b) return;
+    const { list, empty, total } = b.els;
+    list.replaceChildren();
+    if (total) total.textContent = String(Number(b.total) || 0);
+    if (!b.items.length) { if (empty) empty.hidden = false; return; }
+    if (empty) empty.hidden = true;
+    b.items.forEach((it) => {
+      const li = document.createElement('li'); li.className = 'guest-item';
+      const top = document.createElement('div'); top.className = 'guest-item-top';
+      const nick = document.createElement('span'); nick.className = 'guest-nick'; nick.textContent = String(it.nickname == null ? '' : it.nickname);
+      const time = document.createElement('span'); time.className = 'guest-time'; time.textContent = fmtGuestTime(it);
+      top.appendChild(nick); top.appendChild(time);
+      if (S.token) {
+        const db = document.createElement('button'); db.type = 'button'; db.className = 'guest-del';
+        db.textContent = '삭제'; db.setAttribute('aria-label', String(it.nickname || '') + '님 ' + b.cfg.label + ' 글 삭제');
+        db.addEventListener('click', () => gbDelete(key, it));
+        top.appendChild(db);
+      }
+      const text = document.createElement('div'); text.className = 'guest-text'; text.textContent = String(it.message == null ? '' : it.message);
+      li.appendChild(top); li.appendChild(text); list.appendChild(li);
+    });
+  }
+  async function gbLoad(key, silent) {
+    const b = GB[key]; if (!b || b.loading) return;
+    b.loading = true;
+    if (!silent) setGuestText(b.els.status.id, '불러오는 중…');
+    try {
+      const r = await fetch('/api/hw-diary?scope=guestbook&category=' + encodeURIComponent(key) + '&limit=50', { cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d && d.ok) {
+        b.items = Array.isArray(d.items) ? d.items : [];
+        b.total = Number(d.total) || b.items.length;
+        setGuestText(b.els.status.id, '');
+        gbRender(key);
+      } else if (!silent) setGuestText(b.els.status.id, '⚠️ ' + ((d && d.error) || '글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
+    } catch (e) { if (!silent) setGuestText(b.els.status.id, '⚠️ 글을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+    b.loading = false;
+  }
+  function gbOpenAll() { GB_BOARDS.forEach((c) => { if (GB[c.key]) gbLoad(c.key); }); }
+  async function gbSubmit(key) {
+    const b = GB[key]; if (!b || b.sending) return;
+    const { nick, msg, btn, formMsg } = b.els;
+    const nickname = (nick.value || '').trim(), message = (msg.value || '').trim();
+    if (!nickname) { setGuestText(formMsg.id, '닉네임을 입력해 주세요.', true); try { nick.focus(); } catch (e) {} return; }
+    if (!message) { setGuestText(formMsg.id, '내용을 입력해 주세요.', true); try { msg.focus(); } catch (e) {} return; }
+    b.sending = true; if (btn) btn.disabled = true; setGuestText(formMsg.id, '등록하는 중…');
+    try {
+      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname, message, category: key }), cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 201 && d && d.ok) {
+        nick.value = ''; msg.value = ''; b.els.count.textContent = '0/200';
+        setGuestText(formMsg.id, b.cfg.emoji + ' ' + b.cfg.label + '에 글을 남겼어요!', false);
+        toast(b.cfg.emoji + ' ' + b.cfg.label + '에 글을 남겼어요!');
+        await gbLoad(key, true);
+      } else setGuestText(formMsg.id, '⚠️ ' + ((d && d.error) || '글을 남기지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
+    } catch (e) { setGuestText(formMsg.id, '⚠️ 글을 남기지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+    b.sending = false; if (btn) btn.disabled = false;
+  }
+  async function gbDelete(key, it) {
+    const b = GB[key];
+    if (!b || !S.token || !it || !it.id) return;
+    const ok = await askConfirm((it.nickname ? '「' + it.nickname + '」님의 ' : '이 ') + b.cfg.label + ' 글을 삭제할까요?', '삭제');
+    if (!ok) return;
+    setGuestText(b.els.status.id, '삭제하는 중…');
+    try {
+      const r = await fetch('/api/hw-diary?scope=guestbook&id=' + encodeURIComponent(it.id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + S.token }, cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d && d.ok) { await gbLoad(key, true); setGuestText(b.els.status.id, '🗑 ' + b.cfg.label + ' 글을 삭제했어요.'); return; }
+      if (r.status === 401) { setGuestText(b.els.status.id, '⚠️ 문이 잠겨 있어 삭제하지 못했어요. 다이어리 문을 다시 열어 주세요.', true); return; }
+      if (r.status === 404) { setGuestText(b.els.status.id, '이미 삭제된 글이에요.'); await gbLoad(key, true); return; }
+      setGuestText(b.els.status.id, '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
+    } catch (e) { setGuestText(b.els.status.id, '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
   }
 
   /* ── 💬 냥시에게 문의하기 (/api/feedback · page: hw-diary) ── */
@@ -3181,6 +3347,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     /* 💌 방명록 · 💬 냥시에게 문의하기 · 문 앞 BGM 볼륨 */
     const gf = $('#guestForm'); if (gf) gf.addEventListener('submit', (e) => { e.preventDefault(); submitGuest(); });
     const gm = $('#guestMsg'); if (gm) gm.addEventListener('input', updateGuestCount);
+    gbInit();
     const inf = $('#inquiryForm'); if (inf) inf.addEventListener('submit', submitInquiry);
     $('#frontView').addEventListener('input', onFrontInput);
   }

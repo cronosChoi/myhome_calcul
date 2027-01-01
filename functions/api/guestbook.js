@@ -6,7 +6,7 @@
 // POST   /api/guestbook            공개 작성 (인증 불필요)
 //   body(JSON): { nickname: "필수(≤24)", message: "필수(≤200)" }
 //   → 201 { ok: true, item: { id, nickname, message, created, ts } }
-//   · 서버는 입력을 plain text 그대로 저장한다. 화면 표시는 프런트에서 textContent 로만 한다(HTML 해석 없음).
+//   · 서버는 입력을 plain text 그대로 저장한다(줄바꿈 \n 은 그대로 보존). 화면 표시는 프런트에서 textContent 로만 한다(HTML 해석 없음).
 //   · 스팸 방어: 같은 내용 연속 중복 차단 · IP 해시 기준 분당 요청 제한 · 전체 보관 상한(오래된 글부터 정리)
 //
 // DELETE /api/guestbook?id={id}    환영님 편집 코드(비밀번호) 또는 ADMIN_PASSWORD 인증 필요
@@ -66,8 +66,21 @@ async function redis(cmd, env) {
 }
 
 function cleanLine(v, max) {
-  // 제어문자 제거 · 줄바꿈/연속 공백을 한 칸으로 · 앞뒤 공백 제거 · 길이 제한
+  // 제어문자 제거 · 줄바꿈/연속 공백을 한 칸으로 · 앞뒤 공백 제거 · 길이 제한 (닉네임 같은 한 줄 입력용)
   return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+// 방명록 내용: 줄바꿈(\n)을 살린다. \r\n/\r → \n, 탭 → 공백, 제어문자 제거,
+// 줄 끝 공백 정리, 3줄 이상 연속 빈 줄은 2줄까지로만 부드럽게 줄임, 앞뒤 공백 제거, 길이 제한.
+function cleanGuestMessage(v, max) {
+  let s = String(v == null ? "" : v)
+    .replace(/\r\n?/g, "\n")
+    .replace(/\t/g, " ")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+  s = s.split("\n").map((line) => line.replace(/[ ]+$/g, "")).join("\n");
+  s = s.replace(/\n{3,}/g, "\n\n").replace(/^\n+/g, "").replace(/\n+$/g, "").trim();
+  if (!s) return "";
+  s = s.slice(0, max).replace(/[ \n]+$/g, "");
+  return s;
 }
 function makeId(ts) {
   const bytes = new Uint8Array(4);
@@ -180,7 +193,7 @@ async function handlePost(request, env) {
   const nickname = cleanLine(body.nickname != null ? body.nickname : body["닉네임"], MAX_NICK_LEN);
   if (!nickname) return fail(400, "닉네임을 입력해 주세요.");
 
-  const message = cleanLine(body.message != null ? body.message : body["내용"], MAX_MESSAGE_LEN);
+  const message = cleanGuestMessage(body.message != null ? body.message : body["내용"], MAX_MESSAGE_LEN);
   if (!message) return fail(400, "방명록 내용을 입력해 주세요.");
 
   const now = new Date();

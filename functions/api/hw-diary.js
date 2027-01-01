@@ -9,11 +9,15 @@
 //   · 방문자 수(TODAY/TOTAL)는 Asia/Seoul 날짜 기준으로 이 요청에서 1씩 증가한다.
 //
 // ── 다이어리 전용 방명록 (공개 — 인증 없음, 문 앞 미니홈피의 방명록 모달) ────────────
-// GET    /api/hw-diary?scope=guestbook&limit=50  → 200 { ok:true, total, count, items:[{ id, nickname, message, created, ts }] }
-// POST   /api/hw-diary?scope=guestbook           body { nickname, message } → 201 { ok:true, item }
-//        · plain text 로만 저장, 화면은 textContent 로만 렌더(XSS 방어). 분당 요청 제한 · 같은 내용 중복 차단 · 보관 상한 300건
+// GET    /api/hw-diary?scope=guestbook&category=guestbook&limit=50
+//        → 200 { ok:true, category, total, count, items:[{ id, nickname, message, category, created, ts }] }
+// POST   /api/hw-diary?scope=guestbook           body { nickname, message, category? } → 201 { ok:true, item }
+//        · category ∈ guestbook(기본 · 💌 방명록) | guild_seek(🏰 협회구해요) | member_seek(🙋 협회원구해요) | friend_seek(🤝 맞친구해요)
+//        · category 가 없거나 예전에 저장된 글(필드 없음)은 guestbook 으로 취급한다.
+//        · plain text 로만 저장, 화면은 textContent 로만 렌더(XSS 방어). 줄바꿈(\n)은 그대로 보존한다.
+//        · 분당 요청 제한 · 같은 내용 중복 차단 · 게시판별 보관 상한 300건
 // DELETE /api/hw-diary?scope=guestbook&id={id}   Authorization: Bearer <다이어리 문 열린 세션 토큰 또는 ADMIN_PASSWORD>
-//        → 200 { ok:true, deleted, removedIndex } / 401 인증 실패 / 404 없음
+//        → 200 { ok:true, deleted, removedIndex } / 401 인증 실패 / 404 없음 (글의 category 게시판 목록에서도 제거)
 //
 // ── 인증 ────────────────────────────────────────────────────────────────────
 // POST /api/hw-diary?action=verify        body { pin }                 → 200 { ok:true, token }
@@ -47,9 +51,10 @@
 //   myhome:hwdiary:visit:total      누적 방문자 수
 //   myhome:hwdiary:items:<type>     AES-256-GCM 암호문 enc:v1:<iv>:<ciphertext> (JSON 배열)
 //   myhome:hwdiary:photo:<id>       AES-256-GCM 암호문 (사진 dataURL JSON)
-//   myhome:hwdiary:guestbook:ids    방명록 최신순 ID 목록 (LPUSH → index 0 이 가장 최신)
-//   myhome:hwdiary:guestbook:item:<id>  방명록 JSON { id, nickname, message, created, ts } (공개 글)
-//   myhome:hwdiary:guestbook:rl:<ipHash> 방명록 작성 요청 제한 카운터 (원본 IP 미저장)
+//   myhome:hwdiary:guestbook:ids    방명록(guestbook) 최신순 ID 목록 (LPUSH → index 0 이 가장 최신)
+//   myhome:hwdiary:guestbook:ids:<category>  구인 게시판(guild_seek·member_seek·friend_seek) 최신순 ID 목록
+//   myhome:hwdiary:guestbook:item:<id>  방명록·게시판 글 JSON { id, nickname, message, category, created, ts } (공개 글)
+//   myhome:hwdiary:guestbook:rl:<ipHash> 방명록·게시판 작성 요청 제한 카운터 (원본 IP 미저장 · 게시판 공통)
 //
 // ── 암호화 ──────────────────────────────────────────────────────────────────
 //   AES-256-GCM (Web Crypto). 키 = SHA-256("hwdiary-enc-v1|" + env.ADMIN_PASSWORD)
@@ -72,6 +77,8 @@ const VISIT_TOTAL_KEY = "myhome:hwdiary:visit:total";
 const GUEST_IDS_KEY = "myhome:hwdiary:guestbook:ids";
 const GUEST_ITEM_PREFIX = "myhome:hwdiary:guestbook:item:";
 const GUEST_RATE_PREFIX = "myhome:hwdiary:guestbook:rl:";
+const GUEST_CAT_DEFAULT = "guestbook";
+const GUEST_CATS = ["guestbook", "guild_seek", "member_seek", "friend_seek"];
 
 const DEFAULT_PIN = "0918";
 const PIN_MIN_LEN = 4;
@@ -189,6 +196,19 @@ function cleanLine(v, max) {
 }
 function cleanMultiline(v, max) {
   return String(v == null ? "" : v).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").slice(0, max);
+}
+// 방명록·게시판 글: 줄바꿈(\n)을 살린다. \r\n/\r → \n, 탭 → 공백, 제어문자 제거,
+// 줄 끝 공백 정리, 3줄 이상 연속 빈 줄은 2줄까지로만 부드럽게 줄임, 앞뒤 공백 제거, 길이 제한.
+function cleanGuestMessage(v, max) {
+  let s = String(v == null ? "" : v)
+    .replace(/\r\n?/g, "\n")
+    .replace(/\t/g, " ")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+  s = s.split("\n").map((line) => line.replace(/[ ]+$/g, "")).join("\n");
+  s = s.replace(/\n{3,}/g, "\n\n").replace(/^\n+/g, "").replace(/\n+$/g, "").trim();
+  if (!s) return "";
+  s = s.slice(0, max).replace(/[ \n]+$/g, "");
+  return s;
 }
 function cleanDate(v) {
   const s = String(v == null ? "" : v).trim();
@@ -531,11 +551,25 @@ function stateView(type, it) {
 
 /* ───────────────────────── 다이어리 전용 방명록 ───────────────────────── */
 
+function guestCatOf(v) {
+  const c = String(v == null ? "" : v).trim();
+  return c || GUEST_CAT_DEFAULT;
+}
+function isGuestCat(cat) { return GUEST_CATS.indexOf(cat) >= 0; }
+function guestItemCat(item) {
+  const c = String((item && item.category) || "").trim();
+  return isGuestCat(c) ? c : GUEST_CAT_DEFAULT;
+}
+// guestbook(기본)은 예전부터 쓰던 목록 키를 그대로 쓰고, 새 게시판은 같은 키 아래에 category 를 붙인 목록 키를 쓴다.
+function guestIdsKey(cat) {
+  return cat === GUEST_CAT_DEFAULT ? GUEST_IDS_KEY : GUEST_IDS_KEY + ":" + cat;
+}
 function guestPublicItem(item) {
   return {
     id: String(item.id || ""),
     nickname: String(item.nickname || ""),
     message: String(item.message || ""),
+    category: guestItemCat(item),
     created: String(item.created || ""),
     ts: Number(item.ts) || 0,
   };
@@ -558,12 +592,15 @@ async function canDeleteGuest(request, env) {
 }
 async function handleGuestbook(request, url, env, method) {
   if (method === "GET") {
+    const category = guestCatOf(url.searchParams.get("category"));
+    if (!isGuestCat(category)) return fail(400, "지원하지 않는 게시판입니다.");
+    const idsKey = guestIdsKey(category);
     const limitRaw = Number(url.searchParams.get("limit"));
     const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(GUEST_LIST_LIMIT_MAX, Math.floor(limitRaw)) : GUEST_LIST_LIMIT_DEFAULT;
-    const total = Number(await redis(["LLEN", GUEST_IDS_KEY], env)) || 0;
-    if (!total) return json({ ok: true, total: 0, count: 0, items: [] });
-    const ids = (await redis(["LRANGE", GUEST_IDS_KEY, "0", String(limit - 1)], env)) || [];
-    if (!ids.length) return json({ ok: true, total, count: 0, items: [] });
+    const total = Number(await redis(["LLEN", idsKey], env)) || 0;
+    if (!total) return json({ ok: true, category, total: 0, count: 0, items: [] });
+    const ids = (await redis(["LRANGE", idsKey, "0", String(limit - 1)], env)) || [];
+    if (!ids.length) return json({ ok: true, category, total, count: 0, items: [] });
     const raws = (await redis(["MGET", ...ids.map((x) => GUEST_ITEM_PREFIX + x)], env)) || [];
     const items = [];
     for (let i = 0; i < ids.length; i++) {
@@ -574,7 +611,7 @@ async function handleGuestbook(request, url, env, method) {
       if (!item || typeof item !== "object") continue;
       items.push(guestPublicItem(item));
     }
-    return json({ ok: true, total, count: items.length, items });
+    return json({ ok: true, category, total, count: items.length, items });
   }
 
   if (method === "POST") {
@@ -589,8 +626,11 @@ async function handleGuestbook(request, url, env, method) {
 
     const nickname = cleanLine(body.nickname != null ? body.nickname : body["닉네임"], GUEST_MAX_NICK_LEN);
     if (!nickname) return fail(400, "닉네임을 입력해 주세요.");
-    const message = cleanLine(body.message != null ? body.message : body["내용"], GUEST_MAX_MESSAGE_LEN);
-    if (!message) return fail(400, "방명록 내용을 입력해 주세요.");
+    const category = guestCatOf(body.category != null ? body.category : body["게시판"]);
+    if (!isGuestCat(category)) return fail(400, "지원하지 않는 게시판입니다.");
+    const idsKey = guestIdsKey(category);
+    const message = cleanGuestMessage(body.message != null ? body.message : body["내용"], GUEST_MAX_MESSAGE_LEN);
+    if (!message) return fail(400, category === GUEST_CAT_DEFAULT ? "방명록 내용을 입력해 주세요." : "글 내용을 입력해 주세요.");
 
     const now = new Date();
     const ts = now.getTime();
@@ -606,9 +646,9 @@ async function handleGuestbook(request, url, env, method) {
       } catch (e) { /* 제한 카운터 오류가 글 작성을 막지는 않음 */ }
     }
 
-    /* 같은 내용 연속 중복 방어 (최근 글 5개 안에서 2분 이내 동일 닉네임·내용) */
+    /* 같은 내용 연속 중복 방어 (같은 게시판의 최근 글 5개 안에서 2분 이내 동일 닉네임·내용) */
     try {
-      const recentIds = (await redis(["LRANGE", GUEST_IDS_KEY, "0", "4"], env)) || [];
+      const recentIds = (await redis(["LRANGE", idsKey, "0", "4"], env)) || [];
       if (recentIds.length) {
         const recentRaw = (await redis(["MGET", ...recentIds.map((x) => GUEST_ITEM_PREFIX + x)], env)) || [];
         for (const r of recentRaw) {
@@ -618,29 +658,29 @@ async function handleGuestbook(request, url, env, method) {
           if (!it || typeof it !== "object") continue;
           const sameText = String(it.nickname || "") === nickname && String(it.message || "") === message;
           const within = Math.abs(ts - (Number(it.ts) || 0)) <= GUEST_DUPLICATE_WINDOW_MS;
-          if (sameText && within) return fail(429, "방금 같은 방명록을 남겼어요. 잠시 후 다시 남겨 주세요.");
+          if (sameText && within) return fail(429, "방금 같은 글을 남겼어요. 잠시 후 다시 남겨 주세요.");
         }
       }
     } catch (e) { /* 중복 확인 실패는 작성을 막지 않음 */ }
 
     const id = ts + "_" + randomHex(4);
     const created = now.toISOString();
-    const item = { id, nickname, message, created, ts };
+    const item = { id, nickname, message, category, created, ts };
     try {
       await redis(["SET", GUEST_ITEM_PREFIX + id, JSON.stringify(item)], env);
-      await redis(["LPUSH", GUEST_IDS_KEY, id], env);
-      /* 보관 상한 300건 — 넘치면 오래된 글부터 정리 */
-      const len = Number(await redis(["LLEN", GUEST_IDS_KEY], env)) || 0;
+      await redis(["LPUSH", idsKey, id], env);
+      /* 게시판별 보관 상한 300건 — 넘치면 오래된 글부터 정리 */
+      const len = Number(await redis(["LLEN", idsKey], env)) || 0;
       if (len > GUEST_MAX_KEEP) {
-        const oldIds = (await redis(["LRANGE", GUEST_IDS_KEY, String(GUEST_MAX_KEEP), "-1"], env)) || [];
+        const oldIds = (await redis(["LRANGE", idsKey, String(GUEST_MAX_KEEP), "-1"], env)) || [];
         if (oldIds.length) await redis(["DEL", ...oldIds.map((x) => GUEST_ITEM_PREFIX + x)], env);
-        await redis(["LTRIM", GUEST_IDS_KEY, "0", String(GUEST_MAX_KEEP - 1)], env);
+        await redis(["LTRIM", idsKey, "0", String(GUEST_MAX_KEEP - 1)], env);
       }
       return json({ ok: true, item: guestPublicItem(item) }, 201);
     } catch (e) {
       try {
         await redis(["DEL", GUEST_ITEM_PREFIX + id], env);
-        await redis(["LREM", GUEST_IDS_KEY, "0", id], env);
+        await redis(["LREM", idsKey, "0", id], env);
       } catch (_) {}
       throw e;
     }
@@ -659,8 +699,11 @@ async function handleGuestbook(request, url, env, method) {
     if (!ID_RE.test(id)) return fail(400, "방명록 ID가 필요합니다.");
     const raw = await redis(["GET", GUEST_ITEM_PREFIX + id], env);
     if (!raw) return fail(404, "방명록을 찾을 수 없습니다.");
+    let item = null;
+    try { item = JSON.parse(raw); } catch (e) { item = null; }
+    const idsKey = guestIdsKey(guestItemCat(item));
     await redis(["DEL", GUEST_ITEM_PREFIX + id], env);
-    const removed = Number(await redis(["LREM", GUEST_IDS_KEY, "0", id], env)) || 0;
+    const removed = Number(await redis(["LREM", idsKey, "0", id], env)) || 0;
     return json({ ok: true, deleted: id, removedIndex: removed });
   }
 

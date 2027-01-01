@@ -4102,12 +4102,12 @@ header button, header a { height: auto !important; }
       <h2 id="hwGuestTitle">💌 방명록 <span id="hwGuestTotal" class="hw-guest-total" title="총 방명록 수">0</span></h2>
       <button type="button" id="hwGuestClose" class="hw-guest-x" aria-label="방명록 닫기">×</button>
     </div>
-    <p class="hw-cy-dlg-desc">환영이의 미니홈피에 한 줄 흔적을 남겨 주세요 ♡</p>
+    <p class="hw-cy-dlg-desc">환영이의 미니홈피에 흔적을 남겨 주세요 ♡<br>Enter로 줄을 바꿔도 그대로 보여요!</p>
     <form id="hwGuestForm" class="hw-guest-form" novalidate>
       <label class="hw-guest-label" for="hwGuestNick">닉네임</label>
       <input type="text" id="hwGuestNick" name="nickname" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)" required>
-      <label class="hw-guest-label" for="hwGuestMsg"><span>한 줄 방명록</span><span class="hw-guest-count" id="hwGuestMsgCount">0/200</span></label>
-      <textarea id="hwGuestMsg" name="message" rows="2" maxlength="200" placeholder="방문 인사를 한 줄로 남겨 주세요 (최대 200자)" required></textarea>
+      <label class="hw-guest-label" for="hwGuestMsg"><span>방명록 내용</span><span class="hw-guest-count" id="hwGuestMsgCount">0/200</span></label>
+      <textarea id="hwGuestMsg" name="message" rows="3" maxlength="200" placeholder="방문 인사를 남겨 주세요 (줄바꿈 가능 · 최대 200자)" required></textarea>
       <p id="hwGuestFormMsg" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
       <button type="submit" id="hwGuestSubmit" class="hw-cy-btn hw-cy-btn-primary">💌 남기기</button>
     </form>
@@ -4141,7 +4141,7 @@ dialog.hw-guest-dialog { width: min(94vw, 440px); }
 .hw-guest-count { font-weight: 700; color: var(--text-soft); font-size: calc(11px * var(--hw-font-scale, 1)); }
 #hwGuestNick, #hwGuestMsg { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border) !important; border-radius: 12px !important; background: var(--card) !important; color: var(--text) !important; padding: 9px 11px !important; font-family: inherit !important; font-size: calc(14px * var(--hw-font-scale, 1)) !important; font-weight: 600 !important; line-height: 1.45 !important; resize: none; }
 #hwGuestNick:focus, #hwGuestMsg:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
-#hwGuestMsg { min-height: 58px; }
+#hwGuestMsg { min-height: 64px; resize: vertical !important; }
 #hwGuestSubmit { width: 100%; justify-self: stretch; }
 .hw-guest-admin { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 8px; min-height: 1.4em; }
 .hw-guest-admin-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--accent-hover); }
