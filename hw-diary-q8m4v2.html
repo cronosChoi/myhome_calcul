@@ -236,6 +236,14 @@ html[data-theme="dark"] .cal-dow span:last-child{color:#8FB2F7;}
 .memo-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
 .memo-title{font-weight:800;font-size:calc(13.5px * var(--fs,1));}
 .memo-text{white-space:pre-wrap;font-size:calc(13.3px * var(--fs,1));line-height:1.6;flex:1;}
+.memo-text.clamped,.entry-body.clamped{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;word-break:break-word;}
+.memo-text.clamped{-webkit-line-clamp:2;line-clamp:2;}
+.entry-body.clamped{-webkit-line-clamp:3;line-clamp:3;}
+.memo-text.clamped.expanded,.entry-body.clamped.expanded{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible;}
+.memo-more,.entry-more{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border);background:color-mix(in srgb, var(--accent) 24%, var(--card));color:var(--text);border-radius:999px;padding:2px 9px;margin:0;font-family:inherit;font-size:calc(11.5px * var(--fs,1));font-weight:800;line-height:1.45;cursor:pointer;}
+.memo-more{margin-top:-2px;}
+.memo-more:hover,.entry-more:hover{background:color-mix(in srgb, var(--accent) 38%, var(--card));}
+.memo-more[hidden],.entry-more[hidden]{display:none;}
 .memo-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;}
 .pin-btn{border:none;background:transparent;font-size:calc(15px * var(--fs,1));padding:3px 4px;border-radius:8px;opacity:.55;}
 .pin-btn.on{opacity:1;}
@@ -1188,8 +1196,8 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     usage: { count: 0, totalBytes: 0, maxCount: 120, maxBytes: 20 * 1024 * 1024 },
     unlocked: {}, photoData: {},
     tab: 'calendar', calMonth: '', calSel: '',
-    diaryForm: null, diaryQ: '', diaryFolder: 'all',
-    memoEditing: null, memoQ: '', memoFolder: 'all',
+    diaryForm: null, diaryQ: '', diaryFolder: 'all', diaryExpanded: {},
+    memoEditing: null, memoQ: '', memoFolder: 'all', memoExpanded: {},
     todoFilter: 'all', photoFolder: 'all',
     ledgerFrom: '', ledgerTo: '', ledgerEdit: null,
     eventForm: null, tempMinimi: undefined, lightboxId: null, uploadMsg: '',
@@ -1943,7 +1951,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   }
   function clearInnerDom() {
     $$('.tab-panel').forEach((p) => { p.innerHTML = ''; });
-    S.unlocked = {}; S.photoData = {};
+    S.unlocked = {}; S.photoData = {}; S.diaryExpanded = {}; S.memoExpanded = {};
     S.diary = []; S.todos = []; S.memos = []; S.events = []; S.ledger = []; S.folders = []; S.photos = [];
     S.pubDraft = null; S.selSticker = null;
   }
@@ -1994,8 +2002,8 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     S.calSel = S.today;
     S.tab = 'calendar';
     S.unlocked = {}; S.photoData = {};
-    S.diaryForm = null; S.diaryQ = ''; S.diaryFolder = 'all';
-    S.memoEditing = null; S.memoQ = ''; S.memoFolder = 'all';
+    S.diaryForm = null; S.diaryQ = ''; S.diaryFolder = 'all'; S.diaryExpanded = {};
+    S.memoEditing = null; S.memoQ = ''; S.memoFolder = 'all'; S.memoExpanded = {};
     S.todoFilter = 'all'; S.photoFolder = 'all'; S.ledgerEdit = null;
     S.eventForm = null; S.tempMinimi = undefined; S.lightboxId = null; S.uploadMsg = '';
     const { y, m } = parseYMD(S.today);
@@ -2228,6 +2236,24 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     renderDiaryList();
   }
 
+  function syncClampToggles(host, cardSel, textSel, btnSel) {
+    if (!host) return;
+    host.querySelectorAll(cardSel).forEach((card) => {
+      const t = card.querySelector(textSel);
+      const btn = card.querySelector(btnSel);
+      if (!t) return;
+      if (card.classList.contains('expanded')) {
+        card.dataset.overflow = '1';
+        if (btn) btn.hidden = false;
+        return;
+      }
+      const over = t.scrollHeight > t.clientHeight + 1;
+      card.dataset.overflow = over ? '1' : '0';
+      if (btn) btn.hidden = !over;
+      if (!over) { card.removeAttribute('title'); card.style.cursor = 'default'; }
+    });
+  }
+
   function renderDiaryList() {
     const host = $('#diaryList');
     if (!host) return;
@@ -2256,17 +2282,19 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           '<button type="button" class="icon-btn" data-act="diary-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
       }
       const f = full.folderId ? S.folders.find((x) => x.id === full.folderId && x.kind === 'diary') : null;
-      return '<div class="entry-card" data-act="diary-edit" data-id="' + it.id + '" title="눌러서 바로 수정">' +
+      const open = !!S.diaryExpanded[it.id];
+      return '<div class="entry-card' + (open ? ' expanded' : '') + '" data-act="diary-toggle" data-id="' + it.id + '" title="' + (open ? '눌러서 접기' : '눌러서 펼쳐 보기') + '">' +
         '<div class="entry-top"><span class="date-chip">' + fmtDateShort(full.date) + '</span>' +
         (full.mood ? '<span class="mood">' + esc(full.mood) + '</span>' : '') +
         (full.title ? '<span class="entry-title">' + esc(full.title) + '</span>' : '') +
         (full.isSecret ? '<span class="lock-chip">🔒 비밀글</span>' : '') +
         (f ? '<span class="folder-chip">📁 ' + esc(f.name) + '</span>' : '') + '</div>' +
-        '<div class="entry-body">' + esc(full.body) + '</div>' +
-        '<div class="entry-bottom"><span></span><span class="entry-actions">' +
+        '<div class="entry-body clamped' + (open ? ' expanded' : '') + '">' + esc(full.body) + '</div>' +
+        '<div class="entry-bottom"><span class="entry-more-wrap"><button type="button" class="entry-more" data-act="diary-toggle" data-id="' + it.id + '" aria-expanded="' + (open ? 'true' : 'false') + '"' + (open ? '' : ' hidden') + '>' + (open ? '▾ 접기' : '▸ 더 보기') + '</button></span><span class="entry-actions">' +
         '<button type="button" class="btn small ghost" data-act="diary-edit" data-id="' + it.id + '">✏️ 수정</button>' +
         '<button type="button" class="icon-btn" data-act="diary-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
     }).join('');
+    syncClampToggles(host, '.entry-card', '.entry-body', '.entry-more');
   }
 
   function syncDiaryFormDom() {
@@ -2405,17 +2433,20 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           '<button type="button" class="icon-btn" data-act="memo-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
       }
       const f = full.folderId ? memoFolders().find((x) => x.id === full.folderId) : null;
-      return '<div class="memo-card' + (full.pinned ? ' pinned' : '') + '" data-act="memo-edit" data-id="' + it.id + '" title="눌러서 바로 수정">' +
+      const open = !!S.memoExpanded[it.id];
+      return '<div class="memo-card' + (full.pinned ? ' pinned' : '') + (open ? ' expanded' : '') + '" data-act="memo-toggle" data-id="' + it.id + '" title="' + (open ? '눌러서 접기' : '눌러서 펼쳐 보기') + '">' +
         '<div class="memo-head">' +
         '<button type="button" class="pin-btn' + (full.pinned ? ' on' : '') + '" data-act="memo-pin" data-id="' + it.id + '" aria-label="상단 고정">📌</button>' +
         (full.title ? '<span class="memo-title">' + esc(full.title) + '</span>' : '') +
         (full.isSecret ? '<span class="lock-chip">🔒 비밀</span>' : '') +
         (f ? '<span class="folder-chip">📁 ' + esc(f.name) + '</span>' : '') + '</div>' +
-        '<div class="memo-text">' + esc(full.text) + '</div>' +
+        '<div class="memo-text clamped' + (open ? ' expanded' : '') + '">' + esc(full.text) + '</div>' +
+        '<button type="button" class="memo-more" data-act="memo-toggle" data-id="' + it.id + '" aria-expanded="' + (open ? 'true' : 'false') + '"' + (open ? '' : ' hidden') + '>' + (open ? '▾ 접기' : '▸ 더 보기') + '</button>' +
         '<div class="memo-foot"><span class="lock-note">' + (full.updatedAt ? fmtDateShort(full.updatedAt.slice(0, 10)) : '') + '</span>' +
         '<span class="entry-actions"><button type="button" class="icon-btn" data-act="memo-edit" data-id="' + it.id + '" aria-label="수정">✏️</button>' +
         '<button type="button" class="icon-btn" data-act="memo-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
     }).join('');
+    syncClampToggles(host, '.memo-card', '.memo-text', '.memo-more');
   }
 
   async function saveMemoFromForm(e) {
@@ -3687,6 +3718,18 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
         switchTab('diary');
         break;
       }
+      case 'diary-toggle': {
+        const it = S.diary.find((x) => x.id === id); if (!it) return;
+        const full = it.locked ? (S.unlocked['diary:' + id] || null) : it;
+        if (!full) { requestUnlock('diary', id); return; }
+        if (!S.diaryExpanded[id]) {
+          const card = b.closest('.entry-card');
+          if (card && card.dataset.overflow === '0') return;
+          S.diaryExpanded[id] = true;
+        } else delete S.diaryExpanded[id];
+        renderDiaryList();
+        break;
+      }
       case 'diary-edit': {
         const it = S.diary.find((x) => x.id === id); if (!it) return;
         const full = it.locked ? (S.unlocked['diary:' + id] || null) : it;
@@ -3726,6 +3769,18 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       }
 
       /* 메모 */
+      case 'memo-toggle': {
+        const it = S.memos.find((x) => x.id === id); if (!it) return;
+        const full = it.locked ? (S.unlocked['memo:' + id] || null) : it;
+        if (!full) { requestUnlock('memo', id); return; }
+        if (!S.memoExpanded[id]) {
+          const card = b.closest('.memo-card');
+          if (card && card.dataset.overflow === '0') return;
+          S.memoExpanded[id] = true;
+        } else delete S.memoExpanded[id];
+        renderMemoList();
+        break;
+      }
       case 'memo-edit': {
         const it = S.memos.find((x) => x.id === id); if (!it) return;
         const full = it.locked ? (S.unlocked['memo:' + id] || null) : it;
