@@ -201,12 +201,19 @@
     }
     .i-nick { padding-right: 4px; }
   }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .add-row .inp { grid-column: 1 / -1; width: 100%; }
+    .add-row select.inp { grid-column: 1; width: 100%; }
+    .add-row .btn { grid-column: 2; }
+  }
   @media (max-width: 420px) {
     .stats { gap: 6px; }
-    .stat { padding: 8px 8px; }
+    .stat { padding: 8px 9px; }
     .stat b { font-size: 19px; }
     .stat-k { font-size: 11px; }
-    .stat-s { font-size: 10px; }
+    .stat-s { font-size: 10.5px; }
   }
 
   .empty { text-align: center; color: var(--soft); font-size: 13px; padding: 26px 12px; margin: 10px 0 0; border: 1.5px dashed var(--line); border-radius: 16px; background: color-mix(in srgb, var(--card) 70%, transparent); line-height: 1.6; }
@@ -261,7 +268,7 @@
       <div class="stat">
         <span class="stat-k">전체</span>
         <b id="stTotal">0</b>
-        <span class="stat-s" id="stTotalSub">명</span>
+        <span class="stat-s" id="stTotalSub">명 등록</span>
       </div>
       <div class="stat">
         <span class="stat-k">확인 완료</span>
