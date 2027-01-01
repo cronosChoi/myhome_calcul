@@ -562,7 +562,7 @@ body > main { padding-top: 16px !important; }
       <p>놀러와! 마이홈의 저작권 및 상표권은 원저작권자(SKYWALK)에 있으며, 상업적 목적으로 사용되지 않습니다.</p>
     
       <button type="button" onclick="document.getElementById('feedbackDialog').showModal()" style="margin:16px auto 0;padding:12px 20px;border:1.5px solid var(--border);border-radius:18px;background:var(--paper-2);color:var(--text);font-weight:800;cursor:pointer">💌 개선 &amp; 요구사항 보내기</button>
-<p class="hw-share-note">💌 거래글·계산 링크를 복사해 친구에게 보내면, 친구 화면에서는 모두의 계산기(myhome-calculator.pages.dev)로 열려요.</p>
+<p class="hw-share-note">💌 거래글·계산 링크를 복사해 친구에게 보내면, 친구 화면에서도 환영이의 계산기로 열려요. (친구가 그 링크에서 내용을 바꿔 다시 공유하면 일반 계산기 링크로 바뀌어요.)</p>
 <div class="mt-4">      <!-- Made by 마이홈 커뮤니티 1호점 배지 -->
       <span class="hw-footer-badge inline-flex items-center gap-1.5 bg-[#C4D2BF] text-[#294D3D] text-xs font-extrabold px-3.5 py-1 rounded-full border border-[#C4D2BF] mb-2">
         🐾 Made by 마이홈 커뮤니티 1호점
@@ -5668,11 +5668,14 @@ html.hw-dark .soft-card::before { box-shadow: 0 1px 3px rgba(0,0,0,.5); }
   });
 
   /* ---------- 딥링크 방문자가 편집하면 공유 링크를 일반 계산기(/)로 ---------- */
-  var DEEP_KEYS = ['view', 'mine', 'want', 'need', 'mineMode', 'wantMode', 'haggle', 'mineQty', 'extraMine', 'extraWant', 'tab', 'freeGive', 'freeWant'];
+  /* 공유 딥링크는 항상 view=1 로 시작한다. 이 페이지는 로드 직후 주소에 mine/want/need 를 자동으로 채워 넣기 때문에,
+     mine/want 같은 파라미터의 존재로 딥링크 진입을 판단하면 환영님이 자기 계산기를 새로고침한 것도
+     '딥링크에서 들어온 방문자'로 잘못 인식되어 편집 후 공유 링크가 일반 계산기(/)로 바뀐다.
+     그래서 딥링크 진입은 공유 링크 표식인 view=1 로만 판별한다. */
   var deepEntry = false;
   try {
     var sp = new URLSearchParams(location.search);
-    for (var di = 0; di < DEEP_KEYS.length; di++) { if (sp.get(DEEP_KEYS[di]) != null) { deepEntry = true; break; } }
+    deepEntry = sp.get('view') === '1';
   } catch (e) { }
   var edited = false, userTouched = false, baseline = null;
   var _sync = syncUrlParams;

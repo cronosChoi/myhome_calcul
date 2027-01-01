@@ -191,7 +191,7 @@ html[data-theme="dark"] .cal-dow span:last-child{color:#8FB2F7;}
 .day-title{font-weight:800;font-size:calc(15.5px * var(--fs,1));}
 .day-sub{font-size:calc(11.5px * var(--fs,1));color:var(--text-soft);}
 .day-actions{display:flex;gap:6px;flex-wrap:wrap;}
-.ev-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px dashed var(--line);}
+.ev-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px dashed var(--line);cursor:pointer;}
 .ev-badge{flex:0 0 auto;font-size:calc(11px * var(--fs,1));font-weight:800;border-radius:8px;padding:3px 7px;background:color-mix(in srgb, var(--accent) 22%, var(--card));color:var(--text);white-space:nowrap;}
 .ev-badge.ann{background:color-mix(in srgb, var(--expense) 18%, var(--card));color:var(--expense);}
 .ev-main{flex:1;min-width:0;}
@@ -203,12 +203,12 @@ html[data-theme="dark"] .cal-dow span:last-child{color:#8FB2F7;}
 .form-title{font-weight:800;font-size:calc(13px * var(--fs,1));margin-bottom:8px;}
 .upcoming{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
 .upcoming h3{font-size:calc(13px * var(--fs,1));margin:0 0 6px;font-weight:800;}
-.up-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:calc(12.5px * var(--fs,1));}
+.up-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:calc(12.5px * var(--fs,1));width:100%;border:0;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer;}
 .up-row .ev-badge{margin-left:auto;}
 
 /* 일기·메모 */
 .entry-list{display:flex;flex-direction:column;gap:9px;}
-.entry-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:12px 13px;box-shadow:0 8px 18px -16px var(--shadow);min-width:0;}
+.entry-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:12px 13px;box-shadow:0 8px 18px -16px var(--shadow);min-width:0;cursor:pointer;}
 .entry-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;}
 .date-chip{font-size:calc(11.5px * var(--fs,1));font-weight:800;color:var(--text-soft);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:2px 7px;}
 .mood{font-size:calc(17px * var(--fs,1));line-height:1;}
@@ -231,7 +231,7 @@ html[data-theme="dark"] .cal-dow span:last-child{color:#8FB2F7;}
 .secret-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;}
 .secret-row .inp{flex:1 1 170px;}
 .memo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;}
-.memo-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:11px 12px;box-shadow:0 8px 18px -16px var(--shadow);display:flex;flex-direction:column;gap:5px;min-width:0;}
+.memo-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:11px 12px;box-shadow:0 8px 18px -16px var(--shadow);display:flex;flex-direction:column;gap:5px;min-width:0;cursor:pointer;}
 .memo-card.pinned{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 8%, var(--card));}
 .memo-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
 .memo-title{font-weight:800;font-size:calc(13.5px * var(--fs,1));}
@@ -816,19 +816,19 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
 
     <nav class="tabs" id="tabs">
       <button type="button" class="tab active" data-act="tab" data-tab="calendar">📅 달력</button>
-      <button type="button" class="tab" data-act="tab" data-tab="diary">📖 일기</button>
-      <button type="button" class="tab" data-act="tab" data-tab="todo">✅ To-Do</button>
       <button type="button" class="tab" data-act="tab" data-tab="memo">📝 메모</button>
+      <button type="button" class="tab" data-act="tab" data-tab="diary">📖 일기</button>
       <button type="button" class="tab" data-act="tab" data-tab="ledger">💰 가계부</button>
+      <button type="button" class="tab" data-act="tab" data-tab="todo">✅ 리스트</button>
       <button type="button" class="tab" data-act="tab" data-tab="settings">⚙️ 설정</button>
     </nav>
 
     <main>
       <div class="tab-panel" id="panel-calendar"></div>
-      <div class="tab-panel" id="panel-diary" hidden></div>
-      <div class="tab-panel" id="panel-todo" hidden></div>
       <div class="tab-panel" id="panel-memo" hidden></div>
+      <div class="tab-panel" id="panel-diary" hidden></div>
       <div class="tab-panel" id="panel-ledger" hidden></div>
+      <div class="tab-panel" id="panel-todo" hidden></div>
       <div class="tab-panel" id="panel-settings" hidden></div>
     </main>
   </div>
@@ -1992,7 +1992,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
   function evRow(ev) {
     const isAnn = ev.kind === 'anniversary';
     const ic = (ev.icon && EVENT_ICON_SVG[ev.icon]) ? '<span class="ev-ic" aria-hidden="true">' + EVENT_ICON_SVG[ev.icon] + '</span>' : (isAnn ? '🎂 ' : '📌 ');
-    return '<div class="ev-row">' +
+    return '<div class="ev-row" data-act="event-edit" data-id="' + ev.id + '" title="눌러서 바로 수정">' +
       '<span class="ev-badge ' + (isAnn ? 'ann' : '') + '">' + ddayBadge(ev) + '</span>' +
       '<div class="ev-main"><div class="ev-title">' + ic + esc(ev.title) + (ev.repeatYearly ? ' <span class="ev-rep">매년</span>' : '') + '</div>' +
       (ev.memo ? '<div class="ev-memo">' + esc(ev.memo) + '</div>' : '') + '</div>' +
@@ -2065,10 +2065,9 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
 
     const sel = S.calSel || S.today;
     const dayEvs = eventsOn(sel).slice().sort((a, b) => Math.abs(nextOccurrence(a).days) - Math.abs(nextOccurrence(b).days));
-    const upcoming = S.events.filter((ev) => ev.kind === 'anniversary')
-      .map((ev) => ({ ev, info: nextOccurrence(ev) }))
+    const upcoming = S.events.map((ev) => ({ ev, info: nextOccurrence(ev) }))
       .filter((x) => x.info.days >= 0)
-      .sort((a, b) => a.info.days - b.info.days).slice(0, 5);
+      .sort((a, b) => a.info.days - b.info.days || (a.ev.kind === b.ev.kind ? 0 : (a.ev.kind === 'anniversary' ? -1 : 1))).slice(0, 5);
 
     const yLo = Math.min(1990, cy), yHi = Math.max(2050, cy);
     let yearOpts = '';
@@ -2100,9 +2099,13 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
       '<button type="button" class="btn small ghost" data-act="diary-new" data-date="' + sel + '">✏️ 이 날 일기</button></div></div>' +
       (dayEvs.length ? dayEvs.map(evRow).join('') : '<p class="empty">이 날의 일정이 없어요. + 일정으로 추가해 보세요.</p>') +
       renderEventForm() +
-      '<div class="upcoming"><h3>🎂 다가오는 기념일</h3>' +
-      (upcoming.length ? upcoming.map((x) => '<div class="up-row">' + ((x.ev.icon && EVENT_ICON_SVG[x.ev.icon]) ? '<span class="ev-ic" aria-hidden="true">' + EVENT_ICON_SVG[x.ev.icon] + '</span>' : '🎂 ') + '<span>' + esc(x.ev.title) + '</span><span style="color:var(--text-soft)">' + fmtDateShort(x.info.date).slice(5, 10) + '</span><span class="ev-badge ann">' + (x.info.days === 0 ? 'D-DAY' : 'D-' + x.info.days) + '</span></div>').join('')
-        : '<p class="empty">등록된 기념일이 없어요. 생일·100일 등을 추가해 보세요 ♡</p>') +
+      '<div class="upcoming"><h3>🎂 다가오는 일정 · 기념일</h3>' +
+      (upcoming.length ? upcoming.map((x) => {
+        const isAnn = x.ev.kind === 'anniversary';
+        const ic = (x.ev.icon && EVENT_ICON_SVG[x.ev.icon]) ? '<span class="ev-ic" aria-hidden="true">' + EVENT_ICON_SVG[x.ev.icon] + '</span>' : (isAnn ? '🎂 ' : '📌 ');
+        return '<button type="button" class="up-row" data-act="event-edit" data-id="' + x.ev.id + '" title="눌러서 바로 수정">' + ic + '<span>' + esc(x.ev.title) + '</span><span style="color:var(--text-soft)">' + fmtDateShort(x.info.date).slice(5, 10) + '</span><span class="ev-badge' + (isAnn ? ' ann' : '') + '">' + (x.info.days === 0 ? 'D-DAY' : 'D-' + x.info.days) + '</span></button>';
+      }).join('')
+        : '<p class="empty">다가오는 일정이나 기념일이 없어요. + 일정이나 생일·100일 등을 추가해 보세요 ♡</p>') +
       '</div></div></div>';
   }
 
@@ -2163,7 +2166,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
     }
     host.innerHTML = rows.map(({ it, full }) => {
       if (!full) {
-        return '<div class="entry-card locked-card">' +
+        return '<div class="entry-card locked-card" data-act="diary-unlock" data-id="' + it.id + '" title="눌러서 열기">' +
           '<div class="entry-top"><span class="date-chip">' + fmtDateShort(it.date) + '</span><span class="lock-chip">🔒 비밀글</span></div>' +
           '<div class="blur-lines"><span></span><span></span><span></span></div>' +
           '<div class="entry-bottom"><span class="lock-note">' + (it.hasPin ? '비밀번호로 잠긴 비밀글이에요' : '잠긴 비밀글이에요') + '</span>' +
@@ -2171,7 +2174,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
           '<button type="button" class="icon-btn" data-act="diary-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
       }
       const f = full.folderId ? S.folders.find((x) => x.id === full.folderId && x.kind === 'diary') : null;
-      return '<div class="entry-card">' +
+      return '<div class="entry-card" data-act="diary-edit" data-id="' + it.id + '" title="눌러서 바로 수정">' +
         '<div class="entry-top"><span class="date-chip">' + fmtDateShort(full.date) + '</span>' +
         (full.mood ? '<span class="mood">' + esc(full.mood) + '</span>' : '') +
         (full.title ? '<span class="entry-title">' + esc(full.title) + '</span>' : '') +
@@ -2240,7 +2243,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
     if (f === 'done') list = list.filter((t) => t.done);
     list.sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.date || '9999-99-99').localeCompare(b.date || '9999-99-99') || String(b.created || '').localeCompare(String(a.created || '')));
     el.innerHTML =
-      '<div class="panel-head"><h2>✅ To-Do 리스트</h2></div>' +
+      '<div class="panel-head"><h2>✅ 리스트</h2></div>' +
       '<div class="card todo-summary"><div class="todo-prog-head"><span>완료율 <b>' + pct + '%</b></span><span class="todo-counts">완료 ' + done + ' · 남은 할 일 ' + (total - done) + '</span></div>' +
       '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div></div>' +
       '<form id="todoForm" class="card todo-add"><input class="inp grow" id="todoText" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off">' +
@@ -2312,7 +2315,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
     }
     host.innerHTML = rows.map(({ it, full }) => {
       if (!full) {
-        return '<div class="memo-card locked-card">' +
+        return '<div class="memo-card locked-card" data-act="memo-unlock" data-id="' + it.id + '" title="눌러서 열기">' +
           '<div class="memo-head"><span class="lock-chip">🔒 비밀 메모</span></div>' +
           '<div class="blur-lines"><span></span><span></span></div>' +
           '<div class="memo-foot"><span class="lock-note">' + (it.hasPin ? '비밀번호로 잠겨 있어요' : '잠긴 메모예요') + '</span>' +
@@ -2320,7 +2323,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
           '<button type="button" class="icon-btn" data-act="memo-del" data-id="' + it.id + '" aria-label="삭제">🗑</button></span></div></div>';
       }
       const f = full.folderId ? memoFolders().find((x) => x.id === full.folderId) : null;
-      return '<div class="memo-card' + (full.pinned ? ' pinned' : '') + '">' +
+      return '<div class="memo-card' + (full.pinned ? ' pinned' : '') + '" data-act="memo-edit" data-id="' + it.id + '" title="눌러서 바로 수정">' +
         '<div class="memo-head">' +
         '<button type="button" class="pin-btn' + (full.pinned ? ' on' : '') + '" data-act="memo-pin" data-id="' + it.id + '" aria-label="상단 고정">📌</button>' +
         (full.title ? '<span class="memo-title">' + esc(full.title) + '</span>' : '') +
@@ -2649,7 +2652,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
       '<p class="hint">이 비밀번호는 다이어리 문을 여는 코드예요. 비밀글·비밀 폴더는 각자 다른 비밀번호를 따로 정할 수 있어요. 처음에는 0918이에요.</p></form>' +
 
       '<div class="card set-card"><h3>💾 전체 데이터 백업</h3>' +
-      '<p class="hint" style="margin-top:0;">일기·일정·To-Do·메모·가계부·폴더·공개 설정을 JSON 파일 하나로 내려받아요.</p>' +
+      '<p class="hint" style="margin-top:0;">일정·메모·일기·가계부·리스트·폴더·공개 설정을 JSON 파일 하나로 내려받아요.</p>' +
       '<div class="form-btns left"><button type="button" class="btn primary" data-act="backup">⬇ JSON 백업 다운로드</button></div>' +
       '<p class="hint">브라우저/서버 안전을 위해 주기적으로 백업해 두면 더 안전해요.</p></div>' +
 
@@ -3573,7 +3576,9 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
       case 'event-edit': {
         const ev = S.events.find((x) => x.id === id); if (!ev) return;
         S.eventForm = { id: ev.id, date: ev.date, title: ev.title, kind: ev.kind, repeatYearly: !!ev.repeatYearly, memo: ev.memo || '', icon: ev.icon || '', created: ev.created };
-        renderCalendar(); break;
+        renderCalendar();
+        try { const ef = document.getElementById('eventForm'); if (ef && ef.scrollIntoView) ef.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) {}
+        break;
       }
       case 'event-cancel': S.eventForm = null; renderCalendar(); break;
       case 'event-icon': {
