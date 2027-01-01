@@ -5693,7 +5693,15 @@ html.hw-dark .soft-card::before { box-shadow: 0 1px 3px rgba(0,0,0,.5); }
     if (t && t.closest && t.closest('#marketTrade, #freeTrade, #selectModal, #priceModal')) userTouched = true;
   }
   ['pointerdown', 'keydown', 'input', 'change'].forEach(function (n) { document.addEventListener(n, touch, true); });
-  window.__hwGeneralShare = function () { return deepEntry && edited; };
+  window.__hwGeneralShare = function () {
+    if (!deepEntry) return false;
+    if (edited) return true;
+    /* 편집 직후 첫 렌더에서는 syncUrlParams 가 아직 edited 를 켜기 전일 수 있어, 현재 값과 기준값을 바로 비교한다 */
+    try {
+      var nowQ = buildDeepQuery();
+      return userTouched && baseline !== null && nowQ !== baseline;
+    } catch (e) { return false; }
+  };
   copyShareUrl = function () {
     syncUrlParams();
     copyToClipboard(buildDeepLink(), (deepEntry && edited) ? '편집된 내용이라 일반 계산기 링크로 복사했어요!' : '현재 조건이 담긴 계산기 링크가 복사되었습니다!');
