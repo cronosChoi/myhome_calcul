@@ -153,7 +153,9 @@ function cleanProfile(src) {
     p.theme = th;
   } else p.theme = null;
 
-  p.font = (typeof src.font === "string" && /^[A-Za-z0-9_-]{1,30}$/.test(src.font)) ? src.font : "dahyeon";
+  p.font = (typeof src.font === "string" && /^[A-Za-z0-9_-]{1,30}$/.test(src.font)) ? src.font : "kyobo2024";
+  // 2027-01-01: 기본 폰트가 교보손글씨 2024 박서우(kyobo2024)로 바뀌면서, 예전 기본값 dahyeon 은 새 기본값으로 옮긴다.
+  if (p.font === "dahyeon") p.font = "kyobo2024";
   p.fontScale = num(src.fontScale, 80, 135, 100);
   p.fontWeight = FONT_WEIGHTS.includes(src.fontWeight) ? src.fontWeight : "default";
   p.fontItalic = !!src.fontItalic;
@@ -164,7 +166,7 @@ function cleanProfile(src) {
     else return { error: "이미지 형식이 올바르지 않거나 한 장이 너무 큽니다. (" + k + ")" };
   }
 
-  // 링크 공유 미리보기(og:image) — 제목 상단 아이콘 + 테마색으로 클라이언트가 합성한 1200×630 이미지
+  // 링크 공유 미리보기(og:image) — 미니미 사진 + 테마색으로 클라이언트가 합성한 1200×630 이미지
   if (src.ogImage === "" || src.ogImage == null) p.ogImage = "";
   else if (isOgImage(src.ogImage)) p.ogImage = src.ogImage;
   else return { error: "링크 공유 미리보기(og:image) 이미지 형식이 올바르지 않거나 너무 큽니다." }; 

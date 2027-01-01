@@ -13,7 +13,8 @@
 <link rel="manifest" href="/assets/manifest-hw-diary.json" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style id="font-face-cy">
-@font-face{font-family:'OngleipParkDahyeon';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');font-weight:normal;font-display:swap;}
+/* 교보손글씨 2024 박서우 — 눈누(noonnu.cc/font_page/1638) 공식 CDN @font-face (수정·재배포 없이 원본 링크만 연결) */
+@font-face{font-family:'KyoboHandwriting2024psw';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2507-1@1.0/KyoboHandwriting2024psw.woff2') format('woff2');font-weight:normal;font-display:swap;}
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box;}
@@ -26,7 +27,8 @@
   --shadow:rgba(176,126,141,.30);
   --income:#2F9471; --expense:#D9608A;
   --locked:#FBEFF3;
-  --title-font:'OngleipParkDahyeon','Noto Sans KR',sans-serif;
+  --title-font:'KyoboHandwriting2024psw','Noto Sans KR',sans-serif;
+  --hw-font-family:'KyoboHandwriting2024psw','Noto Sans KR',sans-serif;
 }
 html[data-theme="dark"]{
   --bg:#241B25; --bg2:#2A202C;
@@ -95,8 +97,7 @@ textarea.inp{resize:vertical;line-height:1.6;}
 .check-label input{accent-color:var(--accent);width:16px;height:16px;}
 
 /* ── 문 앞 미니홈피 ── */
-.front-topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 12px;}
-.mini-badge{font-family:var(--title-font);font-size:calc(15px * var(--fs,1));color:var(--text-soft);letter-spacing:.04em;}
+.front-card-top{display:flex;justify-content:flex-end;margin:-4px -2px 6px 0;}
 .dark-btn{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:calc(12.5px * var(--fs,1));font-weight:700;}
 .front-card{background:var(--card);border:2px dashed color-mix(in srgb, var(--accent) 70%, var(--border));border-radius:26px;padding:20px 18px 22px;box-shadow:0 18px 40px -26px var(--shadow), inset 0 0 0 4px var(--bg2);}
 .profile-row{display:flex;gap:14px;align-items:center;}
@@ -366,13 +367,15 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .front-badge { width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--accent); background: var(--card); box-shadow: 0 6px 14px -8px var(--shadow); display: flex; align-items: center; justify-content: center; }
 .front-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .front-badge[hidden] { display: none !important; }
-.front-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.front-act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 62px; min-width: 0; padding: 7px 6px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg2); color: var(--text); font-size: 13px; font-weight: 800; line-height: 1.3; box-shadow: 0 2px 0 color-mix(in srgb, var(--border) 55%, transparent); }
+.front-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.front-act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 88px; min-width: 0; padding: 8px 4px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg2); color: var(--text); font-size: 13px; font-weight: 800; line-height: 1.3; text-decoration: none; box-shadow: 0 2px 0 color-mix(in srgb, var(--border) 55%, transparent); }
 .front-act:hover { background: var(--line); }
 .front-act:active { transform: translateY(1px); }
-.front-act .fa-ic { font-size: 21px; line-height: 1; }
-.front-act.inquiry-act { flex-direction: row; gap: 7px; padding: 7px 8px; }
-.front-act .fa-label { font-size: 12px; text-align: center; }
+.front-act .fa-ic { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); background: var(--card); box-shadow: 0 3px 8px -3px var(--shadow); font-size: 20px; line-height: 1; flex: 0 0 auto; }
+.front-act.inquiry-act { flex-direction: column; gap: 5px; padding: 8px 4px; }
+.front-act .fa-label { font-size: 11.5px; text-align: center; word-break: keep-all; }
+.front-act .nyangsi-icon, .front-act .act-icon { width: 42px; height: 42px; }
+.act-icon { border-radius: 50%; object-fit: cover; object-position: center; display: block; flex: 0 0 auto; border: 2px solid var(--border); box-shadow: 0 3px 8px -3px var(--shadow); background: var(--card); }
 .nyangsi-icon { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center; display: block; flex: 0 0 auto; border: 2px solid var(--border); box-shadow: 0 3px 8px -3px var(--shadow); background: var(--card); }
 .nyangsi-icon.sm { width: 20px; height: 20px; border-width: 1.5px; box-shadow: none; }
 .head-ic { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--border); border-radius: 9px; background: var(--paper); font-size: 14px; line-height: 1; }
@@ -459,6 +462,10 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 
 /* ── ⚙️ 설정: 계산기 편집 옵션 ── */
 .set-sec { border-top: 1.5px dashed var(--border); margin-top: 12px; padding-top: 12px; }
+.set-details { margin-top: 10px; border: 1.5px dashed var(--border); border-radius: 14px; padding: 9px 11px; background: var(--bg2); }
+.set-details > summary { cursor: pointer; font-size: calc(12.5px * var(--fs,1)); font-weight: 800; color: var(--text); line-height: 1.45; }
+.set-details .fld { margin-top: 8px; }
+.set-details .row-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .set-h { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--text); }
 .color-grid { display: grid; gap: 6px; }
 .color-row { display: grid; grid-template-columns: 86px 42px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--text); }
@@ -561,11 +568,10 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 <!-- ══════════ 문 앞 미니홈피 (공개 화면) ══════════ -->
 <section id="frontView">
   <div class="shell shell-front">
-    <div class="front-topbar">
-      <span class="mini-badge">♡ MINI HOMEPI</span>
-      <button type="button" class="dark-btn" id="frontDark" data-act="dark">🌙 다크</button>
-    </div>
     <div class="front-card">
+      <div class="front-card-top">
+        <button type="button" class="dark-btn" id="frontDark" data-act="dark">🌙 다크</button>
+      </div>
       <div class="front-badge" id="frontBadge" hidden><img id="frontBadgeImg" alt="타이틀 이미지" draggable="false"></div>
       <div class="profile-row">
         <div class="minimi-frame" id="frontMinimi"><span class="minimi-heart">♡</span></div>
@@ -585,9 +591,13 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
           <span class="fa-label">방명록 <span class="guest-badge" id="frontGuestBadge" hidden></span></span>
         </button>
         <button type="button" class="front-act inquiry-act" id="frontInquiryBtn" data-act="inquiry-open" aria-label="냥시에게 문의하기">
-          <img class="nyangsi-icon" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false" width="46" height="46">
+          <img class="nyangsi-icon" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false" width="42" height="42">
           <span class="fa-label">냥시에게<br>문의하기</span>
         </button>
+        <a class="front-act inquiry-act hwanyeong-act" id="frontHwanyeongBtn" href="https://open.kakao.com/o/s6U4ky3i" target="_blank" rel="noopener noreferrer" aria-label="환영에게 문의하기 (카카오톡 오픈채팅)">
+          <img class="act-icon" src="assets/hw-inquiry-icon.webp" alt="" aria-hidden="true" draggable="false" width="42" height="42">
+          <span class="fa-label">환영에게<br>문의하기</span>
+        </a>
       </div>
       <!-- 🤝🏰🙋 문 앞 3칸 게시판: 맞친구해요 → 협회구해요 → 협회원구해요 -->
       <div class="front-boards" role="group" aria-label="구인·모집 게시판">
@@ -608,9 +618,8 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         </button>
       </div>
       <button type="button" class="door-btn" id="openDoorBtn">🔐 다이어리 문 열기</button>
-      <p class="door-hint">비밀번호를 입력하면 나만의 일기·가계부가 열려요</p>
+      <p class="door-hint">♥ 다이어리는 환영님만 열 수 있어요 ♥</p>
     </div>
-    <div class="front-foot">♡ 환영님만의 미니홈피 다이어리 ♡</div>
   </div>
 </section>
 
@@ -756,7 +765,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   <div class="modal-card">
     <div class="modal-icon">🔐</div>
     <h3 class="modal-title">다이어리 문 열기</h3>
-    <p class="modal-desc">비밀번호를 입력하면 나만의 다이어리가 열려요.</p>
+    <p class="modal-desc">♥ 어서오세요 환영님 ♥</p>
     <form id="pinModalForm">
       <input type="password" class="inp" id="pinInput" placeholder="비밀번호" autocomplete="current-password" />
       <p class="modal-err" id="pinErr" hidden></p>
@@ -874,7 +883,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     butter: { bg: '#FFF6DC', card: '#FFFDF5', text: '#5E4E36', accent: '#F3C969', border: '#E6D3A3' }
   };
   const FONT_PRESETS = [
-    { id: 'dahyeon', label: '🖋 온글잎 박다현체 (기본)', family: "'OngleipParkDahyeon'" },
+    { id: 'kyobo2024', label: '🖋 교보손글씨 2024 박서우 (기본)', family: "'KyoboHandwriting2024psw'" },
     { id: 'pretendard', label: '✨ Pretendard (깔끔한 고딕)', family: "'Pretendard'", href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css' },
     { id: 'nanumpen', label: '✒️ 나눔손글씨 펜', family: "'Nanum Pen Script'", href: 'https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap' },
     { id: 'jua', label: '🍓 주아체 (동글동글)', family: "'Jua'", href: 'https://fonts.googleapis.com/css2?family=Jua&display=swap' },
@@ -887,8 +896,9 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   ];
   const FONT_WEIGHTS = ['default', '400', '500', '700'];
   const CURSOR_MODES = ['none', 'sparkle', 'heart', 'star', 'image'];
-  const DEFAULT_FONT_CHAIN = "'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
-  const DEFAULT_TITLE_FONT = "'OngleipParkDahyeon','Noto Sans KR',sans-serif";
+  const DEFAULT_FONT_ID = 'kyobo2024';
+  const DEFAULT_FONT_CHAIN = "'KyoboHandwriting2024psw','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  const DEFAULT_TITLE_FONT = "'KyoboHandwriting2024psw','Noto Sans KR',sans-serif";
 
   /* 일정·기념일 파스텔 아이콘 (직접 그린 동글몽글 인라인 SVG) */
   const EVENT_ICON_ORDER = ['cake','heart','check','star','ribbon','gift','flower','sparkle','memo','coffee','game','plane','pill','coin','cloud','paw'];
@@ -915,7 +925,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   const DEFAULT_PUBLIC = {
     title: '환영이의 미니 다이어리', status: '', minimi: '', bgmUrl: '', bgmVolume: 70,
     theme: Object.assign({}, DEFAULT_THEME), dark: false, titleImage: '', visitManual: null,
-    font: 'dahyeon', fontScale: 100, fontWeight: 'default', fontItalic: false,
+    font: 'kyobo2024', fontScale: 100, fontWeight: 'default', fontItalic: false,
     stickers: [], cursorMode: 'sparkle', cursorImage: '',
     visit: { today: 0, total: 0, date: '' }
   };
@@ -1038,6 +1048,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     };
   }
   function presetById(id) { for (let i = 0; i < FONT_PRESETS.length; i++) if (FONT_PRESETS[i].id === id) return FONT_PRESETS[i]; return null; }
+  function normalizeFontId(id) { return (typeof id === 'string' && presetById(id)) ? id : DEFAULT_FONT_ID; }
   const fontLinks = {};
   function ensureFontLink(p) {
     if (!p || !p.href || fontLinks[p.id]) return;
@@ -1046,19 +1057,62 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     document.head.appendChild(link);
     fontLinks[p.id] = true;
   }
+  /* 🔗 외부 웹폰트 링크 (이 기기에만 저장 · 계산기 /hw-u6wb7u 와 같은 방식 · https:// 만 허용) */
+  const FONT_LINK_KEY = 'hwDiaryFontLink';
+  const FONT_URL_FILE_RE = /\.(woff2?|ttf|otf)([?#].*)?$/i;
+  let fontLink = null;
+  let userUrlFace = null, urlFontKey = '';
+  function cleanFontName(n) { return String(n || '').replace(/['"\\;{}<>]/g, '').trim().slice(0, 60); }
+  try {
+    const raw = JSON.parse(localStorage.getItem(FONT_LINK_KEY) || 'null');
+    if (raw && typeof raw === 'object' && typeof raw.name === 'string' && typeof raw.src === 'string' && /^https:\/\//i.test(raw.src) && (raw.mode === 'css' || raw.mode === 'file')) {
+      fontLink = { name: cleanFontName(raw.name) || '웹폰트', mode: raw.mode, src: raw.src };
+    }
+  } catch (e) { fontLink = null; }
+  function fontLinkFamily() {
+    if (!fontLink) return '';
+    return fontLink.mode === 'file' ? "'HwDiaryUrlFont'" : ("'" + cleanFontName(fontLink.name || '웹폰트') + "'");
+  }
+  function loadFontLink(link) {
+    if (!link || !link.src) return;
+    if (link.mode === 'file') {
+      if (urlFontKey === link.src && userUrlFace) return;
+      try { if (userUrlFace) document.fonts.delete(userUrlFace); } catch (e) {}
+      userUrlFace = null; urlFontKey = link.src;
+      try {
+        const face = new FontFace('HwDiaryUrlFont', 'url("' + link.src.replace(/"/g, '%22') + '")');
+        face.load().then((f) => { try { document.fonts.add(f); userUrlFace = f; } catch (e) {} }).catch(() => {});
+      } catch (e) {}
+      return;
+    }
+    if (fontLinks['url:' + link.src]) return;
+    const el = document.createElement('link');
+    el.rel = 'stylesheet'; el.href = link.src; el.dataset.diaryFont = 'url';
+    document.head.appendChild(el);
+    fontLinks['url:' + link.src] = true;
+    try { document.fonts.load('16px "' + cleanFontName(link.name || '웹폰트') + '"').catch(() => {}); } catch (e) {}
+  }
+  function setFontLinkStatus(msg) { const el = $('#fontLinkStatus'); if (el) el.textContent = msg || ''; }
   function applyFontDecor(pub) {
     const root = document.documentElement;
-    const id = pub && pub.font && presetById(pub.font) ? pub.font : 'dahyeon';
-    const p = presetById(id);
-    if (id !== 'dahyeon' && p) {
-      ensureFontLink(p);
-      const chain = p.family + ", 'Noto Sans KR', sans-serif";
+    if (fontLink) {
+      loadFontLink(fontLink);
+      const chain = fontLinkFamily() + ", 'Noto Sans KR', sans-serif";
       root.style.setProperty('--hw-font-family', chain);
       root.style.setProperty('--title-font', chain);
-      try { document.fonts.load('16px ' + p.family).catch(() => {}); } catch (e) {}
     } else {
-      root.style.setProperty('--hw-font-family', DEFAULT_FONT_CHAIN);
-      root.style.setProperty('--title-font', DEFAULT_TITLE_FONT);
+      const id = pub && pub.font ? normalizeFontId(pub.font) : DEFAULT_FONT_ID;
+      const p = presetById(id);
+      if (p && p.href) ensureFontLink(p);
+      if (p) {
+        const chain = p.family + ", 'Noto Sans KR', sans-serif";
+        root.style.setProperty('--hw-font-family', chain);
+        root.style.setProperty('--title-font', chain);
+        try { document.fonts.load('16px ' + p.family).catch(() => {}); } catch (e) {}
+      } else {
+        root.style.setProperty('--hw-font-family', DEFAULT_FONT_CHAIN);
+        root.style.setProperty('--title-font', DEFAULT_TITLE_FONT);
+      }
     }
     const fw = pub && FONT_WEIGHTS.includes(pub.fontWeight) ? pub.fontWeight : 'default';
     if (fw === 'default') root.removeAttribute('data-hw-fw'); else root.setAttribute('data-hw-fw', fw);
@@ -1321,6 +1375,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         pub.theme = Object.assign({}, DEFAULT_THEME, d.public.theme || {});
         pub.stickers = Array.isArray(d.public.stickers) ? d.public.stickers.slice() : [];
         pub.visitManual = (d.public.visitManual && typeof d.public.visitManual === 'object') ? d.public.visitManual : null;
+        pub.font = normalizeFontId(pub.font);
         S.pub = pub;
         if (d.public.visit && d.public.visit.date) S.today = d.public.visit.date;
       }
@@ -2046,6 +2101,13 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 
       '<div class="set-sec"><h4 class="set-h">🔤 폰트 &amp; 글씨 설정</h4>' +
       '<label class="fld"><span>폰트</span><select class="inp" id="setFont">' + fontOpts + '</select></label>' +
+      '<details class="set-details"' + (fontLink ? ' open' : '') + '><summary>＋ 웹폰트 링크로 바꾸기 (CSS 링크 / 눈누 @font-face 코드 / 폰트 파일 URL)</summary>' +
+      '<p class="hint" style="margin:2px 0 0;">눈누 등에서 받은 <b>@font-face 코드</b>나 <b>https://</b> CSS 링크·폰트 파일(.woff2) 주소를 넣어 폰트를 바꿀 수 있어요. 웹폰트 링크는 <b>이 기기에만</b> 저장되고, 「공개 메인 저장」에는 프리셋 폰트만 반영돼요.</p>' +
+      '<label class="fld"><span>폰트 이름 (CSS 링크일 때 font-family)</span><input class="inp" id="setFontLinkName" type="text" maxlength="60" placeholder="예: KyoboHandwriting2024psw" autocomplete="off" spellcheck="false" value="' + esc(fontLink ? fontLink.name : '') + '"></label>' +
+      '<label class="fld"><span>웹폰트 주소 / @font-face 코드 (https://)</span><input class="inp" id="setFontLinkUrl" type="text" maxlength="2000" placeholder="https://... 또는 @font-face { ... }" autocomplete="off" spellcheck="false" value="' + esc(fontLink ? fontLink.src : '') + '"></label>' +
+      '<div class="row-btns" style="margin-top:8px;"><button type="button" class="btn small primary" data-act="font-link-apply">🔗 웹폰트 적용</button><button type="button" class="btn small ghost" data-act="font-link-reset">↺ 웹폰트 해제</button></div>' +
+      '<p class="hint" id="fontLinkStatus" role="status" aria-live="polite">' + (fontLink ? '✅ ' + esc(fontLink.name) + ' 적용 중 (이 기기에서만 보여요)' : '') + '</p>' +
+      '</details>' +
       '<div class="fld"><span>글자 굵기</span><div class="chip-row" style="margin:0;">' +
       [['default', '기본'], ['400', '보통(400)'], ['500', '중간(500)'], ['700', '굵게(700)']].map(([v, l]) => '<button type="button" class="chip' + (pub.fontWeight === v ? ' active' : '') + '" data-act="set-fw" data-fw="' + v + '">' + l + '</button>').join('') +
       '</div></div>' +
@@ -2161,6 +2223,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
     if (!res.ok) { toast(res.error || '저장하지 못했어요.'); return; }
     S.pub = Object.assign({}, DEFAULT_PUBLIC, res.public);
+    S.pub.font = normalizeFontId(S.pub.font);
     S.pub.theme = Object.assign({}, DEFAULT_THEME, (res.public && res.public.theme) || {});
     S.pub.stickers = (res.public && Array.isArray(res.public.stickers)) ? res.public.stickers.slice() : [];
     S.pub.visitManual = (res.public && res.public.visitManual && typeof res.public.visitManual === 'object') ? res.public.visitManual : null;
@@ -3211,6 +3274,43 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         renderStickerPreview();
         break;
       }
+      case 'font-link-apply': {
+        const nameInp = $('#setFontLinkName'), urlInp = $('#setFontLinkUrl');
+        const rawUrl = (urlInp && urlInp.value || '').trim();
+        let name = (nameInp && nameInp.value || '').trim();
+        if (!rawUrl) { setFontLinkStatus('⚠️ 웹폰트 주소를 입력해 주세요.'); break; }
+        let mode = 'css', src = rawUrl;
+        if (/@font-face/i.test(rawUrl)) {
+          const mUrl = rawUrl.match(/url\(\s*['"]?([^'")]+)['"]?\s*\)/i);
+          const mFam = rawUrl.match(/font-family\s*:\s*['"]?([^'";}]+)/i);
+          if (!mUrl) { setFontLinkStatus('⚠️ @font-face 코드에서 폰트 주소(url)를 찾지 못했어요.'); break; }
+          src = mUrl[1].trim(); mode = 'file';
+          if (!name && mFam) name = mFam[1].trim();
+        } else if (FONT_URL_FILE_RE.test(rawUrl)) {
+          mode = 'file'; src = rawUrl;
+        } else {
+          if (!/^https:\/\//i.test(rawUrl)) { setFontLinkStatus('⚠️ https:// 로 시작하는 주소만 넣을 수 있어요.'); break; }
+          if (!name) { setFontLinkStatus('⚠️ CSS 링크를 쓸 때는 폰트 이름(font-family)도 적어 주세요.'); break; }
+        }
+        if (!/^https:\/\//i.test(src)) { setFontLinkStatus('⚠️ https:// 로 시작하는 폰트 주소만 넣을 수 있어요.'); break; }
+        name = cleanFontName(name) || '웹폰트';
+        fontLink = { name, mode, src };
+        try { localStorage.setItem(FONT_LINK_KEY, JSON.stringify(fontLink)); } catch (e) {}
+        applyTheme();
+        setFontLinkStatus('✅ ' + name + ' 적용 중 (이 기기에서만 보여요)');
+        toast('🔗 웹폰트를 적용했어요!');
+        break;
+      }
+      case 'font-link-reset': {
+        if (!fontLink) { setFontLinkStatus('해제할 웹폰트 링크가 없어요.'); break; }
+        fontLink = null;
+        try { localStorage.removeItem(FONT_LINK_KEY); } catch (e) {}
+        applyTheme();
+        const ni = $('#setFontLinkName'), ui = $('#setFontLinkUrl'); if (ni) ni.value = ''; if (ui) ui.value = '';
+        setFontLinkStatus('↺ 웹폰트 링크를 해제하고 기본·프리셋 폰트로 돌아왔어요.');
+        toast('↺ 웹폰트 링크를 해제했어요.');
+        break;
+      }
       case 'backup': await downloadBackup(); break;
     }
   }
@@ -3239,7 +3339,11 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     if (id === 'lgTo') { S.ledgerTo = t.value; renderLedgerData(); return; }
     if (id === 'lgKind') { refreshLedgerCats(); return; }
     if (id === 'setFont') {
-      if (S.pubDraft) { S.pubDraft.font = presetById(t.value) ? t.value : 'dahyeon'; applyTheme(); }
+      if (S.pubDraft) {
+        S.pubDraft.font = normalizeFontId(t.value);
+        if (fontLink) { fontLink = null; try { localStorage.removeItem(FONT_LINK_KEY); } catch (e) {} setFontLinkStatus('↺ 프리셋 폰트로 돌아왔어요. (웹폰트 링크 해제)'); }
+        applyTheme();
+      }
       return;
     }
     if (id === 'setDark') {

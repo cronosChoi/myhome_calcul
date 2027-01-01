@@ -127,7 +127,7 @@ const DEFAULT_PUBLIC = {
   dark: false,
   titleImage: "",
   visitManual: null,
-  font: "dahyeon",
+  font: "kyobo2024",
   fontScale: 100,
   fontWeight: "default",
   fontItalic: false,
@@ -376,7 +376,9 @@ function sanitizePublic(src) {
     if (hasTotal && Number.isFinite(tot) && tot >= 0) vm.total = Math.min(999999999, Math.floor(tot));
     if (Object.keys(vm).length) out.visitManual = vm;
   }
-  out.font = (typeof p.font === "string" && /^[A-Za-z0-9_-]{1,30}$/.test(p.font)) ? p.font : "dahyeon";
+  out.font = (typeof p.font === "string" && /^[A-Za-z0-9_-]{1,30}$/.test(p.font)) ? p.font : "kyobo2024";
+  // 2027-01-01: 기본 폰트가 교보손글씨 2024 박서우(kyobo2024)로 바뀌면서, 예전 기본값 dahyeon 은 새 기본값으로 옮긴다.
+  if (out.font === "dahyeon") out.font = "kyobo2024";
   out.fontScale = clampNum(p.fontScale, 80, 135, 100);
   out.fontWeight = FONT_WEIGHTS.includes(p.fontWeight) ? p.fontWeight : "default";
   out.fontItalic = !!p.fontItalic;

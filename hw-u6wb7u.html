@@ -81,9 +81,10 @@ body > main { padding-top: 16px !important; }
 .price-values > span {width:auto;white-space:nowrap;}
 @media(max-width:350px){.header-actions{gap:4px}.header-actions > a,.header-actions > button{gap:2px;padding-inline:2px;font-size:clamp(8px,3vw,11px)}.header-actions svg,.header-actions button > span:first-child:not(:last-child){width:12px;height:12px}.price-values{gap:4px}}
 </style><style id="hw-font">
+/* 교보손글씨 2024 박서우 — 눈누(noonnu.cc/font_page/1638) 공식 CDN @font-face (수정·재배포 없이 원본 링크만 연결) */
 @font-face {
-  font-family: 'OngleipParkDahyeon';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+  font-family: 'KyoboHandwriting2024psw';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2507-1@1.0/KyoboHandwriting2024psw.woff2') format('woff2');
   font-weight: normal;
   font-display: swap;
 }
@@ -91,14 +92,6 @@ body > main { padding-top: 16px !important; }
 <style id="hw-preview-base">
 .hw-sky{display:none!important}
 #hwPreviewBar{display:none!important}
-</style>
-<style id="hw-font">
-@font-face {
-  font-family: 'OngleipParkDahyeon';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
-  font-weight: normal;
-  font-display: swap;
-}
 </style>
 </head>
 <body class="min-h-screen pb-10 select-none">
@@ -134,18 +127,6 @@ body > main { padding-top: 16px !important; }
     <div class="hw-shell mx-auto flex flex-col items-center text-center">
 
 
-      <!-- 제목 상단 아이콘 (계산기 이름 위) — 등록 전에는 기본 아이콘(집+하트)이 보인다 -->
-      <div id="hwTitleImageWrap" class="hw-title-img-wrap">
-        <span id="hwTitleIconDefault" class="hw-title-icon-default" aria-hidden="true">
-          <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-            <path d="M32 8.4c1.15 0 2.26.39 3.16 1.1l20.4 16.2c1.02.81 1.62 2.04 1.62 3.36 0 2.42-1.96 4.38-4.38 4.38H52v16.1C52 53.7 49.7 56 46 56H18c-3.7 0-6-2.3-6-6V34.44h-1.8c-2.42 0-4.38-1.96-4.38-4.38 0-1.32.6-2.55 1.62-3.36l20.4-16.2c.9-.71 2.01-1.1 3.16-1.1Z" fill="var(--card)" stroke="var(--accent)" stroke-width="3.4" stroke-linejoin="round"/>
-            <path d="M32 39 C28.4 35.8 23 32.4 23 27.6 C23 24.4 25.5 22 28.3 22 C30.2 22 31.4 23.1 32 24.5 C32.6 23.1 33.8 22 35.7 22 C38.5 22 41 24.4 41 27.6 C41 32.4 35.6 35.8 32 39 Z" fill="var(--accent)"/>
-            <circle cx="21.5" cy="43.5" r="2.1" fill="var(--accent)" opacity=".5"/>
-            <circle cx="42.5" cy="43.5" r="2.1" fill="var(--accent)" opacity=".5"/>
-          </svg>
-        </span>
-        <img id="hwTitleImage" alt="제목 상단 아이콘" draggable="false" hidden>
-      </div>
       <!-- 메인 타이틀 -->
       <h1 id="hwTitle" class="text-2xl sm:text-3xl font-extrabold text-[#294D3D] tracking-tight">
         환영이꺼
@@ -192,7 +173,7 @@ body > main { padding-top: 16px !important; }
         <!-- 🌐 모두에게 공개 저장 -->
         <div class="hw-ext-sec hw-pub-sec" id="hwPubSec">
           <h3 class="hw-ext-title">🌐 모두에게 공개 저장</h3>
-          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미 · 스티커 · 제목 상단 아이콘(링크 공유 미리보기 포함) · 테마 색 · 글꼴 · 커서를 서버에 올려, 전용 링크로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
+          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미(링크 공유 미리보기 포함) · 스티커 · 테마 색 · 글꼴 · 커서를 서버에 올려, 전용 링크로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
           <div class="hw-ext-row">
             <button type="button" id="hwPubSaveBtn" class="hw-ext-btn hw-pub-btn">🌐 현재 꾸미기 모두에게 공개 저장</button>
           </div>
@@ -331,15 +312,10 @@ body > main { padding-top: 16px !important; }
           <p class="hw-char-count"><b id="hwMomdiCount">0</b> / 30자</p>
         </div>
 
-        <!-- 🖼 제목 상단 아이콘 & 링크 공유 미리보기 -->
-        <div class="hw-ext-sec" id="hwTitleImgSec">
-          <h3 class="hw-ext-title">🖼 제목 상단 아이콘 &amp; 링크 공유 미리보기</h3>
-          <p class="hw-ext-hint">계산기 제목 위에 보여 줄 아이콘을 올려 보세요. 아이콘은 <b>제목 상단</b>과 <b>링크 공유 미리보기(og:image)</b>에 함께 반영돼요. 올리기 전에는 기본 아이콘과 기본 미리보기가 보이고, 이미지를 올리면 지금 테마색에 맞춘 1200×630 미리보기가 자동으로 만들어져요. (아이콘 사진은 이 기기에 저장되고, 「🌐 모두에게 공개 저장」을 누르면 모두에게도 보여요)</p>
-          <div class="hw-ext-row">
-            <label class="hw-ext-btn hw-ext-filebtn">📷 이미지 올리기<input type="file" id="hwTitleImgFile" accept="image/*" aria-label="제목 상단 아이콘 올리기"></label>
-            <button type="button" id="hwTitleImgDelete" class="hw-ext-btn hw-ext-danger">🗑 삭제</button>
-          </div>
-          <p id="hwTitleImgStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
+        <!-- 🔗 링크 공유 미리보기 (미니미 사진으로 자동 합성) -->
+        <div class="hw-ext-sec" id="hwOgSec">
+          <h3 class="hw-ext-title">🔗 링크 공유 미리보기 (og:image · 1200×630)</h3>
+          <p class="hw-ext-hint">카카오톡 등에 링크를 공유할 때 보여지는 미리보기예요. <b>미니미 사진</b>과 지금 테마색으로 1200×630 카드를 자동으로 만들어요. 미니미 사진이 없으면 기본 미리보기가 보여요. (「🌐 모두에게 공개 저장」을 누르면 링크 공유 미리보기에도 반영돼요)</p>
           <div class="hw-og-preview" id="hwOgPreview">
             <div class="hw-og-preview-head">
               <span class="hw-og-preview-title">🔗 링크 공유 미리보기 (og:image · 1200×630)</span>
@@ -348,11 +324,11 @@ body > main { padding-top: 16px !important; }
             <div class="hw-og-thumbwrap">
               <img id="hwOgPreviewImg" alt="링크 공유 미리보기 이미지 (1200×630)" width="1200" height="630" draggable="false" src="/assets/hw-og-default.png">
             </div>
-            <p class="hw-og-preview-hint" id="hwOgPreviewHint">아직 아이콘을 올리지 않아서 기본 미리보기 이미지가 보여요. 이미지를 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.</p>
+            <p class="hw-og-preview-hint" id="hwOgPreviewHint">아직 미니미 사진이 없어서 기본 미리보기 이미지가 보여요. 미니미 사진을 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.</p>
           </div>
         </div>
 
-        <!-- 🖱 커서 & 따라오는 이펙트 -->
+
         <div class="hw-ext-sec" id="hwCursorSec">
           <h3 class="hw-ext-title">🖱 마우스 커서 &amp; 따라오는 이펙트</h3>
           <p class="hw-ext-hint">커서를 움직일 때 따라오는 이펙트를 고르거나, 직접 올린 이미지가 커서를 따라오게 할 수 있어요. (터치 기기·「모션 줄이기」 설정에서는 자동으로 꺼져요)</p>
@@ -1763,7 +1739,7 @@ html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
-  font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important;
+  font-family: var(--hw-font-family, 'KyoboHandwriting2024psw'), 'Noto Sans KR', sans-serif !important;
   font-size: calc(17px * var(--hw-font-scale, 1)) !important;
   line-height: 1.68 !important;
   letter-spacing: 0.012em !important;
@@ -1778,7 +1754,7 @@ body {
   background-repeat: no-repeat !important;
   min-height: 100vh;
 }
-button, input, select, textarea, dialog { font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important; letter-spacing: 0.012em; }
+button, input, select, textarea, dialog { font-family: var(--hw-font-family, 'KyoboHandwriting2024psw'), 'Noto Sans KR', sans-serif !important; letter-spacing: 0.012em; }
 ::selection { background: var(--accent-mid); color: var(--text); }
 ::-webkit-scrollbar-track { background: var(--paper-2) !important; }
 ::-webkit-scrollbar-thumb { background: var(--border) !important; }
@@ -2277,7 +2253,7 @@ footer button[onclick*="feedbackDialog"]:hover { background: var(--paper-3) !imp
   color: var(--text) !important;
   background: var(--paper-2) !important;
   border-bottom: 1.5px dashed var(--border) !important;
-  font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important;
+  font-family: var(--hw-font-family, 'KyoboHandwriting2024psw'), 'Noto Sans KR', sans-serif !important;
 }
 #hwPreviewBar button {
   border: 1.5px solid var(--border) !important;
@@ -2510,7 +2486,7 @@ html.myDark { filter: none !important; background: var(--bg) !important; }
 html.myDark img, html.myDark canvas { filter: none !important; }
 
 body {
-  font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important;
+  font-family: var(--hw-font-family, 'KyoboHandwriting2024psw'), 'Noto Sans KR', sans-serif !important;
   font-size: calc(17px * var(--hw-font-scale, 1)) !important;
   line-height: 1.68 !important;
   letter-spacing: 0.012em !important;
@@ -2525,7 +2501,7 @@ body {
   background-repeat: no-repeat !important;
   min-height: 100vh;
 }
-button, input, select, textarea, dialog { font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif !important; letter-spacing: 0.012em; }
+button, input, select, textarea, dialog { font-family: var(--hw-font-family, 'KyoboHandwriting2024psw'), 'Noto Sans KR', sans-serif !important; letter-spacing: 0.012em; }
 ::selection { background: var(--accent-mid); color: var(--text); }
 ::-webkit-scrollbar-track { background: var(--paper-2) !important; }
 ::-webkit-scrollbar-thumb { background: var(--border) !important; }
@@ -3144,7 +3120,7 @@ header button, header a { height: auto !important; }
   </div>
 </div>
 <style id="hw-ext-style">
-  :root { --hw-font-family: 'OngleipParkDahyeon', 'Noto Sans KR', sans-serif; --hw-font-scale: 1; }
+  :root { --hw-font-family: 'KyoboHandwriting2024psw', 'Noto Sans KR', sans-serif; --hw-font-scale: 1; }
   html body, html body button, html body input, html body select, html body textarea, html body dialog, html #hwPreviewBar { font-family: var(--hw-font-family) !important; }
   html[data-hw-fw="400"] body, html[data-hw-fw="400"] body * { font-weight: 400 !important; }
   html[data-hw-fw="500"] body, html[data-hw-fw="500"] body * { font-weight: 500 !important; }
@@ -3319,7 +3295,7 @@ header button, header a { height: auto !important; }
      ============================================================ */
   var FONT_KEY = 'myhomeHwFont', FONT_DATA_KEY = 'myhomeHwFontData';
   var FONT_PRESETS = [
-    { id: 'dahyeon', label: '🖋 온글잎 박다현체 (기본)', family: "'OngleipParkDahyeon'" },
+    { id: 'kyobo2024', label: '🖋 교보손글씨 2024 박서우 (기본)', family: "'KyoboHandwriting2024psw'" },
     { id: 'pretendard', label: '✨ Pretendard (깔끔한 고딕)', family: "'Pretendard'", href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css' },
     { id: 'nanumpen', label: '✒️ 나눔손글씨 펜', family: "'Nanum Pen Script'", href: 'https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap' },
     { id: 'jua', label: '🍓 주아체 (동글동글)', family: "'Jua'", href: 'https://fonts.googleapis.com/css2?family=Jua&display=swap' },
@@ -3330,7 +3306,7 @@ header button, header a { height: auto !important; }
     { id: 'dohyeon', label: '💪 도현체 (굵은 손글씨)', family: "'Do Hyeon'", href: 'https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap' },
     { id: 'poorstory', label: '🍀 푸어스토리 (아기자기)', family: "'Poor Story'", href: 'https://fonts.googleapis.com/css2?family=Poor+Story&display=swap' }
   ];
-  var DEFAULT_FONT = { choice: 'dahyeon', weight: 'default', italic: false, scale: 100, customName: '', urlName: '', urlMode: '', urlSrc: '' };
+  var DEFAULT_FONT = { choice: 'kyobo2024', weight: 'default', italic: false, scale: 100, customName: '', urlName: '', urlMode: '', urlSrc: '' };
   var fontState = Object.assign({}, DEFAULT_FONT);
   var savedFont = readJSON(FONT_KEY, null);
   if (savedFont && typeof savedFont === 'object') {
@@ -3343,6 +3319,8 @@ header button, header a { height: auto !important; }
     if (savedFont.urlMode === 'css' || savedFont.urlMode === 'file') fontState.urlMode = savedFont.urlMode;
     if (typeof savedFont.urlSrc === 'string') fontState.urlSrc = savedFont.urlSrc;
   }
+  /* 2027-01-01: 예전 기본값 dahyeon 은 새 기본값(교보손글씨 2024 박서우)으로 옮긴다 */
+  if (fontState.choice === 'dahyeon') fontState.choice = 'kyobo2024';
   var fontData = readJSON(FONT_DATA_KEY, null);
   if (!fontData || typeof fontData.dataUrl !== 'string') fontData = null;
 
@@ -3353,7 +3331,7 @@ header button, header a { height: auto !important; }
   function presetById(id) { for (var i = 0; i < FONT_PRESETS.length; i++) if (FONT_PRESETS[i].id === id) return FONT_PRESETS[i]; return null; }
   function cleanFamilyName(n) { return String(n || '').replace(/['"\\;{}<>]/g, '').trim(); }
   function currentFamilyChain() {
-    var c = fontState.choice, fam = "'OngleipParkDahyeon'";
+    var c = fontState.choice, fam = "'KyoboHandwriting2024psw'";
     var p = presetById(c);
     if (p) fam = p.family;
     else if (c === 'custom') fam = "'HwUserUploadedFont'";
@@ -3562,7 +3540,8 @@ header button, header a { height: auto !important; }
     /* 공개 프로필(읽기 전용) 글꼴 설정 적용 — 이 기기 저장소에는 쓰지 않아요 */
     applyExternal: function (f) {
       if (!f || typeof f !== 'object') return;
-      if (typeof f.choice === 'string' && presetById(f.choice)) fontState.choice = f.choice;
+      var fc = f.choice === 'dahyeon' ? 'kyobo2024' : f.choice;
+      if (typeof fc === 'string' && presetById(fc)) fontState.choice = fc;
       if (f.weight === 'default' || f.weight === '400' || f.weight === '500' || f.weight === '700') fontState.weight = f.weight;
       fontState.italic = !!f.italic;
       if (isFinite(Number(f.scale))) fontState.scale = Math.max(80, Math.min(135, Number(f.scale)));
@@ -4574,28 +4553,28 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   })();
 
   /* ============================================================
-     5) 🖼 제목 상단 아이콘 & 링크 공유 미리보기(og:image)
-        · 아이콘 등록 전: 제목 위 기본 아이콘(집+하트) + 기본 미리보기(/assets/hw-og-default.png)
-        · 아이콘 등록 후: 제목 위 라운드 아이콘 + 1200×630 og:image 카드 자동 합성
+     5) 🔗 링크 공유 미리보기(og:image) — 미니미 사진으로 자동 합성
+        · 2027-01-01: 제목 상단 아이콘 등록/삭제/표시 기능은 제거. (Redis·localStorage 의 titleImage 저장값은 지우지 않음)
+        · 미니미 사진(myhomeHwMinimi)이 있으면 1200×630 og:image 카드 자동 합성
           - 배경: 현재 테마색(강조색 hue) 기반, 어둡거나 탁해도 밝고 맑은 파스텔로 명도·채도 보정
-          - 아이콘: 중앙 안전 영역(500×500) 안의 원형 프레임에 비율 유지(contain)로 배치 → 카톡 1:1 썸네일에서도 안 잘림
-        · 테마 색을 바꾸면 미리보기·og:image 자동 재합성
-        · 「🌐 모두에게 공개 저장」 시 titleImage 와 ogImage 가 함께 서버(myhome:hwanyeong:profile)에 올라가고
+          - 사진: 중앙 안전 영역(500×500) 안의 원형 프레임에 비율 유지(contain)로 배치 → 카톡 1:1 썸네일에서도 안 잘림
+        · 미니미 사진이 없으면 기본 미리보기(/assets/hw-og-default.png)
+        · 테마 색·미니미 사진을 바꾸면 미리보기·og:image 자동 재합성
+        · 「🌐 모두에게 공개 저장」 시 ogImage 가 서버(myhome:hwanyeong:profile)에 올라가고
           /api/hw-og-image?v=<updatedAt> 로 즉시 반영된다.
      ============================================================ */
   (function initTitleImage() {
-    var KEY = 'myhomeHwTitleImg';
+    var MINIMI_KEY = 'myhomeHwMinimi';
     var DEFAULT_OG = '/assets/hw-og-default.png';
     var OG_W = 1200, OG_H = 630;
     var OG_MAX_CHARS = 350000; // 공개 저장(JSON) 용량 방어 — 대략 250KB 이하 JPEG
     var FALLBACK_HUE = 340;    // 테마가 무채색이어도 칙칙한 회색 대신 브랜드 핑크 계열로
-    var src = readLS(KEY, '');
-    if (typeof src !== 'string' || src.indexOf('data:image') !== 0) src = '';
-    var img = $('hwTitleImage'), defIcon = $('hwTitleIconDefault'), fileInp = $('hwTitleImgFile'), del = $('hwTitleImgDelete'), st = $('hwTitleImgStatus');
+    function readMinimiSrc() {
+      var v = readLS(MINIMI_KEY, '');
+      return (typeof v === 'string' && v.indexOf('data:image') === 0) ? v : '';
+    }
     var ogImg = $('hwOgPreviewImg'), ogTag = $('hwOgPreviewTag'), ogHint = $('hwOgPreviewHint');
     var ogData = '', ogKey = '', composeSeq = 0, refreshTimer = null;
-
-    function setStatus(m) { if (st) st.textContent = m || ''; }
 
     /* ---------- 색 유틸: 테마 HEX → HSL → 밝고 맑은 파스텔 ---------- */
     function hexToHsl(hex) {
@@ -4767,24 +4746,26 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     function showDefaultOg() {
       if (ogImg) ogImg.src = DEFAULT_OG;
       if (ogTag) { ogTag.textContent = '기본 미리보기'; ogTag.classList.remove('is-custom'); }
-      if (ogHint) ogHint.textContent = '아직 아이콘을 올리지 않아서 기본 미리보기 이미지가 보여요. 이미지를 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.';
+      if (ogHint) ogHint.textContent = '아직 미니미 사진이 없어서 기본 미리보기 이미지가 보여요. 미니미 사진을 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.';
     }
     function showCustomOg(url) {
       if (ogImg) ogImg.src = url;
-      if (ogTag) { ogTag.textContent = '내 아이콘 · 테마색 반영 (1200×630)'; ogTag.classList.add('is-custom'); }
-      if (ogHint) ogHint.textContent = '현재 테마색을 밝고 맑은 파스텔로 보정한 배경 위, 중앙 안전 영역(500×500) 안에 아이콘을 배치했어요. 테마 색을 바꾸면 미리보기도 자동으로 다시 만들어져요. (「🌐 모두에게 공개 저장」을 누르면 링크 공유 미리보기에도 반영)';
+      if (ogTag) { ogTag.textContent = '미니미 사진 · 테마색 반영 (1200×630)'; ogTag.classList.add('is-custom'); }
+      if (ogHint) ogHint.textContent = '현재 테마색을 밝고 맑은 파스텔로 보정한 배경 위, 중앙 안전 영역(500×500) 안에 미니미 사진을 배치했어요. 테마 색이나 미니미 사진을 바꾸면 미리보기도 자동으로 다시 만들어져요. (「🌐 모두에게 공개 저장」을 누르면 링크 공유 미리보기에도 반영)';
     }
 
-    /* og:image 합성 결과 보장 — 캐시가 있고 같은 테마·아이콘이면 재사용, 바뀌었으면 재합성 */
+    /* og:image 합성 결과 보장 — 캐시가 있고 같은 테마·미니미 사진이면 재사용, 바뀌었으면 재합성 */
     function ensureOg() {
-      if (!src) return Promise.resolve('');
-      var theme = currentTheme(), key = themeKey(theme, src);
+      var s = readMinimiSrc();
+      if (!s) return Promise.resolve('');
+      var theme = currentTheme(), key = themeKey(theme, s);
       if (ogData && ogKey === key) return Promise.resolve(ogData);
-      return composeOg(src, theme).then(function (url) { ogData = url; ogKey = key; return url; });
+      return composeOg(s, theme).then(function (url) { ogData = url; ogKey = key; return url; });
     }
 
     function refreshOg() {
-      if (!src) { ogData = ''; ogKey = ''; showDefaultOg(); return; }
+      var s = readMinimiSrc();
+      if (!s) { ogData = ''; ogKey = ''; showDefaultOg(); return; }
       var seq = ++composeSeq;
       if (ogTag) { ogTag.textContent = '미리보기 만드는 중…'; ogTag.classList.remove('is-custom'); }
       ensureOg().then(function (url) {
@@ -4806,35 +4787,8 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       onThemeChange: scheduleOgRefresh
     };
 
-    function apply() {
-      if (src) {
-        if (img) { img.src = src; img.hidden = false; }
-        if (defIcon) defIcon.hidden = true;
-      } else {
-        if (img) { img.removeAttribute('src'); img.hidden = true; }
-        if (defIcon) defIcon.hidden = false;
-      }
-      refreshOg();
-    }
-    if (fileInp) fileInp.addEventListener('change', function () {
-      var f = fileInp.files && fileInp.files[0]; fileInp.value = '';
-      if (!f) return;
-      setStatus('이미지를 준비하는 중…');
-      fileToDataURL(f, 448, { square: true }).then(function (res) {
-        src = res.src;
-        var ok = writeLS(KEY, src);
-        apply();
-        setStatus('✅ 제목 상단 아이콘을 올렸어요! 제목 위 아이콘과 링크 공유 미리보기에 함께 반영돼요.' + (ok ? '' : ' (저장 공간이 부족해 새로고침 후에는 유지되지 않을 수 있어요)'));
-      }).catch(function () { setStatus('⚠️ 이미지를 불러오지 못했어요. 다른 이미지로 시도해 주세요.'); });
-    });
-    if (del) del.addEventListener('click', function () {
-      if (!src) { setStatus('삭제할 아이콘이 없어요. 지금은 기본 아이콘·기본 미리보기가 보여요.'); return; }
-      src = '';
-      try { localStorage.removeItem(KEY); } catch (e) { }
-      apply();
-      setStatus('🗑 제목 상단 아이콘을 삭제했어요. 기본 아이콘·기본 미리보기로 돌아갔어요.');
-    });
-    apply();
+    /* 미니미 사진이 바뀌거나 삭제되면 HwMinimi 가 window.HwOg.refresh() 를 호출한다 */
+    refreshOg();
   })();
 
   /* ============================================================
@@ -5089,6 +5043,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
         src = res.src;
         var ok = writeLS(KEY, src);
         apply();
+        if (window.HwOg && typeof window.HwOg.refresh === 'function') window.HwOg.refresh();
         showCyToast(ok ? '🖼 미니미 사진을 바꿨어요!' : '🖼 사진은 바뀌었지만 저장 공간이 부족해 새로고침 후엔 유지되지 않을 수 있어요.');
       }).catch(function () { showCyToast('⚠️ 이미지를 불러오지 못했어요.'); });
     });
@@ -5096,6 +5051,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       src = '';
       try { localStorage.removeItem(KEY); } catch (e) { }
       apply();
+      if (window.HwOg && typeof window.HwOg.refresh === 'function') window.HwOg.refresh();
       showCyToast('🗑 미니미 사진을 삭제했어요.');
     });
     apply();
@@ -5422,7 +5378,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   'use strict';
   function $(id) { return document.getElementById(id); }
   var DECOR_KEYS = ['myhomeHwTitle', 'myhomeHwMomdi', 'myhomeHwVisitManual', 'myhomeHwTheme', 'myhomeHwFont', 'myhomeHwFontData', 'myhomeHwTitleImg', 'myhomeHwMinimi', 'myhomeHwStickers', 'myhomeHwCursor', 'myhomeHwCursorImg'];
-  var FONT_PRESETS = ['dahyeon', 'pretendard', 'nanumpen', 'jua', 'gowundodum', 'nanumgothic', 'gaegu', 'dongle', 'dohyeon', 'poorstory'];
+  var FONT_PRESETS = ['kyobo2024', 'pretendard', 'nanumpen', 'jua', 'gowundodum', 'nanumgothic', 'gaegu', 'dongle', 'dohyeon', 'poorstory'];
   var THEME_KEYS = ['bg', 'card', 'text', 'accent', 'border'];
   var CURSOR_MODES = ['none', 'sparkle', 'heart', 'star', 'image'];
   var PASS = '0918';
@@ -5481,12 +5437,13 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     }
     p.theme = theme;
     var fs = jsonLS('myhomeHwFont', null) || {};
-    p.font = (typeof fs.choice === 'string' && FONT_PRESETS.indexOf(fs.choice) >= 0) ? fs.choice : 'dahyeon';
+    p.font = (typeof fs.choice === 'string' && FONT_PRESETS.indexOf(fs.choice) >= 0) ? fs.choice : 'kyobo2024';
     p.fontScale = isFinite(Number(fs.scale)) ? Math.max(80, Math.min(135, Number(fs.scale))) : 100;
     p.fontWeight = (fs.weight === '400' || fs.weight === '500' || fs.weight === '700') ? fs.weight : 'default';
     p.fontItalic = !!fs.italic;
+    /* titleImage 는 화면·미리보기에서 더 이상 쓰지 않지만, 저장된 값은 지우지 않도록 그대로 올린다 */
     p.titleImage = imgVal('myhomeHwTitleImg');
-    /* 링크 공유 미리보기(og:image) — 제목 상단 아이콘 + 현재 테마색으로 합성한 1200×630 JPEG (아이콘 없으면 빈 값 → 기본 미리보기) */
+    /* 링크 공유 미리보기(og:image) — 미니미 사진 + 현재 테마색으로 합성한 1200×630 JPEG (미니미 사진 없으면 빈 값 → 기본 미리보기) */
     p.ogImage = (typeof ogImage === 'string' && ogImage.indexOf('data:image/') === 0) ? ogImage : '';
     p.minimiImage = imgVal('myhomeHwMinimi');
     var st = jsonLS('myhomeHwStickers', []), list = [];
@@ -5522,11 +5479,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     var mi = $('hwMomdiInput'); if (mi) mi.value = m;
     var mc = $('hwMomdiCount'); if (mc) mc.textContent = String((m || DEFAULT_MOMDI).length);
     if (window.HwCy) window.HwCy.applyExternalVisit(p.visitManual || null);
-    var wrap = $('hwTitleImageWrap'), timg = $('hwTitleImage'), dicon = $('hwTitleIconDefault');
-    if (timg && wrap) {
-      if (typeof p.titleImage === 'string' && p.titleImage.indexOf('data:image') === 0) { timg.src = p.titleImage; timg.hidden = false; if (dicon) dicon.hidden = true; }
-      else { timg.removeAttribute('src'); timg.hidden = true; if (dicon) dicon.hidden = false; }
-    }
+    /* 2027-01-01: 제목 상단 아이콘 기능 제거 — titleImage 저장값은 보존하고 화면에는 표시하지 않는다 */
     if (window.HwMinimi) window.HwMinimi.applyExternal(p.minimiImage || '');
     if (window.HwStickers && typeof window.HwStickers.applyExternal === 'function') window.HwStickers.applyExternal(p.stickers || []);
     if (window.HwCursor) window.HwCursor.applyExternal(p.cursorMode || 'sparkle', p.cursorImage || '');
@@ -5546,7 +5499,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     busy = true;
     if (saveBtn) saveBtn.disabled = true;
     setStatus('저장 중… 잠시만 기다려 주세요.');
-    /* 링크 공유 미리보기(og:image)를 최신 아이콘·테마색으로 합성한 뒤 함께 올린다 (아이콘 없으면 빈 값) */
+    /* 링크 공유 미리보기(og:image)를 최신 미니미 사진·테마색으로 합성한 뒤 함께 올린다 (미니미 사진 없으면 빈 값) */
     var ogReady = Promise.resolve('');
     try { if (window.HwOg && typeof window.HwOg.ensure === 'function') ogReady = window.HwOg.ensure(); } catch (e) { ogReady = Promise.resolve(''); }
     ogReady.catch(function () { return ''; }).then(function (ogImage) {
