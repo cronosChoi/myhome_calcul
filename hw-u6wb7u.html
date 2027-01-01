@@ -192,7 +192,7 @@ body > main { padding-top: 16px !important; }
         <!-- 🌐 모두에게 공개 저장 -->
         <div class="hw-ext-sec hw-pub-sec" id="hwPubSec">
           <h3 class="hw-ext-title">🌐 모두에게 공개 저장</h3>
-          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미 · 스티커 · 제목 상단 아이콘(링크 공유 미리보기 포함) · BGM · 테마 색 · 글꼴 · 커서를 서버에 올려, 전용 링크로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
+          <p class="hw-ext-hint">지금 이 기기에서 꾸민 제목 · 한마디 · TODAY/TOTAL · 미니미 · 스티커 · 제목 상단 아이콘(링크 공유 미리보기 포함) · 테마 색 · 글꼴 · 커서를 서버에 올려, 전용 링크로 들어온 누구나 같은 화면을 볼 수 있게 해요. 나중에 다시 꾸미면 이 버튼을 한 번 더 눌러 주세요.</p>
           <div class="hw-ext-row">
             <button type="button" id="hwPubSaveBtn" class="hw-ext-btn hw-pub-btn">🌐 현재 꾸미기 모두에게 공개 저장</button>
           </div>
@@ -352,18 +352,6 @@ body > main { padding-top: 16px !important; }
           </div>
         </div>
 
-        <!-- 🎵 유튜브 BGM -->
-        <div class="hw-ext-sec" id="hwBgmSec">
-          <h3 class="hw-ext-title">🎵 유튜브 BGM</h3>
-          <p class="hw-ext-hint">유튜브 영상 링크(또는 영상 ID)를 붙여 넣으면 오른쪽 「♪ BGM」 박스에서 재생할 수 있어요. 브라우저 정책상 ▶ 버튼을 눌러야 재생돼요.</p>
-          <div class="hw-title-row">
-            <input type="url" id="hwBgmUrl" placeholder="https://www.youtube.com/watch?v=..." aria-label="유튜브 BGM 주소" autocomplete="off" spellcheck="false">
-            <button type="button" id="hwBgmApply" class="hw-ext-btn">적용</button>
-            <button type="button" id="hwBgmClear" class="hw-ext-btn hw-ext-danger">해제</button>
-          </div>
-          <p id="hwBgmStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
-        </div>
-
         <!-- 🖱 커서 & 따라오는 이펙트 -->
         <div class="hw-ext-sec" id="hwCursorSec">
           <h3 class="hw-ext-title">🖱 마우스 커서 &amp; 따라오는 이펙트</h3>
@@ -385,7 +373,7 @@ body > main { padding-top: 16px !important; }
         <!-- 🔑 편집 코드(비밀번호) 변경 -->
         <div class="hw-ext-sec" id="hwPinSec">
           <h3 class="hw-ext-title">🔑 편집 코드(비밀번호) 변경</h3>
-          <p class="hw-ext-hint">스킨 편집 잠금 · 공개 저장 · 방명록 관리자 삭제에 쓰는 편집 코드를 바꿀 수 있어요. 지금 쓰는 코드를 한 번 더 확인한 뒤 새 코드(4~32자)를 입력해 주세요. 서버에는 원래 코드가 아닌 암호화된 값(해시)으로 안전하게 저장돼요.</p>
+          <p class="hw-ext-hint">스킨 편집 잠금 · 공개 저장에 쓰는 편집 코드를 바꿀 수 있어요. 지금 쓰는 코드를 한 번 더 확인한 뒤 새 코드(4~32자)를 입력해 주세요. 서버에는 원래 코드가 아닌 암호화된 값(해시)으로 안전하게 저장돼요.</p>
           <form id="hwPinForm" class="hw-pin-form" novalidate>
             <div class="hw-pin-grid">
               <label class="hw-pin-field" for="hwPinCur">
@@ -4052,7 +4040,7 @@ header button, header a { height: auto !important; }
 </script>
 
 <!-- ============================================================
-     🧸 환영님 싸이월드 미니홈피풍 프레임 v1 (잠금 · 한마디 · 미니미 · BGM · 커서 · 자르기)
+     🧸 환영님 싸이월드 미니홈피풍 프레임 v1 (잠금 · 한마디 · 미니미 · 커서 · 자르기)
      ============================================================ -->
 <dialog id="hwLockDialog" class="hw-cy-dialog" aria-labelledby="hwLockTitle">
   <form id="hwLockForm" class="hw-cy-dlg-inner" novalidate>
@@ -4095,80 +4083,7 @@ header button, header a { height: auto !important; }
   </div>
 </dialog>
 
-<!-- 💌 환영님 방명록 모달 (/api/guestbook) -->
-<dialog id="hwGuestDialog" class="hw-cy-dialog hw-guest-dialog" aria-labelledby="hwGuestTitle">
-  <div class="hw-cy-dlg-inner hw-guest-inner">
-    <div class="hw-guest-head">
-      <h2 id="hwGuestTitle">💌 방명록 <span id="hwGuestTotal" class="hw-guest-total" title="총 방명록 수">0</span></h2>
-      <button type="button" id="hwGuestClose" class="hw-guest-x" aria-label="방명록 닫기">×</button>
-    </div>
-    <p class="hw-cy-dlg-desc">환영이의 미니홈피에 흔적을 남겨 주세요 ♡<br>Enter로 줄을 바꿔도 그대로 보여요!</p>
-    <form id="hwGuestForm" class="hw-guest-form" novalidate>
-      <label class="hw-guest-label" for="hwGuestNick">닉네임</label>
-      <input type="text" id="hwGuestNick" name="nickname" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)" required>
-      <label class="hw-guest-label" for="hwGuestMsg"><span>방명록 내용</span><span class="hw-guest-count" id="hwGuestMsgCount">0/200</span></label>
-      <textarea id="hwGuestMsg" name="message" rows="3" maxlength="200" placeholder="방문 인사를 남겨 주세요 (줄바꿈 가능 · 최대 200자)" required></textarea>
-      <p id="hwGuestFormMsg" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
-      <button type="submit" id="hwGuestSubmit" class="hw-cy-btn hw-cy-btn-primary">💌 남기기</button>
-    </form>
-    <div class="hw-guest-admin" id="hwGuestAdmin">
-      <span id="hwGuestAdminTag" class="hw-guest-admin-tag" hidden>🔓 관리자 삭제 모드</span>
-      <button type="button" id="hwGuestAdminBtn" class="hw-guest-admin-btn">🔒 관리자 삭제</button>
-      <form id="hwGuestAdminForm" class="hw-guest-admin-form" hidden novalidate>
-        <input type="password" id="hwGuestAdminPw" inputmode="text" maxlength="32" autocomplete="off" placeholder="암호" aria-label="관리자 삭제 암호">
-        <button type="submit" id="hwGuestAdminOk" class="hw-cy-btn hw-guest-admin-ok">확인</button>
-        <button type="button" id="hwGuestAdminCancel" class="hw-guest-admin-cancel">취소</button>
-      </form>
-      <p id="hwGuestAdminMsg" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
-    </div>
-    <div class="hw-guest-listwrap">
-      <ul id="hwGuestList" class="hw-guest-list" aria-label="방명록 목록"></ul>
-      <p id="hwGuestEmpty" class="hw-guest-empty" hidden>아직 방명록이 비어 있어요.<br>첫 번째 흔적을 남겨 보세요! ♡</p>
-    </div>
-    <p id="hwGuestStatus" class="hw-cy-dlg-msg" role="status" aria-live="polite"></p>
-  </div>
-</dialog>
-<style id="hw-guest-style">
-/* 💌 방명록 모달 · 방명록 위젯 배지 */
-dialog.hw-guest-dialog { width: min(94vw, 440px); }
-.hw-guest-inner { gap: 8px; padding: 18px 18px 16px; }
-.hw-guest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.hw-guest-head h2 { display: flex; align-items: center; gap: 6px; margin: 0; }
-.hw-guest-total { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 800; line-height: 1.5; }
-.hw-guest-x { border: 0 !important; background: transparent !important; color: var(--text) !important; font-size: 26px !important; line-height: 1 !important; padding: 0 2px !important; min-width: 0; cursor: pointer; }
-.hw-guest-form { display: grid; gap: 6px; padding: 12px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--paper-2); }
-.hw-guest-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; font-size: calc(12.5px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); }
-.hw-guest-count { font-weight: 700; color: var(--text-soft); font-size: calc(11px * var(--hw-font-scale, 1)); }
-#hwGuestNick, #hwGuestMsg { width: 100%; box-sizing: border-box; border: 1.5px solid var(--border) !important; border-radius: 12px !important; background: var(--card) !important; color: var(--text) !important; padding: 9px 11px !important; font-family: inherit !important; font-size: calc(14px * var(--hw-font-scale, 1)) !important; font-weight: 600 !important; line-height: 1.45 !important; resize: none; }
-#hwGuestNick:focus, #hwGuestMsg:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
-#hwGuestMsg { min-height: 64px; resize: vertical !important; }
-#hwGuestSubmit { width: 100%; justify-self: stretch; }
-.hw-guest-admin { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px 8px; min-height: 1.4em; }
-.hw-guest-admin-tag { font-size: calc(12px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--accent-hover); }
-.hw-guest-admin-btn, .hw-guest-admin-cancel { border: 0 !important; background: transparent !important; color: var(--text-soft) !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; line-height: 1.4; cursor: pointer; padding: 2px 0 !important; text-decoration: underline dashed; text-underline-offset: 3px; }
-.hw-guest-admin-form { display: flex; align-items: center; gap: 6px; margin: 0; }
-#hwGuestAdminPw { width: 118px; box-sizing: border-box; text-align: center; letter-spacing: .2em; border: 1.5px solid var(--border) !important; border-radius: 10px !important; background: var(--paper-2) !important; color: var(--text) !important; padding: 5px 8px !important; font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; }
-#hwGuestAdminPw:focus { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-mid); }
-.hw-guest-admin-ok { padding: 5px 12px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; border-radius: 10px !important; }
-.hw-guest-admin [hidden], .hw-guest-empty[hidden] { display: none !important; }
-#hwGuestAdminMsg { min-height: 0; flex: 1 1 100%; text-align: right; }
-.hw-guest-listwrap { display: grid; }
-.hw-guest-list { list-style: none; margin: 0; padding: 2px; display: grid; gap: 8px; max-height: 40dvh; overflow-y: auto; }
-.hw-guest-list:empty { display: none; }
-.hw-guest-item { display: grid; gap: 3px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: 0 2px 0 var(--border-soft); }
-.hw-guest-item-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
-.hw-guest-nick { font-size: calc(13.5px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--accent-hover); overflow-wrap: anywhere; }
-.hw-guest-time { font-size: calc(11px * var(--hw-font-scale, 1)); font-weight: 700; color: var(--text-soft); }
-.hw-guest-del { margin-left: auto; border: 1.5px solid var(--border) !important; border-radius: 9px !important; background: var(--paper-2) !important; color: var(--text) !important; font-size: calc(11.5px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; line-height: 1.3 !important; padding: 3px 9px !important; cursor: pointer; box-shadow: 0 2px 0 var(--border-soft) !important; }
-.hw-guest-del:hover { background: var(--paper-3) !important; }
-.hw-guest-text { font-size: calc(14px * var(--hw-font-scale, 1)); font-weight: 500; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
-.hw-guest-empty { margin: 6px 0 2px; text-align: center; font-size: calc(12.5px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.6; }
-.hw-guest-badge { display: inline-block; min-width: 1.4em; margin-left: 3px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: calc(11px * var(--hw-font-scale, 1)); font-weight: 800; line-height: 1.55; vertical-align: middle; }
-.hw-guest-badge[hidden] { display: none !important; }
-</style>
-
 <div id="hwCursorTrail" aria-hidden="true"></div>
-<div id="hwBgmHost" aria-hidden="true"></div>
 
 <style id="hw-cy-style">
 /* ============================================================
@@ -4195,7 +4110,7 @@ html body { overflow-x: hidden; }
 .hw-cy-todayis { letter-spacing: .03em; }
 
 /* 3단 레이아웃 — 가운데 계산기, 양옆 스티커 꾸미기 여백 */
-/* 양옆 사이드(왼쪽 미니미 카드 vs 오른쪽 방명록+BGM 스택)가 위·아래 라인에 딱 맞게 늘어나도록
+/* 양옆 사이드(왼쪽 미니미 카드 vs 오른쪽 냥시에게 문의하기)가 위·아래 라인에 딱 맞게 늘어나도록
    가운데(계산기)는 두 행에 걸쳐 배치하고, 사이드 행 높이는 양옆 중 더 큰 쪽에 맞춘다. */
 .hw-cy-grid { display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; grid-template-rows: auto 1fr; gap: 16px; align-items: stretch; }
 .hw-cy-left { grid-column: 1; grid-row: 1; }
@@ -4204,7 +4119,6 @@ html body { overflow-x: hidden; }
 .hw-cy-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .hw-cy-side > .hw-cy-widget { flex: 0 0 auto; }
 .hw-cy-left > #hwMinimiBox { flex: 1 1 auto; }
-.hw-cy-right > #hwBgmBox { flex: 1 1 auto; }
 
 .hw-cy-widget {
   box-sizing: border-box; width: 100%;
@@ -4245,51 +4159,6 @@ html body { overflow-x: hidden; }
 .hw-mini-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; padding: 0 !important; border: 0 !important; }
 .hw-mini-btn[hidden] { display: none !important; }
 .hw-cy-side-note { text-align: center; font-size: calc(11px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.5; opacity: .88; padding: 0 4px; }
-
-/* 방명록 버튼 */
-.hw-cy-guestbtn {
-  display: grid; justify-items: center; gap: 4px; cursor: pointer;
-  font-family: inherit; font-weight: 800;
-  font-size: calc(13px * var(--hw-font-scale, 1)) !important;
-  line-height: 1.4;
-}
-.hw-cy-guestbtn:hover { background: var(--paper-3); }
-.hw-guest-icon { font-size: calc(30px * var(--hw-font-scale, 1)); line-height: 1.1; }
-
-/* BGM 박스 */
-.hw-bgm-box { display: grid; gap: 6px; }
-.hw-bgm-box[hidden] { display: none !important; }
-.hw-bgm-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-.hw-bgm-title { font-size: calc(13px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text); }
-.hw-bgm-mini {
-  border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
-  border-radius: 8px !important; width: 24px; height: 22px; line-height: 1; padding: 0 !important; cursor: pointer;
-  font-size: 13px !important; font-weight: 800 !important;
-}
-.hw-bgm-now { font-size: calc(11.5px * var(--hw-font-scale, 1)); color: var(--text-soft); line-height: 1.4; min-height: 1.4em; overflow-wrap: anywhere; }
-.hw-bgm-box.is-playing .hw-bgm-now { color: var(--accent-hover); font-weight: 800; }
-.hw-bgm-controls { display: flex; justify-content: center; gap: 6px; }
-.hw-bgm-controls button {
-  border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
-  border-radius: 9px !important; min-width: 36px; padding: 5px 4px !important; cursor: pointer;
-  font-size: calc(13px * var(--hw-font-scale, 1)) !important; font-weight: 800 !important; line-height: 1.2;
-  box-shadow: 0 2px 0 var(--border-soft) !important;
-}
-.hw-bgm-controls button:hover { background: var(--paper-3) !important; }
-.hw-bgm-controls button[aria-pressed="true"] { background: var(--accent) !important; color: var(--on-accent) !important; }
-.hw-bgm-editlink {
-  border: 0 !important; background: transparent !important; color: var(--text-soft) !important;
-  font-size: calc(11px * var(--hw-font-scale, 1)) !important; font-weight: 700 !important; cursor: pointer;
-  padding: 2px 0 !important; text-decoration: underline dashed; text-underline-offset: 3px;
-}
-.hw-bgm-restore {
-  position: fixed; right: 14px; bottom: 16px; z-index: 80;
-  border: 1.5px solid var(--border-strong) !important; background: var(--card) !important; color: var(--text) !important;
-  border-radius: 999px !important; padding: 8px 14px !important; font-weight: 800 !important;
-  font-size: calc(12.5px * var(--hw-font-scale, 1)) !important; cursor: pointer;
-  box-shadow: 0 8px 20px -12px var(--shadow) !important;
-}
-.hw-bgm-restore[hidden] { display: none !important; }
 
 /* 카피라이트 */
 .hw-cy-copyright { text-align: center; padding: 14px 4px 2px; font-size: calc(12px * var(--hw-font-scale, 1)); color: var(--text-soft); letter-spacing: .01em; }
@@ -4463,9 +4332,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
 @media (hover: none), (pointer: coarse) { #hwCursorTrail { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { #hwCursorTrail { display: none !important; } }
 
-/* YouTube 플레이어 호스트 (화면 밖, 소리만) */
-#hwBgmHost { position: fixed; left: 0; top: 0; width: 200px; height: 112px; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
-
 /* ---------- 반응형 ---------- */
 @media (max-width: 1023px) {
   #hwCyStage { max-width: 100%; padding: 12px 10px 24px; }
@@ -4483,8 +4349,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   .hw-cy-widget { padding: 9px 6px; border-radius: 13px; }
   .hw-minimi-empty { font-size: 46px; }
   .hw-title-img-wrap { width: 76px; height: 76px; }
-  .hw-bgm-controls { gap: 4px; }
-  .hw-bgm-controls button { min-width: 30px; padding: 4px 2px !important; }
   .hw-cy-topbar { font-size: calc(12.5px * var(--hw-font-scale, 1)); }
   .hw-cy-center > header { padding: 2px 0 6px !important; }
 }
@@ -4531,23 +4395,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
           '</aside>' +
           '<div class="hw-cy-center" id="hwCyCenter"></div>' +
           '<aside class="hw-cy-side hw-cy-right" aria-label="오른쪽 꾸미기 공간">' +
-            '<div class="hw-cy-widget hw-bgm-box" id="hwBgmBox">' +
-              '<div class="hw-bgm-top"><span class="hw-bgm-title">♪ BGM</span><span class="hw-bgm-now" id="hwBgmNow">등록된 BGM 없음</span><button type="button" id="hwBgmHideBtn" class="hw-bgm-mini" title="BGM 박스 숨기기" aria-label="BGM 박스 숨기기">–</button></div>' +
-              '<div class="hw-bgm-controls">' +
-                '<button type="button" id="hwBgmPlayBtn" aria-label="BGM 재생" title="재생" aria-pressed="false">▶</button>' +
-                '<button type="button" id="hwBgmPauseBtn" aria-label="BGM 일시정지" title="일시정지">⏸</button>' +
-                '<button type="button" id="hwBgmStopBtn" aria-label="BGM 정지" title="정지">⏹</button>' +
-              '</div>' +
-              '<div class="hw-bgm-vol">' +
-                '<button type="button" id="hwBgmMuteBtn" class="hw-bgm-mute" aria-label="음소거" aria-pressed="false" title="음소거">🔊</button>' +
-                '<input type="range" id="hwBgmVol" min="0" max="100" step="1" value="70" aria-label="BGM 볼륨">' +
-                '<span class="hw-bgm-volpct" id="hwBgmVolPct">70%</span>' +
-              '</div>' +
-              '<button type="button" id="hwBgmEditBtn" class="hw-bgm-editlink">♪ 유튜브 BGM 설정</button>' +
-            '</div>' +
-            '<button type="button" class="hw-cy-widget hw-cy-guestbtn" id="hwGuestBtn" aria-label="방명록 열기">' +
-              '<span class="hw-guest-icon" aria-hidden="true">💌</span><span>방명록<span class="hw-guest-badge" id="hwGuestBadge" hidden></span></span>' +
-            '</button>' +
             '<button type="button" class="hw-cy-widget hw-cy-inquirybtn" id="hwInquiryBtn" aria-label="냥시에게 문의하기">' +
               '<img class="hw-nyangsi-icon" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false" width="46" height="46">' +
               '<span class="hw-inquiry-label">냥시에게<br>문의하기</span>' +
@@ -4555,8 +4402,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
           '</aside>' +
         '</div>' +
         '<div class="hw-cy-copyright">Copyright © Hwanyeong. Since 2026.</div>' +
-      '</div>' +
-      '<button type="button" id="hwBgmRestoreBtn" class="hw-bgm-restore" hidden>♪ BGM</button>';
+      '</div>';
     header.parentNode.insertBefore(stage, header);
     var center = $('hwCyCenter');
     center.appendChild(header);
@@ -4994,7 +4840,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
   /* ============================================================
      6) 🔒 스킨 편집 잠금 (편집 코드는 서버 /api/hwanyeong?action=verify 로 검증 · 세션 유지)
         · 서버에 저장된 코드를 바꾸지 않았다면 기본 코드 0918 로 열 수 있어요.
-        · 잠금을 풀면 그 코드를 기억해 두었다가 공개 저장 · 방명록 관리자 삭제 · 코드 변경에 쓴다.
+        · 잠금을 풀면 그 코드를 기억해 두었다가 공개 저장 · 코드 변경에 쓴다.
      ============================================================ */
   var PASS = '0918', UNLOCK_KEY = 'myhomeHwUnlocked', UNLOCK_PW_KEY = 'myhomeHwUnlockedPw';
   var pendingSection = null;
@@ -5136,7 +4982,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
      6-B) 🔑 편집 코드(비밀번호) 변경 (/api/hwanyeong?action=change-pin)
         · 현재 코드로 인증 → 새 코드(4~32자) → 새 코드 확인
         · 성공하면 이 화면의 현재 코드(PASS · HwPin.value)도 새 코드로 바꿔
-          공개 저장 · 방명록 관리자 삭제를 바로 이어서 할 수 있다.
+          공개 저장을 바로 이어서 할 수 있다.
      ============================================================ */
   (function initPinChange() {
     var form = $('hwPinForm');
@@ -5256,483 +5102,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     /* 공개 프로필(읽기 전용) 미니미 사진 적용 — 이 기기 저장소에는 쓰지 않아요 */
     window.HwMinimi = {
       applyExternal: function (v) { applySrc(typeof v === 'string' && v.indexOf('data:image') === 0 ? v : '', true); }
-    };
-  })();
-
-  /* ============================================================
-     8) 💌 방명록 (/api/guestbook — Cloudflare Pages Function + Upstash Redis)
-        · 목록·작성은 누구나, 삭제는 편집 코드(스킨 잠금 해제 또는 관리자 삭제 암호 · 서버 /api/hwanyeong?action=verify 로 확인) 또는 서버 ADMIN_PASSWORD 인증
-        · 서버는 plain text 로 저장하고 화면에는 textContent 로만 표시한다 (innerHTML 에 넣지 않음)
-     ============================================================ */
-  (function initGuest() {
-    var btn = $('hwGuestBtn'), dlg = $('hwGuestDialog');
-    if (!btn || !dlg) return;
-    var form = $('hwGuestForm'), nickInp = $('hwGuestNick'), msgInp = $('hwGuestMsg'), msgCount = $('hwGuestMsgCount');
-    var submitBtn = $('hwGuestSubmit'), formMsg = $('hwGuestFormMsg');
-    var listEl = $('hwGuestList'), emptyEl = $('hwGuestEmpty'), totalEl = $('hwGuestTotal'), statusEl = $('hwGuestStatus');
-    var badgeEl = $('hwGuestBadge');
-    var adminBtn = $('hwGuestAdminBtn'), adminForm = $('hwGuestAdminForm'), adminPw = $('hwGuestAdminPw'), adminMsg = $('hwGuestAdminMsg'), adminTag = $('hwGuestAdminTag'), adminCancel = $('hwGuestAdminCancel');
-    var closeBtn = $('hwGuestClose');
-    var LIMIT = 50;
-    var items = [], total = 0, sending = false, adminPwValue = '', adminOpen = false;
-
-    function canDelete() { return isUnlocked() || !!adminPwValue; }
-    function deletePassword() { return adminPwValue || currentPass(); }
-    /* 편집 코드를 바꾸면 관리자 삭제 모드의 코드도 새 코드로 맞춘다 */
-    window.addEventListener('hwpinchange', function (ev) {
-      if (adminPwValue && ev && ev.detail && ev.detail.pin) adminPwValue = ev.detail.pin;
-    });
-    function setFormMsg(t, ok) { if (!formMsg) return; formMsg.textContent = t || ''; formMsg.classList.toggle('is-ok', !!ok); }
-    function setStatus(t) { if (statusEl) statusEl.textContent = t || ''; }
-    function setAdminMsg(t) { if (adminMsg) adminMsg.textContent = t || ''; }
-    function setBadge(n) {
-      if (!badgeEl) return;
-      if (n > 0) { badgeEl.textContent = String(n); badgeEl.hidden = false; }
-      else { badgeEl.textContent = ''; badgeEl.hidden = true; }
-    }
-    function updateCount() {
-      if (!msgCount || !msgInp) return;
-      msgCount.textContent = String(msgInp.value.length) + '/200';
-    }
-    function pad2(n) { return (n < 10 ? '0' : '') + n; }
-    function fmtGuestTime(it) {
-      var t = Number(it && it.ts) || Date.parse((it && it.created) || '');
-      if (!isFinite(t) || !t) return '';
-      var d = new Date(t);
-      return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-    }
-    function applyAdminUi() {
-      var unlocked = isUnlocked();
-      var admin = !!adminPwValue;
-      if (adminBtn) adminBtn.hidden = unlocked || admin || adminOpen;
-      if (adminForm) adminForm.hidden = unlocked || admin || !adminOpen;
-      if (adminTag) adminTag.hidden = !(unlocked || admin);
-      if (unlocked || admin) setAdminMsg('');
-    }
-
-    function renderList() {
-      listEl.innerHTML = '';
-      if (totalEl) totalEl.textContent = String(total);
-      setBadge(total);
-      if (!items.length) { if (emptyEl) emptyEl.hidden = false; applyAdminUi(); return; }
-      if (emptyEl) emptyEl.hidden = true;
-      var del = canDelete();
-      items.forEach(function (it) {
-        var li = document.createElement('li');
-        li.className = 'hw-guest-item';
-        var top = document.createElement('div');
-        top.className = 'hw-guest-item-top';
-        var nick = document.createElement('span');
-        nick.className = 'hw-guest-nick';
-        nick.textContent = String(it.nickname == null ? '' : it.nickname);
-        var time = document.createElement('span');
-        time.className = 'hw-guest-time';
-        time.textContent = fmtGuestTime(it);
-        top.appendChild(nick);
-        top.appendChild(time);
-        if (del) {
-          var dBtn = document.createElement('button');
-          dBtn.type = 'button';
-          dBtn.className = 'hw-guest-del';
-          dBtn.textContent = '삭제';
-          dBtn.setAttribute('aria-label', String(it.nickname || '') + '님 방명록 삭제');
-          dBtn.addEventListener('click', function () { removeItem(it); });
-          top.appendChild(dBtn);
-        }
-        var text = document.createElement('div');
-        text.className = 'hw-guest-text';
-        text.textContent = String(it.message == null ? '' : it.message);
-        li.appendChild(top);
-        li.appendChild(text);
-        listEl.appendChild(li);
-      });
-      applyAdminUi();
-    }
-
-    function fetchList(silent) {
-      if (!silent) setStatus('방명록을 불러오는 중…');
-      return fetch('/api/guestbook?limit=' + LIMIT, { cache: 'no-store' })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
-        .then(function (res) {
-          if (res.status === 200 && res.data && res.data.ok) {
-            items = Array.isArray(res.data.items) ? res.data.items : [];
-            total = Number(res.data.total) || items.length;
-            setStatus('');
-            renderList();
-            return true;
-          }
-          if (!silent) setStatus('⚠️ 방명록을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
-          return false;
-        })
-        .catch(function () {
-          if (!silent) setStatus('⚠️ 방명록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
-          return false;
-        });
-    }
-
-    function refreshBadge() {
-      fetch('/api/guestbook?limit=1', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { if (d && d.ok) setBadge(Number(d.total) || 0); })
-        .catch(function () { });
-    }
-
-    function removeItem(it) {
-      if (!canDelete() || !it || !it.id) return;
-      var who = String(it.nickname || '').trim();
-      try { if (!window.confirm((who ? '「' + who + '」님의 ' : '이 ') + '방명록을 삭제할까요?')) return; } catch (e) { }
-      setStatus('삭제하는 중…');
-      fetch('/api/guestbook?id=' + encodeURIComponent(it.id), {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: it.id, password: deletePassword() }),
-        cache: 'no-store'
-      })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
-        .then(function (res) {
-          if (res.status === 200 && res.data && res.data.ok) {
-            fetchList(true).then(function () { setStatus('🗑 방명록을 삭제했어요.'); });
-            return;
-          }
-          if (res.status === 401) {
-            adminPwValue = ''; adminOpen = false;
-            setStatus('⚠️ 암호가 맞지 않아 삭제하지 못했어요.');
-            renderList();
-            return;
-          }
-          if (res.status === 404) {
-            fetchList(true).then(function () { setStatus('이미 삭제된 방명록이에요.'); });
-            return;
-          }
-          setStatus('⚠️ ' + ((res.data && res.data.error) || ('삭제하지 못했어요 (오류 ' + res.status + ').')));
-        })
-        .catch(function () { setStatus('⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.'); });
-    }
-
-    function submitGuest() {
-      if (sending) return;
-      var nickname = (nickInp.value || '').trim();
-      var message = (msgInp.value || '').trim();
-      if (!nickname) { setFormMsg('닉네임을 입력해 주세요.'); try { nickInp.focus(); } catch (e) { } return; }
-      if (!message) { setFormMsg('방명록 내용을 입력해 주세요.'); try { msgInp.focus(); } catch (e) { } return; }
-      sending = true;
-      if (submitBtn) submitBtn.disabled = true;
-      setFormMsg('남기는 중…', true);
-      fetch('/api/guestbook', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nickname: nickname, message: message }),
-        cache: 'no-store'
-      })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
-        .then(function (res) {
-          sending = false;
-          if (submitBtn) submitBtn.disabled = false;
-          if (res.status === 201 && res.data && res.data.ok) {
-            nickInp.value = ''; msgInp.value = '';
-            updateCount();
-            setFormMsg('💌 방명록을 남겼어요!', true);
-            showCyToast('💌 방명록을 남겼어요!');
-            fetchList(true);
-            return;
-          }
-          setFormMsg('⚠️ ' + ((res.data && res.data.error) || ('방명록을 남기지 못했어요 (오류 ' + res.status + '). 잠시 후 다시 시도해 주세요.')));
-        })
-        .catch(function () {
-          sending = false;
-          if (submitBtn) submitBtn.disabled = false;
-          setFormMsg('⚠️ 방명록을 남기지 못했어요. 인터넷 연결을 확인해 주세요.');
-        });
-    }
-
-    function openDialog() {
-      try { if (!dlg.open) dlg.showModal(); } catch (e) { }
-      setFormMsg('');
-      setStatus('');
-      setAdminMsg('');
-      updateCount();
-      fetchList();
-    }
-
-    btn.addEventListener('click', openDialog);
-    if (closeBtn) closeBtn.addEventListener('click', function () { if (dlg.open) dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.open) dlg.close(); });
-    dlg.addEventListener('close', function () {
-      adminPwValue = ''; adminOpen = false; adminPw.value = '';
-      setFormMsg(''); setStatus(''); setAdminMsg('');
-      renderList();
-    });
-
-    form.addEventListener('submit', function (e) { e.preventDefault(); submitGuest(); });
-    msgInp.addEventListener('input', updateCount);
-
-    if (adminBtn) adminBtn.addEventListener('click', function () {
-      adminOpen = true; setAdminMsg(''); applyAdminUi();
-      try { adminPw.focus(); } catch (e) { }
-    });
-    if (adminCancel) adminCancel.addEventListener('click', function () {
-      adminOpen = false; adminPw.value = ''; setAdminMsg(''); applyAdminUi();
-    });
-    var adminChecking = false;
-    if (adminForm) adminForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (adminChecking) return;
-      var v = (adminPw.value || '').trim();
-      if (!v) { setAdminMsg('암호를 입력해 주세요.'); return; }
-      adminChecking = true;
-      setAdminMsg('확인 중…');
-      HwPin.verify(v).then(function (res) {
-        adminChecking = false;
-        if (res.status === 200 && res.data && res.data.ok) {
-          setPin(v);
-          adminPwValue = v; adminOpen = false; adminPw.value = '';
-          applyAdminUi(); renderList();
-          setStatus('🔓 관리자 삭제 모드 — 이제 각 글 옆 「삭제」로 지울 수 있어요.');
-          return;
-        }
-        if (res.status === 401) {
-          setAdminMsg('암호가 맞지 않아요.');
-          try { adminPw.select(); } catch (e2) { }
-          return;
-        }
-        if (res.status === 429) { setAdminMsg('요청이 너무 많아요. 잠시 후 다시 시도해 주세요.'); return; }
-        setAdminMsg('⚠️ 지금은 확인할 수 없어요. 잠시 후 다시 시도해 주세요.');
-      }).catch(function () {
-        adminChecking = false;
-        setAdminMsg('⚠️ 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
-      });
-    });
-
-    updateCount();
-    refreshBadge();
-  })();
-
-  /* ============================================================
-     9) 🎵 유튜브 BGM (YouTube IFrame Player API)
-     ============================================================ */
-  var ytPlayer = null, ytReady = false, ytPendingPlay = false, ytLoadingPromise = null, ytCreating = null;
-  function parseYouTubeId(input) {
-    var s = String(input || '').trim();
-    if (!s) return null;
-    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
-    var m = s.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
-    if (m) return m[1];
-    try {
-      var u = new URL(s);
-      var v = u.searchParams.get('v');
-      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
-      if (u.hostname.indexOf('youtu.be') >= 0) {
-        var p = u.pathname.replace(/^\//, '').slice(0, 11);
-        if (/^[A-Za-z0-9_-]{11}$/.test(p)) return p;
-      }
-    } catch (e) { }
-    return null;
-  }
-  function loadYT() {
-    if (ytLoadingPromise) return ytLoadingPromise;
-    ytLoadingPromise = new Promise(function (resolve, reject) {
-      if (window.YT && window.YT.Player) { resolve(); return; }
-      var done = false;
-      function fin(ok) {
-        if (done) return; done = true;
-        if (ok) resolve(); else { ytLoadingPromise = null; reject(new Error('yt-load')); }
-      }
-      var prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () {
-        try { if (typeof prev === 'function') prev(); } catch (e) { }
-        fin(true);
-      };
-      var s = document.createElement('script');
-      s.src = 'https://www.youtube.com/iframe_api';
-      s.async = true;
-      s.onerror = function () { fin(false); };
-      document.head.appendChild(s);
-      setTimeout(function () { if (window.YT && window.YT.Player) fin(true); else fin(false); }, 9000);
-    });
-    return ytLoadingPromise;
-  }
-
-  (function initBgm() {
-    var BGM_KEY = 'myhomeHwBgm';
-    var saved = readLS(BGM_KEY, null);
-    if (!saved || typeof saved !== 'object') saved = {};
-    var state = {
-      videoId: typeof saved.videoId === 'string' ? saved.videoId : '',
-      url: typeof saved.url === 'string' ? saved.url : '',
-      hidden: !!saved.hidden,
-      vol: (typeof saved.vol === 'number' && isFinite(saved.vol)) ? Math.max(0, Math.min(100, Math.round(saved.vol))) : 70,
-      muted: !!saved.muted
-    };
-    var stat = 'idle';
-
-    function save() { writeLS(BGM_KEY, state); }
-    function setStatus(m) { var el = $('hwBgmStatus'); if (el) el.textContent = m || ''; }
-    function updateBox() {
-      var box = $('hwBgmBox'), now = $('hwBgmNow');
-      if (now) {
-        if (!state.videoId) now.textContent = '등록된 BGM 없음';
-        else if (stat === 'playing') now.textContent = '♪ BGM 재생 중';
-        else if (stat === 'paused') now.textContent = '⏸ 일시정지됨';
-        else now.textContent = '▶ 를 눌러 재생';
-      }
-      if (box) box.classList.toggle('is-playing', stat === 'playing');
-      var pb = $('hwBgmPlayBtn');
-      if (pb) pb.setAttribute('aria-pressed', String(stat === 'playing'));
-      var urlInp = $('hwBgmUrl');
-      if (urlInp && document.activeElement !== urlInp && !urlInp.value && state.videoId) {
-        urlInp.value = state.url || ('https://www.youtube.com/watch?v=' + state.videoId);
-      }
-    }
-    function updateVolUi() {
-      var rng = $('hwBgmVol'), pct = $('hwBgmVolPct'), mb = $('hwBgmMuteBtn');
-      if (rng) {
-        if (document.activeElement !== rng) rng.value = String(state.vol);
-        try { rng.style.setProperty('--hw-vol', state.vol + '%'); } catch (e) { }
-      }
-      if (pct) pct.textContent = state.muted ? '음소거' : state.vol + '%';
-      if (mb) {
-        mb.setAttribute('aria-pressed', String(state.muted));
-        mb.setAttribute('aria-label', state.muted ? '음소거 해제' : '음소거');
-        mb.setAttribute('title', state.muted ? '음소거 해제' : '음소거');
-        mb.textContent = state.muted ? '🔇' : (state.vol === 0 ? '🔈' : state.vol < 50 ? '🔉' : '🔊');
-      }
-    }
-    function applyVolume() {
-      if (ytPlayer && ytReady) {
-        try { ytPlayer.setVolume(state.vol); if (state.muted) ytPlayer.mute(); else ytPlayer.unMute(); } catch (e) { }
-      }
-      updateVolUi();
-    }
-    function applyVisibility() {
-      var box = $('hwBgmBox'); if (box) box.hidden = !!state.hidden;
-      var rb = $('hwBgmRestoreBtn'); if (rb) rb.hidden = !state.hidden;
-    }
-    function destroyPlayer() {
-      ytPendingPlay = false; ytReady = false; ytCreating = null;
-      if (ytPlayer) { try { ytPlayer.destroy(); } catch (e) { } }
-      ytPlayer = null;
-      var host = $('hwBgmHost'); if (host) host.replaceChildren();
-    }
-    function createPlayer(videoId) {
-      destroyPlayer();
-      ytCreating = loadYT().then(function () {
-        return new Promise(function (resolve, reject) {
-          var host = $('hwBgmHost');
-          var div = document.createElement('div'); div.id = 'hwBgmPlayer';
-          host.appendChild(div);
-          ytPlayer = new window.YT.Player('hwBgmPlayer', {
-            width: '200', height: '112', videoId: videoId,
-            playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, loop: 1, playlist: videoId, modestbranding: 1, playsinline: 1, rel: 0 },
-            events: {
-              onReady: function () {
-                ytReady = true; resolve(ytPlayer);
-                applyVolume();
-                if (ytPendingPlay) { ytPendingPlay = false; try { ytPlayer.playVideo(); } catch (e) { } }
-              },
-              onStateChange: function (ev) {
-                var s = ev.data;
-                if (s === 1) stat = 'playing';
-                else if (s === 2) stat = 'paused';
-                else if (s === 0) stat = 'idle';
-                else if (s === 5) stat = 'idle';
-                updateBox();
-              },
-              onError: function () {
-                stat = 'idle'; updateBox();
-                setStatus('⚠️ 이 영상은 재생할 수 없어요. 다른 유튜브 링크를 넣어 보세요.');
-              }
-            }
-          });
-        });
-      }).catch(function (err) {
-        ytCreating = null; ytPendingPlay = false;
-        setStatus('⚠️ 유튜브 플레이어를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
-        throw err;
-      });
-      return ytCreating;
-    }
-
-    var playBtn = $('hwBgmPlayBtn'), pauseBtn = $('hwBgmPauseBtn'), stopBtn = $('hwBgmStopBtn');
-    if (playBtn) playBtn.addEventListener('click', function () {
-      if (!state.videoId) {
-        setStatus('먼저 「🎵 유튜브 BGM」에서 링크를 등록해 주세요.');
-        openEditSection('hwBgmSec');
-        return;
-      }
-      if (ytPlayer && ytReady) {
-        try { ytPlayer.playVideo(); } catch (e) { }
-        return;
-      }
-      ytPendingPlay = true;
-      if (!ytCreating) {
-        createPlayer(state.videoId).catch(function () { });
-      }
-    });
-    if (pauseBtn) pauseBtn.addEventListener('click', function () {
-      if (ytPlayer && ytReady) { try { ytPlayer.pauseVideo(); } catch (e) { } }
-    });
-    if (stopBtn) stopBtn.addEventListener('click', function () {
-      if (ytPlayer && ytReady) {
-        try { ytPlayer.pauseVideo(); ytPlayer.seekTo(0); } catch (e) { }
-        stat = 'idle'; updateBox();
-      }
-    });
-    var hideBtn = $('hwBgmHideBtn');
-    if (hideBtn) hideBtn.addEventListener('click', function () { state.hidden = true; save(); applyVisibility(); });
-    var restoreBtn = $('hwBgmRestoreBtn');
-    if (restoreBtn) restoreBtn.addEventListener('click', function () { state.hidden = false; save(); applyVisibility(); });
-    var editBtn = $('hwBgmEditBtn');
-    if (editBtn) editBtn.addEventListener('click', function () { openEditSection('hwBgmSec'); });
-    var volInp = $('hwBgmVol'), muteBtn = $('hwBgmMuteBtn');
-    if (volInp) volInp.addEventListener('input', function () {
-      var v = Math.max(0, Math.min(100, Math.round(Number(volInp.value) || 0)));
-      state.vol = v;
-      if (state.muted && v > 0) state.muted = false;
-      save();
-      applyVolume();
-    });
-    if (muteBtn) muteBtn.addEventListener('click', function () {
-      state.muted = !state.muted;
-      save();
-      applyVolume();
-    });
-
-    var applyBtn = $('hwBgmApply'), clearBtn = $('hwBgmClear'), urlInp = $('hwBgmUrl');
-    if (applyBtn) applyBtn.addEventListener('click', function () {
-      var raw = (urlInp && urlInp.value ? urlInp.value : '').trim();
-      if (!raw) { setStatus('유튜브 링크를 입력해 주세요.'); return; }
-      var id = parseYouTubeId(raw);
-      if (!id) { setStatus('⚠️ 유튜브 영상 링크를 알아보지 못했어요. 예: https://www.youtube.com/watch?v=XXXXXXXXXXX 또는 https://youtu.be/XXXXXXXXXXX'); return; }
-      state.videoId = id; state.url = raw; stat = 'idle'; save();
-      updateBox();
-      setStatus('✅ BGM을 등록했어요! 오른쪽 「♪ BGM」 박스의 ▶ 를 눌러 재생해 보세요.');
-      createPlayer(id).catch(function () { });
-    });
-    if (clearBtn) clearBtn.addEventListener('click', function () {
-      state.videoId = ''; state.url = ''; stat = 'idle'; save();
-      destroyPlayer();
-      if (urlInp) urlInp.value = '';
-      updateBox();
-      setStatus('🗑 BGM을 해제했어요.');
-    });
-
-    applyVisibility();
-    updateBox();
-    updateVolUi();
-    if (state.videoId) {
-      urlInp && urlInp.value === '' && (urlInp.value = state.url || ('https://www.youtube.com/watch?v=' + state.videoId));
-      createPlayer(state.videoId).catch(function () { });
-    }
-    /* 공개 프로필(읽기 전용) BGM 적용 — 이 기기 저장소에는 쓰지 않아요 */
-    window.HwBgm = {
-      applyExternal: function (url) {
-        var id = parseYouTubeId(url);
-        if (!id) return;
-        state.videoId = id; state.url = String(url); state.hidden = false; stat = 'idle';
-        var ui = $('hwBgmUrl'); if (ui) ui.value = state.url;
-        applyVisibility(); updateBox();
-        createPlayer(id).catch(function () { });
-      }
     };
   })();
 
@@ -6052,7 +5421,7 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
-  var DECOR_KEYS = ['myhomeHwTitle', 'myhomeHwMomdi', 'myhomeHwVisitManual', 'myhomeHwTheme', 'myhomeHwFont', 'myhomeHwFontData', 'myhomeHwTitleImg', 'myhomeHwMinimi', 'myhomeHwStickers', 'myhomeHwBgm', 'myhomeHwCursor', 'myhomeHwCursorImg'];
+  var DECOR_KEYS = ['myhomeHwTitle', 'myhomeHwMomdi', 'myhomeHwVisitManual', 'myhomeHwTheme', 'myhomeHwFont', 'myhomeHwFontData', 'myhomeHwTitleImg', 'myhomeHwMinimi', 'myhomeHwStickers', 'myhomeHwCursor', 'myhomeHwCursorImg'];
   var FONT_PRESETS = ['dahyeon', 'pretendard', 'nanumpen', 'jua', 'gowundodum', 'nanumgothic', 'gaegu', 'dongle', 'dohyeon', 'poorstory'];
   var THEME_KEYS = ['bg', 'card', 'text', 'accent', 'border'];
   var CURSOR_MODES = ['none', 'sparkle', 'heart', 'star', 'image'];
@@ -6133,8 +5502,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
       }
     }
     p.stickers = list;
-    var bgm = jsonLS('myhomeHwBgm', null) || {};
-    p.bgmUrl = (typeof bgm.url === 'string' && bgm.url) ? bgm.url.slice(0, 500) : (typeof bgm.videoId === 'string' && bgm.videoId ? 'https://www.youtube.com/watch?v=' + bgm.videoId : '');
     var cur = jsonLS('myhomeHwCursor', null) || {};
     p.cursorMode = CURSOR_MODES.indexOf(cur.mode) >= 0 ? cur.mode : 'sparkle';
     p.cursorImage = imgVal('myhomeHwCursorImg');
@@ -6162,7 +5529,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
     }
     if (window.HwMinimi) window.HwMinimi.applyExternal(p.minimiImage || '');
     if (window.HwStickers && typeof window.HwStickers.applyExternal === 'function') window.HwStickers.applyExternal(p.stickers || []);
-    if (p.bgmUrl && window.HwBgm) window.HwBgm.applyExternal(p.bgmUrl);
     if (window.HwCursor) window.HwCursor.applyExternal(p.cursorMode || 'sparkle', p.cursorImage || '');
   }
 
@@ -6237,14 +5603,13 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
 
 <style id="hw-v2-style">
 /* ============================================================
-   v2 (2026-12-31) — 사이드바 3칸 · 하트 즐겨찾기 · BGM 볼륨 · 다크 모드
+   v2 (2026-12-31) — 하트 즐겨찾기 · 다크 모드
+   (2027-01-01: 계산기는 계산기에 충실하도록 방명록·BGM UI 정리)
    ============================================================ */
 
-/* ---------- 오른쪽 사이드바: BGM(작게) → 방명록(더 크게) → 냥시에게 문의하기(작게) ---------- */
+/* ---------- 오른쪽 사이드바: 냥시에게 문의하기 (미니미 카드와 높이를 맞춰 채운다) ---------- */
 .hw-cy-right { display: flex; flex-direction: column; gap: 12px; }
-.hw-cy-right > #hwBgmBox { flex: 0 0 auto !important; height: 108px; padding: 8px 8px 7px; gap: 4px; }
-.hw-cy-right > #hwGuestBtn { flex: 1 1 auto !important; min-height: 132px; align-content: center; }
-.hw-cy-right > #hwInquiryBtn { flex: 0 0 auto !important; height: 108px; padding: 8px 8px 7px; }
+.hw-cy-right > #hwInquiryBtn { flex: 1 1 auto !important; min-height: 108px; height: auto; padding: 12px 8px; }
 .hw-cy-left > #hwMinimiBox { justify-content: center; }
 
 .hw-cy-inquirybtn {
@@ -6256,29 +5621,6 @@ dialog.hw-crop-dialog { width: min(94vw, 380px); }
 .hw-cy-inquirybtn:active { transform: translateY(1px); }
 .hw-nyangsi-icon { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: center; display: block; border: 2px solid var(--border-strong, var(--border)); box-shadow: 0 3px 8px -3px var(--shadow); background: var(--card); }
 .hw-inquiry-label { display: block; }
-
-/* ---------- BGM 박스(컴팩트) + 볼륨 슬라이더 ---------- */
-.hw-bgm-top { justify-content: flex-start; }
-.hw-bgm-top .hw-bgm-title { flex: 0 0 auto; }
-.hw-bgm-top .hw-bgm-now { flex: 1 1 auto; min-width: 0; margin: 0 !important; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: calc(10.5px * var(--hw-font-scale, 1)) !important; line-height: 1.3 !important; min-height: 0 !important; }
-.hw-bgm-top .hw-bgm-mini { flex: 0 0 auto; }
-.hw-bgm-controls button { padding: 3px 2px !important; font-size: calc(12px * var(--hw-font-scale, 1)) !important; }
-.hw-bgm-editlink { font-size: calc(10px * var(--hw-font-scale, 1)) !important; padding: 1px 0 !important; }
-.hw-bgm-vol { display: grid; grid-template-columns: 20px minmax(0, 1fr) 34px; gap: 5px; align-items: center; }
-.hw-bgm-mute {
-  border: 1.5px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important;
-  border-radius: 7px !important; width: 20px; height: 20px; padding: 0 !important; cursor: pointer;
-  font-size: 10.5px !important; line-height: 1 !important; display: inline-flex; align-items: center; justify-content: center;
-}
-.hw-bgm-mute:hover { background: var(--paper-3) !important; }
-.hw-bgm-volpct { font-size: calc(10px * var(--hw-font-scale, 1)); font-weight: 800; color: var(--text-soft); text-align: right; white-space: nowrap; }
-#hwBgmVol { -webkit-appearance: none; appearance: none; width: 100%; height: 16px; margin: 0; padding: 0; background: transparent; cursor: pointer; --hw-vol: 70%; accent-color: var(--accent); }
-#hwBgmVol::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--accent-hover, var(--accent)) 0%, var(--accent-hover, var(--accent)) var(--hw-vol), var(--border-soft) var(--hw-vol), var(--border-soft) 100%); }
-#hwBgmVol::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent-hover, var(--accent)); box-shadow: 0 1px 3px var(--shadow); }
-#hwBgmVol::-moz-range-track { height: 6px; border-radius: 999px; background: var(--border-soft); }
-#hwBgmVol::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent-hover, var(--accent)); }
-#hwBgmVol::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent-hover, var(--accent)); box-shadow: 0 1px 3px var(--shadow); }
-#hwBgmVol:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
 
 /* ---------- 즐겨찾기 하트 (인라인 SVG · 테마색 연동) ---------- */
 button.favstar {
@@ -6317,7 +5659,6 @@ html.hw-dark .wood-panel button { background-color: var(--paper-2) !important; c
 html.hw-dark .wood-panel button span { color: var(--text) !important; }
 html.hw-dark .hw-sky svg { filter: drop-shadow(0 5px 6px rgba(0,0,0,.45)); }
 html.hw-dark .soft-card::before { box-shadow: 0 1px 3px rgba(0,0,0,.5); }
-html.hw-dark #hwBgmVol::-webkit-slider-thumb { background: var(--paper-3); }
 
 @media (max-width: 1023px) {
   .hw-cy-right { gap: 10px; }

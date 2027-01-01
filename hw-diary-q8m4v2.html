@@ -132,7 +132,7 @@ textarea.inp{resize:vertical;line-height:1.6;}
 .inner-titles{min-width:0;}
 .inner-title{font-family:var(--title-font);font-size:calc(17px * var(--fs,1));line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .inner-status{font-size:calc(11.5px * var(--fs,1));color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.inner-actions{display:flex;gap:6px;flex:0 0 auto;}
+.inner-actions{display:flex;gap:6px;flex:0 0 auto;position:relative;}
 .lock-btn{border:none;border-radius:999px;padding:8px 12px;font-size:calc(12.5px * var(--fs,1));font-weight:800;background:var(--text);color:var(--bg);}
 html[data-theme="dark"] .lock-btn{background:var(--accent);color:var(--on-accent);}
 .tabs{display:flex;gap:6px;margin:10px 0 12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
@@ -407,28 +407,45 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .guest-text { font-size: 13.5px; font-weight: 500; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 #guestStatus { margin: 6px 0 0; min-height: 0; }
 
-/* ── 🏰 방명록 아래 3개 게시판(협회구해요 · 협회원구해요 · 맞친구해요) ── */
-.gb-wrap { display: grid; gap: 10px; }
-.gb-sep { border-top: 1.5px dashed var(--border); margin: 10px 0 0; }
-.gb-intro { margin: 0; font-size: 12px; font-weight: 800; color: var(--text-soft); line-height: 1.5; text-align: left; }
-.gb-board { padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg2); }
-.gb-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.gb-title { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.3; }
-.gb-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11.5px; font-weight: 800; line-height: 1.5; }
-.gb-write { margin-left: auto; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--card); color: var(--text); font-size: 12px; font-weight: 800; line-height: 1.3; padding: 4px 10px; }
-.gb-write[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
-.gb-desc { margin: 5px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--text-soft); text-align: left; }
-.gb-form { display: grid; gap: 6px; padding: 9px; margin-top: 8px; border: 1.5px solid var(--border); border-radius: 13px; background: var(--paper); text-align: left; }
-.gb-form[hidden] { display: none !important; }
-.gb-form .inp { margin: 0; }
-.gb-form textarea.inp { resize: vertical; min-height: 64px; }
-.gb-form .btn.primary { width: 100%; }
-.gb-list { list-style: none; margin: 8px 0 0; padding: 2px; display: grid; gap: 7px; max-height: 30dvh; overflow-y: auto; }
-.gb-list:empty { display: none; }
-.gb-empty { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-soft); text-align: center; }
-.gb-board .modal-err { margin: 6px 0 0; min-height: 0; }
-.gb-board .gb-form .modal-err { margin: 0; }
-.gb-empty[hidden], .gb-board .modal-err[hidden] { display: none !important; }
+
+/* ── 🤝🏰🙋 문 앞 3칸 게시판 버튼 (맞친구해요 · 협회구해요 · 협회원구해요) ── */
+.front-boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.front-board { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; min-width: 0; padding: 8px 4px 7px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg2); color: var(--text); font-weight: 800; line-height: 1.25; box-shadow: 0 2px 0 color-mix(in srgb, var(--border) 55%, transparent); }
+.front-board:hover { background: var(--line); }
+.front-board:active { transform: translateY(1px); }
+.front-board .fb-ic { font-size: 20px; line-height: 1; }
+.front-board .fb-label { font-size: 11.5px; text-align: center; white-space: nowrap; letter-spacing: -.01em; }
+.front-board .fb-badge { position: absolute; top: 5px; right: 5px; display: inline-flex; align-items: center; justify-content: center; min-width: 1.4em; padding: 0 5px; border-radius: 999px; background: var(--line); color: var(--text-soft); font-size: 10px; font-weight: 800; line-height: 1.55; }
+.front-board .fb-badge.has { background: var(--accent); color: var(--on-accent); }
+
+/* ── 🤝🏰🙋 게시판 전용 모달 (방명록 모달 스타일 재사용) ── */
+#boardNick, #boardMsg { margin: 0; }
+#boardMsg { resize: vertical; min-height: 64px; }
+#boardFormMsg { margin: 0; min-height: 0; }
+.board-card .guest-list { max-height: 42dvh; }
+
+/* ── 🎵 문 열린 화면 헤더 BGM 아이콘 + 미니 패널 ── */
+.inner-actions { align-items: center; }
+.head-bgm { font-size: 14px; }
+.head-bgm[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.bgm-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: min(268px, calc(100vw - 32px)); display: grid; gap: 8px; padding: 11px 12px 12px; background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; box-shadow: 0 16px 34px -22px var(--shadow), 0 2px 0 color-mix(in srgb, var(--border) 55%, transparent); text-align: left; }
+.bgm-pop[hidden] { display: none !important; }
+.bgm-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bgm-pop-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.bgm-pop-now { font-size: 11.5px; font-weight: 600; color: var(--text-soft); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.bgm-pop-ctrls { margin-left: 0; width: 100%; flex: 1 1 100%; gap: 5px; }
+.bgm-pop-ctrls button { flex: 1 1 0; width: auto; height: 32px; padding: 0 4px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.bgm-pop .bgm-vol { width: 100%; }
+.bgm-pop .bgm-vol button { width: 26px; height: 26px; font-size: 12px; }
+
+@media (max-width: 520px) {
+  .inner-head { padding: 9px 9px; gap: 6px; }
+  .inner-profile { gap: 7px; }
+  .inner-actions { gap: 4px; }
+  .inner-actions .head-ic { width: 26px; height: 26px; font-size: 13px; border-radius: 8px; }
+  .inner-actions .dark-btn { padding: 6px 8px; font-size: 12px; }
+  .inner-actions .lock-btn { padding: 7px 9px; font-size: 12px; }
+}
 
 /* ── 💬 냥시에게 문의하기 모달 ── */
 .inquiry-card { width: min(100%, 440px); }
@@ -536,6 +553,24 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
           <span class="fa-label">냥시에게<br>문의하기</span>
         </button>
       </div>
+      <!-- 🤝🏰🙋 문 앞 3칸 게시판: 맞친구해요 → 협회구해요 → 협회원구해요 -->
+      <div class="front-boards" role="group" aria-label="구인·모집 게시판">
+        <button type="button" class="front-board" data-act="board-open" data-cat="friend_seek" aria-label="맞친구해요 게시판 열기">
+          <span class="fb-ic" aria-hidden="true">🤝</span>
+          <span class="fb-label">맞친구해요</span>
+          <span class="fb-badge" id="frontBoardBadge-friend_seek" title="맞친구해요 글 수">0</span>
+        </button>
+        <button type="button" class="front-board" data-act="board-open" data-cat="guild_seek" aria-label="협회구해요 게시판 열기">
+          <span class="fb-ic" aria-hidden="true">🏰</span>
+          <span class="fb-label">협회구해요</span>
+          <span class="fb-badge" id="frontBoardBadge-guild_seek" title="협회구해요 글 수">0</span>
+        </button>
+        <button type="button" class="front-board" data-act="board-open" data-cat="member_seek" aria-label="협회원구해요 게시판 열기">
+          <span class="fb-ic" aria-hidden="true">🙋</span>
+          <span class="fb-label">협회원구해요</span>
+          <span class="fb-badge" id="frontBoardBadge-member_seek" title="협회원구해요 글 수">0</span>
+        </button>
+      </div>
       <button type="button" class="door-btn" id="openDoorBtn">🔐 다이어리 문 열기</button>
       <p class="door-hint">비밀번호를 입력하면 나만의 일기·사진·가계부가 열려요</p>
     </div>
@@ -556,9 +591,26 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       </div>
       <div class="inner-actions">
         <button type="button" class="icon-btn head-ic" data-act="guest-open" aria-label="방명록" title="방명록">💌</button>
+        <button type="button" class="icon-btn head-ic head-bgm" id="innerBgmBtn" data-act="bgm-toggle" aria-label="BGM 조절" title="BGM 조절" aria-expanded="false" aria-controls="innerBgmPanel">🎵</button>
         <button type="button" class="icon-btn head-ic head-nyangsi" data-act="inquiry-open" aria-label="냥시에게 문의하기" title="냥시에게 문의하기"><img class="nyangsi-icon sm" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false"></button>
         <button type="button" class="dark-btn" id="innerDark" data-act="dark">🌙</button>
         <button type="button" class="lock-btn" id="lockBtn" data-act="lock">🔒 문 닫기</button>
+        <div class="bgm-pop" id="innerBgmPanel" hidden role="group" aria-label="BGM 조절">
+          <div class="bgm-pop-head">
+            <span class="bgm-pop-title">🎵 BGM</span>
+            <span class="bgm-pop-now" id="innerBgmNow">등록된 BGM 없음</span>
+          </div>
+          <div class="bgm-ctrls bgm-pop-ctrls">
+            <button type="button" data-act="bgm-play" aria-label="BGM 재생" title="재생">▶ 재생</button>
+            <button type="button" data-act="bgm-pause" aria-label="BGM 일시정지" title="일시정지">⏸ 일시정지</button>
+            <button type="button" data-act="bgm-stop" aria-label="BGM 정지" title="정지">⏹ 정지</button>
+          </div>
+          <div class="bgm-vol">
+            <button type="button" data-act="bgm-mute" id="innerBgmMute" aria-label="음소거" aria-pressed="false" title="음소거">🔊</button>
+            <input type="range" id="innerBgmVol" min="0" max="100" step="1" value="70" aria-label="BGM 볼륨">
+            <span class="vol-pct" id="innerBgmVolPct">70%</span>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -606,11 +658,31 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       <p class="empty" id="guestEmpty" hidden>아직 방명록이 비어 있어요.<br>첫 번째 흔적을 남겨 보세요! ♡</p>
     </div>
     <p class="modal-err" id="guestStatus" hidden></p>
-    <!-- ── 🏰 방명록 아래 3개 칸: 협회구해요 · 협회원구해요 · 맞친구해요 (같은 API · category 로 구분) ── -->
-    <div class="gb-wrap" id="gbBoards">
-      <div class="gb-sep" role="separator"></div>
-      <p class="gb-intro">🏰 구인·모집 게시판 — 아래 칸에서도 글을 적고 볼 수 있어요 (줄바꿈 OK!)</p>
+  </div>
+</div>
+
+<!-- ── 🤝🏰🙋 구인·모집 게시판 전용 모달 (맞친구해요 · 협회구해요 · 협회원구해요) ── -->
+<div class="modal-backdrop" id="boardModal" hidden>
+  <div class="modal-card left guest-card board-card" role="dialog" aria-modal="true" aria-labelledby="boardTitle">
+    <div class="guest-head">
+      <h3 class="modal-title" id="boardTitle"><span id="boardTitleText">🤝 맞친구해요</span> <span class="guest-total" id="boardTotal" title="글 수">0</span></h3>
+      <button type="button" class="guest-x" data-close="boardModal" aria-label="게시판 닫기">×</button>
     </div>
+    <p class="guest-desc" id="boardDesc"></p>
+    <form id="boardForm" class="guest-form" novalidate>
+      <label class="guest-label" for="boardNick">닉네임</label>
+      <input class="inp" id="boardNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
+      <label class="guest-label" for="boardMsg"><span id="boardMsgLabel">내용</span><span class="guest-count" id="boardMsgCount">0/200</span></label>
+      <textarea class="inp" id="boardMsg" rows="3" maxlength="200" placeholder=""></textarea>
+      <p class="modal-err" id="boardFormMsg" hidden></p>
+      <button type="submit" class="btn primary" id="boardSubmit">🤝 등록하기</button>
+    </form>
+    <p class="hint guest-admin-hint" id="boardAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
+    <div class="guest-listwrap">
+      <ul id="boardList" class="guest-list" aria-label="게시판 글 목록"></ul>
+      <p class="empty" id="boardEmpty" hidden></p>
+    </div>
+    <p class="modal-err" id="boardStatus" hidden></p>
   </div>
 </div>
 
@@ -1036,24 +1108,83 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     });
     return ytLoadingPromise;
   }
-  const bgm = { vid: '', url: '', stat: 'idle', vol: 70, muted: false, player: null, ready: false, creating: null, pendingPlay: false };
+  const bgm = { vid: '', url: '', stat: 'idle', vol: 70, muted: false, player: null, ready: false, creating: null, pendingPlay: false, stopPending: false };
   function bgmUpdateNow() {
-    const now = $('#frontBgmNow'); if (!now || !bgm.vid) return;
-    now.textContent = bgm.stat === 'playing' ? '♪ BGM 재생 중' : bgm.stat === 'paused' ? '⏸ 일시정지됨' : '▶ 를 눌러 재생';
+    const t = !bgm.vid ? '등록된 BGM 없음' : bgm.stat === 'playing' ? '♪ BGM 재생 중' : bgm.stat === 'paused' ? '⏸ 일시정지됨' : '▶ 를 눌러 재생';
+    ['frontBgmNow', 'innerBgmNow'].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = t; });
   }
   function bgmUpdateVolUi() {
-    const rng = $('#frontBgmVol'), pct = $('#frontBgmVolPct'), mb = $('#frontBgmMute');
-    if (rng && document.activeElement !== rng) rng.value = String(bgm.vol);
-    if (pct) pct.textContent = bgm.muted ? '음소거' : bgm.vol + '%';
-    if (mb) {
-      mb.textContent = bgm.muted ? '🔇' : (bgm.vol === 0 ? '🔈' : bgm.vol < 50 ? '🔉' : '🔊');
-      mb.setAttribute('aria-pressed', String(bgm.muted));
-      mb.setAttribute('aria-label', bgm.muted ? '음소거 해제' : '음소거');
-    }
+    const pctTxt = bgm.muted ? '음소거' : bgm.vol + '%';
+    const muteIc = bgm.muted ? '🔇' : (bgm.vol === 0 ? '🔈' : bgm.vol < 50 ? '🔉' : '🔊');
+    [['frontBgmVol', 'frontBgmVolPct', 'frontBgmMute'], ['innerBgmVol', 'innerBgmVolPct', 'innerBgmMute']].forEach((ids) => {
+      const rng = document.getElementById(ids[0]), pct = document.getElementById(ids[1]), mb = document.getElementById(ids[2]);
+      if (rng && document.activeElement !== rng) rng.value = String(bgm.vol);
+      if (pct) pct.textContent = pctTxt;
+      if (mb) {
+        mb.textContent = muteIc;
+        mb.setAttribute('aria-pressed', String(bgm.muted));
+        mb.setAttribute('aria-label', bgm.muted ? '음소거 해제' : '음소거');
+      }
+    });
   }
   function bgmApplyVolume() {
     if (bgm.player && bgm.ready) { try { bgm.player.setVolume(bgm.vol); if (bgm.muted) bgm.player.mute(); else bgm.player.unMute(); } catch (e) {} }
     bgmUpdateVolUi();
+  }
+  let bgmVolTimer = 0;
+  function bgmPersistVolume() {
+    if (!S.token || !S.pub) return;
+    clearTimeout(bgmVolTimer);
+    bgmVolTimer = setTimeout(async () => {
+      if (!S.token || !S.pub) return;
+      try {
+        const payload = clonePub(S.pub);
+        payload.bgmVolume = bgm.vol;
+        delete payload.visit; delete payload.updatedAt;
+        const res = await api('POST', 'save-public', { public: payload });
+        if (res && res.ok) { S.pub.bgmVolume = bgm.vol; if (S.pubDraft) S.pubDraft.bgmVolume = bgm.vol; }
+      } catch (e) {}
+    }, 600);
+  }
+  function bgmSetVolume(v, persist) {
+    bgm.vol = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+    if (bgm.muted && bgm.vol > 0) bgm.muted = false;
+    bgmApplyVolume();
+    if (S.pub) S.pub.bgmVolume = bgm.vol;
+    if (S.pubDraft) {
+      S.pubDraft.bgmVolume = bgm.vol;
+      const so = $('#setBgmVolOut'); if (so) so.textContent = bgm.vol + '%';
+      const si = $('#setBgmVol'); if (si && document.activeElement !== si) si.value = String(bgm.vol);
+    }
+    if (persist) bgmPersistVolume();
+  }
+  function bgmAct(act) {
+    if (act === 'bgm-play') {
+      if (!bgm.vid) { toast('아직 BGM이 없어요 — ⚙️ 설정에서 유튜브 링크를 넣어 보세요 ♪'); return; }
+      bgm.stopPending = false;
+      if (bgm.player && bgm.ready) { try { bgm.player.playVideo(); } catch (er) {} return; }
+      bgm.pendingPlay = true;
+      if (!bgm.creating) bgmCreatePlayer(bgm.vid);
+      return;
+    }
+    if (act === 'bgm-pause') { if (bgm.player && bgm.ready) { try { bgm.player.pauseVideo(); } catch (er) {} } return; }
+    if (act === 'bgm-stop') {
+      bgm.stopPending = true;
+      if (bgm.player && bgm.ready) { try { bgm.player.pauseVideo(); bgm.player.seekTo(0); } catch (er) {} }
+      bgm.stat = 'idle'; bgmUpdateNow(); return;
+    }
+    if (act === 'bgm-mute') { bgm.muted = !bgm.muted; bgmApplyVolume(); return; }
+  }
+  function toggleBgmPanel(force) {
+    const p = $('#innerBgmPanel'), btn = $('#innerBgmBtn'); if (!p) return;
+    const open = typeof force === 'boolean' ? force : p.hidden;
+    p.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      /* 패널을 여는 동안 플레이어를 미리 준비해 둬서 ▶ 재생을 한 번에 누를 수 있게 한다 */
+      if (bgm.vid && !bgm.player && !bgm.creating) { try { bgmCreatePlayer(bgm.vid); } catch (e) {} }
+      bgmUpdateNow(); bgmUpdateVolUi();
+    }
   }
   function bgmDestroyPlayer() {
     bgm.pendingPlay = false; bgm.ready = false; bgm.creating = null;
@@ -1071,7 +1202,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, loop: 1, playlist: vid, modestbranding: 1, playsinline: 1, rel: 0 },
         events: {
           onReady: () => { bgm.ready = true; resolve(bgm.player); bgmApplyVolume(); if (bgm.pendingPlay) { bgm.pendingPlay = false; try { bgm.player.playVideo(); } catch (e) {} } },
-          onStateChange: (ev) => { const st = ev.data; if (st === 1) bgm.stat = 'playing'; else if (st === 2) bgm.stat = 'paused'; else if (st === 0 || st === 5) bgm.stat = 'idle'; bgmUpdateNow(); },
+          onStateChange: (ev) => { const st = ev.data; if (st === 1) { bgm.stat = 'playing'; bgm.stopPending = false; } else if (st === 2) { bgm.stat = bgm.stopPending ? 'idle' : 'paused'; bgm.stopPending = false; } else if (st === 0 || st === 5) { bgm.stat = 'idle'; bgm.stopPending = false; } bgmUpdateNow(); },
           onError: () => { bgm.stat = 'idle'; bgmUpdateNow(); toast('이 BGM 영상은 재생할 수 없어요. 다른 유튜브 링크를 넣어 보세요.'); }
         }
       });
@@ -1088,6 +1219,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     bgm.muted = false;
     if (!id) {
       host.innerHTML = '<div class="bgm-tag">♪ BGM</div><div class="bgm-empty">아직 BGM이 없어요 — 문을 열고 ⚙️ 설정에서 유튜브 링크를 넣어 보세요 ♪</div>';
+      bgmUpdateNow(); bgmUpdateVolUi();
       return;
     }
     host.innerHTML = '<div class="bgm-tag">♪ BGM</div>' +
@@ -1102,6 +1234,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       '<input type="range" id="frontBgmVol" min="0" max="100" step="1" value="' + bgm.vol + '" aria-label="BGM 볼륨">' +
       '<span class="vol-pct" id="frontBgmVolPct">' + bgm.vol + '%</span>' +
       '</div>';
+    bgmUpdateNow();
     bgmUpdateVolUi();
   }
 
@@ -1163,7 +1296,8 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     S.token = '';
     try { sessionStorage.removeItem('hwDiaryToken'); } catch (e) {}
     clearInnerDom();
-    ['unlockModal','lightbox','folderModal','folderManageModal','guestModal','inquiryModal'].forEach(closeModal);
+    ['unlockModal','lightbox','folderModal','folderManageModal','guestModal','boardModal','inquiryModal'].forEach(closeModal);
+    toggleBgmPanel(false);
     S.pubDraft = null;
     applyTheme();
     showFront();
@@ -2442,7 +2576,6 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     setGuestText('guestFormMsg', ''); setGuestText('guestStatus', ''); updateGuestCount();
     openModal('guestModal');
     loadGuestbook();
-    gbOpenAll();
   }
   async function submitGuest() {
     if (G.sending) return;
@@ -2479,75 +2612,42 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     } catch (e) { setGuestText('guestStatus', '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
   }
 
-  /* ── 🏰 방명록 아래 3개 게시판 (협회구해요 · 협회원구해요 · 맞친구해요) ──
-     같은 /api/hw-diary?scope=guestbook 에 category 로 저장한다 (줄바꿈 보존 · 화면은 textContent 로만 렌더). */
+  /* ── 🤝🏰🙋 구인·모집 게시판 3칸 (맞친구해요 · 협회구해요 · 협회원구해요) ──
+     같은 /api/hw-diary?scope=guestbook 에 category 로 저장한다 (줄바꿈 보존 · 화면은 textContent 로만 렌더).
+     문 앞의 3칸 버튼을 누르면 방명록을 거치지 않고 이 게시판 전용 모달이 바로 열린다. */
   const GB_BOARDS = [
+    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '예) 매일 밤 접속해요, 같이 교환하실 맞친구 구해요 ♡' },
     { key: 'guild_seek', emoji: '🏰', label: '협회구해요', desc: '들어가고 싶은 협회를 찾고 있어요! 함께할 협회를 구하는 글을 남겨 주세요.', ph: '예) 조용한 힐링 협회 구해요! 조건: 자주 접속하는 분 ♡' },
     { key: 'member_seek', emoji: '🙋', label: '협회원구해요', desc: '협회원을 모집하고 있어요! 우리 협회에 함께할 분들을 불러 주세요.', ph: '예) 신생 협회원 모집해요! 매일 출석·교환 좋아하는 분 환영 ♡' },
-    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '예) 매일 밤 접속해요, 같이 교환하실 맞친구 구해요 ♡' },
   ];
-  const GB = {};
-  function gbInit() {
-    const wrap = $('#gbBoards');
-    if (!wrap) return;
-    GB_BOARDS.forEach((cfg) => {
-      const sec = document.createElement('section');
-      sec.className = 'gb-board'; sec.dataset.cat = cfg.key; sec.setAttribute('aria-label', cfg.label);
-
-      const head = document.createElement('div'); head.className = 'gb-head';
-      const title = document.createElement('h4'); title.className = 'gb-title';
-      title.appendChild(document.createTextNode(cfg.emoji + ' ' + cfg.label + ' '));
-      const cnt = document.createElement('span'); cnt.className = 'gb-count'; cnt.textContent = '0'; cnt.title = cfg.label + ' 글 수';
-      title.appendChild(cnt);
-      const wbtn = document.createElement('button'); wbtn.type = 'button'; wbtn.className = 'gb-write'; wbtn.textContent = '✏️ 글쓰기'; wbtn.setAttribute('aria-expanded', 'false');
-      head.appendChild(title); head.appendChild(wbtn);
-
-      const desc = document.createElement('p'); desc.className = 'gb-desc'; desc.textContent = cfg.desc;
-
-      const form = document.createElement('form'); form.className = 'gb-form'; form.noValidate = true; form.hidden = true;
-      const nId = 'gbNick-' + cfg.key, mId = 'gbMsg-' + cfg.key;
-      const nLab = document.createElement('label'); nLab.className = 'guest-label'; nLab.htmlFor = nId; nLab.textContent = '닉네임';
-      const nInp = document.createElement('input'); nInp.className = 'inp'; nInp.id = nId; nInp.maxLength = 24; nInp.autocomplete = 'nickname'; nInp.placeholder = '닉네임 (최대 24자)';
-      const mLab = document.createElement('label'); mLab.className = 'guest-label'; mLab.htmlFor = mId;
-      const mLabTxt = document.createElement('span'); mLabTxt.textContent = cfg.label + ' 내용';
-      const mCnt = document.createElement('span'); mCnt.className = 'guest-count'; mCnt.textContent = '0/200';
-      mLab.appendChild(mLabTxt); mLab.appendChild(mCnt);
-      const mInp = document.createElement('textarea'); mInp.className = 'inp'; mInp.id = mId; mInp.rows = 3; mInp.maxLength = 200; mInp.placeholder = cfg.ph;
-      const fMsg = document.createElement('p'); fMsg.className = 'modal-err'; fMsg.id = 'gbFormMsg-' + cfg.key; fMsg.hidden = true;
-      const sBtn = document.createElement('button'); sBtn.type = 'submit'; sBtn.className = 'btn primary'; sBtn.textContent = cfg.emoji + ' 등록하기';
-      form.appendChild(nLab); form.appendChild(nInp); form.appendChild(mLab); form.appendChild(mInp); form.appendChild(fMsg); form.appendChild(sBtn);
-
-      const list = document.createElement('ul'); list.className = 'guest-list gb-list'; list.id = 'gbList-' + cfg.key; list.setAttribute('aria-label', cfg.label + ' 글 목록');
-      const empty = document.createElement('p'); empty.className = 'empty gb-empty'; empty.id = 'gbEmpty-' + cfg.key; empty.hidden = true;
-      empty.appendChild(document.createTextNode('아직 ' + cfg.label + ' 글이 없어요.'));
-      empty.appendChild(document.createElement('br'));
-      empty.appendChild(document.createTextNode('첫 글을 남겨 보세요! ♡'));
-      const status = document.createElement('p'); status.className = 'modal-err'; status.id = 'gbStatus-' + cfg.key; status.hidden = true;
-
-      sec.appendChild(head); sec.appendChild(desc); sec.appendChild(form); sec.appendChild(list); sec.appendChild(empty); sec.appendChild(status);
-      wrap.appendChild(sec);
-
-      GB[cfg.key] = { cfg, items: [], total: 0, loading: false, sending: false, els: { sec, form, nick: nInp, msg: mInp, count: mCnt, btn: sBtn, formMsg: fMsg, list, empty, status, total: cnt, writeBtn: wbtn } };
-
-      wbtn.addEventListener('click', () => {
-        const open = form.hidden;
-        form.hidden = !open;
-        wbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        wbtn.textContent = open ? '✏️ 접기' : '✏️ 글쓰기';
-        setGuestText(status.id, '');
-        if (open) { try { nInp.focus(); } catch (e) {} }
-      });
-      form.addEventListener('submit', (e) => { e.preventDefault(); gbSubmit(cfg.key); });
-      mInp.addEventListener('input', () => { mCnt.textContent = mInp.value.length + '/200'; });
-    });
+  const GB_CFG = {}; GB_BOARDS.forEach((c) => { GB_CFG[c.key] = c; });
+  const GB = {}; GB_BOARDS.forEach((c) => { GB[c.key] = { items: [], total: 0, loading: false, sending: false }; });
+  let gbActive = '';
+  function gbSetText(id, msg, isErr) { setGuestText(id, msg, isErr); }
+  function gbUpdateBadge(key, n) {
+    const el = document.getElementById('frontBoardBadge-' + key); if (!el) return;
+    const v = Math.max(0, Number(n) || 0);
+    el.textContent = String(v);
+    el.classList.toggle('has', v > 0);
+    el.title = ((GB_CFG[key] && GB_CFG[key].label) || '게시판') + ' 글 수 ' + v;
   }
-  function gbRender(key) {
-    const b = GB[key]; if (!b) return;
-    const { list, empty, total } = b.els;
-    list.replaceChildren();
-    if (total) total.textContent = String(Number(b.total) || 0);
-    if (!b.items.length) { if (empty) empty.hidden = false; return; }
-    if (empty) empty.hidden = true;
+  function gbRenderActive() {
+    const key = gbActive, b = GB[key], cfg = GB_CFG[key];
+    if (!key || !b || !cfg) return;
+    const listEl = $('#boardList'), emptyEl = $('#boardEmpty'), totalEl = $('#boardTotal'), hint = $('#boardAdminHint');
+    if (totalEl) totalEl.textContent = String(Number(b.total) || 0);
+    gbUpdateBadge(key, b.total);
+    if (hint) hint.hidden = !S.token;
+    if (!listEl) return;
+    listEl.replaceChildren();
+    if (!b.items.length) {
+      if (emptyEl) {
+        emptyEl.replaceChildren(document.createTextNode('아직 ' + cfg.label + ' 글이 없어요.'), document.createElement('br'), document.createTextNode('첫 글을 남겨 보세요! ♡'));
+        emptyEl.hidden = false;
+      }
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
     b.items.forEach((it) => {
       const li = document.createElement('li'); li.className = 'guest-item';
       const top = document.createElement('div'); top.className = 'guest-item-top';
@@ -2556,64 +2656,92 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       top.appendChild(nick); top.appendChild(time);
       if (S.token) {
         const db = document.createElement('button'); db.type = 'button'; db.className = 'guest-del';
-        db.textContent = '삭제'; db.setAttribute('aria-label', String(it.nickname || '') + '님 ' + b.cfg.label + ' 글 삭제');
+        db.textContent = '삭제'; db.setAttribute('aria-label', String(it.nickname || '') + '님 ' + cfg.label + ' 글 삭제');
         db.addEventListener('click', () => gbDelete(key, it));
         top.appendChild(db);
       }
       const text = document.createElement('div'); text.className = 'guest-text'; text.textContent = String(it.message == null ? '' : it.message);
-      li.appendChild(top); li.appendChild(text); list.appendChild(li);
+      li.appendChild(top); li.appendChild(text); listEl.appendChild(li);
     });
   }
   async function gbLoad(key, silent) {
     const b = GB[key]; if (!b || b.loading) return;
     b.loading = true;
-    if (!silent) setGuestText(b.els.status.id, '불러오는 중…');
+    if (!silent && key === gbActive) gbSetText('boardStatus', '불러오는 중…');
     try {
       const r = await fetch('/api/hw-diary?scope=guestbook&category=' + encodeURIComponent(key) + '&limit=50', { cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d && d.ok) {
         b.items = Array.isArray(d.items) ? d.items : [];
         b.total = Number(d.total) || b.items.length;
-        setGuestText(b.els.status.id, '');
-        gbRender(key);
-      } else if (!silent) setGuestText(b.els.status.id, '⚠️ ' + ((d && d.error) || '글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
-    } catch (e) { if (!silent) setGuestText(b.els.status.id, '⚠️ 글을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+        if (key === gbActive) { gbSetText('boardStatus', ''); gbRenderActive(); } else gbUpdateBadge(key, b.total);
+      } else if (!silent && key === gbActive) gbSetText('boardStatus', '⚠️ ' + ((d && d.error) || '글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
+    } catch (e) { if (!silent && key === gbActive) gbSetText('boardStatus', '⚠️ 글을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
     b.loading = false;
   }
-  function gbOpenAll() { GB_BOARDS.forEach((c) => { if (GB[c.key]) gbLoad(c.key); }); }
+  async function gbLoadCounts() {
+    await Promise.all(GB_BOARDS.map(async (c) => {
+      try {
+        const r = await fetch('/api/hw-diary?scope=guestbook&category=' + encodeURIComponent(c.key) + '&limit=1', { cache: 'no-store' });
+        const d = await r.json();
+        if (d && d.ok) { const b = GB[c.key]; if (b && !b.loading) { b.total = Number(d.total) || 0; gbUpdateBadge(c.key, b.total); } }
+      } catch (e) {}
+    }));
+  }
+  function openBoard(key) {
+    const cfg = GB_CFG[key]; if (!cfg) return;
+    gbActive = key;
+    const b = GB[key];
+    const tt = $('#boardTitleText'); if (tt) tt.textContent = cfg.emoji + ' ' + cfg.label;
+    const desc = $('#boardDesc'); if (desc) desc.textContent = cfg.desc + ' (Enter로 줄을 바꿔도 그대로 보여요!)';
+    const lbl = $('#boardMsgLabel'); if (lbl) lbl.textContent = cfg.label + ' 내용';
+    const nick = $('#boardNick'); if (nick) nick.value = '';
+    const msg = $('#boardMsg'); if (msg) { msg.value = ''; msg.placeholder = cfg.ph; }
+    const cnt = $('#boardMsgCount'); if (cnt) cnt.textContent = '0/200';
+    const sb = $('#boardSubmit'); if (sb) sb.textContent = cfg.emoji + ' 등록하기';
+    gbSetText('boardFormMsg', ''); gbSetText('boardStatus', '');
+    const tot = $('#boardTotal'); if (tot) tot.textContent = String(Number(b.total) || 0);
+    const hint = $('#boardAdminHint'); if (hint) hint.hidden = !S.token;
+    openModal('boardModal');
+    gbLoad(key);
+    setTimeout(() => { try { if (nick) nick.focus(); } catch (e) {} }, 40);
+  }
   async function gbSubmit(key) {
     const b = GB[key]; if (!b || b.sending) return;
-    const { nick, msg, btn, formMsg } = b.els;
+    const cfg = GB_CFG[key]; if (!cfg) return;
+    const nick = $('#boardNick'), msg = $('#boardMsg'), btn = $('#boardSubmit');
+    if (!nick || !msg) return;
     const nickname = (nick.value || '').trim(), message = (msg.value || '').trim();
-    if (!nickname) { setGuestText(formMsg.id, '닉네임을 입력해 주세요.', true); try { nick.focus(); } catch (e) {} return; }
-    if (!message) { setGuestText(formMsg.id, '내용을 입력해 주세요.', true); try { msg.focus(); } catch (e) {} return; }
-    b.sending = true; if (btn) btn.disabled = true; setGuestText(formMsg.id, '등록하는 중…');
+    if (!nickname) { gbSetText('boardFormMsg', '닉네임을 입력해 주세요.', true); try { nick.focus(); } catch (e) {} return; }
+    if (!message) { gbSetText('boardFormMsg', '내용을 입력해 주세요.', true); try { msg.focus(); } catch (e) {} return; }
+    b.sending = true; if (btn) btn.disabled = true; gbSetText('boardFormMsg', '등록하는 중…');
     try {
       const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname, message, category: key }), cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
       if (r.status === 201 && d && d.ok) {
-        nick.value = ''; msg.value = ''; b.els.count.textContent = '0/200';
-        setGuestText(formMsg.id, b.cfg.emoji + ' ' + b.cfg.label + '에 글을 남겼어요!', false);
-        toast(b.cfg.emoji + ' ' + b.cfg.label + '에 글을 남겼어요!');
+        nick.value = ''; msg.value = '';
+        const cnt = $('#boardMsgCount'); if (cnt) cnt.textContent = '0/200';
+        gbSetText('boardFormMsg', cfg.emoji + ' ' + cfg.label + '에 글을 남겼어요!', false);
+        toast(cfg.emoji + ' ' + cfg.label + '에 글을 남겼어요!');
         await gbLoad(key, true);
-      } else setGuestText(formMsg.id, '⚠️ ' + ((d && d.error) || '글을 남기지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
-    } catch (e) { setGuestText(formMsg.id, '⚠️ 글을 남기지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+      } else gbSetText('boardFormMsg', '⚠️ ' + ((d && d.error) || '글을 남기지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
+    } catch (e) { gbSetText('boardFormMsg', '⚠️ 글을 남기지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
     b.sending = false; if (btn) btn.disabled = false;
   }
   async function gbDelete(key, it) {
-    const b = GB[key];
-    if (!b || !S.token || !it || !it.id) return;
-    const ok = await askConfirm((it.nickname ? '「' + it.nickname + '」님의 ' : '이 ') + b.cfg.label + ' 글을 삭제할까요?', '삭제');
+    const b = GB[key], cfg = GB_CFG[key];
+    if (!b || !cfg || !S.token || !it || !it.id) return;
+    const ok = await askConfirm((it.nickname ? '「' + it.nickname + '」님의 ' : '이 ') + cfg.label + ' 글을 삭제할까요?', '삭제');
     if (!ok) return;
-    setGuestText(b.els.status.id, '삭제하는 중…');
+    gbSetText('boardStatus', '삭제하는 중…');
     try {
       const r = await fetch('/api/hw-diary?scope=guestbook&id=' + encodeURIComponent(it.id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + S.token }, cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d && d.ok) { await gbLoad(key, true); setGuestText(b.els.status.id, '🗑 ' + b.cfg.label + ' 글을 삭제했어요.'); return; }
-      if (r.status === 401) { setGuestText(b.els.status.id, '⚠️ 문이 잠겨 있어 삭제하지 못했어요. 다이어리 문을 다시 열어 주세요.', true); return; }
-      if (r.status === 404) { setGuestText(b.els.status.id, '이미 삭제된 글이에요.'); await gbLoad(key, true); return; }
-      setGuestText(b.els.status.id, '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
-    } catch (e) { setGuestText(b.els.status.id, '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+      if (r.ok && d && d.ok) { await gbLoad(key, true); gbSetText('boardStatus', '🗑 ' + cfg.label + ' 글을 삭제했어요.'); return; }
+      if (r.status === 401) { gbSetText('boardStatus', '⚠️ 문이 잠겨 있어 삭제하지 못했어요. 다이어리 문을 다시 열어 주세요.', true); return; }
+      if (r.status === 404) { gbSetText('boardStatus', '이미 삭제된 글이에요.'); await gbLoad(key, true); return; }
+      gbSetText('boardStatus', '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
+    } catch (e) { gbSetText('boardStatus', '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
   }
 
   /* ── 💬 냥시에게 문의하기 (/api/feedback · page: hw-diary) ── */
@@ -2648,11 +2776,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
   }
   function onFrontInput(e) {
     const t = e.target; if (!t) return;
-    if (t.id === 'frontBgmVol') {
-      bgm.vol = Math.max(0, Math.min(100, Math.round(Number(t.value) || 0)));
-      if (bgm.muted && bgm.vol > 0) bgm.muted = false;
-      bgmApplyVolume();
-    }
+    if (t.id === 'frontBgmVol') { bgmSetVolume(t.value, false); return; }
   }
 
   /* ══════════════════════ 비밀글/비밀폴더 잠금 해제 ══════════════════════ */
@@ -2824,6 +2948,8 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       case 'dark': toggleDark(); break;
       case 'guest-open': openGuestbook(); break;
       case 'inquiry-open': openInquiry(); break;
+      case 'bgm-toggle': toggleBgmPanel(); break;
+      case 'bgm-play': case 'bgm-pause': case 'bgm-stop': case 'bgm-mute': bgmAct(act); break;
 
       /* 달력 */
       case 'cal-prev': {
@@ -3062,6 +3188,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     const t = e.target;
     if (!t) return;
     const id = t.id || '';
+    if (id === 'innerBgmVol') { bgmSetVolume(t.value, true); return; }
     if (id === 'diarySecretCheck') { const r = $('#dfPinRow'); if (r) r.hidden = !t.checked; return; }
     if (id === 'diaryFolderFilter') { S.diaryFolder = t.value; renderDiaryList(); return; }
     if (id === 'memoSecretCheck') { const r = $('#memoPinRow'); if (r) r.hidden = !t.checked; return; }
@@ -3167,9 +3294,12 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       if (S.pubDraft) { S.pubDraft.title = t.value.trim().slice(0, 40); renderInnerHeader(); }
       return;
     }
+    if (t.id === 'innerBgmVol') { bgmSetVolume(t.value, false); return; }
     if (t.id === 'setBgmVol') {
-      const o = $('#setBgmVolOut'); if (o) o.textContent = String(t.value) + '%';
-      if (S.pubDraft) S.pubDraft.bgmVolume = Math.max(0, Math.min(100, Math.round(Number(t.value) || 0)));
+      const v = Math.max(0, Math.min(100, Math.round(Number(t.value) || 0)));
+      const o = $('#setBgmVolOut'); if (o) o.textContent = v + '%';
+      if (S.pubDraft) S.pubDraft.bgmVolume = v;
+      bgm.vol = v; bgmApplyVolume();
       return;
     }
     if (t.id === 'setFontScale') {
@@ -3257,20 +3387,9 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
       const act = b.dataset.act;
       if (act === 'dark') { toggleDark(); return; }
       if (act === 'guest-open') { openGuestbook(); return; }
+      if (act === 'board-open') { openBoard(b.dataset.cat || ''); return; }
       if (act === 'inquiry-open') { openInquiry(); return; }
-      if (act === 'bgm-play') {
-        if (!bgm.vid) return;
-        if (bgm.player && bgm.ready) { try { bgm.player.playVideo(); } catch (er) {} return; }
-        bgm.pendingPlay = true;
-        if (!bgm.creating) bgmCreatePlayer(bgm.vid);
-        return;
-      }
-      if (act === 'bgm-pause') { if (bgm.player && bgm.ready) { try { bgm.player.pauseVideo(); } catch (er) {} } return; }
-      if (act === 'bgm-stop') {
-        if (bgm.player && bgm.ready) { try { bgm.player.pauseVideo(); bgm.player.seekTo(0); } catch (er) {} }
-        bgm.stat = 'idle'; bgmUpdateNow(); return;
-      }
-      if (act === 'bgm-mute') { bgm.muted = !bgm.muted; bgmApplyVolume(); return; }
+      if (act === 'bgm-play' || act === 'bgm-pause' || act === 'bgm-stop' || act === 'bgm-mute') { bgmAct(act); return; }
     });
     $('#openDoorBtn').addEventListener('click', () => {
       $('#pinInput').value = '';
@@ -3308,10 +3427,18 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      ['pinModal', 'textModal', 'confirmModal', 'unlockModal', 'folderModal', 'folderManageModal', 'lightbox', 'guestModal', 'inquiryModal'].forEach((id) => {
+      const bp = document.getElementById('innerBgmPanel');
+      if (bp && !bp.hidden) { toggleBgmPanel(false); return; }
+      ['pinModal', 'textModal', 'confirmModal', 'unlockModal', 'folderModal', 'folderManageModal', 'lightbox', 'guestModal', 'boardModal', 'inquiryModal'].forEach((id) => {
         const el = document.getElementById(id);
         if (el && !el.hidden) resolveModalClose(id);
       });
+    });
+    /* 🎵 문 안쪽 BGM 패널: 바깥을 누르면 닫기 */
+    document.addEventListener('click', (e) => {
+      const p = document.getElementById('innerBgmPanel'); if (!p || p.hidden) return;
+      if (e.target && e.target.closest && (e.target.closest('#innerBgmPanel') || e.target.closest('#innerBgmBtn'))) return;
+      toggleBgmPanel(false);
     });
 
     /* 텍스트 모달 */
@@ -3344,12 +3471,14 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     /* 라이트박스 삭제 */
     $('#lbDel').addEventListener('click', () => { if (S.lightboxId) deletePhoto(S.lightboxId); });
 
-    /* 💌 방명록 · 💬 냥시에게 문의하기 · 문 앞 BGM 볼륨 */
+    /* 💌 방명록 · 🤝🏰🙋 3칸 게시판 · 💬 냥시에게 문의하기 · 문 앞 BGM 볼륨 */
     const gf = $('#guestForm'); if (gf) gf.addEventListener('submit', (e) => { e.preventDefault(); submitGuest(); });
     const gm = $('#guestMsg'); if (gm) gm.addEventListener('input', updateGuestCount);
-    gbInit();
+    const bf = $('#boardForm'); if (bf) bf.addEventListener('submit', (e) => { e.preventDefault(); if (gbActive) gbSubmit(gbActive); });
+    const bm = $('#boardMsg'); if (bm) bm.addEventListener('input', () => { const c = $('#boardMsgCount'); if (c) c.textContent = bm.value.length + '/200'; });
     const inf = $('#inquiryForm'); if (inf) inf.addEventListener('submit', submitInquiry);
     $('#frontView').addEventListener('input', onFrontInput);
+    $('#frontView').addEventListener('change', (e) => { if (e.target && e.target.id === 'frontBgmVol') bgmSetVolume(e.target.value, true); });
   }
 
   async function boot() {
@@ -3360,6 +3489,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
     initCursor();
     renderFront();
     loadGuestCount();
+    gbLoadCounts();
     let saved = '';
     try { saved = sessionStorage.getItem('hwDiaryToken') || ''; } catch (e) {}
     if (saved) {
