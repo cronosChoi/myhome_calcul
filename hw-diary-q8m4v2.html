@@ -112,15 +112,13 @@ textarea.inp{resize:vertical;line-height:1.6;}
 .check-label input{accent-color:var(--accent);width:16px;height:16px;}
 
 /* ── 문 앞 미니홈피 ── */
-.front-card-top{display:flex;justify-content:flex-end;margin:-4px -2px 6px 0;}
 .dark-btn{border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:calc(12.5px * var(--fs,1));font-weight:700;}
-.front-card{background:var(--card);border:2px dashed color-mix(in srgb, var(--accent) 70%, var(--border));border-radius:26px;padding:20px 18px 22px;box-shadow:0 18px 40px -26px var(--shadow), inset 0 0 0 4px var(--bg2);}
-.profile-row{display:flex;gap:14px;align-items:center;}
+.front-card{background:var(--card);border:2px dashed color-mix(in srgb, var(--accent) 70%, var(--border));border-radius:26px;padding:16px 16px 20px;box-shadow:0 18px 40px -26px var(--shadow), inset 0 0 0 4px var(--bg2);}
+.front-top{display:flex;gap:14px;align-items:center;}
 .minimi-frame{flex:0 0 104px;width:104px;height:104px;border-radius:50%;overflow:hidden;border:3px solid var(--card);box-shadow:0 0 0 2px var(--accent), 0 10px 18px -12px var(--shadow);background:linear-gradient(145deg, color-mix(in srgb, var(--accent) 45%, #fff), color-mix(in srgb, var(--accent) 18%, #fff));display:flex;align-items:center;justify-content:center;}
 .minimi-frame img{width:100%;height:100%;object-fit:cover;display:block;}
 .minimi-heart{font-size:calc(44px * var(--fs,1));color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.12);}
 .profile-main{flex:1 1 auto;min-width:0;}
-.visit-row{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .visit-pill{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:calc(11.5px * var(--fs,1));font-weight:700;color:var(--text-soft);letter-spacing:.01em;}
 .visit-pill b{color:var(--text);font-weight:800;margin-left:3px;}
 .front-title{font-family:var(--title-font);font-size:clamp(21px,5.6vw,27px);margin:0 0 4px;line-height:1.25;color:var(--text);}
@@ -615,26 +613,11 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 .inq-item-meta { font-size: calc(11px * var(--fs, 1)); color: var(--text-soft); }
 .inq-item-remove { padding: 5px 9px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); font-weight: 800; font-size: calc(12px * var(--fs, 1)); flex: 0 0 auto; }
 
-/* ── 💗 문 앞 프로필 오른쪽 위젯: 오늘의 기분 · 실시간 시계/디데이 · 방문자 하트 ── */
-.profile-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
-.profile-row > .minimi-frame { grid-column: 1; grid-row: 1; }
-.profile-row > .profile-main { grid-column: 2; grid-row: 1; }
-.front-widgets { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 116px; min-width: 0; }
-.fw-mood { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; padding: 5px 9px 6px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: 0 4px 10px -8px var(--shadow); line-height: 1.2; }
-.fw-mood .fw-k { font-size: 9.5px; font-weight: 800; letter-spacing: .02em; color: var(--text-soft); white-space: nowrap; }
-.fw-mood .fw-v { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fw-mood .fw-heartmark { color: #EC87A9; flex: 0 0 auto; }
-.fw-mood[hidden] { display: none !important; }
-/* 시계 카드: 첫 줄 「날짜  시계」 · 둘째 줄 「디데이」 (한 칸 안에서) */
-.fw-clock { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; width: 100%; box-sizing: border-box; padding: 5px 8px 6px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg2); line-height: 1.15; }
-.fw-clock .fw-clock-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; width: 100%; white-space: nowrap; }
-.fw-clock .fw-time { font-size: 15px; font-weight: 800; letter-spacing: .01em; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.fw-clock .fw-date { font-size: 10px; font-weight: 700; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ── 💗 하트·디데이 기본(문 안 상단 툴바 공용) ── */
 .fw-dday { display: inline-flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; overflow: hidden; }
 .fw-dday[hidden] { display: none !important; }
 .fw-dday .fw-dday-label { max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
 .fw-dday .fw-dday-label[hidden] { display: none !important; }
-.fw-clock > .fw-dday { align-self: stretch; min-width: 0; }
 .fw-heart { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; align-self: stretch; border: 1.5px solid color-mix(in srgb, #F6A9BC 75%, var(--border)); border-radius: 999px; background: color-mix(in srgb, #FFD9E5 45%, var(--card)); color: #D2608A; padding: 5px 10px; font-size: 13px; font-weight: 800; line-height: 1.2; box-shadow: 0 4px 10px -8px var(--shadow); transition: transform .12s ease, background .15s ease; transform-origin: center; }
 html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, var(--card)); color: #FFC0D6; border-color: color-mix(in srgb, #F6A9BC 55%, var(--border)); }
 .fw-heart:hover { background: color-mix(in srgb, #FFC7DA 55%, var(--card)); }
@@ -649,16 +632,54 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
 .fw-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; font-size: 12px; color: #F06A9A; animation: fwBurst .7s ease-out forwards; }
 @keyframes fwBurst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% - 26px)) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .fw-heart.fw-pop, .fw-heart.is-liked .fw-heart-ic { animation: none; } .fw-burst { display: none; } }
+
+/* ── 📱 문 앞 프로필 3줄 배치 ──
+   ① 미니미 + 제목/한마디  ② TODAY · TOTAL · 다크 아이콘  ③ 하트 · 기분 · 디데이 · 날짜/시계 (같은 높이·같은 폭, 디데이 없으면 3칸) */
+.front-meta { display: flex; align-items: center; gap: 6px; margin-top: 10px; min-width: 0; }
+.front-meta .visit-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 12px; line-height: 1.25; white-space: nowrap; }
+.front-meta .visit-pill b { font-variant-numeric: tabular-nums; }
+.front-dark-ico { margin-left: auto; flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; }
+.front-widgets { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; gap: 6px; margin-top: 8px; min-width: 0; }
+.front-widgets .fw-k { display: block; max-width: 100%; font-size: 9px; font-weight: 800; letter-spacing: .01em; line-height: 1.15; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.front-widgets .fw-v { display: inline-flex; align-items: center; justify-content: center; gap: 2px; max-width: 100%; font-size: 13px; font-weight: 800; line-height: 1.2; color: var(--text); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+/* ③-1 하트 */
+.front-widgets > .fw-heart { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; align-self: stretch; min-height: 46px; min-width: 0; padding: 5px 3px 6px; border-radius: 13px; font-size: 13px; line-height: 1.2; text-align: center; }
+.front-widgets > .fw-heart .fw-k { color: #C2688F; }
+.front-widgets > .fw-heart .fw-heart-val { display: inline-flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; }
+.front-widgets > .fw-heart .fw-heart-ic { font-size: 13px; }
+.front-widgets > .fw-heart b { font-size: 13px; }
+.front-widgets > .fw-heart.is-liked { background: #F6A9BC; color: #5B2C3E; border-color: #F29BB4; }
+.front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E55; }
+html[data-theme="dark"] .front-widgets > .fw-heart .fw-k { color: #FFD0DF; }
+html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E55; }
+/* ③-2 오늘의 기분 */
+.front-widgets > .fw-mood { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; min-width: 0; padding: 5px 3px 6px; border-radius: 13px; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 16%, var(--card)); box-shadow: 0 4px 10px -8px var(--shadow); line-height: 1.2; text-align: center; }
+.front-widgets > .fw-mood .fw-heartmark { color: #EC87A9; flex: 0 0 auto; }
+.front-widgets > .fw-mood[hidden] { display: none !important; }
+/* ③-3 디데이 — 캡션(라벨, 없으면 '디데이') + D+36 */
+.front-widgets > .fw-dday { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; max-width: none; min-height: 46px; min-width: 0; padding: 5px 3px 6px; border-radius: 13px; border: 1.5px solid color-mix(in srgb, var(--accent) 62%, var(--border)); background: var(--accent); color: var(--on-accent); font-size: 13px; line-height: 1.2; text-align: center; overflow: hidden; }
+.front-widgets > .fw-dday .fw-dday-label { display: block; max-width: 100%; font-size: clamp(8.5px, 2.35vw, 10px); font-weight: 800; letter-spacing: 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--on-accent) 82%, transparent); }
+.front-widgets > .fw-dday b { font-size: 13px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* ③-4 날짜·시계 — 캡션(YY.MM.DD) + 시:분 */
+.front-widgets > .fw-clock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: auto; min-height: 46px; min-width: 0; padding: 5px 3px 6px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--bg2); line-height: 1.2; text-align: center; }
+.front-widgets > .fw-clock .fw-date { font-size: 9px; font-weight: 700; letter-spacing: .01em; line-height: 1.15; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.front-widgets > .fw-clock .fw-time { font-size: 14px; font-weight: 800; letter-spacing: .01em; line-height: 1.2; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 481px) {
+  .front-meta { margin-top: 12px; }
+  .front-widgets { gap: 8px; margin-top: 10px; }
+  .front-widgets .fw-k, .front-widgets > .fw-clock .fw-date { font-size: 10px; }
+  .front-widgets > .fw-dday .fw-dday-label { font-size: 10px; }
+  .front-widgets > .fw-mood .fw-v, .front-widgets > .fw-dday b, .front-widgets > .fw-heart b, .front-widgets > .fw-heart .fw-heart-ic { font-size: 14px; }
+  .front-widgets > .fw-clock .fw-time { font-size: 15px; }
+  .front-widgets > .fw-mood, .front-widgets > .fw-dday, .front-widgets > .fw-clock, .front-widgets > .fw-heart { min-height: 52px; padding: 6px 4px 7px; }
+}
 @media (max-width: 480px) {
-  .profile-row { grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; }
-  .front-widgets { grid-column: 1 / -1; grid-row: 2; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-  .front-widgets > .fw-mood { order: 1; flex: 1 1 96px; padding: 4px 9px 5px; flex-direction: row; align-items: center; gap: 4px; }
-  .front-widgets > .fw-mood .fw-v { font-size: 11.5px; }
-  .front-widgets > .fw-heart { order: 2; flex: 0 0 auto; align-self: auto; padding: 4px 11px; }
-  .front-widgets > .fw-clock { order: 3; flex: 0 1 auto; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 9px 5px; }
-  .front-widgets > .fw-clock .fw-time { font-size: 14px; }
-  /* 디데이 배지가 보이면 시계 카드는 아래 줄 전체 폭으로 내려간다 (첫 줄 날짜·시계 / 둘째 줄 디데이) */
-  .front-widgets:has(.fw-dday:not([hidden])) > .fw-clock { flex: 1 1 100%; }
+  .front-card { padding: 15px 15px 19px; }
+}
+@media (max-width: 380px) {
+  .front-card { padding: 14px 12px 18px; }
+  .front-top { gap: 10px; }
+  .front-top > .minimi-frame { flex-basis: 92px; width: 92px; height: 92px; }
 }
 
 /* ── 🔗 설정: 링크 공유 미리보기(og:image) 카드 ── */
@@ -678,34 +699,34 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
 <section id="frontView">
   <div class="shell shell-front">
     <div class="front-card">
-      <div class="front-card-top">
-        <button type="button" class="dark-btn" id="frontDark" data-act="dark">🌙 다크</button>
-      </div>
-      <div class="profile-row">
+      <!-- ① 미니미 + 제목 · 한마디 -->
+      <div class="front-top">
         <div class="minimi-frame" id="frontMinimi"><span class="minimi-heart">♡</span></div>
         <div class="profile-main">
-          <div class="visit-row">
-            <span class="visit-pill">TODAY<b id="vToday">0</b></span>
-            <span class="visit-pill">TOTAL<b id="vTotal">0</b></span>
-          </div>
           <h1 class="front-title" id="frontTitle">환영이의 미니 다이어리</h1>
           <p class="front-status" id="frontStatus"></p>
         </div>
-        <div class="front-widgets" id="frontWidgets" aria-label="오늘의 기분, 시계, 하트">
-          <div class="fw-mood" id="fwMood" hidden>
-            <span class="fw-k">오늘의 기분</span>
-            <span class="fw-v"><span class="fw-heartmark" aria-hidden="true">♡</span><span id="fwMoodText"></span></span>
-          </div>
-          <div class="fw-clock" role="timer" aria-label="한국시간 날짜와 시계, 디데이">
-            <div class="fw-clock-row">
-              <span class="fw-date" id="fwClockDate"></span>
-              <span class="fw-time" id="fwClockTime">--:--</span>
-            </div>
-            <span class="fw-dday" id="fwDday" hidden><span class="fw-dday-label" id="fwDdayLabel"></span><b id="fwDdayValue"></b></span>
-          </div>
-          <button type="button" class="fw-heart" id="frontHeartBtn" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)">
-            <span class="fw-heart-ic" id="frontHeartIc" aria-hidden="true">♡</span><b id="frontHeartCount">0</b>
-          </button>
+      </div>
+      <!-- ② TODAY · TOTAL · 다크/라이트 아이콘 버튼 -->
+      <div class="front-meta">
+        <span class="visit-pill">TODAY<b id="vToday">0</b></span>
+        <span class="visit-pill">TOTAL<b id="vTotal">0</b></span>
+        <button type="button" class="dark-btn front-dark-ico" id="frontDark" data-act="dark" aria-label="다크모드로 전환" title="다크모드로 전환">🌙</button>
+      </div>
+      <!-- ③ 하트 · 기분 · 디데이 · 날짜/시계 (같은 높이·같은 폭) -->
+      <div class="front-widgets" id="frontWidgets" aria-label="하트, 오늘의 기분, 디데이, 한국시간 날짜와 시계">
+        <button type="button" class="fw-heart" id="frontHeartBtn" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)">
+          <span class="fw-k">하트</span>
+          <span class="fw-heart-val"><span class="fw-heart-ic" id="frontHeartIc" aria-hidden="true">♡</span><b id="frontHeartCount">0</b></span>
+        </button>
+        <div class="fw-mood" id="fwMood" hidden>
+          <span class="fw-k">오늘의 기분</span>
+          <span class="fw-v"><span class="fw-heartmark" aria-hidden="true">♡</span><span id="fwMoodText"></span></span>
+        </div>
+        <span class="fw-dday" id="fwDday" hidden><span class="fw-dday-label" id="fwDdayLabel"></span><b id="fwDdayValue"></b></span>
+        <div class="fw-clock" role="timer" aria-label="한국시간 날짜와 시계">
+          <span class="fw-date" id="fwClockDate"></span>
+          <span class="fw-time" id="fwClockTime">--:--</span>
         </div>
       </div>
       <div class="bgm-box" id="frontBgm"></div>
@@ -1274,7 +1295,13 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
   }
   function updateDarkButtons() {
     const dark = isDark();
-    const f = $('#frontDark'); if (f) f.textContent = dark ? '☀️ 라이트' : '🌙 다크';
+    const f = $('#frontDark');
+    if (f) {
+      /* 문 앞: 글자 없는 아이콘 동그라미 버튼(🌙/☀️) */
+      f.textContent = dark ? '☀️' : '🌙';
+      const fl = dark ? '라이트모드로 전환' : '다크모드로 전환';
+      f.setAttribute('aria-label', fl); f.title = fl;
+    }
     const i = $('#innerDark'); if (i) i.textContent = dark ? '☀️' : '🌙';
   }
   function toggleDark() {
@@ -1524,10 +1551,12 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
   function renderFrontClock() {
     const p = kstNowParts();
     const dateTxt = p.month + '.' + p.day + ' (' + weekdayKR(p.year + '-' + p.month + '-' + p.day) + ')';
+    /* 문 앞 칸은 왼쪽 칸에 YY.MM.DD 한 줄 + 시:분 (문 안 툴바는 기존 MM.DD (요일)) */
+    const frontDateTxt = p.year.slice(-2) + '.' + p.month + '.' + p.day;
     const timeTxt = p.hour + ':' + p.minute;
     const tEl = $('#fwClockTime'), dEl = $('#fwClockDate');
     if (tEl) tEl.textContent = timeTxt;
-    if (dEl) dEl.textContent = dateTxt;
+    if (dEl) dEl.textContent = frontDateTxt;
     const itEl = $('#iClockTime'), idEl = $('#iClockDate');
     if (itEl) itEl.textContent = timeTxt;
     if (idEl) idEl.textContent = dateTxt;
@@ -1538,7 +1567,7 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     if (fwClockTimer) clearInterval(fwClockTimer);
     fwClockTimer = setInterval(renderFrontClock, 1000);
   }
-  function paintDday(idWrap, idLabel, idVal, pub) {
+  function paintDday(idWrap, idLabel, idVal, pub, fallbackLabel) {
     const dEl = document.getElementById(idWrap), dl = document.getElementById(idLabel), dv = document.getElementById(idVal);
     if (!dEl || !dv) return;
     const ddRaw = String(pub.ddayDate || '').trim();
@@ -1547,7 +1576,8 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     const diff = daysBetween(todaySeoul(), dd);
     const txt = diff > 0 ? ('D-' + diff) : (diff < 0 ? ('D+' + (-diff)) : 'D-Day');
     const label = String(pub.ddayLabel || '').trim().slice(0, DDAY_LABEL_MAX);
-    if (dl) { dl.textContent = label; dl.hidden = !label; }
+    const cap = label || (fallbackLabel || '');
+    if (dl) { dl.textContent = cap; dl.hidden = !cap; }
     dv.textContent = txt;
     dEl.hidden = false;
     dEl.title = (label ? label + ' ' : '') + txt + ' · ' + dd;
@@ -1560,7 +1590,7 @@ html[data-theme="dark"] .fw-heart { background: color-mix(in srgb, #F6A9BC 26%, 
     if (moodWrap) moodWrap.hidden = !mt;
     if (moodTx) moodTx.textContent = mt;
     /* 디데이: 문 앞 시계 카드와 문 안 상단 툴바에 같은 값을 반영 */
-    paintDday('fwDday', 'fwDdayLabel', 'fwDdayValue', pub);
+    paintDday('fwDday', 'fwDdayLabel', 'fwDdayValue', pub, '디데이');
     paintDday('iDday', 'iDdayLabel', 'iDdayValue', pub);
     updateHeartUi(false);
   }
