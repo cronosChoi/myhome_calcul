@@ -133,7 +133,7 @@ const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const DEFAULT_PUBLIC = {
-  title: "환영이의 미니 다이어리",
+  title: "환영이의 미니홈피",
   status: "거래보다 꾸미기에 진심인 편 ♡",
   moodText: DEFAULT_MOOD,
   ddayLabel: "",

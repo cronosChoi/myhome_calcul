@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#FDEBF0" />
 <title>환영이의 미니홈피</title>
 <!-- 링크 공유 미리보기 — /hw-diary-q8m4v2 요청에서는 functions/hw-diary-q8m4v2.js 가 제목("환영이의 미니홈피")과 현재 공개 위젯의 한마디·og:image 를 동적으로 바꿔 준다. 아래는 기본값(정적 폴백). -->
-<meta name="description" content="환영이의 미니 다이어리에 놀러와 주세요 ♡" />
+<meta name="description" content="환영이의 미니홈피에 놀러와 주세요 ♡" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="놀러와! 마이홈" />
 <meta property="og:title" content="환영이의 미니홈피" />
-<meta property="og:description" content="환영이의 미니 다이어리에 놀러와 주세요 ♡" />
+<meta property="og:description" content="환영이의 미니홈피에 놀러와 주세요 ♡" />
 <meta property="og:url" content="https://myhome-calculator.pages.dev/hw-diary-q8m4v2" />
 <meta property="og:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
 <meta property="og:image:width" content="1200" />
@@ -19,13 +19,13 @@
 <meta property="og:image:type" content="image/png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="환영이의 미니홈피" />
-<meta name="twitter:description" content="환영이의 미니 다이어리에 놀러와 주세요 ♡" />
+<meta name="twitter:description" content="환영이의 미니홈피에 놀러와 주세요 ♡" />
 <meta name="twitter:image" content="https://myhome-calculator.pages.dev/assets/hw-og-default.png" />
 <link rel="icon" type="image/svg+xml" href="/assets/hw-heart-lavender.svg?v=2" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/hw-heart-lavender-32.png?v=2" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/hw-heart-lavender-192.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/hw-heart-lavender-180.png?v=2" />
-<link rel="manifest" href="/assets/manifest-hw-diary.json?v=2" />
+<link rel="manifest" href="/assets/manifest-hw-diary.json?v=3" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style id="font-face-cy">
 /* 교보손글씨 2024 박서우 — 눈누(noonnu.cc/font_page/1638) 공식 CDN @font-face (수정·재배포 없이 원본 링크만 연결) */
@@ -699,6 +699,8 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
 .og-thumbwrap { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); background: #fff; box-shadow: 0 4px 12px -8px var(--shadow); }
 .og-thumbwrap img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 .og-preview-hint { margin: 0; font-size: calc(11.5px * var(--fs, 1)); color: var(--text-soft); line-height: 1.5; }
+.og-share-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.og-share-hint { flex: 1 1 150px; font-size: calc(11px * var(--fs, 1)); color: var(--text-soft); line-height: 1.45; }
 
 /* ══════════ 🎨 2027-01-01 환영님 요청: 문 앞·문 안 위젯 파스텔 색감 ══════════
    TODAY 세레니티 블루 · TOTAL 코랄 · 하트 핑크 · 오늘의 기분 세이지 · 디데이 라벤더 · 날짜·시계 민트 · BGM 은 기존 색 그대로 고정 */
@@ -786,7 +788,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       <div class="front-top">
         <div class="minimi-frame" id="frontMinimi"><span class="minimi-heart">♡</span></div>
         <div class="profile-main">
-          <h1 class="front-title" id="frontTitle">환영이의 미니 다이어리</h1>
+          <h1 class="front-title" id="frontTitle">환영이의 미니홈피</h1>
           <p class="front-status" id="frontStatus"></p>
         </div>
       </div>
@@ -858,7 +860,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       <div class="inner-profile">
         <div class="inner-minimi" id="innerMinimi">♡</div>
         <div class="inner-titles">
-          <div class="inner-title" id="innerTitle">환영이의 미니 다이어리</div>
+          <div class="inner-title" id="innerTitle">환영이의 미니홈피</div>
           <div class="inner-status" id="innerStatus"></div>
         </div>
       </div>
@@ -1173,7 +1175,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   };
   function evIconSvg(id) { return EVENT_ICON_SVG[id] || ''; }
   const DEFAULT_PUBLIC = {
-    title: '환영이의 미니 다이어리', status: '', moodText: '설렘', ddayLabel: '', ddayDate: '',
+    title: '환영이의 미니홈피', status: '', moodText: '설렘', ddayLabel: '', ddayDate: '',
     minimi: '', bgmUrl: '', bgmVolume: 70,
     theme: Object.assign({}, DEFAULT_THEME), dark: false, titleImage: '', visitManual: null,
     font: 'kyobo2024', fontScale: 100, fontWeight: 'default', fontItalic: false,
@@ -1606,7 +1608,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   function renderFront() {
     const pub = S.pub || DEFAULT_PUBLIC;
     document.title = '환영이의 미니홈피';
-    $('#frontTitle').textContent = pub.title || '환영이의 미니 다이어리';
+    $('#frontTitle').textContent = pub.title || '환영이의 미니홈피';
     $('#frontStatus').textContent = pub.status || '';
     renderVisitCounts(pub);
     const minimi = pub.minimi || '';
@@ -1940,6 +1942,31 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     if (ogPreviewTimer) clearTimeout(ogPreviewTimer);
     ogPreviewTimer = setTimeout(() => { ogPreviewTimer = null; refreshDiaryOgPreview(); }, 120);
   }
+  /* 🔗 카톡용 공유 링크 — 페이지 URL 에 저장 시각(updatedAt ms)을 ?v= 로 붙여, 카카오톡이 예전에 캐시한 미리보기를 쓰지 않고 새로 스크랩하게 한다.
+     (서버 functions/hw-diary-q8m4v2.js 는 쿼리를 무시하고 no-store 로 응답하므로 같은 페이지가 그대로 열린다) */
+  function diaryShareUrl() {
+    const raw = S.pub && S.pub.updatedAt ? String(S.pub.updatedAt) : '';
+    const ms = Date.parse(raw);
+    const v = Number.isFinite(ms) && ms > 0 ? String(ms) : String(Date.now());
+    return 'https://myhome-calculator.pages.dev/hw-diary-q8m4v2?v=' + encodeURIComponent(v);
+  }
+  async function copyDiaryShareLink() {
+    const url = diaryShareUrl();
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); ok = true; } } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch (e) { ok = false; }
+    }
+    if (ok) toast('공유 링크를 복사했어요! 카카오톡에 새로 보내면 최신 미리보기가 떠요 ♡');
+    else window.prompt('아래 링크를 복사해 주세요', url);
+  }
+
   /* 같은 합성기를 계산기(/hw-u6wb7u)처럼 미리보기 카드 · 공개 저장에 함께 쓴다. (외부에서 합성 결과만 필요할 때 쓰는 작은 창구) */
   window.HwDiaryOg = { composeFor: (pub) => buildDiaryOg(pub) };
 
@@ -1978,7 +2005,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     renderActiveTab();
   }
   function renderInnerHeader() {
-    $('#innerTitle').textContent = (S.pub && S.pub.title) || '환영이의 미니 다이어리';
+    $('#innerTitle').textContent = (S.pub && S.pub.title) || '환영이의 미니홈피';
     $('#innerStatus').textContent = (S.pub && S.pub.status) || '';
     $('#innerMinimi').innerHTML = (S.pub && S.pub.minimi) ? '<img src="' + S.pub.minimi + '" alt="">' : '♡';
     /* 상단 툴바(TODAY/TOTAL · 날짜·시계 · 디데이 · 하트)도 문 앞과 같은 값으로 동기화 */
@@ -2655,7 +2682,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       '<div class="panel-head"><h2>⚙️ 설정 · 꾸미기</h2></div>' +
       '<form id="settingsForm" class="card set-card" novalidate>' +
       '<h3>🏠 공개 메인 위젯 <span class="h-sub">문 앞 미니홈피 — 누구나 보는 화면</span></h3>' +
-      '<label class="fld"><span>다이어리 제목</span><input class="inp" id="setTitle" maxlength="40" value="' + esc(pub.title || '') + '" placeholder="환영이의 미니 다이어리"></label>' +
+      '<label class="fld"><span>다이어리 제목</span><input class="inp" id="setTitle" maxlength="40" value="' + esc(pub.title || '') + '" placeholder="환영이의 미니홈피"></label>' +
       '<label class="fld"><span>한마디 (상태 메시지) <span class="h-sub"><b id="setStatusCount">' + (pub.status || '').length + '</b>/30자</span></span><input class="inp" id="setStatus" maxlength="30" value="' + esc(pub.status || '') + '" placeholder="오늘도 반짝이는 하루 ♡"></label>' +
       '<div class="fld"><span>🔢 TODAY / TOTAL 방문자 숫자 <span class="h-sub">비워 두면 자동 카운트</span></span><div class="visit-edit">' +
       '<label class="visit-f"><span>TODAY</span><input class="inp" type="number" id="setToday" min="0" step="1" inputmode="numeric" placeholder="자동" value="' + (vm.today != null ? vm.today : '') + '"></label>' +
@@ -2689,6 +2716,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       '<div class="og-preview-head"><span class="og-preview-title">🔗 링크 공유 미리보기</span><span class="og-preview-tag" id="diaryOgTag">기본 미리보기</span></div>' +
       '<div class="og-thumbwrap"><img id="diaryOgImg" alt="링크 공유 미리보기 이미지 (1200×630)" width="1200" height="630" draggable="false" src="/assets/hw-og-default.png"></div>' +
       '<p class="og-preview-hint" id="diaryOgHint">아직 미니미 사진이 없어서 기본 미리보기 이미지가 보여요. 미니미 사진을 올리면 지금 테마색 배경으로 링크 공유 미리보기(1200×630)가 자동으로 만들어져요.</p>' +
+      '<div class="og-share-row"><button type="button" class="btn small primary" data-act="og-copy-link">🔗 공유 링크 복사</button><span class="og-share-hint">카카오톡에 예전 미리보기가 남아 있을 때는 이 링크(?v=저장시각)로 보내면 최신 미리보기로 새로 떠요.</span></div>' +
       '</div></div>' +
 
       '<div class="set-sec"><h4 class="set-h">🎨 색상 커스텀</h4>' +
@@ -3902,6 +3930,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
         scheduleDiaryOgPreview();
         break;
       }
+      case 'og-copy-link': { copyDiaryShareLink(); break; }
       case 'bgm-clear': {
         const inp = $('#setBgm'); if (inp) inp.value = '';
         if (S.pubDraft) S.pubDraft.bgmUrl = '';

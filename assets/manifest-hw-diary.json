@@ -1,6 +1,6 @@
 {
-  "name": "환영이의 미니 다이어리",
-  "short_name": "환영이 다이어리",
+  "name": "환영이의 미니홈피",
+  "short_name": "환영이의 미니홈피",
   "start_url": "/hw-diary-q8m4v2",
   "scope": "/",
   "display": "standalone",

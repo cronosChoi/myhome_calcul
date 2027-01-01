@@ -1,4 +1,4 @@
-// 환영님 전용 미니 다이어리 — /hw-diary-q8m4v2 (Cloudflare Pages Function)
+// 환영님 전용 미니홈피 — /hw-diary-q8m4v2 (Cloudflare Pages Function)
 //
 // 정적 HTML(hw-diary-q8m4v2.html)을 그대로 쓰되, <head> 의 링크 공유 미리보기 메타를
 // 지금 공개 위젯(myhome:hwdiary:public)에 맞춰 동적으로 바꿔 응답한다.
@@ -17,7 +17,7 @@ const STATIC_HTML_PATH = "/hw-diary-q8m4v2.html";
 const OG_IMAGE_API = SITE_ORIGIN + "/api/hw-diary-og-image";
 const PAGE_URL = SITE_ORIGIN + "/hw-diary-q8m4v2";
 const SHARE_TITLE = "환영이의 미니홈피";
-const DEFAULT_DESC = "환영이의 미니 다이어리에 놀러와 주세요 ♡";
+const DEFAULT_DESC = "환영이의 미니홈피에 놀러와 주세요 ♡";
 const OG_MIME = { png: "image/png", jpeg: "image/jpeg", webp: "image/webp" };
 const OG_DATA_RE = /^data:image\/(png|jpeg|webp);base64,/;
 
