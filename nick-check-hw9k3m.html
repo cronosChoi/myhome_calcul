@@ -152,6 +152,24 @@
   .chip.is-active[data-status="match"] { background: var(--green-soft); border-color: var(--green); color: var(--green-ink); }
   .chip.is-active[data-status="mismatch"] { background: var(--red-soft); border-color: var(--red); color: var(--red-ink); }
   .search { width: 100%; }
+  .search-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .search-row .search { flex: 1 1 auto; min-width: 0; }
+  .sort-seg {
+    flex: 0 0 auto; display: inline-flex; border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--card); padding: 2px; gap: 2px;
+  }
+  .sort-b {
+    border: none; background: transparent; border-radius: 9px; padding: 6px 9px;
+    font-size: 12px; font-weight: 800; color: var(--soft); white-space: nowrap; letter-spacing: -.01em;
+    line-height: 1.25;
+  }
+  .sort-b.is-active { background: var(--green); color: #fff; }
+  html[data-theme="dark"] .sort-b.is-active { color: #0F2018; }
+  @media (max-width: 520px) {
+    .search-row { flex-direction: column; align-items: stretch; gap: 6px; }
+    .sort-seg { width: 100%; }
+    .sort-b { flex: 1 1 0; padding: 7px 4px; font-size: 11.5px; text-align: center; }
+  }
 
   /* ── 목록 ── */
   .list { margin-top: 12px; display: grid; gap: 8px; }
@@ -327,7 +345,14 @@
       <button type="button" class="chip" data-status="match">일치</button>
       <button type="button" class="chip" data-status="mismatch">불일치</button>
     </div>
-    <input id="searchInput" class="inp search" type="search" placeholder="🔍 닉네임 · 메모 검색" aria-label="닉네임 또는 메모 검색" autocomplete="off" />
+    <div class="search-row">
+      <input id="searchInput" class="inp search" type="search" placeholder="🔍 닉네임 · 메모 검색" aria-label="닉네임 또는 메모 검색" autocomplete="off" />
+      <div class="sort-seg" id="sortSeg" role="group" aria-label="정렬 기준">
+        <button type="button" class="sort-b is-active" data-sort="recent" aria-pressed="true" title="최신 등록순 (기본)">최신순</button>
+        <button type="button" class="sort-b" data-sort="nameAsc" aria-pressed="false" title="이름 오름차순 (가→하)" aria-label="이름 오름차순 (가→하)">이름 ↑ (가→하)</button>
+        <button type="button" class="sort-b" data-sort="nameDesc" aria-pressed="false" title="이름 내림차순 (하→가)" aria-label="이름 내림차순 (하→가)">이름 ↓ (하→가)</button>
+      </div>
+    </div>
   </section>
 
   <div class="list-head" id="listHead" hidden><span id="listCountTxt"></span><span id="listHintTxt"></span></div>
@@ -378,10 +403,15 @@
   var MAX_MEMO_LEN = 100;
   var RENDER_LIMIT = 400;
   var DARK_KEY = 'myhomeNickCheckDark';
+  var SORT_KEY = 'myhomeNickCheckSort';
+  var SORT_MODES = ['recent', 'nameAsc', 'nameDesc'];
+  var SORT_LABEL = { recent: '최신순', nameAsc: '이름 ↑ (가→하)', nameDesc: '이름 ↓ (하→가)' };
+  var nameCollator = new Intl.Collator('ko', { numeric: true, sensitivity: 'base' });
 
   var items = [];
   var loaded = false;
   var filters = { room: 'all', status: 'all', q: '' };
+  var sortMode = 'recent';
   var bulkRoom = 'chat';
   var memoTimers = {};
   var busy = false;
@@ -414,6 +444,25 @@
     applyTheme(dark);
     try { localStorage.setItem(DARK_KEY, dark ? '1' : '0'); } catch (e) {}
   });
+
+  /* ── 정렬 ── */
+  (function initSort() {
+    var saved = null;
+    try { saved = localStorage.getItem(SORT_KEY); } catch (e) {}
+    if (saved && SORT_MODES.indexOf(saved) !== -1) sortMode = saved;
+  })();
+
+  // recent = 서버 등록순 그대로(최신 등록순), nameAsc/nameDesc = 한글·영문·숫자 자연 정렬 (숫자 2 < 10)
+  function applySort(arr) {
+    if (sortMode === 'recent') return arr.slice();
+    var order = new Map();
+    for (var i = 0; i < arr.length; i++) order.set(arr[i], i);
+    var desc = sortMode === 'nameDesc';
+    return arr.slice().sort(function (a, b) {
+      var c = desc ? nameCollator.compare(b.nickname, a.nickname) : nameCollator.compare(a.nickname, b.nickname);
+      return c || (order.get(a) - order.get(b));
+    });
+  }
 
   /* ── API ── */
   async function apiGet() {
@@ -502,6 +551,11 @@
     $$('#statusChips .chip').forEach(function (c) { c.classList.toggle('is-active', c.dataset.status === filters.status); });
     $$('.roomcounts .rc').forEach(function (c) { c.classList.toggle('is-active', c.dataset.room === filters.room); });
     $('#stMismatchBtn').classList.toggle('is-active', filters.status === 'mismatch');
+    $$('#sortSeg .sort-b').forEach(function (b) {
+      var on = b.dataset.sort === sortMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   }
 
   /* ── 목록 그리기 (사용자 입력은 전부 textContent / value 로만) ── */
@@ -556,7 +610,7 @@
     var list = $('#list');
     var empty = $('#empty');
     var head = $('#listHead');
-    var view = filtered();
+    var view = applySort(filtered());
     list.textContent = '';
 
     if (!loaded) {
@@ -713,6 +767,15 @@
   $('#searchInput').addEventListener('input', function (e) {
     filters.q = String(e.target.value || ''); renderList();
   });
+  $('#sortSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sort]'); if (!b) return;
+    var next = b.dataset.sort;
+    if (SORT_MODES.indexOf(next) === -1 || next === sortMode) return;
+    sortMode = next;
+    try { localStorage.setItem(SORT_KEY, sortMode); } catch (err) {}
+    renderAll();
+    toast('↕️ 정렬: ' + SORT_LABEL[sortMode]);
+  });
 
   /* ── 대량 붙여넣기 ── */
   function bulkLines() {
@@ -788,13 +851,7 @@
   }
 
   function buildMismatchText() {
-    var list = items.filter(function (it) { return it.status === 'mismatch'; });
-    var order = { both: 0, chat: 1, trade: 2 };
-    list.sort(function (a, b) {
-      var d = order[roomOf(a)] - order[roomOf(b)];
-      if (d) return d;
-      return a.nickname.localeCompare(b.nickname, 'ko');
-    });
+    var list = applySort(items.filter(function (it) { return it.status === 'mismatch'; }));
     var lines = ['🔴 닉네임 불일치 목록 (' + list.length + '명)'];
     list.forEach(function (it, i) {
       var line = (i + 1) + '. ' + it.nickname + ' · ' + roomLabel(it);
@@ -822,7 +879,7 @@
   $('#csvBtn').addEventListener('click', function () {
     if (!items.length) { toast('내보낼 항목이 없어요.'); return; }
     var rows = [['닉네임', '방 구분', '수다방', '거래방', '상태', '메모', '추가일']];
-    items.forEach(function (it) {
+    applySort(items).forEach(function (it) {
       var d = it.created ? new Date(it.created) : (it.ts ? new Date(it.ts) : null);
       var day = d ? (d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate())) : '';
       rows.push([it.nickname, roomLabel(it), it.chat ? 'O' : 'X', it.trade ? 'O' : 'X', STATUS_LABEL[it.status] || '미확인', it.memo, day]);
