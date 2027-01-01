@@ -374,16 +374,16 @@ body > main { padding-top: 16px !important; }
       </div>
     </section>
 
-    <!-- 1. 내가 줄 재료 / 구하는 재료 2단 카드 + 맞바꾸기 -->
+    <!-- 1. 받을 재료 / 넘길 재료 2단 카드 + 맞바꾸기 -->
 <section class="soft-card rounded-2xl p-3"><div class="freeTabs"><button id="marketTab" aria-pressed="true" onclick="switchTrade(false)">시세 기준 교환</button><button id="freeTab" aria-pressed="false" onclick="switchTrade(true)">자유 교환</button></div></section>
-<section id="freeTrade" hidden class="soft-card rounded-2xl p-3"><h2 class="font-extrabold">자유 교환</h2><p class="text-xs">재료와 수량을 자유롭게 설정하세요. 자동 수량 변경 없음.</p><div class="freeSides"><div><h3>상대방에게 받을 재료</h3><div id="freeWant"></div><button onclick="freeAdd('freeWant')">＋ 재료 추가</button></div><div><h3>내가 상대방에게 줄 재료</h3><div id="freeGive"></div><button onclick="freeAdd('freeGive')">＋ 재료 추가</button></div></div><div id="freeValue" class="extraResult"></div><div class="wood-panel rounded-2xl p-4 mt-3"><h2 class="font-extrabold">✨ 자유 교환 결과</h2><div id="freePreview" class="mt-3"></div><button class="w-full rounded-xl p-3 mt-3 font-extrabold" onclick="freeCopy()">💬 카톡 거래글 복사</button></div></section>
+<section id="freeTrade" hidden class="soft-card rounded-2xl p-3"><h2 class="font-extrabold">자유 교환</h2><p class="text-xs">재료와 수량을 자유롭게 설정하세요. 자동 수량 변경 없음.</p><div class="freeSides"><div><h3>받을 재료</h3><div id="freeWant"></div><button onclick="freeAdd('freeWant')">＋ 재료 추가</button></div><div><h3>넘길 재료</h3><div id="freeGive"></div><button onclick="freeAdd('freeGive')">＋ 재료 추가</button></div></div><div id="freeValue" class="extraResult"></div><div class="wood-panel rounded-2xl p-4 mt-3"><h2 class="font-extrabold">✨ 자유 교환 결과</h2><div id="freePreview" class="mt-3"></div><button class="w-full rounded-xl p-3 mt-3 font-extrabold" onclick="freeCopy()">💬 카톡 거래글 복사</button></div></section>
 <style>#freeTrade[hidden],.marketHidden{display:none!important}.freeTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.freeTabs button,#freeTrade button:not(.wood-panel button){border:1px solid #C4D2BF;border-radius:9px;padding:8px;font-weight:700}.freeTabs button[aria-pressed=true]{background:#294D3D;color:white}.freeSides>div{margin:12px 0;padding:10px;border:1px solid #C4D2BF;border-radius:12px}.freeSides h3{font-weight:700;font-size:14px}.freeLine{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;align-items:center;margin:8px 0}.freeLine select,.freeLine input{width:100%;min-width:0;border:1px solid #C4D2BF;border-radius:8px;padding:7px;background:#FAF8F2;color:#294D3D}.freeLine img,.freePreviewIcon{width:32px;height:32px;object-fit:contain;background:#FAF8F2;border-radius:6px;vertical-align:middle;display:inline-block}.freeLine .freePick{grid-column:2;min-width:0;width:100%;overflow-wrap:anywhere;text-align:left}.freeLine .freeQty{grid-column:2}.freeLine .freeRemove{grid-column:3;grid-row:1}.freeLine .freeBundle{grid-column:3;grid-row:2}</style><div id="marketTrade" class="space-y-3.5">    <section class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-stretch">
 
       <!-- 오른쪽: 받을 재료 -->
       <div onclick="openSelectModal('want')" class="soft-card rounded-2xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#294D3D] active:scale-[0.99] transition">
         <div>
           <div class="flex items-center gap-1.5 mb-2">
-            <span class="text-sm font-extrabold text-[#294D3D]">🥖 상대방에게 받을 재료</span>
+            <span class="text-sm font-extrabold text-[#294D3D]">🥖 받을 재료</span>
           </div>
 
           <div class="bg-[#E3EBDD] rounded-xl p-2.5 border border-[#E3EBDD] mb-2.5 flex items-center gap-2.5">
@@ -429,7 +429,7 @@ body > main { padding-top: 16px !important; }
         <button
           onclick="swapItems()"
           class="bg-[#FAF8F2] hover:bg-[#EFE7D8] text-[#294D3D] border border-[#C4D2BF] rounded-xl px-3 py-2 sm:py-3 shadow-sm text-xs font-extrabold flex sm:flex-col items-center gap-1 transition active:scale-95"
-          title="내 재료와 구하는 재료 맞바꾸기"
+          title="넘길 재료와 받을 재료 맞바꾸기"
         >
           <span class="text-sm">⇄</span>
           <span>재료 맞바꾸기</span>
@@ -440,7 +440,7 @@ body > main { padding-top: 16px !important; }
       <div onclick="openSelectModal('mine')" class="soft-card rounded-2xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#294D3D] active:scale-[0.99] transition">
         <div>
           <div class="flex items-center gap-1.5 mb-2">
-            <span class="text-sm font-extrabold text-[#294D3D]">🥕 내가 상대방에게 줄 재료</span>
+            <span class="text-sm font-extrabold text-[#294D3D]">🥕 넘길 재료</span>
           </div>
 
           <div class="bg-[#EFE7D8] rounded-xl p-2.5 border border-[#EFE7D8] mb-2.5 flex items-center gap-2.5">
@@ -484,14 +484,12 @@ body > main { padding-top: 16px !important; }
 
     </section>
 
-<section class="soft-card rounded-2xl p-3"><div class="pairQty"><div><label for="needInput">상대방에게 받을 수량</label><input id="needInput" type="number" min="0" value="0" inputmode="numeric" oninput="handleNeedChange(this.value)"><button onclick="addNeed(99)">+1뭉</button></div><div><label for="mineQty">내가 줄 수량</label><input id="mineQty" type="number" min="0" value="0" inputmode="numeric" oninput="reverseQty(this.value)"><button onclick="reverseQty((Number(document.getElementById('mineQty').value)||0)+99)">+1뭉</button></div></div><span id="needBundleText" hidden></span><div class="pairQty"><div><div id="mainReceive"></div><button onclick="appendMain('mainReceive')">＋ 재료 추가</button></div><div><div id="mainGive"></div><button onclick="appendMain('mainGive')">＋ 재료 추가</button></div></div><p class="text-xs">재료를 추가하면 양쪽 수량을 직접 조정할 수 있습니다.</p><div id="mainTotals" class="extraResult"></div></section>
+<section class="soft-card rounded-2xl p-3"><div class="pairQty"><div><label for="needInput">받을 수량</label><input id="needInput" type="number" min="0" value="0" inputmode="numeric" oninput="handleNeedChange(this.value)"><button onclick="addNeed(99)">+1뭉</button></div><div><label for="mineQty">넘길 수량</label><input id="mineQty" type="number" min="0" value="0" inputmode="numeric" oninput="reverseQty(this.value)"><button onclick="reverseQty((Number(document.getElementById('mineQty').value)||0)+99)">+1뭉</button></div></div><span id="needBundleText" hidden></span><div class="pairQty"><div><div id="mainReceive"></div><button onclick="appendMain('mainReceive')">＋ 재료 추가</button></div><div><div id="mainGive"></div><button onclick="appendMain('mainGive')">＋ 재료 추가</button></div></div><p class="text-xs">재료를 추가하면 양쪽 수량을 직접 조정할 수 있습니다.</p><div id="mainTotals" class="extraResult"></div></section>
     <!-- 2. 흥정(역제안) 비율 조절 카드 -->
     <section class="soft-card rounded-2xl p-4">
-      <div class="flex items-center justify-between mb-1.5">
+      <div class="flex flex-col items-start gap-1.5 mb-1.5">
         <span class="text-sm font-extrabold text-[#294D3D]">⚖️ 흥정(역제안) 비율 조절</span>
-        <span id="haggleBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE7D8] text-[#294D3D]">
-          0% (정가 교환)
-        </span>
+        <span id="haggleBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE7D8] text-[#294D3D]">0% (정가교환)</span>
       </div>
       <input
         id="haggleSlider"
@@ -515,17 +513,15 @@ body > main { padding-top: 16px !important; }
     <!-- 3. 추천 교환 비율 결과 (우드 간판 카드) -->
     <section class="wood-panel text-white rounded-2xl p-4 sm:p-5">
       <div class="text-center mb-2">
-        <span id="unitRatioText" class="text-base sm:text-lg font-extrabold text-[#C4D2BF]">
-          ✨ 추천 교환 비율 결과 (1 : 1.71 비율)
-        </span>
+        <span id="unitRatioText" class="block text-base sm:text-lg font-extrabold text-[#C4D2BF] leading-snug">✨ 추천 교환 비율 결과<br>(1 : 1.71 비율)</span>
       </div>
 
       <div class="bg-black/20 rounded-xl p-3.5 border border-white/10 text-center">
         <div id="tradePreview" class="text-left font-extrabold text-base sm:text-lg whitespace-pre-wrap break-words"></div>
         <div hidden style="display:none" id="resWantBox"><span id="resWantThumb"></span><span id="resWantSummary"></span><span id="resMineThumb"></span><span id="resMineName"></span><span id="resMineCount"></span><span id="resMineBundle"></span></div>
         <div class="mt-3 pt-3 border-t border-white/15 flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs sm:text-sm text-[#EFE7D8]">
-          <span>내가 주는 총 가치: <b id="resMineGold" class="text-white">602,000원 (60.2)</b></span>
-          <span>내가 받는 총 가치: <b id="resWantGold" class="text-[#C4D2BF]">600,000원 (60.0)</b></span>
+          <span>넘길 총 가치: <b id="resMineGold" class="text-white">602,000원 (60.2)</b></span>
+          <span>받을 총 가치: <b id="resWantGold" class="text-[#C4D2BF]">600,000원 (60.0)</b></span>
         </div>
       </div>
 
@@ -908,7 +904,7 @@ body > main { padding-top: 16px !important; }
       renderCategoryTabs();
       updateUI();
 
-      // 딥링크 복원 1) 시세 기준 교환: 추가 재료 행 + 수동 '내가 줄 수량'
+      // 딥링크 복원 1) 시세 기준 교환: 추가 재료 행 + 수동 '넘길 수량'
       const extraMine = parseDeepRows(params.get("extraMine"));
       const extraWant = parseDeepRows(params.get("extraWant"));
       if (extraMine.length || extraWant.length) {
@@ -1012,7 +1008,7 @@ body > main { padding-top: 16px !important; }
 
       const haggleBadge = document.getElementById("haggleBadge");
       if (state.haggle === 0) {
-        haggleBadge.textContent = "0% (정가 교환)";
+        haggleBadge.textContent = "0% (정가교환)";
         haggleBadge.className = "text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#EFE7D8] text-[#294D3D]";
       } else if (state.haggle > 0) {
         haggleBadge.textContent = `+${state.haggle}% (내가 유리하게)`;
@@ -1023,7 +1019,7 @@ body > main { padding-top: 16px !important; }
       }
 
       const ratio = (wantUnit / mineUnit).toFixed(2);
-      document.getElementById("unitRatioText").textContent = `✨ 추천 교환 비율 결과 (1 : ${ratio} 비율)`;
+      document.getElementById("unitRatioText").innerHTML = `✨ 추천 교환 비율 결과<br>(1 : ${ratio} 비율)`;
       document.getElementById("resWantThumb").innerHTML = renderItemThumbnail(wantItem, "w-7 h-7 text-sm");
       document.getElementById("resMineThumb").innerHTML = renderItemThumbnail(mineItem, "w-7 h-7 text-sm");
       document.getElementById("resWantSummary").textContent = `${wantItem.name} ${state.need.toLocaleString()}개를 받으려면`;
@@ -1143,7 +1139,7 @@ body > main { padding-top: 16px !important; }
       freePickerRow = row;
       state.selectTarget = target;
       document.getElementById("selectModalTitle").textContent =
-        (target === "mine" || target === "freeGive" || target === "mainGive") ? "내가 줄 재료 선택 (초성 검색 가능)" : "받을 재료 선택 (초성 검색 가능)";
+        (target === "mine" || target === "freeGive" || target === "mainGive") ? "넘길 재료 선택 (초성 검색 가능)" : "받을 재료 선택 (초성 검색 가능)";
       document.getElementById("itemSearchInput").value = "";
       renderSelectList();
       const modal = document.getElementById("selectModal");
@@ -1227,7 +1223,7 @@ body > main { padding-top: 16px !important; }
       state.mine = name;
       togglePriceModal(false);
       updateUI();
-      showToast(`내가 줄 재료를 '${name}'(으)로 선택했습니다.`);
+      showToast(`넘길 재료를 '${name}'(으)로 선택했습니다.`);
     }
 
     function togglePriceModal(show) {
@@ -1608,7 +1604,7 @@ const oldUpdate=updateUI;updateUI=function(){oldUpdate();clearTimeout(historyTim
 function restoreHistory(i){const r=records[i];if(!r)return;Object.assign(state,r);document.getElementById('needInput').value=state.need;document.getElementById('haggleSlider').value=state.haggle;updateUI();document.getElementById('extraDialog').close()}
 function opts(n){return ITEMS.map(i=>`<option ${i.name===n?'selected':''}>${i.name}</option>`).join('')}
 function line(n,q){const d=document.createElement('div');d.className='extraLine';d.innerHTML=`<select aria-label="재료">${opts(n)}</select><input aria-label="수량" type="number" min="1" max="999999999" step="1" value="${q}"><select aria-label="시세"><option value="normal">기본가</option><option value="high">상한가</option></select><button aria-label="삭제" onclick="this.parentElement.remove();calcExtra()">×</button>`;d.addEventListener('input',calcExtra);return d}
-let extraMode='';function openExtra(mode){extraMode=mode;const b=document.getElementById('extraBody');document.getElementById('extraTitle').textContent={history:'최근 계산 기록',multi:'복합 재료 교환',profit:'거래 손익 판정'}[mode];if(mode==='history'){b.innerHTML=records.length?records.map((r,i)=>`<button style="display:block;width:100%;margin:6px 0" onclick="restoreHistory(${i})">${r.mine} → ${r.want} ${r.need}개 · 흥정 ${r.haggle}%</button>`).join('')+'<button onclick="records=[];writeLocal(&quot;mhHistory&quot;,records);openExtra(&quot;history&quot;)">기록 지우기</button>':'저장된 기록이 없어요.'}else{b.innerHTML=`<small>등록된 시세 기준 · 흥정 미반영 · 수요가가 없으면 정가 적용</small><label>내가 주는 재료</label><div id="extraGive"></div><button onclick="addLine('extraGive')">＋ 재료 추가</button><label>내가 받는 재료</label><div id="extraReceive"></div><button onclick="addLine('extraReceive')">＋ 재료 추가</button><div class="extraResult" id="extraResult" role="status"></div>`;const a=line(state.mine,Math.max(0,Math.round(state.need*tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode)/tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode))));const c=line(state.want,state.need);a.querySelectorAll('select')[1].value=state.mineMode;c.querySelectorAll('select')[1].value=state.wantMode;document.getElementById('extraGive').append(a);document.getElementById('extraReceive').append(c);calcExtra()}const dlg=document.getElementById('extraDialog');if(!dlg.open)dlg.showModal()}
+let extraMode='';function openExtra(mode){extraMode=mode;const b=document.getElementById('extraBody');document.getElementById('extraTitle').textContent={history:'최근 계산 기록',multi:'복합 재료 교환',profit:'거래 손익 판정'}[mode];if(mode==='history'){b.innerHTML=records.length?records.map((r,i)=>`<button style="display:block;width:100%;margin:6px 0" onclick="restoreHistory(${i})">${r.mine} → ${r.want} ${r.need}개 · 흥정 ${r.haggle}%</button>`).join('')+'<button onclick="records=[];writeLocal(&quot;mhHistory&quot;,records);openExtra(&quot;history&quot;)">기록 지우기</button>':'저장된 기록이 없어요.'}else{b.innerHTML=`<small>등록된 시세 기준 · 흥정 미반영 · 수요가가 없으면 정가 적용</small><label>넘길 재료</label><div id="extraGive"></div><button onclick="addLine('extraGive')">＋ 재료 추가</button><label>받을 재료</label><div id="extraReceive"></div><button onclick="addLine('extraReceive')">＋ 재료 추가</button><div class="extraResult" id="extraResult" role="status"></div>`;const a=line(state.mine,Math.max(0,Math.round(state.need*tradeUnit(getItem(state.want),state.wantMode,getItem(state.mine),state.mineMode)/tradeUnit(getItem(state.mine),state.mineMode,getItem(state.want),state.wantMode))));const c=line(state.want,state.need);a.querySelectorAll('select')[1].value=state.mineMode;c.querySelectorAll('select')[1].value=state.wantMode;document.getElementById('extraGive').append(a);document.getElementById('extraReceive').append(c);calcExtra()}const dlg=document.getElementById('extraDialog');if(!dlg.open)dlg.showModal()}
 function addLine(id){document.getElementById(id).append(line(ITEMS[0].name,1));calcExtra()}
 function extraUnit(item,mode,id){const other=document.getElementById(id==='extraGive'?'extraReceive':'extraGive');if(other.children.length!==1)return getEffectiveUnitPrice(item,mode);const [n,q,m]=other.children[0].querySelectorAll('select,input');return tradeUnit(item,mode,getItem(n.value),m.value)}
 function totals(id){let sum=0,valid=true;const rows=[...document.getElementById(id).children];for(const r of rows){const [n,q,m]=r.querySelectorAll('select,input');const v=Number(q.value);if(!Number.isSafeInteger(v)||v<1||v>999999999)valid=false;sum+=extraUnit(getItem(n.value),m.value,id)*v}return {sum,valid:valid&&rows.length>0,rows}}
@@ -1969,6 +1965,11 @@ input[type="range"] { accent-color: var(--accent) !important; }
   padding: 8px 6px !important;
 }
 .pairQty button:hover, #goldCalc button:hover, .freeLine button:hover, .freeSides button:hover { background-color: var(--paper-3) !important; }
+/* 골드 거래 계산기: 라벨 줄수가 달라도 두 입력칸이 나란히 대칭이 되도록 정렬 (2027-01-01) */
+#goldCalc .pairQty { align-items: stretch; }
+#goldCalc .pairQty > div { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 4px; min-width: 0; }
+#goldCalc .pairQty label { display: block; line-height: 1.3; margin: 0; }
+#goldCalc .pairQty input { margin: 0; align-self: stretch; }
 .freeSides > div { border: 1.5px dashed var(--border) !important; border-radius: 18px !important; background: var(--paper-2) !important; }
 .freeSides h3 { color: var(--text) !important; font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; }
 .freeLine img, .freePreviewIcon { background: var(--paper-2) !important; border-radius: 10px !important; border: 1px solid var(--border-soft) !important; }
@@ -2716,6 +2717,11 @@ input[type="range"] { accent-color: var(--accent) !important; }
   padding: 8px 6px !important;
 }
 .pairQty button:hover, #goldCalc button:hover, .freeLine button:hover, .freeSides button:hover { background-color: var(--paper-3) !important; }
+/* 골드 거래 계산기: 라벨 줄수가 달라도 두 입력칸이 나란히 대칭이 되도록 정렬 (2027-01-01) */
+#goldCalc .pairQty { align-items: stretch; }
+#goldCalc .pairQty > div { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 4px; min-width: 0; }
+#goldCalc .pairQty label { display: block; line-height: 1.3; margin: 0; }
+#goldCalc .pairQty input { margin: 0; align-self: stretch; }
 .freeSides > div { border: 1.5px dashed var(--border) !important; border-radius: 18px !important; background: var(--paper-2) !important; }
 .freeSides h3 { color: var(--text) !important; font-size: calc(14.5px * var(--hw-font-scale, 1)) !important; }
 .freeLine img, .freePreviewIcon { background: var(--paper-2) !important; border-radius: 10px !important; border: 1px solid var(--border-soft) !important; }
