@@ -376,8 +376,8 @@ body > main { padding-top: 16px !important; }
 
     <!-- 1. 받을 재료 / 넘길 재료 2단 카드 + 맞바꾸기 -->
 <section class="soft-card rounded-2xl p-3"><div class="freeTabs"><button id="marketTab" aria-pressed="true" onclick="switchTrade(false)">시세 기준 교환</button><button id="freeTab" aria-pressed="false" onclick="switchTrade(true)">자유 교환</button></div></section>
-<section id="freeTrade" hidden class="soft-card rounded-2xl p-3"><h2 class="font-extrabold">자유 교환</h2><p class="text-xs">재료와 수량을 자유롭게 설정하세요. 자동 수량 변경 없음.</p><div class="freeSides"><div><h3>받을 재료</h3><div id="freeWant"></div><button onclick="freeAdd('freeWant')">＋ 재료 추가</button></div><div><h3>넘길 재료</h3><div id="freeGive"></div><button onclick="freeAdd('freeGive')">＋ 재료 추가</button></div></div><div id="freeValue" class="extraResult"></div><div class="wood-panel rounded-2xl p-4 mt-3"><h2 class="font-extrabold">✨ 자유 교환 결과</h2><div id="freePreview" class="mt-3"></div><button class="w-full rounded-xl p-3 mt-3 font-extrabold" onclick="freeCopy()">💬 카톡 거래글 복사</button></div></section>
-<style>#freeTrade[hidden],.marketHidden{display:none!important}.freeTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.freeTabs button,#freeTrade button:not(.wood-panel button){border:1px solid #C4D2BF;border-radius:9px;padding:8px;font-weight:700}.freeTabs button[aria-pressed=true]{background:#294D3D;color:white}.freeSides>div{margin:12px 0;padding:10px;border:1px solid #C4D2BF;border-radius:12px}.freeSides h3{font-weight:700;font-size:14px}.freeLine{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;align-items:center;margin:8px 0}.freeLine select,.freeLine input{width:100%;min-width:0;border:1px solid #C4D2BF;border-radius:8px;padding:7px;background:#FAF8F2;color:#294D3D}.freeLine img,.freePreviewIcon{width:32px;height:32px;object-fit:contain;background:#FAF8F2;border-radius:6px;vertical-align:middle;display:inline-block}.freeLine .freePick{grid-column:2;min-width:0;width:100%;overflow-wrap:anywhere;text-align:left}.freeLine .freeQty{grid-column:2}.freeLine .freeRemove{grid-column:3;grid-row:1}.freeLine .freeBundle{grid-column:3;grid-row:2}</style><div id="marketTrade" class="space-y-3.5">    <section class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-stretch">
+<section id="freeTrade" hidden class="soft-card rounded-2xl p-3"><div class="freeHead"><div><h2 class="font-extrabold">자유 교환</h2><p class="text-xs">재료와 수량을 자유롭게 설정하세요. 자동 수량 변경 없음.</p></div><button type="button" id="calcResetBtnFree" class="freeResetBtn" onclick="resetCalculator()" title="재료·수량·추가 품목을 처음 상태로 되돌리기 (테마·즐겨찾기·공개 프로필은 그대로)" aria-label="계산기 초기화">↺ 초기화</button></div><div class="freeSides"><div><h3>받을 재료</h3><div id="freeWant"></div><button onclick="freeAdd('freeWant')">＋ 재료 추가</button></div><div><h3>넘길 재료</h3><div id="freeGive"></div><button onclick="freeAdd('freeGive')">＋ 재료 추가</button></div></div><div id="freeValue" class="extraResult"></div><div class="wood-panel rounded-2xl p-4 mt-3"><h2 class="font-extrabold">✨ 자유 교환 결과</h2><div id="freePreview" class="mt-3"></div><button class="w-full rounded-xl p-3 mt-3 font-extrabold" onclick="freeCopy()">💬 카톡 거래글 복사</button></div></section>
+<style>#freeTrade[hidden],.marketHidden{display:none!important}.freeHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}.freeHead p{margin:0}.freeResetBtn{flex:0 0 auto;background:#FAF8F2;border:1px solid #C4D2BF;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;color:#294D3D;white-space:nowrap}.freeTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.freeTabs button,#freeTrade button:not(.wood-panel button){border:1px solid #C4D2BF;border-radius:9px;padding:8px;font-weight:700}.freeTabs button[aria-pressed=true]{background:#294D3D;color:white}.freeSides>div{margin:12px 0;padding:10px;border:1px solid #C4D2BF;border-radius:12px}.freeSides h3{font-weight:700;font-size:14px}.freeLine{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;align-items:center;margin:8px 0}.freeLine select,.freeLine input{width:100%;min-width:0;border:1px solid #C4D2BF;border-radius:8px;padding:7px;background:#FAF8F2;color:#294D3D}.freeLine img,.freePreviewIcon{width:32px;height:32px;object-fit:contain;background:#FAF8F2;border-radius:6px;vertical-align:middle;display:inline-block}.freeLine .freePick{grid-column:2;min-width:0;width:100%;overflow-wrap:anywhere;text-align:left}.freeLine .freeQty{grid-column:2}.freeLine .freeRemove{grid-column:3;grid-row:1}.freeLine .freeBundle{grid-column:3;grid-row:2}</style><div id="marketTrade" class="space-y-3.5">    <section class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-stretch">
 
       <!-- 오른쪽: 받을 재료 -->
       <div onclick="openSelectModal('want')" class="soft-card rounded-2xl p-3.5 flex flex-col justify-between cursor-pointer hover:border-[#294D3D] active:scale-[0.99] transition">
@@ -424,16 +424,29 @@ body > main { padding-top: 16px !important; }
 
         
       </div>
-      <!-- 중앙: 재료 맞바꾸기 버튼 -->
+      <!-- 중앙: 재료 맞바꾸기 버튼 + 바로 아래 ↺ 초기화 버튼 -->
       <div class="flex items-center justify-center">
-        <button
-          onclick="swapItems()"
-          class="bg-[#FAF8F2] hover:bg-[#EFE7D8] text-[#294D3D] border border-[#C4D2BF] rounded-xl px-3 py-2 sm:py-3 shadow-sm text-xs font-extrabold flex sm:flex-col items-center gap-1 transition active:scale-95"
-          title="넘길 재료와 받을 재료 맞바꾸기"
-        >
-          <span class="text-sm">⇄</span>
-          <span>재료 맞바꾸기</span>
-        </button>
+        <div class="flex flex-col items-center gap-1.5">
+          <button
+            onclick="swapItems()"
+            class="bg-[#FAF8F2] hover:bg-[#EFE7D8] text-[#294D3D] border border-[#C4D2BF] rounded-xl px-3 py-2 sm:py-3 shadow-sm text-xs font-extrabold flex sm:flex-col items-center gap-1 transition active:scale-95"
+            title="넘길 재료와 받을 재료 맞바꾸기"
+          >
+            <span class="text-sm">⇄</span>
+            <span>재료 맞바꾸기</span>
+          </button>
+          <button
+            type="button"
+            id="calcResetBtn"
+            onclick="resetCalculator()"
+            class="bg-[#FAF8F2] hover:bg-[#EFE7D8] text-[#294D3D] border border-[#C4D2BF] rounded-xl px-3 py-1.5 sm:py-2 shadow-sm text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition active:scale-95"
+            title="재료·수량·추가 품목을 처음 상태로 되돌리기 (테마·즐겨찾기·공개 프로필은 그대로)"
+            aria-label="계산기 초기화"
+          >
+            <span class="text-sm leading-none">↺</span>
+            <span>초기화</span>
+          </button>
+        </div>
       </div>
 
       <!-- 왼쪽: 필요한 재료 -->
@@ -1120,6 +1133,34 @@ body > main { padding-top: 16px !important; }
       state.want = tmpItem;
       state.wantMode = tmpMode;
       updateUI();
+    }
+
+    function resetCalculator() {
+      state.mine = "고무";
+      state.want = "카카오";
+      state.need = 0;
+      state.mineMode = "normal";
+      state.wantMode = "normal";
+      state.haggle = 0;
+      state.selectTarget = "mine";
+      state.selectedCategory = "전체";
+      reverseActive = false;
+      mainManual = false;
+      const needEl = document.getElementById("needInput"); if (needEl) needEl.value = 0;
+      const haggleEl = document.getElementById("haggleSlider"); if (haggleEl) haggleEl.value = 0;
+      const mineQtyEl = document.getElementById("mineQty"); if (mineQtyEl) mineQtyEl.value = 0;
+      ["mainGive", "mainReceive", "freeGive", "freeWant"].forEach(function (id) {
+        const box = document.getElementById(id); if (box) box.replaceChildren();
+      });
+      const freeTabEl = document.getElementById("freeTab");
+      if (freeTabEl && freeTabEl.getAttribute("aria-pressed") === "true") switchTrade(false);
+      const goldAmount = document.getElementById("goldAmount"); if (goldAmount) goldAmount.value = 0;
+      const goldRate = document.getElementById("goldRate"); if (goldRate) goldRate.value = 0;
+      const goldResult = document.getElementById("goldResult"); if (goldResult) goldResult.textContent = "0원";
+      const mainTotalsEl = document.getElementById("mainTotals"); if (mainTotalsEl) mainTotalsEl.textContent = "";
+      updateUI();
+      syncUrlParams();
+      showToast("↺ 계산기를 처음 상태로 되돌렸어요.");
     }
 
     function handleHaggleChange(val) {

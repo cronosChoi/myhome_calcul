@@ -691,6 +691,81 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
 .og-thumbwrap { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border); background: #fff; box-shadow: 0 4px 12px -8px var(--shadow); }
 .og-thumbwrap img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 .og-preview-hint { margin: 0; font-size: calc(11.5px * var(--fs, 1)); color: var(--text-soft); line-height: 1.5; }
+
+/* ══════════ 🎨 2027-01-01 환영님 요청: 문 앞·문 안 위젯 파스텔 색감 ══════════
+   TODAY 세레니티 블루 · TOTAL 코랄 · 하트 핑크 · 오늘의 기분 세이지 · 디데이 라벤더 · 날짜·시계 민트 · BGM 은 기존 색 그대로 고정 */
+:root {
+  --hwp-today-bg: #DCEAF8; --hwp-today-bd: #B7D3EE; --hwp-today-tx: #2E4F6E; --hwp-today-sub: #456A8F;
+  --hwp-total-bg: #FDE1DA; --hwp-total-bd: #F6BDB0; --hwp-total-tx: #6E3A32; --hwp-total-sub: #8A5046;
+  --hwp-heart-bg: #FDE2EC; --hwp-heart-bd: #F7BDD2; --hwp-heart-tx: #6F344C; --hwp-heart-sub: #96506E;
+  --hwp-mood-bg: #DFECE2; --hwp-mood-bd: #BDD8C3; --hwp-mood-tx: #33543B; --hwp-mood-sub: #456A50;
+  --hwp-dday-bg: #EAE3FB; --hwp-dday-bd: #CFC2F2; --hwp-dday-tx: #4A3A73; --hwp-dday-sub: #645592;
+  --hwp-clock-bg: #D8F3EB; --hwp-clock-bd: #B1E3D4; --hwp-clock-tx: #26594B; --hwp-clock-sub: #356E61;
+}
+html[data-theme="dark"] {
+  --hwp-today-bg: #25374B; --hwp-today-bd: #3E6287; --hwp-today-tx: #DCEAF8; --hwp-today-sub: #A9C6E3;
+  --hwp-total-bg: #4A2E2B; --hwp-total-bd: #7E5049; --hwp-total-tx: #FBDDD5; --hwp-total-sub: #E0ADA3;
+  --hwp-heart-bg: #4A2B3A; --hwp-heart-bd: #82506A; --hwp-heart-tx: #FBD8E7; --hwp-heart-sub: #E3AEC5;
+  --hwp-mood-bg: #293D31; --hwp-mood-bd: #496B55; --hwp-mood-tx: #D8EADC; --hwp-mood-sub: #A3C6AD;
+  --hwp-dday-bg: #383057; --hwp-dday-bd: #61558E; --hwp-dday-tx: #E7DFFC; --hwp-dday-sub: #BDB0E6;
+  --hwp-clock-bg: #223D3A; --hwp-clock-bd: #3D6F66; --hwp-clock-tx: #D1F0E8; --hwp-clock-sub: #9CCDC2;
+}
+/* ② 문 앞 TODAY(세레니티 블루) · TOTAL(코랄) + 다크모드 아이콘을 TOTAL 바로 옆에 */
+.front-meta .visit-pill.visit-today { background: var(--hwp-today-bg); border-color: var(--hwp-today-bd); color: var(--hwp-today-sub); }
+.front-meta .visit-pill.visit-today b { color: var(--hwp-today-tx); }
+.front-meta .visit-pill.visit-total { background: var(--hwp-total-bg); border-color: var(--hwp-total-bd); color: var(--hwp-total-sub); }
+.front-meta .visit-pill.visit-total b { color: var(--hwp-total-tx); }
+.front-meta .front-dark-ico { margin-left: 2px; }
+/* ③ 하트(핑크) — 누르면 진해지는 is-liked 상태는 기존 그대로 */
+.front-widgets > .fw-heart:not(.is-liked) { background: var(--hwp-heart-bg); border-color: var(--hwp-heart-bd); color: var(--hwp-heart-tx); }
+.front-widgets > .fw-heart:not(.is-liked) .fw-k { color: var(--hwp-heart-sub); }
+.front-widgets > .fw-heart:not(.is-liked):hover { background: color-mix(in srgb, var(--hwp-heart-bd) 48%, #fff); }
+html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked) .fw-k { color: var(--hwp-heart-sub); }
+html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { background: color-mix(in srgb, var(--hwp-heart-bg) 80%, #fff); }
+/* ③ 오늘의 기분(세이지) */
+.front-widgets > .fw-mood { background: var(--hwp-mood-bg); border-color: var(--hwp-mood-bd); }
+.front-widgets > .fw-mood .fw-k { color: var(--hwp-mood-sub); }
+.front-widgets > .fw-mood .fw-v { color: var(--hwp-mood-tx); }
+.front-widgets > .fw-mood .fw-heartmark { color: var(--hwp-mood-tx); }
+/* ③ 디데이(라벤더) */
+.front-widgets > .fw-dday { background: var(--hwp-dday-bg); border-color: var(--hwp-dday-bd); color: var(--hwp-dday-tx); }
+.front-widgets > .fw-dday .fw-dday-label { color: var(--hwp-dday-sub); }
+/* ③ 날짜·시계(민트) */
+.front-widgets > .fw-clock { background: var(--hwp-clock-bg); border-color: var(--hwp-clock-bd); }
+.front-widgets > .fw-clock .fw-date { color: var(--hwp-clock-sub); }
+.front-widgets > .fw-clock .fw-time { color: var(--hwp-clock-tx); }
+/* 문 안 상단 툴바도 같은 파스텔 (BGM 🎵·💌🤝🏰🙋 문 열기 등 아이콘 버튼은 기존 색 그대로) */
+.inner-toolbar .it-pill.it-visit.it-today { background: var(--hwp-today-bg); border-color: var(--hwp-today-bd); color: var(--hwp-today-sub); }
+.inner-toolbar .it-pill.it-today b { color: var(--hwp-today-tx); }
+.inner-toolbar .it-pill.it-total { background: var(--hwp-total-bg); border-color: var(--hwp-total-bd); color: var(--hwp-total-sub); }
+.inner-toolbar .it-pill.it-total b { color: var(--hwp-total-tx); }
+.inner-toolbar .it-pill.it-clock { background: var(--hwp-clock-bg); border-color: var(--hwp-clock-bd); }
+.inner-toolbar .it-clock .it-date { color: var(--hwp-clock-sub); }
+.inner-toolbar .it-clock .it-time { color: var(--hwp-clock-tx); }
+.inner-toolbar .it-dday { background: var(--hwp-dday-bg); border-color: var(--hwp-dday-bd); color: var(--hwp-dday-tx); }
+.inner-toolbar .it-dday .fw-dday-label { color: var(--hwp-dday-sub); }
+.inner-toolbar .it-heart:not(.is-liked) { background: var(--hwp-heart-bg); border-color: var(--hwp-heart-bd); color: var(--hwp-heart-tx); }
+.inner-toolbar .it-heart.is-liked { background: #F6A9BC; color: #5B2C3E; border-color: #F29BB4; }
+
+/* ══════════ 💌🤝🏰🙋 2027-01-01 환영님 요청: 방명록·게시판 모달 — 작성 칸 옆에 글 목록(2단), 하단 안내글 제거 ══════════ */
+.guest-card { width: min(100%, 440px); }
+.guest-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; }
+.guest-write { min-width: 0; }
+.guest-card .guest-form { margin-bottom: 0; }
+.guest-card .guest-admin-hint { margin: 8px 0 0; }
+.guest-card .guest-list { max-height: min(40dvh, 330px); overflow-y: auto; }
+.guest-card > #guestStatus, .guest-card > #boardStatus { margin-top: 8px; }
+@media (max-width: 559px) {
+  .guest-card .guest-form { padding: 9px 10px; gap: 4px; }
+  .guest-card #guestMsg, .guest-card #boardMsg { min-height: 56px; }
+}
+@media (min-width: 560px) {
+  .guest-card { width: min(100%, 720px); padding: 18px 18px 16px; }
+  .guest-cols { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); column-gap: 14px; gap: 0 14px; }
+  .guest-card .guest-form { padding: 11px 12px; }
+  .guest-card .guest-list { max-height: min(54dvh, 440px); }
+  .board-card .guest-list { max-height: min(54dvh, 440px); }
+}
 </style>
 </head>
 <body>
@@ -709,8 +784,8 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
       </div>
       <!-- ② TODAY · TOTAL · 다크/라이트 아이콘 버튼 -->
       <div class="front-meta">
-        <span class="visit-pill">TODAY<b id="vToday">0</b></span>
-        <span class="visit-pill">TOTAL<b id="vTotal">0</b></span>
+        <span class="visit-pill visit-today">TODAY<b id="vToday">0</b></span>
+        <span class="visit-pill visit-total">TOTAL<b id="vTotal">0</b></span>
         <button type="button" class="dark-btn front-dark-ico" id="frontDark" data-act="dark" aria-label="다크모드로 전환" title="다크모드로 전환">🌙</button>
       </div>
       <!-- ③ 하트 · 기분 · 디데이 · 날짜/시계 (같은 높이·같은 폭) -->
@@ -780,7 +855,8 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
         </div>
       </div>
       <div class="inner-toolbar" id="innerToolbar" role="toolbar" aria-label="다이어리 상단 메뉴">
-        <span class="it-pill it-visit" data-tb="visit" title="오늘 방문 · 전체 방문"><span>TODAY <b id="iToday">0</b></span><span class="it-sep" aria-hidden="true">|</span><span>TOTAL <b id="iTotal">0</b></span></span>
+        <span class="it-pill it-visit it-today" data-tb="visit" title="오늘 방문"><span>TODAY <b id="iToday">0</b></span></span>
+        <span class="it-pill it-total" data-tb="visit" title="전체 방문"><span>TOTAL <b id="iTotal">0</b></span></span>
         <span class="it-pill it-clock" data-tb="clock" role="timer" aria-label="한국시간 날짜와 시계"><span class="it-date" id="iClockDate"></span><span class="it-time" id="iClockTime">--:--</span></span>
         <span class="fw-dday it-dday" id="iDday" data-tb="dday" hidden><span class="fw-dday-label" id="iDdayLabel"></span><b id="iDdayValue"></b></span>
         <button type="button" class="fw-heart it-heart" id="innerHeartBtn" data-tb="heart" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)" title="하트 누르기">
@@ -841,19 +917,22 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
       <h3 class="modal-title">💌 방명록 <span class="guest-total" id="guestTotal" title="총 방명록 수">0</span></h3>
       <button type="button" class="guest-x" data-close="guestModal" aria-label="방명록 닫기">×</button>
     </div>
-    <p class="guest-desc">환영이의 미니홈피에 흔적을 남겨 주세요 ♡<br>Enter로 줄을 바꿔도 그대로 보여요!</p>
-    <form id="guestForm" class="guest-form" novalidate>
-      <label class="guest-label" for="guestNick">닉네임</label>
-      <input class="inp" id="guestNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
-      <label class="guest-label" for="guestMsg"><span>방명록 내용</span><span class="guest-count" id="guestMsgCount">0/200</span></label>
-      <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder="방문 인사를 남겨 주세요 (줄바꿈 가능 · 최대 200자)"></textarea>
-      <p class="modal-err" id="guestFormMsg" hidden></p>
-      <button type="submit" class="btn primary" id="guestSubmit">💌 남기기</button>
-    </form>
-    <p class="hint guest-admin-hint" id="guestAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
-    <div class="guest-listwrap">
-      <ul id="guestList" class="guest-list" aria-label="방명록 목록"></ul>
-      <p class="empty" id="guestEmpty" hidden>아직 방명록이 비어 있어요.<br>첫 번째 흔적을 남겨 보세요! ♡</p>
+    <div class="guest-cols">
+      <div class="guest-write">
+        <form id="guestForm" class="guest-form" novalidate>
+          <label class="guest-label" for="guestNick">닉네임</label>
+          <input class="inp" id="guestNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
+          <label class="guest-label" for="guestMsg"><span>방명록 내용</span><span class="guest-count" id="guestMsgCount">0/200</span></label>
+          <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder="방문 인사를 남겨 주세요 (줄바꿈 가능 · 최대 200자)"></textarea>
+          <p class="modal-err" id="guestFormMsg" hidden></p>
+          <button type="submit" class="btn primary" id="guestSubmit">💌 남기기</button>
+        </form>
+        <p class="hint guest-admin-hint" id="guestAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
+      </div>
+      <div class="guest-listwrap">
+        <ul id="guestList" class="guest-list" aria-label="방명록 목록"></ul>
+        <p class="empty" id="guestEmpty" hidden>아직 방명록이 비어 있어요.<br>첫 번째 흔적을 남겨 보세요! ♡</p>
+      </div>
     </div>
     <p class="modal-err" id="guestStatus" hidden></p>
   </div>
@@ -866,19 +945,22 @@ html[data-theme="dark"] .front-widgets > .fw-heart.is-liked .fw-k { color: #7A3E
       <h3 class="modal-title" id="boardTitle"><span id="boardTitleText">🤝 맞친구해요</span> <span class="guest-total" id="boardTotal" title="글 수">0</span></h3>
       <button type="button" class="guest-x" data-close="boardModal" aria-label="게시판 닫기">×</button>
     </div>
-    <p class="guest-desc" id="boardDesc"></p>
-    <form id="boardForm" class="guest-form" novalidate>
-      <label class="guest-label" for="boardNick">닉네임</label>
-      <input class="inp" id="boardNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
-      <label class="guest-label" for="boardMsg"><span id="boardMsgLabel">내용</span><span class="guest-count" id="boardMsgCount">0/200</span></label>
-      <textarea class="inp" id="boardMsg" rows="3" maxlength="200" placeholder=""></textarea>
-      <p class="modal-err" id="boardFormMsg" hidden></p>
-      <button type="submit" class="btn primary" id="boardSubmit">🤝 등록하기</button>
-    </form>
-    <p class="hint guest-admin-hint" id="boardAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
-    <div class="guest-listwrap">
-      <ul id="boardList" class="guest-list" aria-label="게시판 글 목록"></ul>
-      <p class="empty" id="boardEmpty" hidden></p>
+    <div class="guest-cols">
+      <div class="guest-write">
+        <form id="boardForm" class="guest-form" novalidate>
+          <label class="guest-label" for="boardNick">닉네임</label>
+          <input class="inp" id="boardNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
+          <label class="guest-label" for="boardMsg"><span id="boardMsgLabel">내용</span><span class="guest-count" id="boardMsgCount">0/200</span></label>
+          <textarea class="inp" id="boardMsg" rows="3" maxlength="200" placeholder=""></textarea>
+          <p class="modal-err" id="boardFormMsg" hidden></p>
+          <button type="submit" class="btn primary" id="boardSubmit">🤝 등록하기</button>
+        </form>
+        <p class="hint guest-admin-hint" id="boardAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
+      </div>
+      <div class="guest-listwrap">
+        <ul id="boardList" class="guest-list" aria-label="게시판 글 목록"></ul>
+        <p class="empty" id="boardEmpty" hidden></p>
+      </div>
     </div>
     <p class="modal-err" id="boardStatus" hidden></p>
   </div>
