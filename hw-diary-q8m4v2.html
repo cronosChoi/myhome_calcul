@@ -108,6 +108,7 @@ textarea.inp{resize:vertical;line-height:1.6;}
 .form-row > .inp{flex:1 1 150px;}
 .form-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;flex-wrap:wrap;}
 .form-btns.left{justify-content:flex-start;}
+.pub-save-row.top{margin:0 0 12px;padding-bottom:10px;border-bottom:1px dashed var(--border);}
 .check-label{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px * var(--fs,1));font-weight:600;white-space:nowrap;}
 .check-label input{accent-color:var(--accent);width:16px;height:16px;}
 
@@ -2682,6 +2683,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       '<div class="panel-head"><h2>⚙️ 설정 · 꾸미기</h2></div>' +
       '<form id="settingsForm" class="card set-card" novalidate>' +
       '<h3>🏠 공개 메인 위젯 <span class="h-sub">문 앞 미니홈피 — 누구나 보는 화면</span></h3>' +
+      '<div class="form-btns pub-save-row top"><button type="submit" class="btn primary pub-save-btn" data-pub-save>💾 공개 메인 저장</button></div>' +
       '<label class="fld"><span>다이어리 제목</span><input class="inp" id="setTitle" maxlength="40" value="' + esc(pub.title || '') + '" placeholder="환영이의 미니홈피"></label>' +
       '<label class="fld"><span>한마디 (상태 메시지) <span class="h-sub"><b id="setStatusCount">' + (pub.status || '').length + '</b>/30자</span></span><input class="inp" id="setStatus" maxlength="30" value="' + esc(pub.status || '') + '" placeholder="오늘도 반짝이는 하루 ♡"></label>' +
       '<div class="fld"><span>🔢 TODAY / TOTAL 방문자 숫자 <span class="h-sub">비워 두면 자동 카운트</span></span><div class="visit-edit">' +
@@ -2781,8 +2783,8 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       '<span class="hint" id="cursorStatus" style="margin:0;">현재: ' + cursorLbl + (pub.cursorImage ? ' · 이미지 등록됨' : '') + '</span></div></div>' +
 
       '<label class="fld"><span>기본 화면 모드</span><select class="inp" id="setDark"><option value="0"' + (!pub.dark ? ' selected' : '') + '>☀️ 라이트 모드</option><option value="1"' + (pub.dark ? ' selected' : '') + '>🌙 다크 모드</option></select></label>' +
-      '<div class="form-btns"><button type="submit" class="btn primary">💾 공개 메인 저장</button></div>' +
-      '<p class="hint">저장한 내용은 ‘문 앞 미니홈피’에 바로 보여요. 라이트/다크는 각 기기의 토글(🌙/☀️)로도 바꿀 수 있어요.</p></form>' +
+      '<div class="form-btns pub-save-row bottom"><button type="submit" class="btn primary pub-save-btn" data-pub-save>💾 공개 메인 저장</button></div>' +
+      '<p class="hint">저장한 내용은 ‘문 앞 미니홈피’에 바로 보여요. 맨 위·맨 아래 저장 버튼 어디서 눌러도 똑같이 저장돼요. 라이트/다크는 각 기기의 토글(🌙/☀️)로도 바꿀 수 있어요.</p></form>' +
 
       '<form id="pinChangeForm" class="card set-card">' +
       '<h3>🔑 문 열기 비밀번호 변경</h3>' +
@@ -2853,7 +2855,9 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     draft.bgmVolume = Math.max(0, Math.min(100, Math.round(Number(draft.bgmVolume) || 0)));
     if (draft.fontScale < 80 || draft.fontScale > 135) draft.fontScale = 100;
     if (draft.cursorMode === 'image' && !draft.cursorImage) draft.cursorMode = 'sparkle';
-    const btn = $('#settingsForm button[type="submit"]'); if (btn) btn.disabled = true;
+    const pubSaveBtns = $$('#settingsForm [data-pub-save]');
+    const setPubSaveBusy = (on) => pubSaveBtns.forEach((b) => { b.disabled = !!on; b.textContent = on ? '⏳ 저장 중…' : '💾 공개 메인 저장'; });
+    setPubSaveBusy(true);
     /* 🔗 링크 공유 미리보기(og:image) — 미니미 사진 + 지금 테마색으로 1200×630 카드를 합성해 함께 저장
        · 미니미가 없으면 빈 값(기본 미리보기)
        · 미니미는 있는데 합성이 실패하면 ogImage 키를 빼서 서버에 있던 기존 미리보기를 지우지 않는다 */
@@ -2866,9 +2870,9 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     const payload = clonePub(draft);
     delete payload.visit; delete payload.updatedAt; delete payload.ogImageSet;
     let bytes = 0; try { bytes = new TextEncoder().encode(JSON.stringify({ public: payload })).length; } catch (er) { bytes = JSON.stringify({ public: payload }).length * 3; }
-    if (bytes > 2 * 1024 * 1024) { if (btn) btn.disabled = false; toast('꾸미기 용량이 너무 커요 (최대 2MB). 사진·스티커를 줄이거나 지운 뒤 다시 저장해 주세요.'); return; }
+    if (bytes > 2 * 1024 * 1024) { setPubSaveBusy(false); toast('꾸미기 용량이 너무 커요 (최대 2MB). 사진·스티커를 줄이거나 지운 뒤 다시 저장해 주세요.'); return; }
     const res = await api('POST', 'save-public', { public: payload });
-    if (btn) btn.disabled = false;
+    setPubSaveBusy(false);
     if (res._status === 401) { lockDoor('세션이 만료됐어요. 다시 문을 열어 주세요.'); return; }
     if (!res.ok) { toast(res.error || '저장하지 못했어요.'); return; }
     S.pub = Object.assign({}, DEFAULT_PUBLIC, res.public);
