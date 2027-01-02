@@ -802,9 +802,9 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
         <button type="button" class="dark-btn front-dark-ico" id="frontDark" data-act="dark" aria-label="다크모드로 전환" title="다크모드로 전환">🌙</button>
       </div>
       <!-- ③ 하트 · 기분 · 디데이 · 날짜/시계 (같은 높이·같은 폭) -->
-      <div class="front-widgets" id="frontWidgets" aria-label="하트, 오늘의 기분, 디데이, 한국시간 날짜와 시계">
-        <button type="button" class="fw-heart" id="frontHeartBtn" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)">
-          <span class="fw-k">하트</span>
+      <div class="front-widgets" id="frontWidgets" aria-label="하트 도장 찍기, 오늘의 기분, 디데이, 한국시간 날짜와 시계">
+        <button type="button" class="fw-heart" id="frontHeartBtn" data-act="like" aria-pressed="false" aria-label="하트 도장 찍기 · 눌러보세요!" title="하트 도장 찍기 · 눌러보세요!">
+          <span class="fw-k" id="frontHeartLabel">도장 콕!</span>
           <span class="fw-heart-val"><span class="fw-heart-ic" id="frontHeartIc" aria-hidden="true">♡</span><b id="frontHeartCount">0</b></span>
         </button>
         <div class="fw-mood" id="fwMood" hidden>
@@ -877,7 +877,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
         <span class="it-pill it-total" data-tb="visit" title="전체 방문"><span>TOTAL <b id="iTotal">0</b></span></span>
         <span class="it-pill it-clock" data-tb="clock" role="timer" aria-label="한국시간 날짜와 시계"><span class="it-date" id="iClockDate"></span><span class="it-time" id="iClockTime">--:--</span></span>
         <span class="fw-dday it-dday" id="iDday" data-tb="dday" hidden><span class="fw-dday-label" id="iDdayLabel"></span><b id="iDdayValue"></b></span>
-        <button type="button" class="fw-heart it-heart" id="innerHeartBtn" data-tb="heart" data-act="like" aria-pressed="false" aria-label="하트 누르기 (좋아요)" title="하트 누르기">
+        <button type="button" class="fw-heart it-heart" id="innerHeartBtn" data-tb="heart" data-act="like" aria-pressed="false" aria-label="하트 도장 찍기 · 눌러보세요!" title="하트 도장 찍기 · 눌러보세요!">
           <span class="fw-heart-ic" id="innerHeartIc" aria-hidden="true">♡</span><b id="innerHeartCount">0</b>
         </button>
         <span class="it-break" aria-hidden="true"></span>
@@ -1701,12 +1701,16 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   function updateHeartUi(justLiked, popBtn) {
     const liked = likedTodaySeoul();
     const n = Math.max(0, Math.floor(Number(S.likes) || 0));
+    const fwLabel = $('#frontHeartLabel');
+    if (fwLabel) fwLabel.textContent = liked ? '콕! 찍음' : '도장 콕!';
+    const heartAria = liked ? '오늘 하트 도장을 찍었어요 (총 ' + n + '개)' : '하트 도장 찍기 · 눌러보세요!';
     [[$('#frontHeartBtn'), $('#frontHeartIc'), $('#frontHeartCount')], [$('#innerHeartBtn'), $('#innerHeartIc'), $('#innerHeartCount')]].forEach(([btn, ic, cnt]) => {
       if (cnt) cnt.textContent = n.toLocaleString('ko-KR');
       if (btn) {
         btn.classList.toggle('is-liked', liked);
         btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
-        btn.setAttribute('aria-label', liked ? '오늘 하트를 눌렀어요 (총 ' + n + '개)' : '하트 누르기 (좋아요)');
+        btn.setAttribute('aria-label', heartAria);
+        btn.title = heartAria;
       }
       if (ic) ic.textContent = liked ? '♥' : '♡';
     });
@@ -1730,7 +1734,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   let likeBusy = false;
   async function clickFrontHeart(srcBtn) {
     if (likedTodaySeoul()) {
-      toast('오늘은 이미 하트를 눌렀어요 ♡ 내일 또 눌러 주세요!');
+      toast('오늘은 이미 도장을 찍었어요 ♡ 내일 또 콕! 찍어 주세요!');
       return;
     }
     if (likeBusy) return;
@@ -1745,13 +1749,13 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     likeBusy = false;
     btns.forEach((b) => { b.disabled = false; });
     if (!r || !r.ok || !d || !d.ok) {
-      toast((d && d.error) || '하트를 누르지 못했어요. 잠시 후 다시 시도해 주세요.');
+      toast((d && d.error) || '도장을 찍지 못했어요. 잠시 후 다시 시도해 주세요.');
       return;
     }
     S.likes = Math.max(0, Math.floor(Number(d.likes) || 0));
     try { localStorage.setItem(LIKE_LS_KEY, todaySeoul()); } catch (e) {}
     updateHeartUi(true, srcBtn || $('#frontHeartBtn'));
-    toast('하트 감사해요! ♥');
+    toast('도장 콕! 찍어 주셔서 감사해요! ♥');
   }
 
   async function loadPublicData() {
