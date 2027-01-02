@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#F6F5F0" />
+<title>마이홈 시세 토의 · 투표 — 마이홈 계산기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%B3%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6F5F0; --paper: #FFFFFF; --paper-2: #FBFAF6;
+    --ink: #1C2622; --ink-2: #45524C; --muted: #7B857F; --faint: #A2A9A3;
+    --line: #E2E0D8; --line-2: #CFCCC0;
+    --green: #236B58; --green-2: #1A5343; --green-soft: #E5EFEA; --green-line: #BCD6CB;
+    --coral: #C93B32; --coral-soft: #F8E7E4; --coral-line: #E9BFBA;
+    --amber: #8B6A20; --amber-soft: #F5EEDC; --amber-line: #E4D3A6;
+    --shadow: 0 1px 0 rgba(28, 38, 34, .03), 0 14px 30px -22px rgba(28, 38, 34, .45);
+    --serif: 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+    --sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans); color: var(--ink); background: var(--bg);
+    font-size: 15px; line-height: 1.5; -webkit-tap-highlight-color: transparent;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  [hidden] { display: none !important; }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  input, select, textarea { font-family: inherit; font-size: 14px; color: var(--ink); }
+  a { color: inherit; }
+  time { font-variant-numeric: tabular-nums; }
+
+  /* ── 상단 바 ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(246, 245, 240, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in { max-width: 1180px; margin: 0 auto; padding: 9px 24px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 7px; background: var(--green); color: #fff;
+    font-family: var(--serif); font-weight: 900; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .brand-name { font-family: var(--serif); font-weight: 800; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; }
+  .brand-sep { color: var(--faint); font-size: 13px; }
+  .brand-sub { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+  .adminbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--green-line); border-radius: 9px; font-size: 12px; }
+  .adminbar label { font-weight: 700; color: var(--green-2); white-space: nowrap; }
+  .adminbar input { flex: 1 1 150px; min-width: 0; border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 9px; font-size: 13px; outline: none; }
+  .adminbar input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(35, 107, 88, .13); }
+  .adminbar .admin-msg { color: var(--coral); font-weight: 700; flex-basis: 100%; }
+  .btn.line.is-on { background: var(--green-soft); border-color: var(--green-line); color: var(--green-2); }
+  .nickbox {
+    margin-left: auto; display: flex; align-items: center; gap: 8px; flex: 1 1 200px; max-width: 300px; min-width: 0;
+    background: var(--paper); border: 1px solid var(--line-2); border-radius: 10px; padding: 4px 10px 4px 12px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .nickbox:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(35, 107, 88, .13); }
+  .nickbox-k { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; white-space: nowrap; flex: 0 0 auto; }
+  .nickbox input { flex: 1 1 auto; min-width: 0; border: none; outline: none; background: transparent; padding: 5px 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .nickbox input::placeholder { color: var(--faint); font-weight: 500; }
+  .nickbox-s { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+  /* ── 레이아웃 ── */
+  .shell { max-width: 1180px; margin: 0 auto; padding: 26px 24px 90px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+  .side { min-width: 0; }
+  .main { min-width: 0; }
+  @media (min-width: 961px) { .side { position: sticky; top: 62px; } }
+
+  /* ── 히어로 ── */
+  .kicker { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--green); }
+  .kicker::before { content: ""; display: inline-block; width: 18px; height: 1.5px; background: var(--green); }
+  .hero h1 { font-family: var(--serif); font-weight: 900; font-size: 36px; line-height: 1.16; letter-spacing: -.02em; margin: 10px 0 0; }
+  .lede { font-size: 13.5px; line-height: 1.75; color: var(--ink-2); margin: 12px 0 0; }
+  .lede b { color: var(--ink); font-weight: 700; }
+  .hero-meta { font-size: 11.5px; color: var(--muted); margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.65; }
+  .period-line { color: var(--amber); font-weight: 600; }
+
+  /* ── 통계 (헤어라인 표) ── */
+  .stats { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .stat { background: var(--bg); padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .stat-k { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+  .stat b { font-family: var(--serif); font-weight: 900; font-size: 25px; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat b.green { color: var(--green); }
+  .stat b.coral { color: var(--coral); }
+  .stat-s { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ── 사용 안내 ── */
+  .guide { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 11px; }
+  .guide summary { font-size: 12.5px; font-weight: 700; color: var(--green); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::after { content: "▾"; font-size: 11px; color: var(--muted); margin-left: auto; }
+  .guide[open] summary::after { content: "▴"; }
+  .guide ol { margin: 9px 0 0; padding-left: 17px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+  .guide li + li { margin-top: 4px; }
+  .guide b { color: var(--ink); }
+  .side-foot { margin: 14px 0 0; font-size: 10.5px; line-height: 1.65; color: var(--faint); }
+
+  /* ── 툴바 ── */
+  .toolbar { display: flex; flex-direction: column; gap: 11px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; background: transparent;
+    border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
+    transition: background .12s, color .12s;
+  }
+  .tab:hover { background: rgba(35, 107, 88, .07); }
+  .tab i { font-style: normal; font-weight: 700; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tab.is-on { background: var(--green); color: #fff; }
+  .tab.is-on i { color: rgba(255, 255, 255, .82); }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .filters .search { flex: 1 1 150px; min-width: 0; }
+  .inp {
+    width: 100%; border: 1px solid var(--line-2); background: var(--paper); border-radius: 9px; padding: 9px 11px;
+    outline: none; transition: border-color .15s, box-shadow .15s; min-width: 0;
+  }
+  .inp:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(35, 107, 88, .13); }
+  .inp::placeholder { color: var(--faint); }
+  select.inp {
+    flex: 0 1 138px; width: auto; min-width: 108px; appearance: none; -webkit-appearance: none; padding-right: 28px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237B857F' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 9px; padding: 9px 13px;
+    font-size: 13px; font-weight: 700; border: 1px solid transparent; white-space: nowrap; transition: background .12s, border-color .12s, transform .06s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.solid { background: var(--green); color: #fff; }
+  .btn.solid:hover { background: var(--green-2); }
+  .btn.line { background: var(--paper); border-color: var(--line-2); color: var(--ink); }
+  .btn.line:hover { border-color: var(--ink-2); }
+  .btn.ghost { background: transparent; border-color: var(--line-2); color: var(--ink-2); width: 38px; padding: 0; height: 38px; font-size: 16px; }
+  .btn.ghost:hover { border-color: var(--green); color: var(--green); }
+  .btn.mini { padding: 8px 11px; font-size: 12px; border-radius: 8px; background: var(--green); color: #fff; }
+  .btn.mini:hover { background: var(--green-2); }
+  .btn.small { padding: 6px 10px; font-size: 12px; }
+  .btn[disabled], .vbtn[disabled] { opacity: .55; cursor: default; }
+  .btn.ghost.spin { animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .notice {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px;
+    background: var(--coral-soft); border: 1px solid var(--coral-line); border-radius: 9px; color: #8E2B24; font-size: 12.5px; font-weight: 600;
+  }
+  .notice span { flex: 1 1 200px; min-width: 0; }
+
+  .list-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 2px 2px; font-size: 11.5px; color: var(--muted); }
+  .list-meta .legend { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .legend .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .legend .dot.g { background: var(--green); } .legend .dot.a { background: var(--amber); }
+  .legend .ex { display: inline-block; background: var(--green); color: #fff; border-radius: 4px; padding: 1px 5px; font-size: 10px; font-weight: 700; }
+
+  /* ── 분류 · 품목 ── */
+  .group { margin-top: 22px; }
+  .group-h { display: flex; align-items: baseline; gap: 9px; padding: 0 2px 7px; border-bottom: 1.5px solid var(--ink); }
+  .group-h h2 { font-family: var(--serif); font-weight: 800; font-size: 16.5px; margin: 0; letter-spacing: -.01em; }
+  .group-h .gcount { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .list > .group-h { margin-top: 20px; }
+  .item { border-bottom: 1px solid var(--line); padding: 11px 2px 12px; }
+  .item-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; grid-template-areas: "thumb body prices side"; align-items: center; gap: 6px 12px; }
+  .thumb-wrap { grid-area: thumb; }
+  .thumb { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); object-fit: contain; padding: 3px; display: block; }
+  .thumb.emoji { display: inline-flex; align-items: center; justify-content: center; font-size: 21px; padding: 0; }
+  .item-body { grid-area: body; min-width: 0; }
+  .item-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; }
+  .item-cat { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .badge { font-size: 10.5px; font-weight: 700; border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+  .badge.period { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line); }
+  .prices { grid-area: prices; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+  .price-line { display: flex; gap: 13px; }
+  .price-line.applied .pv { color: var(--amber); font-weight: 700; }
+  .price-line.applied .pv b { color: var(--ink); background: linear-gradient(transparent 60%, #F1E3BF 60%); padding: 0 2px; border-radius: 2px; }
+  .price-base { font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pv { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .pv b { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-left: 3px; font-variant-numeric: tabular-nums; }
+  .item-side { grid-area: side; display: flex; align-items: center; gap: 8px; justify-self: end; }
+  .chip-count { font-size: 11.5px; font-weight: 700; color: var(--green-2); border: 1px solid var(--green-line); background: var(--green-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .btn-propose { border: 1px solid var(--green); color: var(--green); background: transparent; border-radius: 8px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .12s, color .12s; }
+  .btn-propose:hover { background: var(--green-soft); }
+  .btn-propose.is-open { background: var(--green); color: #fff; }
+
+  /* ── 제안 카드 ── */
+  .proposals { display: flex; flex-direction: column; gap: 10px; margin-top: 11px; }
+  .proposal {
+    position: relative; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--green);
+    border-radius: 11px; padding: 12px 14px 11px; box-shadow: var(--shadow);
+  }
+  .proposal.is-period { border-left-color: var(--amber); }
+  .proposal.is-confirmed { background: #F5FAF7; border-color: var(--green-line); }
+  .proposal.is-new { animation: flash 1.6s ease; }
+  @keyframes flash { from { box-shadow: 0 0 0 3px rgba(35, 107, 88, .4); } to { box-shadow: var(--shadow); } }
+  .p-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; font-size: 11.5px; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; white-space: nowrap; letter-spacing: .01em; }
+  .tag.type-normal { background: var(--green-soft); color: var(--green-2); }
+  .tag.type-period { background: var(--amber-soft); color: var(--amber); }
+  .tag.st-open { background: #EFEEE8; color: var(--ink-2); }
+  .tag.st-confirmed { background: var(--green); color: #fff; }
+  .p-by { margin-left: auto; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  .p-by b { color: var(--ink); font-weight: 700; }
+  .p-by time { margin-left: 1px; }
+  .p-diff { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
+  .dline { display: inline-flex; align-items: baseline; gap: 5px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dline .k { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .dline .old { color: var(--muted); }
+  .dline .old.strike { text-decoration: line-through; text-decoration-color: var(--faint); }
+  .dline .arrow { color: var(--faint); font-size: 12px; }
+  .dline b.new { font-weight: 800; color: var(--ink); padding: 0 2px; background: linear-gradient(transparent 60%, #CDE3D9 60%); border-radius: 2px; }
+  .proposal.is-period .dline b.new { background: linear-gradient(transparent 60%, #F1E3BF 60%); }
+  .dline .keep { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .p-reason { margin: 8px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--ink); }
+  .p-votes { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; margin-top: 10px; }
+  .vbtn {
+    display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700;
+    border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); transition: background .12s, border-color .12s, color .12s; white-space: nowrap;
+  }
+  .vbtn b { font-variant-numeric: tabular-nums; }
+  .vbtn.up:hover { border-color: var(--green); color: var(--green); }
+  .vbtn.up.is-mine { background: var(--green); border-color: var(--green); color: #fff; }
+  .vbtn.down:hover { border-color: var(--coral); color: var(--coral); }
+  .vbtn.down.is-mine { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .voters-toggle { border: none; background: none; font-size: 11.5px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 2px; padding: 5px 3px; white-space: nowrap; }
+  .voters-toggle:hover { color: var(--green); }
+  .no-votes { font-size: 11.5px; color: var(--faint); }
+  .voters { flex-basis: 100%; font-size: 11.5px; color: var(--ink-2); background: var(--paper-2); border: 1px dashed var(--line-2); border-radius: 7px; padding: 6px 9px; line-height: 1.65; }
+  .p-comments { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .cmt-head { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+  .cmt { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+  .cmt b { color: var(--ink); font-weight: 700; margin-right: 5px; }
+  .cmt time { color: var(--faint); font-size: 11px; margin-right: 6px; }
+  .cmt-del { border: none; background: none; color: var(--faint); font-size: 11px; text-decoration: underline; margin-left: 4px; padding: 0; }
+  .cmt-del:hover { color: var(--coral); }
+  .cmt-form { display: flex; gap: 6px; margin-top: 1px; }
+  .cmt-form .inp { flex: 1 1 auto; padding: 8px 10px; font-size: 12.5px; background: var(--paper-2); border-radius: 8px; }
+  .p-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 9px; }
+  .btn-confirm { border: 1px solid var(--green-line); color: var(--green-2); background: transparent; border-radius: 7px; font-size: 11.5px; font-weight: 700; padding: 5px 10px; white-space: nowrap; transition: background .12s; }
+  .btn-confirm:hover { background: var(--green-soft); }
+  .btn-confirm.is-confirmed { border-color: var(--line-2); color: var(--ink-2); }
+  .btn-confirm.is-confirmed:hover { background: var(--paper-2); }
+  .status-note { font-size: 11px; color: var(--green-2); font-weight: 600; }
+  .btn-del { margin-left: auto; border: none; background: none; color: var(--faint); font-size: 11.5px; text-decoration: underline; text-underline-offset: 2px; padding: 3px; }
+  .btn-del:hover { color: var(--coral); }
+
+  /* ── 제안 입력 폼 ── */
+  .pform { background: var(--paper); border: 1px solid var(--green-line); border-radius: 11px; padding: 12px 14px 13px; margin-top: 11px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+  .pform-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+  .pform-title { font-family: var(--serif); font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+  .pform-cur { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+  .field .inp { padding: 8px 10px; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .field .inp::placeholder { font-weight: 400; }
+  .seg { display: inline-flex; flex: 0 0 auto; align-self: flex-start; flex-wrap: wrap; border: 1px solid var(--line-2); border-radius: 9px; background: var(--paper-2); padding: 2px; gap: 2px; max-width: 100%; }
+  .seg button { flex: 0 0 auto; border: none; background: transparent; border-radius: 7px; padding: 6px 11px; font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+  .seg button.is-on { background: var(--green); color: #fff; }
+  .seg button.is-on[data-type="period"] { background: var(--amber); }
+  .pform-hint { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+  .pform-foot { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
+  .pform-foot .tip { margin-right: auto; font-size: 11px; color: var(--faint); }
+
+  /* ── 빈 상태 ── */
+  .empty { text-align: center; padding: 46px 18px 40px; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .empty .empty-t { font-family: var(--serif); font-weight: 800; font-size: 17px; color: var(--ink-2); margin: 0 0 6px; }
+  .empty p { margin: 0; font-size: 13px; line-height: 1.7; }
+
+  /* ── 토스트 ── */
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px); z-index: 100;
+    background: #1C2622; color: #fff; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600;
+    max-width: min(92vw, 520px); text-align: center; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 반응형 ── */
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px 16px 80px; }
+    .hero h1 { font-size: 30px; }
+    .hero h1 br { display: none; }
+    .hero-meta { margin-top: 10px; }
+    .guide { display: none; }
+    .side-foot { display: none; }
+  }
+  @media (max-width: 640px) {
+    .topbar-in { padding: 8px 14px; gap: 8px; }
+    .hero h1 { font-size: 28px; }
+    .lede { font-size: 13px; line-height: 1.68; }
+    .brand-sub, .brand-sep { display: none; }
+    .nickbox { margin-left: 0; max-width: none; flex: 1 1 100%; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -3px; padding: 0 3px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { padding: 6px 11px; font-size: 12.5px; }
+    .item-row { grid-template-columns: 42px minmax(0, 1fr) auto; grid-template-areas: "thumb body side" ". prices prices"; row-gap: 7px; column-gap: 10px; }
+    .prices { align-items: flex-start; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+    .price-line { gap: 12px; }
+    .proposal { padding: 11px 12px 10px; }
+    .pform { padding: 11px 12px 12px; }
+    .p-head .p-by { flex-basis: 100%; margin-left: 0; order: 3; }
+    .p-diff { gap: 3px 16px; }
+    .list-meta .legend { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001s !important; transition-duration: .001s !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">마</span>
+      <span class="brand-name">마이홈 계산기</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-sub">시세 토의 · 투표</span>
+    </div>
+    <label class="nickbox" for="nickInput">
+      <span class="nickbox-k">내 닉네임</span>
+      <input id="nickInput" type="text" maxlength="20" placeholder="예: 환영, 서하, 냥시" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <span id="nickState" class="nickbox-s" aria-live="polite"></span>
+    </label>
+  </div>
+</header>
+
+<main class="shell">
+  <aside class="side">
+    <section class="hero">
+      <div class="kicker">마이홈 계산기 · 시세 토의</div>
+      <h1>마이홈 시세<br /> 토의 · 투표</h1>
+      <p class="lede">누구나 닉네임만 입력하면 전체 74개 품목의 일반·최상 시세 수정안을 올리고, <b>👍 찬성</b> · <b>👎 반대</b>로 의견을 모을 수 있어요. 합의가 끝난 안은 관리자가 <b>확정</b>으로 표시합니다.</p>
+      <p class="hero-meta"><span id="heroMeta">기준표 불러오는 중…</span><br /><span id="periodLine" class="period-line"></span></p>
+    </section>
+
+    <section class="stats" aria-label="한눈에">
+      <div class="stat"><span class="stat-k">전체 품목</span><b id="stAll">–</b><span class="stat-s" id="stAllSub">분류</span></div>
+      <div class="stat"><span class="stat-k">기간 시세</span><b id="stPeriod">–</b><span class="stat-s" id="stPeriodSub">–</span></div>
+      <div class="stat"><span class="stat-k">제안 있음</span><b id="stHas" class="green">0</b><span class="stat-s" id="stHasSub">품목</span></div>
+      <div class="stat"><span class="stat-k">확정</span><b id="stDone" class="coral">0</b><span class="stat-s">품목</span></div>
+    </section>
+
+    <details class="guide">
+      <summary>사용 안내</summary>
+      <ol>
+        <li>맨 위 <b>내 닉네임</b>을 먼저 적어 주세요. (이 기기에만 저장됩니다)</li>
+        <li>품목의 <b>수정 제안</b>을 눌러 일반·최상 제안 시세와 한 줄 이유를 올려요. 빈칸은 그대로 유지.</li>
+        <li>제안마다 <b>👍 찬성 / 👎 반대</b>를 누르고 한 줄 의견을 남겨요. 같은 버튼을 다시 누르면 취소, 반대 버튼을 누르면 전환됩니다.</li>
+        <li>합의된 안은 관리자가 <b>확정</b>으로 표시하고, <b>📋 변경안 복사</b>·<b>CSV 다운로드</b>로 정리해 공유해요.</li>
+        <li>내 제안은 내가 삭제할 수 있어요. 확정 표시와 남의 제안 삭제는 <b>🔑 관리자</b> 비밀번호를 가진 사람만 할 수 있어요.</li>
+      </ol>
+    </details>
+
+    <p class="side-foot">검색 노출 없음 · 이 페이지 전용 저장소(myhome:marketvote)에만 저장<br /><span id="syncedAt"></span></p>
+  </aside>
+
+  <section class="main">
+    <div class="toolbar" id="toolbar">
+      <div class="tabs" role="tablist" aria-label="상태 필터">
+        <button type="button" class="tab is-on" role="tab" aria-selected="true" data-tab="all">전체 <i id="cntAll">–</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="period">기간 시세 <i id="cntPeriod">–</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="has">제안 있음 <i id="cntHas">0</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="done">확정됨 <i id="cntDone">0</i></button>
+      </div>
+      <div class="filters">
+        <div class="search"><input id="q" class="inp" type="search" placeholder="품목명 검색 (예: 자갈)" aria-label="품목명 검색" autocomplete="off" /></div>
+        <select id="cat" class="inp" aria-label="분류 필터"></select>
+        <button type="button" id="refreshBtn" class="btn ghost" title="새로고침" aria-label="새로고침">↻</button>
+        <button type="button" id="copyBtn" class="btn solid" title="제안 있는 품목을 카톡용 텍스트로 복사">📋 변경안 복사</button>
+        <button type="button" id="csvBtn" class="btn line" title="전체 제안을 CSV 파일로 내려받기">⬇ CSV 다운로드</button>
+        <button type="button" id="adminBtn" class="btn line" title="관리자 모드 (확정 표시 · 전체 삭제)">🔑 관리자</button>
+      </div>
+    </div>
+
+    <div id="adminBar" class="adminbar" hidden>
+      <label for="adminPw">관리자 비밀번호</label>
+      <input id="adminPw" type="password" autocomplete="off" placeholder="비밀번호를 입력해 주세요" />
+      <button type="button" id="adminOk" class="btn solid small">확인</button>
+      <button type="button" id="adminCancel" class="btn line small">취소</button>
+      <span id="adminMsg" class="admin-msg"></span>
+    </div>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <div class="list-meta">
+      <span id="listCount">불러오는 중…</span>
+      <span class="legend"><i class="dot g"></i>기본값 수정 <i class="dot a"></i>기간 시세 수정 <i class="ex">확정</i></span>
+    </div>
+
+    <div id="list" class="list" aria-live="polite"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var NICK_KEY = 'myhomeMarketVoteNick';
+  var API = '/api/market-vote';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var listEl = $('#list');
+  var toastEl = $('#toast');
+  var noticeEl = $('#notice');
+  var nickInput = $('#nickInput');
+
+  var state = {
+    items: [], itemByName: new Map(), groupOrder: [], catCounts: new Map(),
+    rates: {}, until: null, ratesActive: false,
+    proposals: [], byItem: new Map(),
+    tab: 'all', cat: 'all', q: '',
+    nick: '',
+    openForm: null, formDraft: {}, drafts: {}, votersOpen: new Set(), pending: new Set(),
+    catalogOk: false, marketOk: false, apiOk: false, ready: false, lastSync: 0,
+    adminPw: '', isAdmin: false
+  };
+
+  // ── 공통 도우미 ───────────────────────────────────────────
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function round4(n) { return Math.round(Number(n) * 10000) / 10000; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '–';
+    var n = Number(v);
+    if (!isFinite(n)) return '–';
+    return String(round4(n));
+  }
+  function same(a, b) { return a !== null && a !== undefined && b !== null && b !== undefined && Math.abs(Number(a) - Number(b)) < 1e-9; }
+  function normNick(s) {
+    var x = String(s === null || s === undefined ? '' : s);
+    try { x = x.normalize('NFC'); } catch (e) {}
+    return x.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function kst(ts) {
+    var d = new Date(Number(ts) + 9 * 3600 * 1000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: pad2(d.getUTCHours()), mm: pad2(d.getUTCMinutes()) };
+  }
+  function fmtTime(ts) { var p = kst(ts); return p.m + '월 ' + p.d + '일 ' + p.hh + ':' + p.mm; }
+  function fmtShort(ts) { var p = kst(ts); return p.m + '/' + p.d + ' ' + p.hh + ':' + p.mm; }
+  function fmtFull(ts) { var p = kst(ts); return p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + ' ' + p.hh + ':' + p.mm + ' KST'; }
+  function debounce(fn, ms) {
+    var t = null;
+    return function () { var a = arguments, ctx = this; clearTimeout(t); t = setTimeout(function () { fn.apply(ctx, a); }, ms); };
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  // ── API ──────────────────────────────────────────────────
+  function api(method, body) {
+    var init = { method: method, cache: 'no-store', headers: {} };
+    if (state.adminPw) init.headers['Authorization'] = 'Bearer ' + state.adminPw;
+    if (body !== undefined) { init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(body); }
+    return fetch(API, init).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (data) {
+        if (!data || typeof data !== 'object') return { ok: false, error: '서버 응답을 읽지 못했어요 (' + res.status + ')' };
+        if (!res.ok && data.ok === undefined) data.ok = false;
+        return data;
+      });
+    }).catch(function () {
+      return { ok: false, error: '네트워크에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.' };
+    });
+  }
+
+  // ── 기준표 불러오기 ───────────────────────────────────────
+  function loadCatalog() {
+    var baseP = fetch('./catalog-base.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var marketP = fetch('/api/market', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.all([baseP, marketP]).then(function (arr) {
+      var base = arr[0], market = arr[1];
+      state.catalogOk = Array.isArray(base) && base.length > 0;
+      state.marketOk = !!(market && Array.isArray(market.catalog));
+      var map = new Map();
+      (Array.isArray(base) ? base : []).forEach(function (b) { if (b && b.name) map.set(b.name, Object.assign({}, b)); });
+      if (state.marketOk) market.catalog.forEach(function (c) { if (c && c.name) map.set(c.name, Object.assign({}, map.get(c.name) || {}, c)); });
+      var items = [], groups = [], catCounts = new Map();
+      map.forEach(function (it) {
+        items.push(it);
+        if (!catCounts.has(it.category)) { groups.push(it.category); catCounts.set(it.category, 0); }
+        catCounts.set(it.category, catCounts.get(it.category) + 1);
+      });
+      state.items = items; state.itemByName = map; state.groupOrder = groups; state.catCounts = catCounts;
+      var until = market && market.until ? market.until : null;
+      var untilMs = until ? Date.parse(until) : NaN;
+      state.ratesActive = isFinite(untilMs) && untilMs > Date.now();
+      state.rates = state.ratesActive ? (market.rates || {}) : {};
+      state.until = state.ratesActive ? until : null;
+      buildCatOptions();
+    });
+  }
+
+  function buildCatOptions() {
+    var sel = $('#cat');
+    sel.textContent = '';
+    var o0 = el('option', '', '전체 분류 (' + state.items.length + ')'); o0.value = 'all'; sel.append(o0);
+    state.groupOrder.forEach(function (c) {
+      var o = el('option', '', c + ' (' + (state.catCounts.get(c) || 0) + ')'); o.value = c; sel.append(o);
+    });
+    var keep = state.cat;
+    var exists = Array.prototype.some.call(sel.options, function (o) { return o.value === keep; });
+    sel.value = exists ? keep : 'all';
+    state.cat = sel.value;
+  }
+
+  function rebuildIndex() {
+    var m = new Map();
+    state.proposals.forEach(function (p) {
+      if (!p || !p.itemName) return;
+      if (!m.has(p.itemName)) m.set(p.itemName, []);
+      m.get(p.itemName).push(p);
+    });
+    m.forEach(function (arr) { arr.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }); });
+    state.byItem = m;
+  }
+
+  function fetchProposals() {
+    return api('GET').then(function (d) {
+      if (!d.ok) throw new Error(d.error || '제안을 불러오지 못했어요.');
+      state.proposals = Array.isArray(d.proposals) ? d.proposals : [];
+      state.apiOk = true;
+      state.lastSync = Date.now();
+      syncAdmin(d.admin === true);
+      rebuildIndex();
+    });
+  }
+
+  // 관리자 모드: 비밀번호는 이 탭의 메모리에만 두고(저장 안 함), 서버가 Bearer 를 확인해 준다.
+  function syncAdmin(ok) {
+    if (ok) { state.isAdmin = true; }
+    else {
+      state.isAdmin = false;
+      if (state.adminPw) {
+        state.adminPw = '';
+        toast('관리자 비밀번호가 맞지 않아요.');
+      }
+    }
+    updateAdminBtn();
+  }
+  function updateAdminBtn() {
+    var b = $('#adminBtn');
+    if (!b) return;
+    b.textContent = state.isAdmin ? '🔓 관리자 ON' : '🔑 관리자';
+    b.classList.toggle('is-on', state.isAdmin);
+  }
+  function adminOpenBar() {
+    var bar = $('#adminBar');
+    bar.hidden = false;
+    $('#adminMsg').textContent = '';
+    $('#adminPw').value = '';
+    try { $('#adminPw').focus(); } catch (e) {}
+  }
+  function adminCloseBar() {
+    var bar = $('#adminBar');
+    bar.hidden = true;
+    $('#adminPw').value = '';
+    $('#adminMsg').textContent = '';
+  }
+  function adminLogin() {
+    var pw = $('#adminPw').value;
+    if (!pw) { $('#adminMsg').textContent = '비밀번호를 입력해 주세요.'; return; }
+    state.adminPw = pw;
+    api('GET').then(function (d) {
+      if (d.ok && d.admin === true) {
+        state.isAdmin = true;
+        state.proposals = Array.isArray(d.proposals) ? d.proposals : state.proposals;
+        state.apiOk = true;
+        state.lastSync = Date.now();
+        rebuildIndex(); updateStats(); updateAdminBtn(); adminCloseBar(); renderList();
+        toast('🔓 관리자 모드로 열었어요. 확정 표시와 전체 삭제를 쓸 수 있어요.');
+      } else {
+        state.adminPw = ''; state.isAdmin = false; updateAdminBtn();
+        $('#adminMsg').textContent = '비밀번호가 맞지 않아요.';
+        try { $('#adminPw').focus(); } catch (e) {}
+      }
+    });
+  }
+  function adminLogout() {
+    state.adminPw = ''; state.isAdmin = false;
+    updateAdminBtn(); adminCloseBar(); updateStats(); renderList();
+    toast('관리자 모드를 닫았어요.');
+  }
+
+  // ── 시세 계산 ─────────────────────────────────────────────
+  function pctFor(itemName, type) {
+    if (type !== 'period') return 0;
+    var p = Number(state.rates[itemName] || 0);
+    return p > 0 ? p : 0;
+  }
+  function currentFor(item, type) {
+    var pct = pctFor(item.name, type);
+    var f = 1 - pct / 100;
+    return { normal: round4(Number(item.normal) * f), high: item.high === null || item.high === undefined ? null : round4(Number(item.high) * f), pct: pct };
+  }
+  function typeHint(item, type) {
+    if (type === 'normal') {
+      var pctN = pctFor(item.name, 'normal');
+      return '기본값 수정 — 평상시 기준 시세(일반·최상)를 바꾸는 제안입니다.' + (pctN > 0 ? ' 지금 기간 시세 −' + pctN + '% 적용 중이라 실제 표시가는 그만큼 낮아요.' : '');
+    }
+    var pct = pctFor(item.name, 'period');
+    if (pct > 0) {
+      var cur = currentFor(item, 'period');
+      return '기간 시세 수정 — 한시 인하(−' + pct + '%)가 적용된 기간 가격을 바꾸는 제안입니다. 현재 기간 적용가: 일반 ' + fmt(cur.normal) + ' · 최상 ' + (cur.high === null ? '–' : fmt(cur.high));
+    }
+    return '기간 시세 수정 — 이 품목은 지금 기간 시세(한시 인하)가 없어 기본가와 같습니다.';
+  }
+
+  // ── 통계 · 안내 ───────────────────────────────────────────
+  function updateStats() {
+    var items = state.items;
+    var periodItems = items.filter(function (i) { return Number(state.rates[i.name] || 0) > 0; });
+    var hasItems = items.filter(function (i) { return (state.byItem.get(i.name) || []).length > 0; });
+    var doneItems = items.filter(function (i) { return (state.byItem.get(i.name) || []).some(function (p) { return p.status === 'confirmed'; }); });
+
+    $('#stAll').textContent = items.length;
+    $('#cntAll').textContent = items.length;
+    $('#stAllSub').textContent = state.groupOrder.length + '개 분류';
+    $('#stPeriod').textContent = periodItems.length;
+    $('#cntPeriod').textContent = periodItems.length;
+    $('#stHas').textContent = hasItems.length;
+    $('#cntHas').textContent = hasItems.length;
+    $('#stDone').textContent = doneItems.length;
+    $('#cntDone').textContent = doneItems.length;
+    $('#stHasSub').textContent = '품목 · 제안 ' + state.proposals.length + '건';
+
+    if (state.until) {
+      var p = kst(Date.parse(state.until));
+      $('#stPeriodSub').textContent = '~' + p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + ' ' + p.hh + ':' + p.mm + '까지';
+    } else {
+      $('#stPeriodSub').textContent = periodItems.length ? '진행 중' : '없음';
+    }
+
+    $('#heroMeta').textContent = items.length
+      ? ('기준표 ' + items.length + '품목 · ' + state.groupOrder.length + '개 분류 · 라이브 시세 ' + (state.marketOk ? '반영' : '미반영(기본값)'))
+      : '기준표를 불러오지 못했어요';
+
+    var pl = $('#periodLine');
+    if (state.until && periodItems.length) {
+      var p2 = kst(Date.parse(state.until));
+      pl.textContent = '한시 인하 중 — ' + periodItems.map(function (i) { return i.name + ' −' + state.rates[i.name] + '%'; }).join(' · ') + ' (~' + p2.m + '/' + p2.d + ' ' + p2.hh + ':' + p2.mm + ')';
+    } else {
+      pl.textContent = '';
+    }
+
+    $('#syncedAt').textContent = state.lastSync ? '마지막 동기화 ' + fmtShort(state.lastSync) : '';
+  }
+
+  function renderNotice() {
+    var msg = '', retry = null;
+    if (!state.catalogOk && !state.marketOk) { msg = '기준표를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'; retry = boot; }
+    else if (state.catalogOk && !state.marketOk) { msg = '실시간 시세(/api/market)를 불러오지 못해 기본 기준표로 보여 주고 있어요. 실제 시세와 다를 수 있어요.'; retry = boot; }
+    else if (!state.apiOk) { msg = '제안 목록을 불러오지 못했어요.'; retry = boot; }
+    if (!msg) { noticeEl.hidden = true; noticeEl.textContent = ''; return; }
+    noticeEl.hidden = false;
+    noticeEl.textContent = '';
+    noticeEl.append(el('span', '', msg));
+    if (retry) {
+      var b = el('button', 'btn line small', '↻ 다시 시도');
+      b.type = 'button';
+      b.addEventListener('click', function () { boot(); });
+      noticeEl.append(b);
+    }
+  }
+
+  // ── 목록 렌더 ─────────────────────────────────────────────
+  function proposalsFor(name) {
+    var arr = state.byItem.get(name) || [];
+    if (state.tab === 'done') return arr.filter(function (p) { return p.status === 'confirmed'; });
+    return arr;
+  }
+
+  function visibleItems() {
+    var items = state.items.slice();
+    if (state.tab === 'period') items = items.filter(function (i) { return Number(state.rates[i.name] || 0) > 0; });
+    if (state.tab === 'has') items = items.filter(function (i) { return (state.byItem.get(i.name) || []).length > 0; });
+    if (state.tab === 'done') items = items.filter(function (i) { return (state.byItem.get(i.name) || []).some(function (p) { return p.status === 'confirmed'; }); });
+    if (state.cat !== 'all') items = items.filter(function (i) { return i.category === state.cat; });
+    var q = state.q.replace(/\s+/g, '').toLowerCase();
+    if (q) items = items.filter(function (i) { return String(i.name).replace(/\s+/g, '').toLowerCase().indexOf(q) !== -1; });
+    if (state.tab === 'has' || state.tab === 'done') {
+      var last = function (it) {
+        return (state.byItem.get(it.name) || []).reduce(function (m, p) {
+          var t = (state.tab === 'done' && p.status === 'confirmed') ? (Date.parse(p.statusAt) || p.ts || 0) : (p.ts || 0);
+          return Math.max(m, t);
+        }, 0);
+      };
+      items.sort(function (a, b) { return last(b) - last(a); });
+    }
+    return items;
+  }
+
+  function emptyBlock(title, lines) {
+    var box = el('div', 'empty');
+    box.append(el('p', 'empty-t', title));
+    box.append(el('p', '', lines));
+    return box;
+  }
+
+  function renderList() {
+    var items = visibleItems();
+    var frag = document.createDocumentFragment();
+    var pc = 0;
+
+    if (!state.ready) {
+      frag.append(emptyBlock('불러오는 중…', '기준표와 제안 목록을 가져오고 있어요.'));
+    } else if (!items.length) {
+      if (state.q || state.cat !== 'all') {
+        frag.append(emptyBlock('조건에 맞는 품목이 없어요', '검색어나 분류 필터를 지워 보세요.'));
+      } else if (state.tab === 'has') {
+        frag.append(emptyBlock('아직 등록된 제안이 없어요', '품목의 「수정 제안」을 눌러 첫 수정안을 올려 주세요.'));
+      } else if (state.tab === 'done') {
+        frag.append(emptyBlock('확정된 안이 아직 없어요', '합의가 끝나 관리자가 확정한 안이 여기에 모여요.'));
+      } else if (state.tab === 'period') {
+        frag.append(emptyBlock('진행 중인 기간 시세가 없어요', '한시 인하(기간 시세)가 시작되면 여기에 보여요.'));
+      } else {
+        frag.append(emptyBlock('품목이 없어요', '기준표를 새로고침해 주세요.'));
+      }
+    } else if (state.tab === 'has' || state.tab === 'done') {
+      var h = el('div', 'group-h');
+      h.append(el('h2', '', state.tab === 'has' ? '제안 있는 품목' : '확정된 품목'));
+      h.append(el('span', 'gcount', items.length + '개'));
+      frag.append(h);
+      items.forEach(function (it) { frag.append(buildItemEl(it)); });
+    } else {
+      state.groupOrder.forEach(function (cat) {
+        var group = items.filter(function (i) { return i.category === cat; });
+        if (!group.length) return;
+        var sec = el('section', 'group');
+        var gh = el('div', 'group-h');
+        gh.append(el('h2', '', cat));
+        gh.append(el('span', 'gcount', group.length + '개'));
+        sec.append(gh);
+        group.forEach(function (it) { sec.append(buildItemEl(it)); });
+        frag.append(sec);
+      });
+    }
+
+    listEl.textContent = '';
+    listEl.append(frag);
+
+    items.forEach(function (it) { pc += proposalsFor(it.name).length; });
+    $('#listCount').textContent = state.ready
+      ? ('품목 ' + items.length + '개 · 제안 ' + pc + '건' + (state.tab === 'done' ? ' (확정)' : '') + (state.tab === 'has' || state.tab === 'done' ? ' · 최근 활동순' : ''))
+      : '불러오는 중…';
+
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var on = t.dataset.tab === state.tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function emojiThumb(item) {
+    var d = el('div', 'thumb emoji', item.icon || '📦');
+    if (item.bg) d.style.background = item.bg;
+    return d;
+  }
+
+  function priceCell(k, v) {
+    var s = el('span', 'pv', k);
+    s.append(el('b', '', fmt(v)));
+    return s;
+  }
+
+  function buildItemEl(item) {
+    var wrap = el('article', 'item');
+    wrap.dataset.item = item.name;
+    var row = el('div', 'item-row');
+
+    var thumb;
+    if (item.image) {
+      var img = el('img', 'thumb');
+      img.src = item.image; img.alt = ''; img.loading = 'lazy'; img.width = 42; img.height = 42;
+      img.addEventListener('error', function () { img.replaceWith(emojiThumb(item)); });
+      thumb = el('div', 'thumb-wrap'); thumb.append(img);
+    } else {
+      var t0 = el('div', 'thumb-wrap'); t0.append(emojiThumb(item)); thumb = t0;
+    }
+    row.append(thumb);
+
+    var body = el('div', 'item-body');
+    var nameLine = el('div', 'item-name');
+    nameLine.append(document.createTextNode(item.name));
+    var pct = Number(state.rates[item.name] || 0);
+    if (pct > 0) {
+      var b = el('span', 'badge period', '기간 −' + pct + '%');
+      b.title = state.until ? ('기간 시세(한시 인하) −' + pct + '% · ' + fmtFull(Date.parse(state.until)) + '까지 적용') : '기간 시세(한시 인하) 진행 중';
+      nameLine.append(b);
+    }
+    body.append(nameLine);
+    body.append(el('div', 'item-cat', item.category || ''));
+    row.append(body);
+
+    var prices = el('div', 'prices');
+    if (pct > 0) {
+      // index.html 과 같은 기간 시세 로직: normal·high 에 (1 − p/100) 배율 → 표시가는 할인 적용가, 기본가는 부제·툴팁으로
+      var cur = currentFor(item, 'period');
+      var la = el('div', 'price-line applied');
+      la.append(priceCell('일반', cur.normal), priceCell('최상', cur.high));
+      prices.append(la);
+      var lb = el('div', 'price-base', '기본 일반 ' + fmt(item.normal) + ' · 최상 ' + fmt(item.high));
+      prices.append(lb);
+      prices.title = '기간 시세 −' + pct + '% 적용가: 일반 ' + fmt(cur.normal) + ' / 최상 ' + (cur.high === null ? '–' : fmt(cur.high))
+        + ' · 기본가: 일반 ' + fmt(item.normal) + ' / 최상 ' + fmt(item.high)
+        + (state.until ? (' · ' + fmtFull(Date.parse(state.until)) + '까지') : '');
+    } else {
+      var l1 = el('div', 'price-line');
+      l1.append(priceCell('일반', item.normal), priceCell('최상', item.high));
+      prices.append(l1);
+    }
+    row.append(prices);
+
+    var side = el('div', 'item-side');
+    var all = state.byItem.get(item.name) || [];
+    var shown = proposalsFor(item.name);
+    if (all.length) {
+      side.append(el('span', 'chip-count', state.tab === 'done' ? ('확정 ' + shown.length) : ('제안 ' + all.length)));
+    }
+    var open = state.openForm === item.name;
+    var btn = el('button', 'btn-propose' + (open ? ' is-open' : ''), open ? '접기' : '수정 제안');
+    btn.type = 'button';
+    btn.dataset.act = 'propose-toggle';
+    btn.dataset.item = item.name;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    side.append(btn);
+    row.append(side);
+    wrap.append(row);
+
+    if (open) wrap.append(buildProposeForm(item));
+
+    if (shown.length) {
+      var box = el('div', 'proposals');
+      shown.forEach(function (p) { box.append(buildProposalEl(p, item)); });
+      wrap.append(box);
+    }
+    return wrap;
+  }
+
+  function diffLine(label, curVal, newVal) {
+    var line = el('span', 'dline');
+    line.append(el('span', 'k', label));
+    if (newVal === null || newVal === undefined || same(newVal, curVal)) {
+      line.append(el('span', 'old', fmt(curVal)));
+      line.append(el('span', 'keep', '유지'));
+    } else {
+      line.append(el('span', 'old strike', fmt(curVal)));
+      line.append(el('span', 'arrow', '→'));
+      line.append(el('b', 'new', fmt(newVal)));
+    }
+    return line;
+  }
+
+  function buildProposalEl(p, item) {
+    var card = el('article', 'proposal' + (p.status === 'confirmed' ? ' is-confirmed' : '') + (p.type === 'period' ? ' is-period' : ''));
+    card.dataset.id = p.id;
+
+    // 헤더
+    var head = el('div', 'p-head');
+    head.append(el('span', 'tag ' + (p.type === 'period' ? 'type-period' : 'type-normal'), p.type === 'period' ? '기간 시세 수정' : '기본값 수정'));
+    head.append(el('span', 'tag ' + (p.status === 'confirmed' ? 'st-confirmed' : 'st-open'), p.status === 'confirmed' ? '✓ 확정' : '토의중'));
+    var by = el('span', 'p-by');
+    by.append(el('b', '', p.author));
+    by.append(document.createTextNode(' · '));
+    var tm = el('time', '', fmtTime(p.ts));
+    tm.dateTime = new Date(p.ts).toISOString();
+    tm.title = fmtFull(p.ts);
+    by.append(tm);
+    head.append(by);
+    card.append(head);
+
+    // 변경 값
+    var cur = currentFor(item, p.type);
+    var diff = el('div', 'p-diff');
+    diff.append(diffLine('일반', cur.normal, p.newNormal));
+    if (cur.high !== null) diff.append(diffLine('최상', cur.high, p.newHigh));
+    card.append(diff);
+
+    // 이유
+    card.append(el('p', 'p-reason', p.reason));
+
+    // 찬반
+    var votes = el('div', 'p-votes');
+    var my = normNick(state.nick);
+    var upNames = p.votes.up.map(function (v) { return v.nick; });
+    var downNames = p.votes.down.map(function (v) { return v.nick; });
+    var mineUp = !!my && upNames.some(function (n) { return normNick(n) === my; });
+    var mineDown = !!my && downNames.some(function (n) { return normNick(n) === my; });
+
+    var upBtn = el('button', 'vbtn up' + (mineUp ? ' is-mine' : ''));
+    upBtn.type = 'button'; upBtn.dataset.act = 'vote'; upBtn.dataset.value = 'up'; upBtn.dataset.id = p.id;
+    upBtn.setAttribute('aria-pressed', mineUp ? 'true' : 'false');
+    upBtn.title = '찬성 ' + upNames.length + '명' + (upNames.length ? (': ' + upNames.join(', ')) : '');
+    upBtn.append(document.createTextNode('👍 찬성 '), el('b', '', String(upNames.length)));
+
+    var downBtn = el('button', 'vbtn down' + (mineDown ? ' is-mine' : ''));
+    downBtn.type = 'button'; downBtn.dataset.act = 'vote'; downBtn.dataset.value = 'down'; downBtn.dataset.id = p.id;
+    downBtn.setAttribute('aria-pressed', mineDown ? 'true' : 'false');
+    downBtn.title = '반대 ' + downNames.length + '명' + (downNames.length ? (': ' + downNames.join(', ')) : '');
+    downBtn.append(document.createTextNode('👎 반대 '), el('b', '', String(downNames.length)));
+
+    votes.append(upBtn, downBtn);
+
+    var total = upNames.length + downNames.length;
+    if (total > 0) {
+      var openV = state.votersOpen.has(p.id);
+      var vt = el('button', 'voters-toggle', (openV ? '▴ ' : '▾ ') + '투표자 ' + total + '명');
+      vt.type = 'button'; vt.dataset.act = 'voters'; vt.dataset.id = p.id;
+      vt.setAttribute('aria-expanded', openV ? 'true' : 'false');
+      votes.append(vt);
+      if (openV) {
+        var parts = [];
+        if (upNames.length) parts.push('찬성 — ' + upNames.join(', '));
+        if (downNames.length) parts.push('반대 — ' + downNames.join(', '));
+        votes.append(el('div', 'voters', parts.join(' · ')));
+      }
+    } else {
+      votes.append(el('span', 'no-votes', '아직 투표가 없어요'));
+    }
+    card.append(votes);
+
+    // 의견
+    var cbox = el('div', 'p-comments');
+    if (p.comments.length) {
+      cbox.append(el('div', 'cmt-head', '의견 ' + p.comments.length));
+      p.comments.forEach(function (c) {
+        var row = el('div', 'cmt');
+        row.append(el('b', '', c.nick));
+        var ct = el('time', '', fmtShort(c.ts));
+        ct.title = fmtFull(c.ts);
+        row.append(ct);
+        row.append(document.createTextNode(c.text));
+        if (my && normNick(c.nick) === my || state.isAdmin) {
+          var db = el('button', 'cmt-del', '삭제');
+          db.type = 'button'; db.dataset.act = 'cmt-del'; db.dataset.id = p.id; db.dataset.cid = c.id;
+          row.append(db);
+        }
+        cbox.append(row);
+      });
+    }
+    var cform = el('form', 'cmt-form');
+    cform.dataset.form = 'comment'; cform.dataset.id = p.id; cform.noValidate = true;
+    var cin = el('input', 'inp cmt-input');
+    cin.type = 'text'; cin.name = 'text'; cin.maxLength = 200; cin.autocomplete = 'off';
+    cin.placeholder = '한 줄 의견 남기기 (예: 이 정도면 납득돼요)';
+    cin.setAttribute('aria-label', p.itemName + ' 제안에 의견 남기기');
+    cin.value = state.drafts[p.id] || '';
+    var cbtn = el('button', 'btn mini', '등록'); cbtn.type = 'submit';
+    cform.append(cin, cbtn);
+    cbox.append(cform);
+    card.append(cbox);
+
+    // 발밑: 확정(관리자 전용) · 삭제(작성자 본인 또는 관리자)
+    var foot = el('div', 'p-foot');
+    var confirmed = p.status === 'confirmed';
+    if (state.isAdmin) {
+      var sb = el('button', 'btn-confirm' + (confirmed ? ' is-confirmed' : ''), confirmed ? '↩ 토의중으로' : '✓ 확정으로 표시');
+      sb.type = 'button'; sb.dataset.act = 'status'; sb.dataset.id = p.id;
+      foot.append(sb);
+    }
+    if (confirmed && (p.statusBy || p.statusAt)) {
+      var note = '✓ 확정';
+      if (p.statusBy) note += ' · ' + p.statusBy;
+      if (p.statusAt) { var t = Date.parse(p.statusAt); if (isFinite(t)) note += ' · ' + fmtShort(t); }
+      foot.append(el('span', 'status-note', note));
+    }
+    if (state.isAdmin || (my && my === normNick(p.author))) {
+      var del = el('button', 'btn-del', '삭제');
+      del.type = 'button'; del.dataset.act = 'del'; del.dataset.id = p.id;
+      foot.append(del);
+    }
+    if (foot.childNodes.length) card.append(foot);
+    return card;
+  }
+
+  function buildProposeForm(item) {
+    var draft = state.formDraft[item.name] || { normal: '', high: '', type: 'normal', reason: '' };
+    var type = draft.type === 'period' ? 'period' : 'normal';
+    var cur = currentFor(item, type);
+    var curN = currentFor(item, 'normal');
+    var pct = Number(state.rates[item.name] || 0);
+
+    var form = el('form', 'pform');
+    form.dataset.form = 'propose'; form.dataset.item = item.name; form.dataset.type = type;
+    form.noValidate = true;
+
+    var head = el('div', 'pform-head');
+    head.append(el('strong', 'pform-title', '✏️ ' + item.name + ' 수정 제안'));
+    head.append(el('span', 'pform-cur', '현재 일반 ' + fmt(curN.normal) + ' · 최상 ' + (curN.high === null ? '–' : fmt(curN.high)) + (pct > 0 ? (' · 기간 −' + pct + '% 적용 중') : '')));
+    form.append(head);
+
+    var grid = el('div', 'pform-grid');
+    function field(labelText, name, placeholder, value) {
+      var f = el('div', 'field');
+      var lab = el('label', '', labelText); lab.htmlFor = 'pf_' + name + '_' + Math.random().toString(36).slice(2, 6);
+      var inp = el('input', 'inp');
+      inp.id = lab.htmlFor; inp.type = 'text'; inp.name = name; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+      inp.placeholder = placeholder; inp.value = value || '';
+      f.append(lab, inp);
+      return f;
+    }
+    grid.append(field('제안 일반', 'normal', '현재 ' + fmt(cur.normal), draft.normal));
+    grid.append(field('제안 최상', 'high', cur.high === null ? '없음' : ('현재 ' + fmt(cur.high)), draft.high));
+    form.append(grid);
+
+    var seg = el('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '구분');
+    [['normal', '기본값 수정'], ['period', '기간 시세 수정']].forEach(function (pair) {
+      var b = el('button', '', pair[1]);
+      b.type = 'button'; b.dataset.act = 'pform-type'; b.dataset.type = pair[0];
+      var on = pair[0] === type;
+      if (on) b.classList.add('is-on');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      seg.append(b);
+    });
+    form.append(seg);
+    form.append(el('p', 'pform-hint', typeHint(item, type)));
+
+    var rf = el('div', 'field');
+    var rlab = el('label', '', '한 줄 이유'); rlab.htmlFor = 'pf_reason_' + Math.random().toString(36).slice(2, 6);
+    var rin = el('input', 'inp');
+    rin.id = rlab.htmlFor; rin.type = 'text'; rin.name = 'reason'; rin.maxLength = 240; rin.autocomplete = 'off';
+    rin.placeholder = '예: 재료 대비 가공 원가가 맞지 않아요';
+    rin.value = draft.reason || '';
+    rf.append(rlab, rin);
+    form.append(rf);
+
+    var foot = el('div', 'pform-foot');
+    foot.append(el('span', 'tip', '빈칸으로 두면 그대로 유지'));
+    var cancel = el('button', 'btn line small', '취소'); cancel.type = 'button'; cancel.dataset.act = 'pform-cancel';
+    var sub = el('button', 'btn solid small', '제안 등록'); sub.type = 'submit';
+    foot.append(cancel, sub);
+    form.append(foot);
+    return form;
+  }
+
+  function replaceCard(id) {
+    var p = state.proposals.find(function (x) { return x.id === id; });
+    if (!p) { renderList(); return; }
+    var node = listEl.querySelector('.proposal[data-id="' + id + '"]');
+    var item = state.itemByName.get(p.itemName);
+    if (!node || !item) { renderList(); return; }
+    node.replaceWith(buildProposalEl(p, item));
+  }
+
+  // ── 상태 갱신 ─────────────────────────────────────────────
+  function updateProposalInState(p) {
+    var i = state.proposals.findIndex(function (x) { return x.id === p.id; });
+    if (i >= 0) state.proposals[i] = p; else state.proposals.unshift(p);
+    rebuildIndex();
+    updateStats();
+  }
+
+  // ── 닉네임 ────────────────────────────────────────────────
+  function setNick(v, persist) {
+    state.nick = String(v || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (persist) {
+      try { if (state.nick) localStorage.setItem(NICK_KEY, state.nick); else localStorage.removeItem(NICK_KEY); } catch (e) {}
+    }
+    $('#nickState').textContent = state.nick ? '✓ 저장됨' : '';
+  }
+  function loadNick() {
+    var v = '';
+    try { v = localStorage.getItem(NICK_KEY) || ''; } catch (e) {}
+    if (v) nickInput.value = v;
+    setNick(v, false);
+  }
+  function requireNick() {
+    if (state.nick) return true;
+    toast('먼저 상단에 내 닉네임을 입력해 주세요.');
+    try { nickInput.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    nickInput.focus({ preventScroll: true });
+    return false;
+  }
+
+  // ── 동작 ──────────────────────────────────────────────────
+  function toggleForm(name) {
+    if (state.openForm === name) { state.openForm = null; renderList(); return; }
+    state.openForm = name;
+    renderList();
+    requestAnimationFrame(function () {
+      var f = listEl.querySelector('.pform');
+      if (!f) return;
+      try { f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+      if (f.elements.normal) f.elements.normal.focus({ preventScroll: true });
+    });
+  }
+
+  function setFormType(form, type) {
+    if (!form) return;
+    type = type === 'period' ? 'period' : 'normal';
+    form.dataset.type = type;
+    var itemName = form.dataset.item;
+    var item = state.itemByName.get(itemName);
+    if (!state.formDraft[itemName]) state.formDraft[itemName] = { normal: '', high: '', type: 'normal', reason: '' };
+    state.formDraft[itemName].type = type;
+    Array.prototype.forEach.call(form.querySelectorAll('[data-act="pform-type"]'), function (b) {
+      var on = b.dataset.type === type;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (!item) return;
+    var cur = currentFor(item, type);
+    if (form.elements.normal) form.elements.normal.placeholder = '현재 ' + fmt(cur.normal);
+    if (form.elements.high) form.elements.high.placeholder = cur.high === null ? '없음' : ('현재 ' + fmt(cur.high));
+    var hint = form.querySelector('.pform-hint');
+    if (hint) hint.textContent = typeHint(item, type);
+  }
+
+  function doVote(btn) {
+    if (!requireNick()) return;
+    if (btn.disabled) return;
+    var id = btn.dataset.id, value = btn.dataset.value;
+    btn.disabled = true;
+    api('PATCH', { id: id, action: 'vote', nick: state.nick, value: value }).then(function (d) {
+      btn.disabled = false;
+      if (!d.ok) { toast(d.error || '투표하지 못했어요.'); return; }
+      var p = d.proposal;
+      updateProposalInState(p);
+      replaceCard(id);
+      var my = normNick(state.nick);
+      var arr = value === 'up' ? p.votes.up : p.votes.down;
+      var mine = arr.some(function (v) { return normNick(v.nick) === my; });
+      if (mine) toast(value === 'up' ? '👍 찬성에 투표했어요.' : '👎 반대에 투표했어요.');
+      else toast(value === 'up' ? '찬성 투표를 취소했어요.' : '반대 투표를 취소했어요.');
+    });
+  }
+
+  function doStatus(btn) {
+    if (!state.isAdmin) { toast('확정 표시는 관리자만 바꿀 수 있어요.'); return; }
+    var p = state.proposals.find(function (x) { return x.id === btn.dataset.id; });
+    if (!p || btn.disabled) return;
+    var next = p.status === 'confirmed' ? 'open' : 'confirmed';
+    btn.disabled = true;
+    api('PATCH', { id: p.id, action: 'status', nick: state.nick, status: next }).then(function (d) {
+      if (!d.ok) {
+        if ((d.error || '').indexOf('관리자만') !== -1) { state.adminPw = ''; state.isAdmin = false; updateAdminBtn(); renderList(); }
+        else btn.disabled = false;
+        toast(d.error || '상태를 바꾸지 못했어요.');
+        return;
+      }
+      updateProposalInState(d.proposal);
+      if (state.tab === 'done' || state.tab === 'has') renderList(); else replaceCard(p.id);
+      toast(next === 'confirmed' ? '✓ 확정으로 표시했어요.' : '토의중으로 되돌렸어요.');
+    });
+  }
+
+  function doDelete(id) {
+    if (!state.isAdmin && !requireNick()) return;
+    var p = state.proposals.find(function (x) { return x.id === id; });
+    if (!p) return;
+    if (!window.confirm("'" + p.itemName + "' 제안을 삭제할까요?\n투표와 의견도 함께 사라져요.")) return;
+    api('DELETE', { id: id, nick: state.nick }).then(function (d) {
+      if (!d.ok) { toast(d.error || '삭제하지 못했어요.'); return; }
+      state.proposals = state.proposals.filter(function (x) { return x.id !== id; });
+      delete state.drafts[id];
+      state.votersOpen.delete(id);
+      rebuildIndex(); updateStats(); renderList();
+      toast('제안을 삭제했어요.');
+    });
+  }
+
+  function doDeleteComment(id, cid) {
+    if (!state.isAdmin && !requireNick()) return;
+    api('PATCH', { id: id, action: 'deleteComment', nick: state.nick, commentId: cid }).then(function (d) {
+      if (!d.ok) { toast(d.error || '의견을 삭제하지 못했어요.'); return; }
+      updateProposalInState(d.proposal);
+      replaceCard(id);
+      toast('의견을 삭제했어요.');
+    });
+  }
+
+  function submitPropose(form) {
+    if (!requireNick()) return;
+    var itemName = form.dataset.item;
+    var type = form.dataset.type === 'period' ? 'period' : 'normal';
+    var nRaw = String(form.elements.normal.value || '').trim().replace(/,/g, '');
+    var hRaw = String(form.elements.high.value || '').trim().replace(/,/g, '');
+    var reason = String(form.elements.reason.value || '').trim();
+    var nVal = nRaw === '' ? null : Number(nRaw);
+    var hVal = hRaw === '' ? null : Number(hRaw);
+    if (nVal !== null && !isFinite(nVal)) { toast('제안 일반 시세는 숫자로 입력해 주세요.'); form.elements.normal.focus(); return; }
+    if (hVal !== null && !isFinite(hVal)) { toast('제안 최상 시세는 숫자로 입력해 주세요.'); form.elements.high.focus(); return; }
+    if (nVal === null && hVal === null) { toast('제안할 일반 또는 최상 시세를 하나 이상 입력해 주세요.'); form.elements.normal.focus(); return; }
+    if (!reason) { toast('한 줄 이유를 입력해 주세요.'); form.elements.reason.focus(); return; }
+    var sb = form.querySelector('button[type="submit"]');
+    if (sb) { sb.disabled = true; sb.textContent = '등록 중…'; }
+    api('POST', { action: 'create', itemName: itemName, author: state.nick, type: type, newNormal: nVal, newHigh: hVal, reason: reason }).then(function (d) {
+      if (!d.ok) {
+        if (sb) { sb.disabled = false; sb.textContent = '제안 등록'; }
+        toast(d.error || '제안을 등록하지 못했어요.');
+        return;
+      }
+      state.openForm = null;
+      delete state.formDraft[itemName];
+      state.proposals.unshift(d.proposal);
+      rebuildIndex(); updateStats(); renderList();
+      toast('제안을 등록했어요.');
+      var card = listEl.querySelector('.proposal[data-id="' + d.proposal.id + '"]');
+      if (card) {
+        card.classList.add('is-new');
+        try { card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+        setTimeout(function () { card.classList.remove('is-new'); }, 1800);
+      }
+    });
+  }
+
+  function submitComment(form) {
+    if (!requireNick()) return;
+    var id = form.dataset.id;
+    var input = form.querySelector('input[name="text"]');
+    var text = String(input.value || '').trim();
+    if (!text) { toast('의견 내용을 입력해 주세요.'); input.focus(); return; }
+    var sb = form.querySelector('button[type="submit"]');
+    if (sb) sb.disabled = true;
+    api('PATCH', { id: id, action: 'comment', nick: state.nick, text: text }).then(function (d) {
+      if (sb) sb.disabled = false;
+      if (!d.ok) { toast(d.error || '의견을 등록하지 못했어요.'); return; }
+      delete state.drafts[id];
+      updateProposalInState(d.proposal);
+      replaceCard(id);
+    });
+  }
+
+  // ── 이벤트 위임 ───────────────────────────────────────────
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn || !listEl.contains(btn)) return;
+    var act = btn.dataset.act;
+    if (act === 'propose-toggle') { toggleForm(btn.dataset.item); return; }
+    if (act === 'pform-cancel') { state.openForm = null; renderList(); return; }
+    if (act === 'pform-type') { setFormType(btn.closest('form'), btn.dataset.type); return; }
+    if (act === 'vote') { doVote(btn); return; }
+    if (act === 'voters') {
+      var id = btn.dataset.id;
+      if (state.votersOpen.has(id)) state.votersOpen.delete(id); else state.votersOpen.add(id);
+      replaceCard(id);
+      return;
+    }
+    if (act === 'status') { doStatus(btn); return; }
+    if (act === 'del') { doDelete(btn.dataset.id); return; }
+    if (act === 'cmt-del') { doDeleteComment(btn.dataset.id, btn.dataset.cid); return; }
+  });
+
+  listEl.addEventListener('submit', function (e) {
+    var form = e.target.closest ? e.target.closest('form') : null;
+    if (!form) return;
+    e.preventDefault();
+    if (form.dataset.form === 'propose') submitPropose(form);
+    else if (form.dataset.form === 'comment') submitComment(form);
+  });
+
+  listEl.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.matches) return;
+    if (t.matches('.pform input')) {
+      var form = t.closest('form');
+      var itemName = form.dataset.item;
+      var d = state.formDraft[itemName] || (state.formDraft[itemName] = { normal: '', high: '', type: 'normal', reason: '' });
+      d[t.name] = t.value;
+      d.type = form.dataset.type === 'period' ? 'period' : 'normal';
+    } else if (t.matches('.cmt-input')) {
+      var cf = t.closest('form');
+      if (cf) state.drafts[cf.dataset.id] = t.value;
+    }
+  });
+
+  // ── 내보내기 ──────────────────────────────────────────────
+  function proposalLine(p) {
+    var item = state.itemByName.get(p.itemName);
+    if (!item) item = { name: p.itemName, normal: p.curNormal, high: p.curHigh };
+    var cur = currentFor(item, p.type);
+    var nChanged = p.newNormal !== null && p.newNormal !== undefined && !same(p.newNormal, cur.normal);
+    var hChanged = p.newHigh !== null && p.newHigh !== undefined && cur.high !== null && !same(p.newHigh, cur.high);
+    var nPart = nChanged ? ('일반 ' + fmt(cur.normal) + '→' + fmt(p.newNormal)) : ('일반 ' + fmt(cur.normal) + ' 유지');
+    var hPart = cur.high === null ? '' : (hChanged ? ('최상 ' + fmt(cur.high) + '→' + fmt(p.newHigh)) : ('최상 ' + fmt(cur.high) + ' 유지'));
+    var parts = [nPart, hPart].filter(Boolean).join(' / ');
+    var label = p.type === 'period' ? (p.itemName + ' · 기간 시세') : p.itemName;
+    var st = p.status === 'confirmed' ? ' · 확정' : '';
+    return '[' + label + '] ' + parts + ' (찬성 ' + p.votes.up.length + ' · 반대 ' + p.votes.down.length + st + ') - ' + p.reason;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.append(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyChanges() {
+    var lines = [];
+    state.items.forEach(function (item) {
+      var arr = (state.byItem.get(item.name) || []).slice().sort(function (a, b) { return a.ts - b.ts; });
+      arr.forEach(function (p) { lines.push(proposalLine(p)); });
+    });
+    if (!lines.length) { toast('복사할 제안이 없어요.'); return; }
+    var text = '📋 마이홈 시세 수정안 · ' + fmtFull(Date.now()) + '\n\n' + lines.join('\n');
+    copyText(text).then(function (ok) {
+      toast(ok ? ('변경안 ' + lines.length + '건을 복사했어요.') : '복사하지 못했어요. 브라우저 권한을 확인해 주세요.');
+    });
+  }
+
+  function csvCell(v) {
+    var s = (v === null || v === undefined) ? '' : String(v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadCsv() {
+    var rows = [];
+    rows.push(['품목', '분류', '구분', '현재 일반', '현재 최상', '제안 일반', '제안 최상', '찬성', '반대', '상태', '제안자', '제안 시각', '이유', '의견 수']);
+    state.items.forEach(function (item) {
+      var arr = (state.byItem.get(item.name) || []).slice().sort(function (a, b) { return a.ts - b.ts; });
+      arr.forEach(function (p) {
+        var cur = currentFor(item, p.type);
+        rows.push([
+          p.itemName, item.category || '', p.type === 'period' ? '기간 시세 수정' : '기본값 수정',
+          fmt(cur.normal), cur.high === null ? '' : fmt(cur.high),
+          (p.newNormal === null || p.newNormal === undefined) ? '유지' : fmt(p.newNormal),
+          (p.newHigh === null || p.newHigh === undefined) ? '유지' : fmt(p.newHigh),
+          p.votes.up.length, p.votes.down.length,
+          p.status === 'confirmed' ? '확정' : '토의중',
+          p.author, fmtFull(p.ts), p.reason, p.comments.length
+        ]);
+      });
+    });
+    if (rows.length === 1) { toast('내보낼 제안이 없어요.'); return; }
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var kp = kst(Date.now());
+    var stamp = '' + kp.y + pad2(kp.m) + pad2(kp.d);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '마이홈-시세수정제안-' + stamp + '.csv';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast('CSV ' + (rows.length - 1) + '건을 내려받았어요.');
+  }
+
+  // ── 폴링 ─────────────────────────────────────────────────
+  var pollBusy = false;
+  function poll(force) {
+    if (pollBusy || document.hidden || !state.ready) return;
+    if (!force) {
+      if (state.openForm) return;
+      var ae = document.activeElement;
+      if (ae && listEl.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+    }
+    pollBusy = true;
+    api('GET').then(function (d) {
+      pollBusy = false;
+      if (!d.ok) return;
+      state.proposals = Array.isArray(d.proposals) ? d.proposals : [];
+      state.apiOk = true;
+      state.lastSync = Date.now();
+      syncAdmin(d.admin === true);
+      rebuildIndex();
+      updateStats();
+      renderNotice();
+      renderList();
+    });
+  }
+
+  function boot() {
+    noticeEl.hidden = true;
+    return loadCatalog().catch(function () {}).then(function () {
+      return fetchProposals().catch(function () { state.apiOk = false; });
+    }).then(function () {
+      state.ready = true;
+      updateStats();
+      renderList();
+      renderNotice();
+    });
+  }
+
+  // ── 바깥 컨트롤 ───────────────────────────────────────────
+  var rerenderForNick = debounce(function () { if (state.ready) renderList(); }, 300);
+  nickInput.addEventListener('input', function () {
+    setNick(nickInput.value, true);
+    rerenderForNick();
+  });
+  nickInput.addEventListener('blur', function () {
+    setNick(nickInput.value, true);
+    rerenderForNick();
+  });
+  nickInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nickInput.blur(); } });
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { state.tab = t.dataset.tab; renderList(); });
+  });
+  $('#q').addEventListener('input', debounce(function (e) { state.q = e.target.value; renderList(); }, 120));
+  $('#cat').addEventListener('change', function (e) { state.cat = e.target.value; renderList(); });
+  $('#copyBtn').addEventListener('click', copyChanges);
+  $('#csvBtn').addEventListener('click', downloadCsv);
+  $('#adminBtn').addEventListener('click', function () { if (state.isAdmin) adminLogout(); else adminOpenBar(); });
+  $('#adminOk').addEventListener('click', adminLogin);
+  $('#adminCancel').addEventListener('click', adminCloseBar);
+  $('#adminPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); adminLogin(); } });
+  $('#refreshBtn').addEventListener('click', function () {
+    var b = $('#refreshBtn');
+    b.classList.add('spin');
+    Promise.resolve().then(function () {
+      return loadCatalog().catch(function () {});
+    }).then(function () {
+      return fetchProposals().catch(function () { state.apiOk = false; });
+    }).then(function () {
+      updateStats(); renderList(); renderNotice();
+      b.classList.remove('spin');
+      toast(state.apiOk ? '새로고침했어요.' : '불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(false); });
+
+  // ── 시작 ─────────────────────────────────────────────────
+  loadNick();
+  updateAdminBtn();
+  boot();
+  setInterval(function () { poll(false); }, 20000);
+})();
+</script>
+</body>
+</html>
