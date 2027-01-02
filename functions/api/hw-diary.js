@@ -19,7 +19,7 @@
 // GET    /api/hw-diary?scope=guestbook&category=guestbook&limit=50
 //        → 200 { ok:true, category, total, count, items:[{ id, nickname, message, category, created, ts }] }
 // POST   /api/hw-diary?scope=guestbook           body { nickname, message, category? } → 201 { ok:true, item }
-//        · category ∈ guestbook(기본 · 💌 방명록) | guild_seek(🏰 협회구해요) | member_seek(🙋 협회원구해요) | friend_seek(🤝 맞친구해요)
+//        · category ∈ guestbook(기본 · 💌 방명록) | guild_seek(🏰 협회구해요) | member_seek(🙋 협회원구해요) | friend_seek(🤝 맞친구해요) | bobcha_list(🍱 밥차리스트)
 //        · category 가 없거나 예전에 저장된 글(필드 없음)은 guestbook 으로 취급한다.
 //        · plain text 로만 저장, 화면은 textContent 로만 렌더(XSS 방어). 줄바꿈(\n)은 그대로 보존한다.
 //        · 분당 요청 제한 · 같은 내용 중복 차단 · 게시판별 보관 상한 300건
@@ -59,7 +59,7 @@
 //   myhome:hwdiary:items:<type>     AES-256-GCM 암호문 enc:v1:<iv>:<ciphertext> (JSON 배열)
 //   myhome:hwdiary:photo:<id>       AES-256-GCM 암호문 (사진 dataURL JSON)
 //   myhome:hwdiary:guestbook:ids    방명록(guestbook) 최신순 ID 목록 (LPUSH → index 0 이 가장 최신)
-//   myhome:hwdiary:guestbook:ids:<category>  구인 게시판(guild_seek·member_seek·friend_seek) 최신순 ID 목록
+//   myhome:hwdiary:guestbook:ids:<category>  게시판(guild_seek·member_seek·friend_seek·bobcha_list) 최신순 ID 목록
 //   myhome:hwdiary:guestbook:item:<id>  방명록·게시판 글 JSON { id, nickname, message, category, created, ts } (공개 글)
 //   myhome:hwdiary:guestbook:rl:<ipHash> 방명록·게시판 작성 요청 제한 카운터 (원본 IP 미저장 · 게시판 공통)
 //
@@ -85,7 +85,7 @@ const GUEST_IDS_KEY = "myhome:hwdiary:guestbook:ids";
 const GUEST_ITEM_PREFIX = "myhome:hwdiary:guestbook:item:";
 const GUEST_RATE_PREFIX = "myhome:hwdiary:guestbook:rl:";
 const GUEST_CAT_DEFAULT = "guestbook";
-const GUEST_CATS = ["guestbook", "guild_seek", "member_seek", "friend_seek"];
+const GUEST_CATS = ["guestbook", "guild_seek", "member_seek", "friend_seek", "bobcha_list"];
 const LIKES_KEY = "myhome:hwdiary:likes";
 const LIKE_RATE_PREFIX = "myhome:hwdiary:like:rl:";
 const LIKE_RATE_WINDOW_MS = 60 * 1000;

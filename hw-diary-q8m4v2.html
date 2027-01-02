@@ -417,7 +417,7 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .guest-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--text); }
 .guest-count { font-weight: 700; color: var(--text-soft); font-size: 11px; }
 #guestNick, #guestMsg { margin: 0; }
-#guestMsg { resize: vertical; min-height: 64px; }
+#guestMsg { resize: vertical; min-height: calc(2 * 1.6em + 22px); }
 #guestFormMsg { margin: 0; min-height: 0; }
 .guest-form .btn.primary { width: 100%; }
 .guest-admin-hint { margin: 0 0 8px; color: var(--text); font-weight: 700; }
@@ -434,8 +434,9 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 #guestStatus { margin: 6px 0 0; min-height: 0; }
 
 
-/* ── 🤝🏰🙋 문 앞 3칸 게시판 버튼 (맞친구해요 · 협회구해요 · 협회원구해요) ── */
-.front-boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+/* ── 🤝🏰🙋🍱 문 앞 4칸 게시판 버튼 (맞친구해요 · 협회구해요 · 협회원구해요 · 밥차리스트) ── */
+.front-boards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (max-width: 520px) { .front-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .front-board { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; min-width: 0; padding: 8px 4px 7px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg2); color: var(--text); font-weight: 800; line-height: 1.25; box-shadow: 0 2px 0 color-mix(in srgb, var(--border) 55%, transparent); }
 .front-board:hover { background: var(--line); }
 .front-board:active { transform: translateY(1px); }
@@ -444,9 +445,9 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .front-board .fb-badge { position: absolute; top: 5px; right: 5px; display: inline-flex; align-items: center; justify-content: center; min-width: 1.4em; padding: 0 5px; border-radius: 999px; background: var(--line); color: var(--text-soft); font-size: 10px; font-weight: 800; line-height: 1.55; }
 .front-board .fb-badge.has { background: var(--accent); color: var(--on-accent); }
 
-/* ── 🤝🏰🙋 게시판 전용 모달 (방명록 모달 스타일 재사용) ── */
+/* ── 🤝🏰🙋🍱 게시판 전용 모달 (방명록 모달 스타일 재사용) ── */
 #boardNick, #boardMsg { margin: 0; }
-#boardMsg { resize: vertical; min-height: 64px; }
+#boardMsg { resize: vertical; min-height: calc(2 * 1.6em + 22px); }
 #boardFormMsg { margin: 0; min-height: 0; }
 .board-card .guest-list { max-height: 42dvh; }
 
@@ -769,7 +770,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
 .guest-card > #guestStatus, .guest-card > #boardStatus { margin-top: 8px; }
 @media (max-width: 559px) {
   .guest-card .guest-form { padding: 9px 10px; gap: 4px; }
-  .guest-card #guestMsg, .guest-card #boardMsg { min-height: 56px; }
+  .guest-card #guestMsg, .guest-card #boardMsg { min-height: calc(2 * 1.6em + 20px); }
 }
 @media (min-width: 560px) {
   .guest-card { width: min(100%, 720px); padding: 18px 18px 16px; }
@@ -831,7 +832,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           <span class="fa-label">환영에게<br>문의하기</span>
         </a>
       </div>
-      <!-- 🤝🏰🙋 문 앞 3칸 게시판: 맞친구해요 → 협회구해요 → 협회원구해요 -->
+      <!-- 🤝🏰🙋🍱 문 앞 4칸 게시판: 맞친구해요 → 협회구해요 → 협회원구해요 → 밥차리스트 -->
       <div class="front-boards" role="group" aria-label="구인·모집 게시판">
         <button type="button" class="front-board" data-act="board-open" data-cat="friend_seek" aria-label="맞친구해요 게시판 열기">
           <span class="fb-ic" aria-hidden="true">🤝</span>
@@ -847,6 +848,11 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           <span class="fb-ic" aria-hidden="true">🙋</span>
           <span class="fb-label">협회원구해요</span>
           <span class="fb-badge" id="frontBoardBadge-member_seek" title="협회원구해요 글 수">0</span>
+        </button>
+        <button type="button" class="front-board" data-act="board-open" data-cat="bobcha_list" aria-label="밥차리스트 게시판 열기">
+          <span class="fb-ic" aria-hidden="true">🍱</span>
+          <span class="fb-label">밥차리스트</span>
+          <span class="fb-badge" id="frontBoardBadge-bobcha_list" title="밥차리스트 글 수">0</span>
         </button>
       </div>
       <button type="button" class="door-btn" id="openDoorBtn">🔐 다이어리 문 열기</button>
@@ -880,6 +886,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
         <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-friend_seek" data-tb="friend" data-act="board-open" data-cat="friend_seek" aria-label="맞친구해요 게시판" title="맞친구해요">🤝<span class="tb-badge" id="innerBoardBadge-friend_seek" title="맞친구해요 글 수">0</span></button>
         <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-member_seek" data-tb="member" data-act="board-open" data-cat="member_seek" aria-label="협회원구해요 게시판" title="협회원구해요">🙋<span class="tb-badge" id="innerBoardBadge-member_seek" title="협회원구해요 글 수">0</span></button>
         <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-guild_seek" data-tb="guild" data-act="board-open" data-cat="guild_seek" aria-label="협회구해요 게시판" title="협회구해요">🏰<span class="tb-badge" id="innerBoardBadge-guild_seek" title="협회구해요 글 수">0</span></button>
+        <button type="button" class="icon-btn head-ic head-board" id="innerBoardBtn-bobcha_list" data-tb="bobcha" data-act="board-open" data-cat="bobcha_list" aria-label="밥차리스트 게시판" title="밥차리스트">🍱<span class="tb-badge" id="innerBoardBadge-bobcha_list" title="밥차리스트 글 수">0</span></button>
         <button type="button" class="icon-btn head-ic head-nyangsi" data-tb="inquiry" data-act="inquiry-open" aria-label="냥시에게 문의하기" title="냥시에게 문의하기"><img class="nyangsi-icon sm" src="assets/hw-nyangsi-icon.webp" alt="" aria-hidden="true" draggable="false"></button>
         <button type="button" class="dark-btn tb-dark" id="innerDark" data-tb="dark" data-act="dark" aria-label="다크모드 / 라이트모드 전환" title="다크모드 / 라이트모드">🌙</button>
         <button type="button" class="lock-btn tb-lock" id="lockBtn" data-tb="lock" data-act="lock" aria-label="문 닫기" title="문 닫기">🔒</button>
@@ -935,7 +942,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           <label class="guest-label" for="guestNick">닉네임</label>
           <input class="inp" id="guestNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
           <label class="guest-label" for="guestMsg"><span>방명록 내용</span><span class="guest-count" id="guestMsgCount">0/200</span></label>
-          <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder="방문 인사를 남겨 주세요 (줄바꿈 가능 · 최대 200자)"></textarea>
+          <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder="방문 인사를 남겨주세요&#10;(200자 이내 · 줄바꿈 가능)"></textarea>
           <p class="modal-err" id="guestFormMsg" hidden></p>
           <button type="submit" class="btn primary" id="guestSubmit">💌 남기기</button>
         </form>
@@ -950,7 +957,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   </div>
 </div>
 
-<!-- ── 🤝🏰🙋 구인·모집 게시판 전용 모달 (맞친구해요 · 협회구해요 · 협회원구해요) ── -->
+<!-- ── 🤝🏰🙋🍱 게시판 전용 모달 (맞친구해요 · 협회구해요 · 협회원구해요 · 밥차리스트) ── -->
 <div class="modal-backdrop" id="boardModal" hidden>
   <div class="modal-card left guest-card board-card" role="dialog" aria-modal="true" aria-labelledby="boardTitle">
     <div class="guest-head">
@@ -3250,13 +3257,15 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     } catch (e) { setGuestText('guestStatus', '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
   }
 
-  /* ── 🤝🏰🙋 구인·모집 게시판 3칸 (맞친구해요 · 협회구해요 · 협회원구해요) ──
+  /* ── 🤝🏰🙋🍱 게시판 4칸 (맞친구해요 · 협회구해요 · 협회원구해요 · 밥차리스트) ──
      같은 /api/hw-diary?scope=guestbook 에 category 로 저장한다 (줄바꿈 보존 · 화면은 textContent 로만 렌더).
-     문 앞의 3칸 버튼을 누르면 방명록을 거치지 않고 이 게시판 전용 모달이 바로 열린다. */
+     문 앞의 4칸 버튼을 누르면 방명록을 거치지 않고 이 게시판 전용 모달이 바로 열린다.
+     각 칸 placeholder 는 「첫 줄 핵심 안내 + 둘째 줄 (괄호 설명)」 2줄로 고정 — 모바일 360px 입력칸 폭에서도 줄이 중간에 꺾이지 않는 길이. */
   const GB_BOARDS = [
-    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '예) 매일 밤 접속해요, 같이 교환하실 맞친구 구해요 ♡' },
-    { key: 'guild_seek', emoji: '🏰', label: '협회구해요', desc: '들어가고 싶은 협회를 찾고 있어요! 함께할 협회를 구하는 글을 남겨 주세요.', ph: '예) 조용한 힐링 협회 구해요! 조건: 자주 접속하는 분 ♡' },
-    { key: 'member_seek', emoji: '🙋', label: '협회원구해요', desc: '협회원을 모집하고 있어요! 우리 협회에 함께할 분들을 불러 주세요.', ph: '예) 신생 협회원 모집해요! 매일 출석·교환 좋아하는 분 환영 ♡' },
+    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '함께 게임할 맞친구 구해요 ♡\n(예: 접속 시간·하고 싶은 것)' },
+    { key: 'guild_seek', emoji: '🏰', label: '협회구해요', desc: '들어가고 싶은 협회를 찾고 있어요! 함께할 협회를 구하는 글을 남겨 주세요.', ph: '함께할 협회를 찾고 있어요 ♡\n(예: 원하는 협회 분위기·조건)' },
+    { key: 'member_seek', emoji: '🙋', label: '협회원구해요', desc: '협회원을 모집하고 있어요! 우리 협회에 함께할 분들을 불러 주세요.', ph: '함께할 협회원을 모집해요 ♡\n(예: 협회 이름·활동 시간)' },
+    { key: 'bobcha_list', emoji: '🍱', label: '밥차리스트', desc: '밥차리스트를 적어 두는 곳이에요! 자유롭게 한 줄 남겨 주세요.', ph: '밥차리스트에 한 줄 남겨 주세요 ♡\n(메뉴·시간 등 자유롭게)' },
   ];
   const GB_CFG = {}; GB_BOARDS.forEach((c) => { GB_CFG[c.key] = c; });
   const GB = {}; GB_BOARDS.forEach((c) => { GB[c.key] = { items: [], total: 0, loading: false, sending: false }; });
