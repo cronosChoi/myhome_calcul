@@ -170,15 +170,16 @@ html[data-theme="dark"] .lock-btn{background:var(--accent);color:var(--on-accent
 .cal-dow span:first-child{color:var(--expense);}
 .cal-dow span:last-child{color:#5B8DEF;}
 html[data-theme="dark"] .cal-dow span:last-child{color:#8FB2F7;}
-.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--text);font-size:calc(13px * var(--fs,1));font-weight:600;padding:2px 0;}
+.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-height:46px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--text);font-size:calc(13px * var(--fs,1));font-weight:600;line-height:1;padding:4px 0 2px;}
 .cal-cell.empty{pointer-events:none;}
+.cal-num{display:flex;align-items:center;justify-content:center;height:calc(17px * var(--fs,1));line-height:1;flex:0 0 auto;}
 .cal-cell.sun .cal-num{color:var(--expense);}
 .cal-cell.sat .cal-num{color:#5B8DEF;}
 .cal-cell.today{border-color:var(--accent);}
 .cal-cell.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 .cal-cell.sel .cal-num{color:var(--on-accent);}
 .cal-cell.sel .dot{border-color:var(--on-accent);}
-.cal-dots{display:flex;gap:2px;height:6px;align-items:center;}
+.cal-dots{display:flex;gap:2px;height:18px;min-height:18px;align-items:center;justify-content:center;flex:0 0 18px;flex-wrap:nowrap;}
 .dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
 .dot.di{background:var(--accent);}
 .dot.ph{background:#6FA8F5;}
@@ -605,7 +606,7 @@ html body input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; bor
 .icon-opt svg { width: 25px; height: 25px; display: block; }
 .icon-opt.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 26%, var(--card)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
 .icon-opt:active { transform: scale(.94); }
-.cal-dots { height: auto; min-height: 6px; gap: 2px; }
+.cal-dots { height: 18px; min-height: 18px; gap: 2px; }
 .cal-ic { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--card) 84%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent); overflow: hidden; }
 .cal-ic svg { width: 16px; height: 16px; display: block; }
 .cal-cell.sel .cal-ic { background: color-mix(in srgb, var(--card) 92%, transparent); }
