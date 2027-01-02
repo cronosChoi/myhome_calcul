@@ -209,7 +209,7 @@ body > main { padding-top: 16px !important; }
           </div>
           <p id="hwVisitStatus" class="hw-ext-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="hw-theme-hint">HEX 색상 코드를 직접 입력하거나 팔레트를 눌러 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색을 바꿔 보세요. 바꾼 색은 이 기기에 자동 저장돼요.</p>
+        <p class="hw-theme-hint">HEX 색상 코드를 직접 입력하거나, 색상 박스를 누르면 열리는 <b>RGB 컬러 피커</b>로 골라도 돼요. 아래 <b>파스텔 프리셋</b>을 누르면 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색이 한 번에 바뀌고 이 기기에 자동 저장돼요.</p>
         <div class="hw-color-grid">
           <label class="hw-color-row">
             <span>배경 색</span>
@@ -237,11 +237,22 @@ body > main { padding-top: 16px !important; }
             <input type="text" data-hw-hex="border" maxlength="7" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="외곽선 색 HEX 코드">
           </label>
         </div>
-        <div class="hw-presets" role="group" aria-label="파스텔 프리셋">
+        <div class="hw-presets" role="group" aria-label="파스텔 프리셋 15종">
           <button type="button" data-hw-preset="strawberry">🍓 몽글 딸기우유</button>
-          <button type="button" data-hw-preset="lavender">☁️ 라벤더 구름</button>
-          <button type="button" data-hw-preset="mint">🌿 민트 크림</button>
+          <button type="button" data-hw-preset="cherry">🍒 체리 밀크</button>
+          <button type="button" data-hw-preset="peach">🍑 피치 살구</button>
+          <button type="button" data-hw-preset="coral">🪸 코랄 블라썸</button>
           <button type="button" data-hw-preset="butter">🧈 버터 다이어리</button>
+          <button type="button" data-hw-preset="lemon">🍋 레몬 버터</button>
+          <button type="button" data-hw-preset="mint">🌿 민트 크림</button>
+          <button type="button" data-hw-preset="matcha">🍵 말차 라떼</button>
+          <button type="button" data-hw-preset="soda">🫧 소다 스카이</button>
+          <button type="button" data-hw-preset="navy">🌌 네이비 구름</button>
+          <button type="button" data-hw-preset="lavender">☁️ 라벤더 구름</button>
+          <button type="button" data-hw-preset="milktea">🧋 밀크티 브라운</button>
+          <button type="button" data-hw-preset="dusty">🪨 더스티 그레이</button>
+          <button type="button" data-hw-preset="charcoal">🖤 차콜 나잇</button>
+          <button type="button" data-hw-preset="cream">🤍 크림 화이트</button>
           <button type="button" data-hw-preset="reset" id="hwThemeReset">↺ 기본값으로 되돌리기</button>
         </div>
 
@@ -3969,9 +3980,20 @@ header button, header a { height: auto !important; }
   var KEYS = ['bg', 'card', 'text', 'accent', 'border'];
   var PRESETS = {
     strawberry: { bg: '#FDEBF0', card: '#FFFDF8', text: '#5B4A54', accent: '#F6A9BC', border: '#E8B7C6' },
-    lavender: { bg: '#EFEAFF', card: '#FFFDFB', text: '#544A6E', accent: '#B9A7F2', border: '#CFC3EE' },
+    cherry: { bg: '#FFE9EE', card: '#FFFDFD', text: '#5F3B47', accent: '#F08CA8', border: '#F0C2CF' },
+    peach: { bg: '#FFF0E4', card: '#FFFDF9', text: '#664636', accent: '#F7B588', border: '#EDCFB6' },
+    coral: { bg: '#FFECE8', card: '#FFFCFA', text: '#6A423E', accent: '#F4A198', border: '#EFC9C2' },
+    butter: { bg: '#FFF6DC', card: '#FFFDF5', text: '#5E4E36', accent: '#F3C969', border: '#E6D3A3' },
+    lemon: { bg: '#FFFBDD', card: '#FFFEF7', text: '#5F5632', accent: '#EFDD76', border: '#E4DBAA' },
     mint: { bg: '#E6F8EF', card: '#FFFEFA', text: '#3F5A50', accent: '#8FD9BE', border: '#B4E2D2' },
-    butter: { bg: '#FFF6DC', card: '#FFFDF5', text: '#5E4E36', accent: '#F3C969', border: '#E6D3A3' }
+    matcha: { bg: '#ECF4E4', card: '#FDFEF9', text: '#44543A', accent: '#A5C98D', border: '#C6DCB6' },
+    soda: { bg: '#E4F3FD', card: '#FCFEFF', text: '#39526A', accent: '#8CC9EF', border: '#B9DCF1' },
+    navy: { bg: '#E8EBF7', card: '#FBFCFE', text: '#3A4466', accent: '#8D9BD1', border: '#C1C9E5' },
+    lavender: { bg: '#EFEAFF', card: '#FFFDFB', text: '#544A6E', accent: '#B9A7F2', border: '#CFC3EE' },
+    milktea: { bg: '#F5EDE4', card: '#FFFCF8', text: '#5D4636', accent: '#D2AA86', border: '#E2CFBB' },
+    dusty: { bg: '#EEF0F3', card: '#FCFDFD', text: '#4A4F58', accent: '#B0B7C1', border: '#D0D5DC' },
+    charcoal: { bg: '#E9E8EC', card: '#FBFBFC', text: '#37363D', accent: '#7F7D8C', border: '#C7C5CF' },
+    cream: { bg: '#FBF9F6', card: '#FFFFFF', text: '#4F4A44', accent: '#E2D6C8', border: '#E4DDD4' }
   };
   var DEFAULT = PRESETS.strawberry;
   var STORE = 'myhomeHwTheme';

@@ -17,14 +17,21 @@
 //
 // ── 다이어리 전용 방명록 (공개 — 인증 없음, 문 앞 미니홈피의 방명록 모달) ────────────
 // GET    /api/hw-diary?scope=guestbook&category=guestbook&limit=50
-//        → 200 { ok:true, category, total, count, items:[{ id, nickname, message, category, created, ts }] }
-// POST   /api/hw-diary?scope=guestbook           body { nickname, message, category? } → 201 { ok:true, item }
+//        → 200 { ok:true, category, total, count, items:[{ id, nickname, message, category, created, ts, hasPassword, updatedAt }] }
+// POST   /api/hw-diary?scope=guestbook           body { nickname, message, category?, password? } → 201 { ok:true, item }
 //        · category ∈ guestbook(기본 · 💌 방명록) | guild_seek(🏰 협회구해요) | member_seek(🙋 협회원구해요) | friend_seek(🤝 맞친구해요) | bobcha_list(🍱 밥차리스트)
 //        · category 가 없거나 예전에 저장된 글(필드 없음)은 guestbook 으로 취급한다.
 //        · plain text 로만 저장, 화면은 textContent 로만 렌더(XSS 방어). 줄바꿈(\n)은 그대로 보존한다.
 //        · 분당 요청 제한 · 같은 내용 중복 차단 · 게시판별 보관 상한 300건
-// DELETE /api/hw-diary?scope=guestbook&id={id}   Authorization: Bearer <다이어리 문 열린 세션 토큰 또는 ADMIN_PASSWORD>
-//        → 200 { ok:true, deleted, removedIndex } / 401 인증 실패 / 404 없음 (글의 category 게시판 목록에서도 제거)
+//        · password(선택 · 4~20자)를 정하면 작성자 비밀번호로 본인 글을 수정·삭제할 수 있다.
+//          저장은 salted SHA-256 해시(editHash: v1:<salt>:<sha256>)로만 하고 응답에는 hasPassword 불리언만 내려준다(해시 비노출).
+// PATCH  /api/hw-diary?scope=guestbook&id={id}   body { password?, nickname?, message? }
+//        또는 Authorization: Bearer <다이어리 문 열린 세션 토큰 또는 ADMIN_PASSWORD(주인 관리)
+//        → 200 { ok:true, item } / 403 비밀번호 불일치·비밀번호 없는 글 / 404 없음
+// DELETE /api/hw-diary?scope=guestbook&id={id}   body { password? }  또는 Authorization: Bearer <세션 토큰 또는 ADMIN_PASSWORD>
+//        → 200 { ok:true, deleted, removedIndex } / 401 세션 만료·관리자 인증 실패 / 403 작성자 비밀번호 불일치 / 404 없음
+//        · 작성자 비밀번호(password) 일치 시 본인 글 삭제, 소유자 토큰(PIN 세션)·ADMIN_PASSWORD 는 모든 글 관리·삭제(기존 그대로).
+//        · 예전 글(editHash 없음)은 작성자 비밀번호로 수정·삭제 불가(주인 PIN 세션으로만 가능), 안내 문구와 함께 403.
 //
 // ── 인증 ────────────────────────────────────────────────────────────────────
 // POST /api/hw-diary?action=verify        body { pin }                 → 200 { ok:true, token }
@@ -60,8 +67,9 @@
 //   myhome:hwdiary:photo:<id>       AES-256-GCM 암호문 (사진 dataURL JSON)
 //   myhome:hwdiary:guestbook:ids    방명록(guestbook) 최신순 ID 목록 (LPUSH → index 0 이 가장 최신)
 //   myhome:hwdiary:guestbook:ids:<category>  게시판(guild_seek·member_seek·friend_seek·bobcha_list) 최신순 ID 목록
-//   myhome:hwdiary:guestbook:item:<id>  방명록·게시판 글 JSON { id, nickname, message, category, created, ts } (공개 글)
+//   myhome:hwdiary:guestbook:item:<id>  방명록·게시판 글 JSON { id, nickname, message, category, created, ts, editHash?, updatedAt? } (공개 글 · editHash 는 응답에 내보내지 않음)
 //   myhome:hwdiary:guestbook:rl:<ipHash> 방명록·게시판 작성 요청 제한 카운터 (원본 IP 미저장 · 게시판 공통)
+//   myhome:hwdiary:guestbook:pwrl:<ipHash> 작성자 비밀번호 검증 시도 제한 카운터 (PATCH·DELETE 비밀번호 시도, 분당 20회)
 //
 // ── 암호화 ──────────────────────────────────────────────────────────────────
 //   AES-256-GCM (Web Crypto). 키 = SHA-256("hwdiary-enc-v1|" + env.ADMIN_PASSWORD)
@@ -126,6 +134,13 @@ const GUEST_MAX_KEEP = 300;
 const GUEST_DUPLICATE_WINDOW_MS = 120 * 1000;
 const GUEST_RATE_WINDOW_MS = 60 * 1000;
 const GUEST_RATE_MAX_PER_WINDOW = 12;
+const GUEST_PW_MIN_LEN = 4;
+const GUEST_PW_MAX_LEN = 20;
+const GUEST_PW_RATE_PREFIX = "myhome:hwdiary:guestbook:pwrl:";
+const GUEST_PW_RATE_WINDOW_MS = 60 * 1000;
+const GUEST_PW_RATE_MAX_PER_WINDOW = 20;
+const GUEST_PW_NO_HASH_MSG = "이 글은 비밀번호가 설정되어 있지 않아요(비밀번호 없이 쓴 예전 글). 다이어리 주인만 수정·삭제할 수 있어요.";
+const GUEST_PW_MISMATCH_MSG = "비밀번호가 맞지 않아요.";
 const MAX_ITEMS = { diary: 600, todos: 800, memos: 400, events: 400, ledger: 3000, folders: 80 };
 const SAVE_TYPES = ["diary", "todos", "memos", "events", "ledger", "folders"];
 const DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -605,6 +620,7 @@ function guestIdsKey(cat) {
   return cat === GUEST_CAT_DEFAULT ? GUEST_IDS_KEY : GUEST_IDS_KEY + ":" + cat;
 }
 function guestPublicItem(item) {
+  /* editHash(비밀번호 해시)는 절대 내보내지 않고 hasPassword 불리언만 내려준다. */
   return {
     id: String(item.id || ""),
     nickname: String(item.nickname || ""),
@@ -612,7 +628,30 @@ function guestPublicItem(item) {
     category: guestItemCat(item),
     created: String(item.created || ""),
     ts: Number(item.ts) || 0,
+    hasPassword: !!item.editHash,
+    updatedAt: String(item.updatedAt || ""),
   };
+}
+/* 작성자 수정·삭제 비밀번호 정리: 제어문자 제거·앞뒤 공백 제거, 4~20자(빈 값은 "비밀번호 없음"). */
+function guestPassword(v) {
+  return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]+/g, "").trim();
+}
+function guestPwLengthError(pw) {
+  if (!pw) return "";
+  if (pw.length < GUEST_PW_MIN_LEN || pw.length > GUEST_PW_MAX_LEN) return "비밀번호는 " + GUEST_PW_MIN_LEN + "~" + GUEST_PW_MAX_LEN + "자로 정해 주세요.";
+  return "";
+}
+async function overGuestPwRateLimit(request, env) {
+  const ip = (request.headers.get("cf-connecting-ip") || "").trim();
+  if (!ip) return false;
+  try {
+    const key = GUEST_PW_RATE_PREFIX + (await guestIpHash(ip));
+    const n = Number(await redis(["INCR", key], env)) || 0;
+    if (n === 1) await redis(["PEXPIRE", key, String(GUEST_PW_RATE_WINDOW_MS)], env);
+    return n > GUEST_PW_RATE_MAX_PER_WINDOW;
+  } catch (e) {
+    return false;
+  }
 }
 async function guestIpHash(ip) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hwdiary-guestbook:" + ip));
@@ -671,6 +710,10 @@ async function handleGuestbook(request, url, env, method) {
     const idsKey = guestIdsKey(category);
     const message = cleanGuestMessage(body.message != null ? body.message : body["내용"], GUEST_MAX_MESSAGE_LEN);
     if (!message) return fail(400, category === GUEST_CAT_DEFAULT ? "방명록 내용을 입력해 주세요." : "글 내용을 입력해 주세요.");
+    /* 작성자 수정·삭제 비밀번호 (선택 · 4~20자) — 해시로만 저장하고 응답에는 hasPassword 불리언만 */
+    const password = guestPassword(body.password != null ? body.password : body["비밀번호"]);
+    const pwErr = guestPwLengthError(password);
+    if (pwErr) return fail(400, pwErr);
 
     const now = new Date();
     const ts = now.getTime();
@@ -706,6 +749,7 @@ async function handleGuestbook(request, url, env, method) {
     const id = ts + "_" + randomHex(4);
     const created = now.toISOString();
     const item = { id, nickname, message, category, created, ts };
+    if (password) item.editHash = await makePinRecord(password);
     try {
       await redis(["SET", GUEST_ITEM_PREFIX + id, JSON.stringify(item)], env);
       await redis(["LPUSH", idsKey, id], env);
@@ -726,28 +770,65 @@ async function handleGuestbook(request, url, env, method) {
     }
   }
 
-  if (method === "DELETE") {
-    /* 삭제는 다이어리 문 열린 세션 토큰 또는 ADMIN_PASSWORD 필수 */
-    if (!(await canDeleteGuest(request, env))) return fail(401, "다이어리 문이 잠겨 있어요. 먼저 문을 열어 주세요.");
-    let id = (url.searchParams.get("id") || "").trim();
-    if (!id) {
-      try {
-        const raw = await request.text();
-        if (raw) { const b = JSON.parse(raw); if (b && typeof b === "object") id = String(b.id || "").trim(); }
-      } catch (e) { id = ""; }
+  if (method === "PATCH" || method === "DELETE") {
+    /* 본인 글 수정(PATCH)·삭제(DELETE)
+       · 다이어리 주인: 문 열린 세션 토큰(또는 ADMIN_PASSWORD)으로 모든 글 관리(기존 삭제 권한 그대로 + 수정)
+       · 글 작성자: 글 쓸 때 정한 비밀번호(editHash 검증)가 맞을 때만 본인 글 수정·삭제
+       · 비밀번호 없이 쓴 글·예전 글(editHash 없음)은 작성자 비밀번호로 불가(주인만), 안내 문구와 함께 403 */
+    const declared = Number(request.headers.get("content-length") || 0);
+    if (Number.isFinite(declared) && declared > GUEST_MAX_BODY_BYTES) return fail(413, "요청이 너무 커요.");
+    let rawBody = "";
+    try { rawBody = await request.text(); } catch (e) { rawBody = ""; }
+    if (new TextEncoder().encode(rawBody).length > GUEST_MAX_BODY_BYTES) return fail(413, "요청이 너무 커요.");
+    let body = {};
+    if (rawBody) {
+      try { body = JSON.parse(rawBody); } catch (e) { return fail(400, "요청 형식이 올바르지 않습니다."); }
+      if (!body || typeof body !== "object" || Array.isArray(body)) return fail(400, "요청 형식이 올바르지 않습니다.");
     }
+
+    const id = (url.searchParams.get("id") || "").trim() || String(body.id || "").trim();
     if (!ID_RE.test(id)) return fail(400, "방명록 ID가 필요합니다.");
     const raw = await redis(["GET", GUEST_ITEM_PREFIX + id], env);
     if (!raw) return fail(404, "방명록을 찾을 수 없습니다.");
     let item = null;
     try { item = JSON.parse(raw); } catch (e) { item = null; }
+    if (!item || typeof item !== "object") return fail(404, "방명록을 찾을 수 없습니다.");
+
+    const owner = await canDeleteGuest(request, env);
+    if (!owner) {
+      /* 주인 세션·관리자 토큰이 만료·불일치한 요청은 예전처럼 401 안내 */
+      if (bearerToken(request)) return fail(401, "다이어리 문이 잠겨 있어요. 먼저 문을 열어 주세요.");
+      if (!item.editHash) return fail(403, GUEST_PW_NO_HASH_MSG);
+      const pw = guestPassword(body.password != null ? body.password : body["비밀번호"]);
+      if (!pw) return fail(403, "글을 남길 때 정한 비밀번호를 입력해 주세요.");
+      if (await overGuestPwRateLimit(request, env)) return fail(429, "시도가 너무 많아요. 잠시 후 다시 시도해 주세요.");
+      if (!(await checkPinRecord(item.editHash, pw))) return fail(403, GUEST_PW_MISMATCH_MSG);
+    }
+
+    if (method === "PATCH") {
+      /* 보낸 칸만 바꿈(닉네임만·내용만 수정 가능). id·게시판·작성시각·비밀번호 해시는 그대로 유지. */
+      let nickname = item.nickname;
+      if (body.nickname !== undefined || body["닉네임"] !== undefined) {
+        nickname = cleanLine(body.nickname != null ? body.nickname : body["닉네임"], GUEST_MAX_NICK_LEN);
+        if (!nickname) return fail(400, "닉네임을 입력해 주세요.");
+      }
+      let message = item.message;
+      if (body.message !== undefined || body["내용"] !== undefined) {
+        message = cleanGuestMessage(body.message != null ? body.message : body["내용"], GUEST_MAX_MESSAGE_LEN);
+        if (!message) return fail(400, guestItemCat(item) === GUEST_CAT_DEFAULT ? "방명록 내용을 입력해 주세요." : "글 내용을 입력해 주세요.");
+      }
+      const next = Object.assign({}, item, { nickname, message, updatedAt: new Date().toISOString() });
+      await redis(["SET", GUEST_ITEM_PREFIX + id, JSON.stringify(next)], env);
+      return json({ ok: true, item: guestPublicItem(next) });
+    }
+
     const idsKey = guestIdsKey(guestItemCat(item));
     await redis(["DEL", GUEST_ITEM_PREFIX + id], env);
     const removed = Number(await redis(["LREM", idsKey, "0", id], env)) || 0;
     return json({ ok: true, deleted: id, removedIndex: removed });
   }
 
-  return empty(405, { Allow: "GET, POST, DELETE, OPTIONS" });
+  return empty(405, { Allow: "GET, POST, PATCH, DELETE, OPTIONS" });
 }
 
 /* ───────────────────────── 요청 본문 ───────────────────────── */
@@ -786,10 +867,10 @@ export async function onRequest(context) {
   const { request, env } = context;
   const method = request.method;
   const url = new URL(request.url);
-  if (method === "OPTIONS") return empty(204, { Allow: "GET, POST, DELETE, OPTIONS" });
+  if (method === "OPTIONS") return empty(204, { Allow: "GET, POST, PATCH, DELETE, OPTIONS" });
 
   try {
-    /* ── 다이어리 전용 방명록 (공개 목록·작성 / 삭제는 세션·관리자 인증) ── */
+    /* ── 다이어리 전용 방명록 (공개 목록·작성 / 수정·삭제는 작성자 비밀번호 또는 주인 세션·관리자 인증) ── */
     if ((url.searchParams.get("scope") || "") === "guestbook") {
       return await handleGuestbook(request, url, env, method);
     }

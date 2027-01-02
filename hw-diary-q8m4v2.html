@@ -430,6 +430,18 @@ html.hw-italic body, html.hw-italic body * { font-style: italic !important; }
 .guest-time { font-size: 11px; font-weight: 600; color: var(--text-soft); }
 .guest-del { margin-left: auto; border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg2); color: var(--text); font-size: 11.5px; font-weight: 800; line-height: 1.3; padding: 3px 9px; }
 .guest-del:hover { background: var(--line); }
+.guest-acts { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.guest-acts .guest-del { margin-left: 0; }
+.guest-lock { border: 1.5px solid var(--border); border-radius: 9px; background: var(--bg2); color: var(--text-soft); font-size: 11px; font-weight: 800; line-height: 1.3; padding: 2px 6px; }
+.guest-lock:hover { background: var(--line); }
+.guest-edit { display: grid; gap: 6px; }
+.guest-edit .inp { margin: 0; }
+.guest-edit-nick { font-weight: 800; }
+.guest-edit-err { margin: 0; }
+.guest-edit-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.guest-edit-btns .btn { flex: 1 1 0; min-width: 88px; }
+.guest-pwhint { margin: 0; font-size: 11px; line-height: 1.45; font-weight: 600; color: var(--text-soft); }
+.guest-pwhint b { font-weight: 800; color: var(--text); }
 .guest-text { font-size: 13.5px; font-weight: 500; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 #guestStatus { margin: 6px 0 0; min-height: 0; }
 
@@ -942,11 +954,14 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           <label class="guest-label" for="guestNick">닉네임</label>
           <input class="inp" id="guestNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
           <label class="guest-label" for="guestMsg"><span>방명록 내용</span><span class="guest-count" id="guestMsgCount">0/200</span></label>
-          <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder="방문 인사를 남겨주세요&#10;(200자 이내 · 줄바꿈 가능)"></textarea>
+          <textarea class="inp" id="guestMsg" rows="3" maxlength="200" placeholder=""></textarea>
+          <label class="guest-label" for="guestPw"><span>🔑 수정·삭제 비밀번호</span><span class="guest-count">선택 · 4~20자</span></label>
+          <input class="inp" id="guestPw" type="password" maxlength="20" autocomplete="new-password" placeholder="4~20자 · 선택 입력" aria-describedby="guestPwHint">
+          <p class="guest-pwhint" id="guestPwHint">비밀번호를 정하면 내가 쓴 글을 나중에 직접 <b>「수정」·「삭제」</b>할 수 있어요. (비우면 다이어리 주인만 관리)</p>
           <p class="modal-err" id="guestFormMsg" hidden></p>
           <button type="submit" class="btn primary" id="guestSubmit">💌 남기기</button>
         </form>
-        <p class="hint guest-admin-hint" id="guestAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
+        <p class="hint guest-admin-hint" id="guestAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「수정」·「삭제」로 관리할 수 있어요.</p>
       </div>
       <div class="guest-listwrap">
         <ul id="guestList" class="guest-list" aria-label="방명록 목록"></ul>
@@ -971,10 +986,13 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
           <input class="inp" id="boardNick" maxlength="24" autocomplete="nickname" placeholder="닉네임 (최대 24자)">
           <label class="guest-label" for="boardMsg"><span id="boardMsgLabel">내용</span><span class="guest-count" id="boardMsgCount">0/200</span></label>
           <textarea class="inp" id="boardMsg" rows="3" maxlength="200" placeholder=""></textarea>
+          <label class="guest-label" for="boardPw"><span>🔑 수정·삭제 비밀번호</span><span class="guest-count">선택 · 4~20자</span></label>
+          <input class="inp" id="boardPw" type="password" maxlength="20" autocomplete="new-password" placeholder="4~20자 · 선택 입력" aria-describedby="boardPwHint">
+          <p class="guest-pwhint" id="boardPwHint">비밀번호를 정하면 내가 쓴 글을 나중에 직접 <b>「수정」·「삭제」</b>할 수 있어요. (비우면 다이어리 주인만 관리)</p>
           <p class="modal-err" id="boardFormMsg" hidden></p>
           <button type="submit" class="btn primary" id="boardSubmit">🤝 등록하기</button>
         </form>
-        <p class="hint guest-admin-hint" id="boardAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「삭제」로 지울 수 있어요.</p>
+        <p class="hint guest-admin-hint" id="boardAdminHint" hidden>🔓 문이 열려 있어요 — 각 글 옆 「수정」·「삭제」로 관리할 수 있어요.</p>
       </div>
       <div class="guest-listwrap">
         <ul id="boardList" class="guest-list" aria-label="게시판 글 목록"></ul>
@@ -1137,12 +1155,33 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   };
   const THEME_KEYS = ['bg', 'card', 'text', 'accent', 'border'];
   const DEFAULT_THEME = { bg: '#FDEBF0', card: '#FFFDFB', text: '#5B4A54', accent: '#F6A9BC', border: '#F3D3DC' };
+  /* 🎨 2027-01-02 환영님 요청: 파스텔 프리셋 대폭 추가(빨·주·노·초·파·남·보·브라운·회·검정·하양 15종).
+     기존 4종(strawberry·lavender·mint·butter)의 색은 그대로 두고 새 프리셋만 더했다.
+     ⚠ 프리셋은 --bg/--card/--text/--accent/--border 만 바꾸고, 문 앞·문 안 위젯의 고정 파스텔(--hwp-* 변수)은 건드리지 않는다. */
   const THEME_PRESETS = {
     strawberry: { bg: '#FDEBF0', card: '#FFFDF8', text: '#5B4A54', accent: '#F6A9BC', border: '#E8B7C6' },
-    lavender: { bg: '#EFEAFF', card: '#FFFDFB', text: '#544A6E', accent: '#B9A7F2', border: '#CFC3EE' },
+    cherry: { bg: '#FFE9EE', card: '#FFFDFD', text: '#5F3B47', accent: '#F08CA8', border: '#F0C2CF' },
+    peach: { bg: '#FFF0E4', card: '#FFFDF9', text: '#664636', accent: '#F7B588', border: '#EDCFB6' },
+    coral: { bg: '#FFECE8', card: '#FFFCFA', text: '#6A423E', accent: '#F4A198', border: '#EFC9C2' },
+    butter: { bg: '#FFF6DC', card: '#FFFDF5', text: '#5E4E36', accent: '#F3C969', border: '#E6D3A3' },
+    lemon: { bg: '#FFFBDD', card: '#FFFEF7', text: '#5F5632', accent: '#EFDD76', border: '#E4DBAA' },
     mint: { bg: '#E6F8EF', card: '#FFFEFA', text: '#3F5A50', accent: '#8FD9BE', border: '#B4E2D2' },
-    butter: { bg: '#FFF6DC', card: '#FFFDF5', text: '#5E4E36', accent: '#F3C969', border: '#E6D3A3' }
+    matcha: { bg: '#ECF4E4', card: '#FDFEF9', text: '#44543A', accent: '#A5C98D', border: '#C6DCB6' },
+    soda: { bg: '#E4F3FD', card: '#FCFEFF', text: '#39526A', accent: '#8CC9EF', border: '#B9DCF1' },
+    navy: { bg: '#E8EBF7', card: '#FBFCFE', text: '#3A4466', accent: '#8D9BD1', border: '#C1C9E5' },
+    lavender: { bg: '#EFEAFF', card: '#FFFDFB', text: '#544A6E', accent: '#B9A7F2', border: '#CFC3EE' },
+    milktea: { bg: '#F5EDE4', card: '#FFFCF8', text: '#5D4636', accent: '#D2AA86', border: '#E2CFBB' },
+    dusty: { bg: '#EEF0F3', card: '#FCFDFD', text: '#4A4F58', accent: '#B0B7C1', border: '#D0D5DC' },
+    charcoal: { bg: '#E9E8EC', card: '#FBFBFC', text: '#37363D', accent: '#7F7D8C', border: '#C7C5CF' },
+    cream: { bg: '#FBF9F6', card: '#FFFFFF', text: '#4F4A44', accent: '#E2D6C8', border: '#E4DDD4' }
   };
+  /* 프리셋 버튼 순서와 이름 (계산기 /hw-u6wb7u 와 같은 15종) */
+  const THEME_PRESET_LIST = [
+    ['strawberry', '🍓 몽글 딸기우유'], ['cherry', '🍒 체리 밀크'], ['peach', '🍑 피치 살구'], ['coral', '🪸 코랄 블라썸'],
+    ['butter', '🧈 버터 다이어리'], ['lemon', '🍋 레몬 버터'], ['mint', '🌿 민트 크림'], ['matcha', '🍵 말차 라떼'],
+    ['soda', '🫧 소다 스카이'], ['navy', '🌌 네이비 구름'], ['lavender', '☁️ 라벤더 구름'], ['milktea', '🧋 밀크티 브라운'],
+    ['dusty', '🪨 더스티 그레이'], ['charcoal', '🖤 차콜 나잇'], ['cream', '🤍 크림 화이트']
+  ];
   const FONT_PRESETS = [
     { id: 'kyobo2024', label: '🖋 교보손글씨 2024 박서우 (기본)', family: "'KyoboHandwriting2024psw'" },
     { id: 'pretendard', label: '✨ Pretendard (깔끔한 고딕)', family: "'Pretendard'", href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css' },
@@ -2734,18 +2773,17 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       '</div></div>' +
 
       '<div class="set-sec"><h4 class="set-h">🎨 색상 커스텀</h4>' +
-      '<p class="hint" style="margin:0 0 8px;">HEX 색상 코드를 직접 입력하거나 팔레트를 눌러 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색을 바꿔 보세요.</p>' +
+      '<p class="hint" style="margin:0 0 8px;">HEX 색상 코드를 직접 입력하거나, 왼쪽 색상 박스를 누르면 열리는 <b>RGB 컬러 피커</b>로 골라도 돼요. 아래 <b>파스텔 프리셋</b>을 누르면 배경 · 카드(종이) · 글씨 · 강조 · 외곽선 색이 한 번에 바뀌어요. (문 앞·문 안의 TODAY · TOTAL · 하트 · 기분 · 디데이 · 날짜·시계 위젯 색은 고정이라 프리셋을 바꿔도 그대로예요)</p>' +
       '<div class="color-grid">' +
       [['bg', '배경 색'], ['card', '카드(종이) 색'], ['text', '글씨 색'], ['accent', '강조 색'], ['border', '외곽선 색']].map(([k, label]) =>
         '<label class="color-row"><span>' + label + '</span>' +
         '<input type="color" data-hw-color="' + k + '" value="' + String(th[k]).toLowerCase() + '" aria-label="' + label + ' 선택">' +
         '<input type="text" class="inp hex-inp" data-hw-hex="' + k + '" maxlength="7" value="' + th[k] + '" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" inputmode="text" aria-label="' + label + ' HEX 코드"></label>').join('') +
       '</div>' +
+      '<p class="hint" style="margin:8px 0 0;font-weight:800;">🌈 파스텔 프리셋 ' + THEME_PRESET_LIST.length + '종</p>' +
       '<div class="preset-row">' +
-      '<button type="button" class="chip' + (activePreset === 'strawberry' ? ' active' : '') + '" data-act="theme-preset" data-preset="strawberry">🍓 몽글 딸기우유</button>' +
-      '<button type="button" class="chip' + (activePreset === 'lavender' ? ' active' : '') + '" data-act="theme-preset" data-preset="lavender">☁️ 라벤더 구름</button>' +
-      '<button type="button" class="chip' + (activePreset === 'mint' ? ' active' : '') + '" data-act="theme-preset" data-preset="mint">🌿 민트 크림</button>' +
-      '<button type="button" class="chip' + (activePreset === 'butter' ? ' active' : '') + '" data-act="theme-preset" data-preset="butter">🧈 버터 다이어리</button>' +
+      THEME_PRESET_LIST.map(([id, label]) =>
+        '<button type="button" class="chip' + (activePreset === id ? ' active' : '') + '" data-act="theme-preset" data-preset="' + id + '">' + label + '</button>').join('') +
       '<button type="button" class="chip" data-act="theme-preset" data-preset="reset">↺ 기본값으로 되돌리기</button>' +
       '</div></div>' +
 
@@ -3163,7 +3201,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
 
   /* ── 💌 다이어리 전용 방명록 (/api/hw-diary?scope=guestbook) ── */
   const G = { items: [], total: 0, loading: false, sending: false };
-  function setGuestText(id, msg, isErr) { const el = document.getElementById(id); if (!el) return; el.textContent = msg || ''; el.hidden = !msg; el.classList.toggle('ok', !isErr && !!msg && msg.indexOf('✅') === 0); }
+  function setGuestText(id, msg, isErr) { const el = document.getElementById(id); if (!el) return; el.textContent = msg || ''; el.hidden = !msg; el.classList.toggle('ok', isErr === false && !!msg); }
   function fmtGuestTime(it) {
     const t = Number(it && it.ts) || Date.parse((it && it.created) || '');
     if (!isFinite(t) || !t) return '';
@@ -3186,21 +3224,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
     const hint = $('#guestAdminHint'); if (hint) hint.hidden = !S.token;
     if (!G.items.length) { if (emptyEl) emptyEl.hidden = false; return; }
     if (emptyEl) emptyEl.hidden = true;
-    G.items.forEach((it) => {
-      const li = document.createElement('li'); li.className = 'guest-item';
-      const top = document.createElement('div'); top.className = 'guest-item-top';
-      const nick = document.createElement('span'); nick.className = 'guest-nick'; nick.textContent = String(it.nickname == null ? '' : it.nickname);
-      const time = document.createElement('span'); time.className = 'guest-time'; time.textContent = fmtGuestTime(it);
-      top.appendChild(nick); top.appendChild(time);
-      if (S.token) {
-        const db = document.createElement('button'); db.type = 'button'; db.className = 'guest-del';
-        db.textContent = '삭제'; db.setAttribute('aria-label', String(it.nickname || '') + '님 방명록 삭제');
-        db.addEventListener('click', () => deleteGuestItem(it));
-        top.appendChild(db);
-      }
-      const text = document.createElement('div'); text.className = 'guest-text'; text.textContent = String(it.message == null ? '' : it.message);
-      li.appendChild(top); li.appendChild(text); listEl.appendChild(li);
-    });
+    G.items.forEach((it) => { listEl.appendChild(guestItemNode('guest', it)); });
   }
   async function loadGuestbook(silent) {
     if (G.loading) return;
@@ -3223,53 +3247,199 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   function updateGuestCount() { const m = $('#guestMsg'), c = $('#guestMsgCount'); if (m && c) c.textContent = m.value.length + '/200'; }
   function openGuestbook() {
     setGuestText('guestFormMsg', ''); setGuestText('guestStatus', ''); updateGuestCount();
+    guestEdit = null;
+    const gp = $('#guestPw'); if (gp) gp.value = '';
     openModal('guestModal');
     loadGuestbook();
   }
   async function submitGuest() {
     if (G.sending) return;
-    const nickInp = $('#guestNick'), msgInp = $('#guestMsg'), btn = $('#guestSubmit');
+    const nickInp = $('#guestNick'), msgInp = $('#guestMsg'), pwInp = $('#guestPw'), btn = $('#guestSubmit');
     if (!nickInp || !msgInp) return;
     const nickname = (nickInp.value || '').trim(), message = (msgInp.value || '').trim();
+    const password = pwInp ? String(pwInp.value || '').trim() : '';
     if (!nickname) { setGuestText('guestFormMsg', '닉네임을 입력해 주세요.', true); try { nickInp.focus(); } catch (e) {} return; }
     if (!message) { setGuestText('guestFormMsg', '방명록 내용을 입력해 주세요.', true); try { msgInp.focus(); } catch (e) {} return; }
+    const pwErr = guestPwLenErr(password);
+    if (pwErr) { setGuestText('guestFormMsg', pwErr, true); try { if (pwInp) pwInp.focus(); } catch (e) {} return; }
     G.sending = true; if (btn) btn.disabled = true; setGuestText('guestFormMsg', '남기는 중…');
     try {
-      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname, message }), cache: 'no-store' });
+      const payload = { nickname, message };
+      if (password) payload.password = password;
+      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
       if (r.status === 201 && d && d.ok) {
-        nickInp.value = ''; msgInp.value = ''; updateGuestCount();
-        setGuestText('guestFormMsg', '💌 방명록을 남겼어요!', false);
+        nickInp.value = ''; msgInp.value = ''; if (pwInp) pwInp.value = ''; updateGuestCount();
+        const okMsg = '💌 방명록을 남겼어요!' + (password ? ' (비밀번호를 정해 두어 「수정」·「삭제」할 수 있어요)' : '');
+        setGuestText('guestFormMsg', okMsg, false);
         toast('💌 방명록을 남겼어요!');
         await loadGuestbook(true);
       } else setGuestText('guestFormMsg', '⚠️ ' + ((d && d.error) || '방명록을 남기지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
     } catch (e) { setGuestText('guestFormMsg', '⚠️ 방명록을 남기지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
     G.sending = false; if (btn) btn.disabled = false;
   }
-  async function deleteGuestItem(it) {
-    if (!S.token || !it || !it.id) return;
-    const ok = await askConfirm((it.nickname ? '「' + it.nickname + '」님의 ' : '이 ') + '방명록을 삭제할까요?', '삭제');
-    if (!ok) return;
-    setGuestText('guestStatus', '삭제하는 중…');
+
+  /* ── 🔑 작성자 비밀번호(선택)로 본인 글 수정·삭제 — 방명록·게시판 5칸 공용 ──
+     · 글 쓸 때 비밀번호를 정한 글(hasPassword: true)은 「수정」·「삭제」 버튼이 보이고, 누르면 비밀번호를 확인한다.
+     · 다이어리 주인(문 열린 S.token)은 예전 글·비밀번호 없는 글까지 모두 수정·삭제할 수 있다.
+     · 비밀번호 없이 쓴 예전 글(hasPassword: false)은 🔒 표시만 보이고, 누르면 안내 문구를 보여 준다.
+     · 서버는 해시(editHash)만 저장하고 응답에는 hasPassword 불리언만 내려준다. */
+  const GUEST_PW_MIN = 4, GUEST_PW_MAX = 20;
+  let guestEdit = null; /* { scope: 'guest' | boardKey, id } — 지금 수정 중인 글 */
+  function guestPwLenErr(pw) {
+    if (!pw) return '';
+    if (pw.length < GUEST_PW_MIN || pw.length > GUEST_PW_MAX) return '비밀번호는 ' + GUEST_PW_MIN + '~' + GUEST_PW_MAX + '자로 정해 주세요.';
+    return '';
+  }
+  function guestScope(scope) {
+    if (scope === 'guest') return { scope: 'guest', label: '방명록', items: G.items, statusId: 'guestStatus', rerender: renderGuestList, reload: () => loadGuestbook(true) };
+    const cfg = GB_CFG[scope] || { label: '게시판' };
+    return { scope, label: cfg.label, items: GB[scope] ? GB[scope].items : [], statusId: 'boardStatus', rerender: () => gbRenderActive(), reload: () => gbLoad(scope, true) };
+  }
+  function guestLockGuide(scope) {
+    const info = guestScope(scope);
+    setGuestText(info.statusId, '🔒 이 글은 비밀번호 없이 남긴 글(또는 예전 글)이라 작성자 비밀번호로는 수정·삭제할 수 없어요. 다이어리 주인만 관리할 수 있어요. 새 글은 비밀번호를 정하면 본인이 수정·삭제할 수 있어요.', false);
+  }
+  function guestItemNode(scope, it) {
+    const info = guestScope(scope);
+    const li = document.createElement('li'); li.className = 'guest-item';
+    if (guestEdit && guestEdit.scope === scope && guestEdit.id === it.id) { li.appendChild(guestEditForm(scope, it)); return li; }
+    const top = document.createElement('div'); top.className = 'guest-item-top';
+    const nick = document.createElement('span'); nick.className = 'guest-nick'; nick.textContent = String(it.nickname == null ? '' : it.nickname);
+    const time = document.createElement('span'); time.className = 'guest-time'; time.textContent = fmtGuestTime(it) + (it.updatedAt ? ' · 수정됨' : '');
+    if (it.updatedAt) time.title = '수정한 시각';
+    top.appendChild(nick); top.appendChild(time);
+    const acts = document.createElement('span'); acts.className = 'guest-acts';
+    const nickLbl = String(it.nickname || '');
+    if (S.token || it.hasPassword) {
+      const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'guest-del';
+      eb.textContent = '수정'; eb.setAttribute('aria-label', nickLbl + '님 ' + info.label + ' 글 수정');
+      eb.addEventListener('click', () => guestStartEdit(scope, it));
+      acts.appendChild(eb);
+      const db = document.createElement('button'); db.type = 'button'; db.className = 'guest-del';
+      db.textContent = '삭제'; db.setAttribute('aria-label', nickLbl + '님 ' + info.label + ' 글 삭제');
+      db.addEventListener('click', () => guestOwnDelete(scope, it));
+      acts.appendChild(db);
+    } else {
+      const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'guest-lock';
+      lk.textContent = '🔒'; lk.title = '비밀번호 없이 남긴 글(또는 예전 글)은 다이어리 주인만 수정·삭제할 수 있어요';
+      lk.setAttribute('aria-label', nickLbl + '님 ' + info.label + ' 글 — 비밀번호 없는 글, 다이어리 주인만 수정·삭제 가능');
+      lk.addEventListener('click', () => guestLockGuide(scope));
+      acts.appendChild(lk);
+    }
+    top.appendChild(acts);
+    const text = document.createElement('div'); text.className = 'guest-text'; text.textContent = String(it.message == null ? '' : it.message);
+    li.appendChild(top); li.appendChild(text);
+    return li;
+  }
+  function guestEditForm(scope, it) {
+    const info = guestScope(scope);
+    const form = document.createElement('form'); form.className = 'guest-edit'; form.noValidate = true;
+    const nick = document.createElement('input'); nick.className = 'inp guest-edit-nick'; nick.maxLength = 24; nick.value = String(it.nickname || ''); nick.placeholder = '닉네임'; nick.setAttribute('aria-label', '닉네임 수정'); nick.autocomplete = 'off';
+    const msg = document.createElement('textarea'); msg.className = 'inp guest-edit-msg'; msg.rows = 3; msg.maxLength = 200; msg.value = String(it.message || ''); msg.placeholder = ''; msg.setAttribute('aria-label', info.label + ' 내용 수정');
+    form.appendChild(nick); form.appendChild(msg);
+    if (!S.token) {
+      const pw = document.createElement('input'); pw.type = 'password'; pw.className = 'inp guest-edit-pw'; pw.maxLength = 20; pw.autocomplete = 'off'; pw.placeholder = '글을 남길 때 정한 비밀번호'; pw.setAttribute('aria-label', '수정 비밀번호');
+      form.appendChild(pw);
+    }
+    const err = document.createElement('p'); err.className = 'modal-err guest-edit-err'; err.hidden = true;
+    form.appendChild(err);
+    const btns = document.createElement('div'); btns.className = 'guest-edit-btns';
+    const save = document.createElement('button'); save.type = 'submit'; save.className = 'btn primary'; save.textContent = '💾 저장';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'btn ghost'; cancel.textContent = '취소';
+    cancel.addEventListener('click', () => { guestEdit = null; info.rerender(); });
+    btns.appendChild(save); btns.appendChild(cancel); form.appendChild(btns);
+    form.addEventListener('submit', (e) => { e.preventDefault(); guestSaveEdit(scope, it, form); });
+    setTimeout(() => { try { msg.focus(); } catch (e) {} }, 30);
+    return form;
+  }
+  function guestStartEdit(scope, it) {
+    const info = guestScope(scope);
+    if (!S.token && !it.hasPassword) { guestLockGuide(scope); return; }
+    guestEdit = { scope, id: it.id };
+    setGuestText(info.statusId, '');
+    info.rerender();
+  }
+  async function guestSaveEdit(scope, it, form) {
+    const info = guestScope(scope);
+    const errEl = form.querySelector('.guest-edit-err');
+    const showErr = (m) => { if (errEl) { errEl.textContent = m || ''; errEl.hidden = !m; } };
+    const nickEl = form.querySelector('.guest-edit-nick'), msgEl = form.querySelector('.guest-edit-msg'), pwEl = form.querySelector('.guest-edit-pw');
+    const nickname = (nickEl.value || '').trim(), message = (msgEl.value || '').trim();
+    if (!nickname) { showErr('닉네임을 입력해 주세요.'); try { nickEl.focus(); } catch (e) {} return; }
+    if (!message) { showErr('내용을 입력해 주세요.'); try { msgEl.focus(); } catch (e) {} return; }
+    const headers = { 'Content-Type': 'application/json' };
+    const body = { id: it.id, nickname, message };
+    if (S.token) headers.Authorization = 'Bearer ' + S.token;
+    else {
+      const pw = String(pwEl ? pwEl.value : '').trim();
+      if (!pw) { showErr('글을 남길 때 정한 비밀번호를 입력해 주세요.'); try { pwEl.focus(); } catch (e) {} return; }
+      body.password = pw;
+    }
+    const saveBtn = form.querySelector('button[type="submit"]');
+    if (saveBtn) saveBtn.disabled = true;
+    showErr('');
     try {
-      const r = await fetch('/api/hw-diary?scope=guestbook&id=' + encodeURIComponent(it.id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + S.token }, cache: 'no-store' });
+      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'PATCH', headers, body: JSON.stringify(body), cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d && d.ok) { setGuestText('guestStatus', '🗑 방명록을 삭제했어요.'); await loadGuestbook(true); return; }
-      if (r.status === 401) { setGuestText('guestStatus', '⚠️ 문이 잠겨 있어 삭제하지 못했어요. 다이어리 문을 다시 열어 주세요.', true); return; }
-      if (r.status === 404) { setGuestText('guestStatus', '이미 삭제된 방명록이에요.'); await loadGuestbook(true); return; }
-      setGuestText('guestStatus', '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
-    } catch (e) { setGuestText('guestStatus', '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
+      if (r.ok && d && d.ok) {
+        guestEdit = null;
+        await info.reload();
+        setGuestText(info.statusId, '✅ ' + info.label + ' 글을 수정했어요.', false);
+        toast('✏️ ' + info.label + ' 글을 수정했어요.');
+        return;
+      }
+      if (r.status === 401) { showErr('다이어리 문이 잠겨 있어요. 문을 다시 열고 시도해 주세요.'); if (saveBtn) saveBtn.disabled = false; return; }
+      showErr((d && d.error) || ('수정하지 못했어요 (오류 ' + r.status + ').'));
+    } catch (e) { showErr('수정하지 못했어요. 인터넷 연결을 확인해 주세요.'); }
+    if (saveBtn) saveBtn.disabled = false;
+  }
+  async function guestOwnDelete(scope, it) {
+    const info = guestScope(scope);
+    if (!it || !it.id) return;
+    if (!S.token && !it.hasPassword) { guestLockGuide(scope); return; }
+    const who = (it.nickname ? '「' + it.nickname + '」님의 ' : '이 ');
+    const headers = { 'Content-Type': 'application/json' };
+    const body = { id: it.id };
+    if (S.token) {
+      const ok = await askConfirm(who + info.label + ' 글을 삭제할까요?', '삭제');
+      if (!ok) return;
+      headers.Authorization = 'Bearer ' + S.token;
+    } else {
+      const pw = await askText({ title: '🗑 ' + info.label + ' 글 삭제', label: who + '글을 삭제할까요? 글을 남길 때 정한 비밀번호를 넣어 주세요.', type: 'password', placeholder: '수정·삭제 비밀번호', maxLength: GUEST_PW_MAX });
+      if (pw == null) return;
+      const p = String(pw).trim();
+      if (!p) { setGuestText(info.statusId, '글을 남길 때 정한 비밀번호를 입력해 주세요.', true); return; }
+      body.password = p;
+    }
+    setGuestText(info.statusId, '삭제하는 중…');
+    try {
+      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'DELETE', headers, body: JSON.stringify(body), cache: 'no-store' });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d && d.ok) {
+        if (guestEdit && guestEdit.scope === scope && guestEdit.id === it.id) guestEdit = null;
+        await info.reload();
+        setGuestText(info.statusId, '✅ ' + info.label + ' 글을 삭제했어요.', false);
+        toast('🗑 ' + info.label + ' 글을 삭제했어요.');
+        return;
+      }
+      if (r.status === 401) { setGuestText(info.statusId, '⚠️ 문이 잠겨 있어 삭제하지 못했어요. 다이어리 문을 다시 열어 주세요.', true); return; }
+      if (r.status === 404) { setGuestText(info.statusId, '이미 삭제된 글이에요.', true); await info.reload(); return; }
+      setGuestText(info.statusId, '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
+    } catch (e) { setGuestText(info.statusId, '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
   }
 
   /* ── 🤝🏰🙋🍱 게시판 4칸 (맞친구해요 · 협회구해요 · 협회원구해요 · 밥차리스트) ──
      같은 /api/hw-diary?scope=guestbook 에 category 로 저장한다 (줄바꿈 보존 · 화면은 textContent 로만 렌더).
      문 앞의 4칸 버튼을 누르면 방명록을 거치지 않고 이 게시판 전용 모달이 바로 열린다.
-     각 칸 placeholder 는 「첫 줄 핵심 안내 + 둘째 줄 (괄호 설명)」 2줄로 고정 — 모바일 360px 입력칸 폭에서도 줄이 중간에 꺾이지 않는 길이. */
+     · 2027-01-02 환영님 요청: 맞친구·협회·협회원 3칸은 내용 칸 도움말(placeholder)을 비우고 닉네임 칸에 "인겜닉 기재 필수" 안내, 밥차리스트 내용 placeholder 는 그대로 유지. */
+  const GB_NICK_PH_DEFAULT = '닉네임 (최대 24자)';
+  const GB_NICK_PH_REQUIRED = '인겜닉 기재 필수';
   const GB_BOARDS = [
-    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '함께 게임할 맞친구 구해요 ♡\n(예: 접속 시간·하고 싶은 것)' },
-    { key: 'guild_seek', emoji: '🏰', label: '협회구해요', desc: '들어가고 싶은 협회를 찾고 있어요! 함께할 협회를 구하는 글을 남겨 주세요.', ph: '함께할 협회를 찾고 있어요 ♡\n(예: 원하는 협회 분위기·조건)' },
-    { key: 'member_seek', emoji: '🙋', label: '협회원구해요', desc: '협회원을 모집하고 있어요! 우리 협회에 함께할 분들을 불러 주세요.', ph: '함께할 협회원을 모집해요 ♡\n(예: 협회 이름·활동 시간)' },
-    { key: 'bobcha_list', emoji: '🍱', label: '밥차리스트', desc: '밥차리스트를 적어 두는 곳이에요! 자유롭게 한 줄 남겨 주세요.', ph: '별나무 색, 음식 종류, 트레이,\n바베큐 여부 적어주세요' },
+    { key: 'friend_seek', emoji: '🤝', label: '맞친구해요', desc: '함께 게임할 맞친구를 찾고 있어요! 친구 신청 받을 분을 남겨 주세요.', ph: '', nickPh: GB_NICK_PH_REQUIRED },
+    { key: 'guild_seek', emoji: '🏰', label: '협회구해요', desc: '들어가고 싶은 협회를 찾고 있어요! 함께할 협회를 구하는 글을 남겨 주세요.', ph: '', nickPh: GB_NICK_PH_REQUIRED },
+    { key: 'member_seek', emoji: '🙋', label: '협회원구해요', desc: '협회원을 모집하고 있어요! 우리 협회에 함께할 분들을 불러 주세요.', ph: '', nickPh: GB_NICK_PH_REQUIRED },
+    { key: 'bobcha_list', emoji: '🍱', label: '밥차리스트', desc: '밥차리스트를 적어 두는 곳이에요! 자유롭게 한 줄 남겨 주세요.', ph: '별나무 색, 음식 종류, 트레이,\n바베큐 여부 적어주세요', nickPh: GB_NICK_PH_DEFAULT },
   ];
   const GB_CFG = {}; GB_BOARDS.forEach((c) => { GB_CFG[c.key] = c; });
   const GB = {}; GB_BOARDS.forEach((c) => { GB[c.key] = { items: [], total: 0, loading: false, sending: false }; });
@@ -3301,21 +3471,7 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
       return;
     }
     if (emptyEl) emptyEl.hidden = true;
-    b.items.forEach((it) => {
-      const li = document.createElement('li'); li.className = 'guest-item';
-      const top = document.createElement('div'); top.className = 'guest-item-top';
-      const nick = document.createElement('span'); nick.className = 'guest-nick'; nick.textContent = String(it.nickname == null ? '' : it.nickname);
-      const time = document.createElement('span'); time.className = 'guest-time'; time.textContent = fmtGuestTime(it);
-      top.appendChild(nick); top.appendChild(time);
-      if (S.token) {
-        const db = document.createElement('button'); db.type = 'button'; db.className = 'guest-del';
-        db.textContent = '삭제'; db.setAttribute('aria-label', String(it.nickname || '') + '님 ' + cfg.label + ' 글 삭제');
-        db.addEventListener('click', () => gbDelete(key, it));
-        top.appendChild(db);
-      }
-      const text = document.createElement('div'); text.className = 'guest-text'; text.textContent = String(it.message == null ? '' : it.message);
-      li.appendChild(top); li.appendChild(text); listEl.appendChild(li);
-    });
+    b.items.forEach((it) => { listEl.appendChild(guestItemNode(key, it)); });
   }
   async function gbLoad(key, silent) {
     const b = GB[key]; if (!b || b.loading) return;
@@ -3344,12 +3500,14 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   function openBoard(key) {
     const cfg = GB_CFG[key]; if (!cfg) return;
     gbActive = key;
+    guestEdit = null;
     const b = GB[key];
     const tt = $('#boardTitleText'); if (tt) tt.textContent = cfg.emoji + ' ' + cfg.label;
     const desc = $('#boardDesc'); if (desc) desc.textContent = cfg.desc + ' (Enter로 줄을 바꿔도 그대로 보여요!)';
     const lbl = $('#boardMsgLabel'); if (lbl) lbl.textContent = cfg.label + ' 내용';
-    const nick = $('#boardNick'); if (nick) nick.value = '';
-    const msg = $('#boardMsg'); if (msg) { msg.value = ''; msg.placeholder = cfg.ph; }
+    const nick = $('#boardNick'); if (nick) { nick.value = ''; nick.placeholder = cfg.nickPh || GB_NICK_PH_DEFAULT; }
+    const pw = $('#boardPw'); if (pw) pw.value = '';
+    const msg = $('#boardMsg'); if (msg) { msg.value = ''; msg.placeholder = cfg.ph || ''; }
     const cnt = $('#boardMsgCount'); if (cnt) cnt.textContent = '0/200';
     const sb = $('#boardSubmit'); if (sb) sb.textContent = cfg.emoji + ' 등록하기';
     gbSetText('boardFormMsg', ''); gbSetText('boardStatus', '');
@@ -3362,39 +3520,29 @@ html[data-theme="dark"] .front-widgets > .fw-heart:not(.is-liked):hover { backgr
   async function gbSubmit(key) {
     const b = GB[key]; if (!b || b.sending) return;
     const cfg = GB_CFG[key]; if (!cfg) return;
-    const nick = $('#boardNick'), msg = $('#boardMsg'), btn = $('#boardSubmit');
+    const nick = $('#boardNick'), msg = $('#boardMsg'), pwInp = $('#boardPw'), btn = $('#boardSubmit');
     if (!nick || !msg) return;
     const nickname = (nick.value || '').trim(), message = (msg.value || '').trim();
+    const password = pwInp ? String(pwInp.value || '').trim() : '';
     if (!nickname) { gbSetText('boardFormMsg', '닉네임을 입력해 주세요.', true); try { nick.focus(); } catch (e) {} return; }
     if (!message) { gbSetText('boardFormMsg', '내용을 입력해 주세요.', true); try { msg.focus(); } catch (e) {} return; }
+    const pwErr = guestPwLenErr(password);
+    if (pwErr) { gbSetText('boardFormMsg', pwErr, true); try { if (pwInp) pwInp.focus(); } catch (e) {} return; }
     b.sending = true; if (btn) btn.disabled = true; gbSetText('boardFormMsg', '등록하는 중…');
     try {
-      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nickname, message, category: key }), cache: 'no-store' });
+      const payload = { nickname, message, category: key };
+      if (password) payload.password = password;
+      const r = await fetch('/api/hw-diary?scope=guestbook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), cache: 'no-store' });
       const d = await r.json().catch(() => ({}));
       if (r.status === 201 && d && d.ok) {
-        nick.value = ''; msg.value = '';
+        nick.value = ''; msg.value = ''; if (pwInp) pwInp.value = '';
         const cnt = $('#boardMsgCount'); if (cnt) cnt.textContent = '0/200';
-        gbSetText('boardFormMsg', cfg.emoji + ' ' + cfg.label + '에 글을 남겼어요!', false);
+        gbSetText('boardFormMsg', cfg.emoji + ' ' + cfg.label + '에 글을 남겼어요!' + (password ? ' (비밀번호를 정해 두어 「수정」·「삭제」할 수 있어요)' : ''), false);
         toast(cfg.emoji + ' ' + cfg.label + '에 글을 남겼어요!');
         await gbLoad(key, true);
       } else gbSetText('boardFormMsg', '⚠️ ' + ((d && d.error) || '글을 남기지 못했어요. 잠시 후 다시 시도해 주세요.'), true);
     } catch (e) { gbSetText('boardFormMsg', '⚠️ 글을 남기지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
     b.sending = false; if (btn) btn.disabled = false;
-  }
-  async function gbDelete(key, it) {
-    const b = GB[key], cfg = GB_CFG[key];
-    if (!b || !cfg || !S.token || !it || !it.id) return;
-    const ok = await askConfirm((it.nickname ? '「' + it.nickname + '」님의 ' : '이 ') + cfg.label + ' 글을 삭제할까요?', '삭제');
-    if (!ok) return;
-    gbSetText('boardStatus', '삭제하는 중…');
-    try {
-      const r = await fetch('/api/hw-diary?scope=guestbook&id=' + encodeURIComponent(it.id), { method: 'DELETE', headers: { Authorization: 'Bearer ' + S.token }, cache: 'no-store' });
-      const d = await r.json().catch(() => ({}));
-      if (r.ok && d && d.ok) { await gbLoad(key, true); gbSetText('boardStatus', '🗑 ' + cfg.label + ' 글을 삭제했어요.'); return; }
-      if (r.status === 401) { gbSetText('boardStatus', '⚠️ 문이 잠겨 있어 삭제하지 못했어요. 다이어리 문을 다시 열어 주세요.', true); return; }
-      if (r.status === 404) { gbSetText('boardStatus', '이미 삭제된 글이에요.'); await gbLoad(key, true); return; }
-      gbSetText('boardStatus', '⚠️ ' + ((d && d.error) || ('삭제하지 못했어요 (오류 ' + r.status + ').')), true);
-    } catch (e) { gbSetText('boardStatus', '⚠️ 삭제하지 못했어요. 인터넷 연결을 확인해 주세요.', true); }
   }
 
   /* ── 💬 냥시에게 문의하기 (/api/feedback · page: hw-diary) ── */
